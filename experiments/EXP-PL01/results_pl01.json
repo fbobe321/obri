@@ -1,0 +1,346 @@
+{
+  "experiment": "EXP-PL01",
+  "milestone": "v2.1 M1 (anatomically-grounded fixed-weight circuit running)",
+  "evidence_class": "synthetic_validation",
+  "scope": "REAL connectome STRUCTURE (FlyWire/Shiu 630, gamma1pedc compartment) + MODELLED Brian2-faithful LIF dynamics; FIXED weights, NO plasticity (that is PL02). KC sparseness calibrated to biological band via APL gain, reported transparently.",
+  "e3_biological": "partial: KC sparseness consistency-checked vs published ~5-10% (calibrated, not an independent prediction); MBON rates = synthetic (no matched published value)",
+  "provenance": {
+    "compartment": "gamma1pedc",
+    "hemibrain_name": "MBON-gamma1pedc>alpha/beta",
+    "lobe": "gamma lobe, pedunculus-proximal (gamma1) compartment",
+    "literature": "Hige 2015 (Neuron); Aso 2014 (eLife); Perisse 2016 (Neuron)",
+    "graph_version": "FlyWire proofread connectome, Shiu 2024 '630' release (2023_03_23 connectivity+completeness 630 final)",
+    "source_files": {
+      "annotations": "data/raw/flywire/Supplemental_file1_neuron_annotations.tsv",
+      "completeness": "external/shiu/2023_03_23_completeness_630_final.csv"
+    },
+    "mbon_readout": [
+      {
+        "root_id": 720575940617749538,
+        "cell_type": "MBON11",
+        "cell_sub_class": "nan",
+        "hemibrain_type": "MBON11",
+        "side": "right",
+        "top_nt": "gaba",
+        "top_nt_conf": 0.84,
+        "status": "nan"
+      },
+      {
+        "root_id": 720575940623201833,
+        "cell_type": "MBON11",
+        "cell_sub_class": "nan",
+        "hemibrain_type": "MBON11",
+        "side": "left",
+        "top_nt": "gaba",
+        "top_nt_conf": 0.713,
+        "status": "nan"
+      }
+    ],
+    "dan_inputs": [
+      {
+        "root_id": 720575940621040737,
+        "cell_type": "PPL101",
+        "cell_sub_class": "nan",
+        "hemibrain_type": "PPL101",
+        "side": "left",
+        "top_nt": "dopamine",
+        "top_nt_conf": 0.783,
+        "status": "nan",
+        "contacts_onto_compartment_mbons": 458
+      },
+      {
+        "root_id": 720575940617691170,
+        "cell_type": "PPL101",
+        "cell_sub_class": "nan",
+        "hemibrain_type": "PPL101",
+        "side": "right",
+        "top_nt": "dopamine",
+        "top_nt_conf": 0.856,
+        "status": "nan",
+        "contacts_onto_compartment_mbons": 436
+      }
+    ],
+    "kc_fanin_cell_types": {
+      "KCg-m": 2132,
+      "KCab": 1451,
+      "KCg-d": 272,
+      "KCab-p": 100,
+      "KCapbp-m": 36,
+      "KCapbp-ap2": 20,
+      "KCapbp-ap1": 16,
+      "KCg-s2": 2,
+      "KCg-s1": 2,
+      "KCg-s3": 1
+    },
+    "pn_fanin_cell_sub_class": {
+      "uniglomerular": 201,
+      "multiglomerular": 62
+    },
+    "counts": {
+      "PN": 263,
+      "KC": 4032,
+      "MBON": 2,
+      "DAN": 2,
+      "edges_PN_KC": 16083,
+      "edges_KC_MBON": 4214,
+      "edges_DAN_MBON": 4
+    },
+    "kc_mbon_contact_stats": {
+      "max": 30,
+      "median_nonzero": 4,
+      "mean_nonzero": 4.29
+    },
+    "annotation_confidence_note": "NT labels are FlyWire ML predictions with per-neuron confidence (top_nt_conf). MBON11 GABA and PPL101 dopamine predictions are high-confidence and match the literature. KC NT predictions in this release are UNRELIABLE (KCs are known cholinergic but are frequently mispredicted); we rely on KC cell_type identity, not the NT predictor, for KCs.",
+    "contact_count_caveat": "EM synaptic-contact counts are used as an anatomical proxy for connection strength up to a single global scale; we do NOT assume contact count == functional synaptic strength (receptor density, release probability, electrotonic distance unmeasured)."
+  },
+  "reuse_fidelity": {
+    "match_bit_for_bit": true,
+    "stepping_circuit": {
+      "kc_total": 13074,
+      "mb_total": 104,
+      "kc_n_fired": 1587
+    },
+    "torch_adex_engine": {
+      "kc_total": 13074,
+      "mb_total": 104,
+      "kc_n_fired": 1587
+    }
+  },
+  "apl_sparseness_sweep": [
+    {
+      "k_apl": 0.0,
+      "kc_sparseness_mean": 0.2666,
+      "kc_sparseness_std": 0.0308
+    },
+    {
+      "k_apl": 0.01,
+      "kc_sparseness_mean": 0.0918,
+      "kc_sparseness_std": 0.0072
+    },
+    {
+      "k_apl": 0.02,
+      "kc_sparseness_mean": 0.0655,
+      "kc_sparseness_std": 0.0057
+    },
+    {
+      "k_apl": 0.03,
+      "kc_sparseness_mean": 0.0536,
+      "kc_sparseness_std": 0.0044
+    },
+    {
+      "k_apl": 0.05,
+      "kc_sparseness_mean": 0.0401,
+      "kc_sparseness_std": 0.0042
+    },
+    {
+      "k_apl": 0.08,
+      "kc_sparseness_mean": 0.0298,
+      "kc_sparseness_std": 0.0034
+    }
+  ],
+  "baseline": {
+    "operating_point": {
+      "pn_kc_scale": 2.0,
+      "k_apl": 0.02,
+      "model": "LIF",
+      "pn_active_frac": 0.1,
+      "pn_rate_hz": 100.0,
+      "odor_window_ms": [
+        50.0,
+        250.0
+      ],
+      "sim_ms": 300.0
+    },
+    "kc_sparseness_mean": 0.0651,
+    "kc_sparseness_std": 0.0053,
+    "kc_sparseness_cv": 0.0816,
+    "mbon_rate_hz_mean": [
+      39.166,
+      53.334
+    ],
+    "mbon_rate_hz_std": [
+      14.791,
+      17.874
+    ],
+    "per_odor": [
+      {
+        "odor": 0,
+        "kc_sparseness": 0.0712,
+        "kc_n_fired": 287,
+        "kc_mean_rate_hz": 0.601,
+        "mbon_rate_hz": [
+          30.0,
+          63.33
+        ],
+        "mbon_total": 28
+      },
+      {
+        "odor": 1,
+        "kc_sparseness": 0.0553,
+        "kc_n_fired": 223,
+        "kc_mean_rate_hz": 0.451,
+        "mbon_rate_hz": [
+          46.67,
+          23.33
+        ],
+        "mbon_total": 21
+      },
+      {
+        "odor": 2,
+        "kc_sparseness": 0.0712,
+        "kc_n_fired": 287,
+        "kc_mean_rate_hz": 0.554,
+        "mbon_rate_hz": [
+          63.33,
+          26.67
+        ],
+        "mbon_total": 27
+      },
+      {
+        "odor": 3,
+        "kc_sparseness": 0.067,
+        "kc_n_fired": 270,
+        "kc_mean_rate_hz": 0.582,
+        "mbon_rate_hz": [
+          23.33,
+          63.33
+        ],
+        "mbon_total": 26
+      },
+      {
+        "odor": 4,
+        "kc_sparseness": 0.0608,
+        "kc_n_fired": 245,
+        "kc_mean_rate_hz": 0.527,
+        "mbon_rate_hz": [
+          23.33,
+          76.67
+        ],
+        "mbon_total": 30
+      },
+      {
+        "odor": 5,
+        "kc_sparseness": 0.0675,
+        "kc_n_fired": 272,
+        "kc_mean_rate_hz": 0.562,
+        "mbon_rate_hz": [
+          30.0,
+          66.67
+        ],
+        "mbon_total": 29
+      },
+      {
+        "odor": 6,
+        "kc_sparseness": 0.0603,
+        "kc_n_fired": 243,
+        "kc_mean_rate_hz": 0.492,
+        "mbon_rate_hz": [
+          36.67,
+          56.67
+        ],
+        "mbon_total": 28
+      },
+      {
+        "odor": 7,
+        "kc_sparseness": 0.0672,
+        "kc_n_fired": 271,
+        "kc_mean_rate_hz": 0.538,
+        "mbon_rate_hz": [
+          60.0,
+          50.0
+        ],
+        "mbon_total": 33
+      }
+    ],
+    "example_kc_psth": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      123,
+      5,
+      22,
+      32,
+      9,
+      67,
+      33,
+      17,
+      39,
+      66,
+      8,
+      28,
+      63,
+      15,
+      35,
+      40,
+      22,
+      29,
+      58,
+      15,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "example_mb_psth": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      2,
+      1,
+      2,
+      2,
+      1,
+      1,
+      3,
+      0,
+      2,
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "reproducibility": {
+    "fixed_seed_identical": true,
+    "checkpoint_restore_identical": true
+  },
+  "biological_comparison": {
+    "observable": "KC population sparseness (fraction of KCs responding per odor)",
+    "published_value": "~5-10% of KCs respond per odor",
+    "published_sources": [
+      "Turner, Bazhenov & Laurent 2008 (J Neurophysiol)",
+      "Honegger, Campbell & Turner 2011 (J Neurosci)",
+      "Lin et al. 2014 (Nat Neurosci; APL-dependent sparseness)"
+    ],
+    "model_value_pct": 6.51,
+    "agreement": "in-range",
+    "caveat": "sparseness here depends on the APL gain (a free modelling parameter) and the contacts->mV scale; the operating point was CALIBRATED to the biological sparse-coding band, so this is a consistency check, not an independent prediction. MBON-gamma1pedc odor-response rates are reported but NOT matched to a specific published value -> labelled synthetic."
+  },
+  "reusable_api": {
+    "module": "experiments/EXP-PL01/baseline.py",
+    "build": "build_compartment('gamma1pedc') -> CompartmentCircuit (matrices+provenance)",
+    "circuit": "FixedWeightMBCompartment(circ, SimConfig) -> .run_odor(raster), .step(pn_spk)",
+    "responses": ".run_odor() returns kc_sparseness, kc/mb counts, rates, PSTHs",
+    "checkpoint": ".checkpoint()/.restore() (dict convention)",
+    "for_PL02": "W_KC_MBON is the fixed plastic target; W_DAN_MBON carried for DA gating"
+  },
+  "runtime_s": 65.79,
+  "status": "completed"
+}

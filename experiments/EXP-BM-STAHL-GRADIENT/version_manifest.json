@@ -1,0 +1,51 @@
+{
+  "benchmark_version": {
+    "benchmark": "OBRI-RC-v0.1",
+    "evaluator": "eval-0.1.0",
+    "scoring": "score-0.1.0"
+  },
+  "task_id": "OBRI-RC-STAHL-GRADIENT-001",
+  "task_version": "task-stahl-gradient-0.1.0",
+  "dataset_version": "stahl2022-summary-encoded-bv01-stahl-target-1 (Dryad doi:10.5061/dryad.dfn2z353h NON-PUBLIC)",
+  "frozen_baseline": {
+    "immutable": "PRD \u00a711.2",
+    "committed_gradient": [
+      0.45413,
+      0.32079,
+      0.39119,
+      0.53112,
+      0.52251
+    ],
+    "committed_slope": 0.03471,
+    "p_slope_negative": 0.0,
+    "live_reproduces_committed": true,
+    "source": "experiments/EXP-BV01/results_bv01.json (reused READ-ONLY)"
+  },
+  "pl14_contrast": {
+    "decoupled_gradient": [
+      0.5412,
+      0.51384,
+      0.45761,
+      0.38942,
+      0.24476
+    ],
+    "decoupled_slope": -0.07173,
+    "alpha": 0.25,
+    "capacity_not_biological_support": true,
+    "credited_as_validation": false,
+    "source": "experiments/EXP-PL14 (reused READ-ONLY)"
+  },
+  "reused_read_only": [
+    "experiments/EXP-BV01/{run_bv01,stahl_target,stahl_summary_target,results_bv01}",
+    "experiments/EXP-PL14/{run_pl14,mappings}",
+    "experiments/EXP-PL07/run_pl07",
+    "experiments/EXP-PL09/unified_rule",
+    "obri/circuits/{mushroom_body,plastic_synapse}"
+  ],
+  "leakage_check": {
+    "passed": true,
+    "detail": "the published qualitative target (negative, monotone-decreasing) is stated as the scoring rule, but the ENCODED per-compartment target vector (the digitized answer) is NEVER handed to the candidate; no reference baseline is fit to Stahl (frozen rule params frozen; PL14 axial alpha swept, NOT fit) -- zero-shot"
+  },
+  "generated": "2026-11-14T23:27:19.624494+00:00",
+  "platform": "Linux-6.8.0-51-generic-x86_64-with-glibc2.39"
+}

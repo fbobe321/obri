@@ -1,0 +1,115 @@
+description: 'DANDI 000023 ''Patch-seq recordings from human cortex'' (CC-BY-4.0,
+  Human, intracellular electrophysiology). Full release: 318 NWB assets, 12.40 GB.
+  Pinned version 0.210914.1900. Subset downloaded for EXP-D05; full release downloadable
+  within budget if needed (raw data gitignored).'
+artifacts:
+- name: dandi_000023_release
+  kind: dataset
+  source: https://dandiarchive.org/dandiset/000023/0.210914.1900
+  version: 0.210914.1900
+  size_bytes: 12400000000
+  sha256: ''
+  local_path: ''
+  disposition: subset downloaded
+  transformations: []
+  notes: 318 NWB files; CC-BY-4.0; cite DANDI 000023
+  recorded_at: ''
+- name: sub-674562997_ses-674615711_icephys
+  kind: dataset
+  source: dandi:000023 asset 53c59d3d-c9c2-4150-af4d-b47f05db7696
+  version: 53c59d3d-c9c2-4150-af4d-b47f05db7696
+  size_bytes: 11362853
+  sha256: 1dbb96d916233e9971910ac60f378b6d4cfb8fc902820acecba50d4a490b46a8
+  local_path: data/raw/dandi_000023/sub-674562997_ses-674615711_icephys.nwb
+  disposition: downloaded
+  transformations: []
+  notes: human neuron icephys (current clamp)
+  recorded_at: ''
+- name: sub-676839274_ses-677060197_icephys
+  kind: dataset
+  source: dandi:000023 asset 1a216c0b-cb8f-4dc8-8189-bcc3c6ae80fa
+  version: 1a216c0b-cb8f-4dc8-8189-bcc3c6ae80fa
+  size_bytes: 53870861
+  sha256: 1cdfa0a503f0e6cf90588380ea3383ce681b0f08f360d7d16328a714f72fc828
+  local_path: data/raw/dandi_000023/sub-676839274_ses-677060197_icephys.nwb
+  disposition: downloaded
+  transformations: []
+  notes: human neuron icephys (current clamp)
+  recorded_at: ''
+- name: sub-685740095_ses-686077948_icephys
+  kind: dataset
+  source: dandi:000023 asset 1a75e667-7d2a-4b56-894e-93588dc5a2e4
+  version: 1a75e667-7d2a-4b56-894e-93588dc5a2e4
+  size_bytes: 60253698
+  sha256: b3f54da5504cf30971b184bc2297972fbb46d147a64332bd5692cd05dbb85cd8
+  local_path: data/raw/dandi_000023/sub-685740095_ses-686077948_icephys.nwb
+  disposition: downloaded
+  transformations: []
+  notes: human neuron icephys (current clamp)
+  recorded_at: ''
+- name: sub-695464588_ses-695503853_icephys
+  kind: dataset
+  source: dandi:000023 asset 1ccf1be4-5050-453e-95f6-1ccffd73f424
+  version: 1ccf1be4-5050-453e-95f6-1ccffd73f424
+  size_bytes: 49051769
+  sha256: af7a7b4324c74b689c80cc43a1159c47592038edd94980e9f83b8db3c1209954
+  local_path: data/raw/dandi_000023/sub-695464588_ses-695503853_icephys.nwb
+  disposition: downloaded
+  transformations: []
+  notes: human neuron icephys (current clamp)
+  recorded_at: ''
+- name: sub-695464588_ses-695546514_icephys
+  kind: dataset
+  source: dandi:000023 asset ba88d7e6-7a04-46ba-8352-7f6e3449db2d
+  version: ba88d7e6-7a04-46ba-8352-7f6e3449db2d
+  size_bytes: 47531448
+  sha256: baf5b0c5ad08caf035061343ae47b692c9ae9184ac1f81de52189c48b5b42fc7
+  local_path: data/raw/dandi_000023/sub-695464588_ses-695546514_icephys.nwb
+  disposition: downloaded
+  transformations: []
+  notes: human neuron icephys (current clamp)
+  recorded_at: ''
+- name: sub-717026464_ses-717087410_icephys
+  kind: dataset
+  source: dandi:000023 asset e88601eb-9efc-4c0f-858d-50ec9a09cf55
+  version: e88601eb-9efc-4c0f-858d-50ec9a09cf55
+  size_bytes: 46957450
+  sha256: 17eb2ef0d1b47949ce6c88b2c99dd81dd6115ef665fcc7e3168aeedf179aea1d
+  local_path: data/raw/dandi_000023/sub-717026464_ses-717087410_icephys.nwb
+  disposition: downloaded
+  transformations: []
+  notes: human neuron icephys (current clamp)
+  recorded_at: ''
+- name: sub-767377358_ses-767433000_icephys
+  kind: dataset
+  source: dandi:000023 asset 48873548-94aa-45dc-a89a-067080cba068
+  version: 48873548-94aa-45dc-a89a-067080cba068
+  size_bytes: 30046439
+  sha256: c39829078bd60a4228827eaaf648e04dc99581cd1acda524098afbedca848055
+  local_path: data/raw/dandi_000023/sub-767377358_ses-767433000_icephys.nwb
+  disposition: downloaded
+  transformations: []
+  notes: human neuron icephys (current clamp)
+  recorded_at: ''
+- name: sub-770227957_ses-770516164_icephys
+  kind: dataset
+  source: dandi:000023 asset a0f361ec-2a16-43e3-97dd-f9dcdf372b1d
+  version: a0f361ec-2a16-43e3-97dd-f9dcdf372b1d
+  size_bytes: 42397455
+  sha256: b70d2dafa0e90a643f90edb6963ce2c95a36b7ebb9119f70e7541a286e736c12
+  local_path: data/raw/dandi_000023/sub-770227957_ses-770516164_icephys.nwb
+  disposition: downloaded
+  transformations: []
+  notes: human neuron icephys (current clamp)
+  recorded_at: ''
+- name: sub-774230643_ses-774398998_icephys
+  kind: dataset
+  source: dandi:000023 asset 298279a8-bc89-4e92-b0fb-ae9d6335489b
+  version: 298279a8-bc89-4e92-b0fb-ae9d6335489b
+  size_bytes: 57261897
+  sha256: abbf148bb5c05561ac82c05eb9c8281fb36820ea1982868f91c954037f36bd5d
+  local_path: data/raw/dandi_000023/sub-774230643_ses-774398998_icephys.nwb
+  disposition: downloaded
+  transformations: []
+  notes: human neuron icephys (current clamp)
+  recorded_at: ''

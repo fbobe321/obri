@@ -1,0 +1,63 @@
+# Project V — Data and Software Acquisition Plan (PRD section 9)
+# This file is a provenance Manifest (obri.provenance.Manifest).
+# sizes/sha256 are filled in by `Artifact.fill_from_disk` once an asset is
+# actually downloaded. Until then they stay empty — an empty sha256 means
+# "not yet locally verified", never "verified".
+description: >
+  Acquisition plan v1.0. Prefer locally feasible datasets; query petascale
+  imaging remotely and download regions of interest only (PRD 2.2).
+artifacts:
+  - name: eon_fly_brain_code
+    kind: code
+    source: "https://github.com/ (Eon fly-brain repository — pin commit on clone)"
+    disposition: "clone first"
+    notes: "Review dependency/commit pins before running (PRD 13.2)."
+  - name: shiu_drosophila_model
+    kind: code
+    source: "Nature 2024 + public GitHub model source"
+    disposition: "clone first"
+    notes: "Scientific reference implementation (PRD open-decision default)."
+  - name: flywire_fafb_v783
+    kind: dataset
+    source: "Zenodo — FlyWire FAFB v783 connectivity release"
+    version: "v783"
+    disposition: "download graph + selected tables"
+    notes: "Graph/synapse file sizes vary by component."
+  - name: malecns_v1_weights
+    kind: dataset
+    source: "Janelia official MaleCNS download"
+    version: "v1.0"
+    size_bytes: 1181116006        # ~1.1 GB (estimate pending checksum)
+    disposition: "download next"
+  - name: malecns_v1_synapse_points
+    kind: dataset
+    source: "Janelia official MaleCNS download"
+    version: "v1.0"
+    size_bytes: 13636368793       # ~12.7 GB
+    disposition: "on demand"
+  - name: malecns_v1_synapse_partners
+    kind: dataset
+    source: "Janelia official MaleCNS download"
+    version: "v1.0"
+    size_bytes: 7301444403        # ~6.8 GB
+    disposition: "on demand"
+  - name: banc_female_cns
+    kind: dataset
+    source: "BANC project ecosystem and bulk access"
+    disposition: "evaluate after MaleCNS"
+  - name: flygym_2x
+    kind: code
+    source: "EPFL FlyGym / NeuroMechFly public code + docs"
+    version: "2.x"
+    disposition: "install for body experiments"
+  - name: h01_human_cortex
+    kind: dataset
+    source: "Harvard/Google H01 — remote browser/API"
+    size_bytes: 1400000000000000  # ~1.4 PB imagery
+    disposition: "remote ROI only"
+    notes: "Never download whole volume; extract region-of-interest subgraphs."
+  - name: human_mri_fmri_eeg
+    kind: dataset
+    source: "Dataset-specific (OpenNeuro etc.); permissions vary"
+    disposition: "metadata/catalog first"
+    notes: "Respect access permissions; functional data are coarse constraints."

@@ -1,0 +1,397 @@
+{
+  "experiment": "EXP-PL09",
+  "title": "Does ONE unified rule capture Handler timing-reversal AND Yamada PPR AND Davidson split AND pass PL05/PL06 invariants?",
+  "evidence_class": "synthetic_validation",
+  "biological_evidence": "e3_biological = not_evaluable (Handler plot-only; Yamada summary N=5-7; raw traces not public, audit 12b151c)",
+  "summary_qualifier": "summary-level, not raw-trace-validated",
+  "no_human_to_fly_transfer": true,
+  "no_per_point_fitting_for_positives": true,
+  "unified_rule": "experiments/EXP-PL09/unified_rule.py (NEW; read-only subclass of the PL02 magnitude_dependent candidate; plastic_synapse.py NEVER edited)",
+  "timing_params": {
+    "A_plus": 0.6,
+    "A_minus": 0.2,
+    "tau_pre": 6.0,
+    "tau_da": 6.0
+  },
+  "test1_handler_timing": {
+    "unified": {
+      "curve": [
+        {
+          "delay": -12,
+          "dg": -0.00349276,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -11,
+          "dg": -0.00419131,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -10,
+          "dg": -0.00502958,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -9,
+          "dg": -0.00603549,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -8,
+          "dg": -0.00724259,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -7,
+          "dg": -0.00869111,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -6,
+          "dg": -0.01042933,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -5,
+          "dg": -0.0125152,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -4,
+          "dg": -0.01501824,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -3,
+          "dg": -0.01802188,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -2,
+          "dg": -0.02162626,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -1,
+          "dg": -0.02595151,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": 0,
+          "dg": 0.06228363,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": 1,
+          "dg": 0.07918561,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 1.0,
+            "elig_at_da": 1.0,
+            "local_sign_at_da": 0.778545
+          }
+        },
+        {
+          "delay": 2,
+          "dg": 0.06686694,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.833333,
+            "elig_at_da": 0.875,
+            "local_sign_at_da": 0.791856
+          }
+        },
+        {
+          "delay": 3,
+          "dg": 0.05630739,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.694444,
+            "elig_at_da": 0.765625,
+            "local_sign_at_da": 0.802403
+          }
+        },
+        {
+          "delay": 4,
+          "dg": 0.04731473,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.578704,
+            "elig_at_da": 0.669922,
+            "local_sign_at_da": 0.810826
+          }
+        },
+        {
+          "delay": 5,
+          "dg": 0.03969302,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.482253,
+            "elig_at_da": 0.586182,
+            "local_sign_at_da": 0.817599
+          }
+        },
+        {
+          "delay": 6,
+          "dg": 0.03325633,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.401878,
+            "elig_at_da": 0.512909,
+            "local_sign_at_da": 0.823075
+          }
+        },
+        {
+          "delay": 7,
+          "dg": 0.02783519,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.334898,
+            "elig_at_da": 0.448795,
+            "local_sign_at_da": 0.827524
+          }
+        },
+        {
+          "delay": 8,
+          "dg": 0.02327893,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.279082,
+            "elig_at_da": 0.392696,
+            "local_sign_at_da": 0.831154
+          }
+        },
+        {
+          "delay": 9,
+          "dg": 0.01945586,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.232568,
+            "elig_at_da": 0.343609,
+            "local_sign_at_da": 0.834126
+          }
+        },
+        {
+          "delay": 10,
+          "dg": 0.01625215,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.193807,
+            "elig_at_da": 0.300658,
+            "local_sign_at_da": 0.836567
+          }
+        },
+        {
+          "delay": 11,
+          "dg": 0.01357021,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.161506,
+            "elig_at_da": 0.263076,
+            "local_sign_at_da": 0.838575
+          }
+        },
+        {
+          "delay": 12,
+          "dg": 0.01132693,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.134588,
+            "elig_at_da": 0.230191,
+            "local_sign_at_da": 0.840232
+          }
+        }
+      ],
+      "summary": {
+        "forward_signs": [
+          "+"
+        ],
+        "reverse_signs": [
+          "-"
+        ],
+        "forward_has_plasticity": true,
+        "reverse_has_plasticity": true,
+        "n_sign_changes_across_delay": 1,
+        "sign_change_locations": [
+          {
+            "between_delays": [
+              -1,
+              0
+            ]
+          }
+        ],
+        "handler_reversal_across_zero": true,
+        "sign_flips_with_delay": true
+      }
+    },
+    "intact_magnitude_dependent_baseline": {
+      "summary": {
+        "forward_signs": [
+          "+"
+        ],
+        "reverse_signs": [],
+        "forward_has_plasticity": true,
+        "reverse_has_plasticity": false,
+        "n_sign_changes_across_delay": 0,
+        "sign_change_locations": [],
+        "handler_reversal_across_zero": false,
+        "sign_flips_with_delay": false
+      }
+    },
+    "reversal_across_zero": true,
+    "reverse_side_nonzero": true,
+    "forward_vs_reverse_opposite_sign": true,
+    "verdict": "PASS (unified reproduces the reversal the v2.1 magnitude rule could not)",
+    "encoded_vs_predicted": "PREDICTED: the across-zero reversal SHAPE (intrinsic antisymmetry of the pre/post kernel, not fit). ENCODED: the direction (forward -> potentiation) via A_plus/A_minus + the DA->post mapping."
+  },
+  "test2_yamada": {
+    "ltd_fit": {
+      "DA_KC": {
+        "gain": 0.45,
+        "epsc_pct": -55.0
+      },
+      "forskolin_KC": {
+        "gain": 0.39,
+        "epsc_pct": -61.0
+      },
+      "coupling_x": 0.5821,
+      "rmse_ppr_ratio": 0.137
+    },
+    "held_out_ltp": {
+      "gain": 1.78,
+      "represents_potentiation": true,
+      "predicted_ppr_band_pct": [
+        -87.4,
+        -12.4
+      ],
+      "observed_ppr_pct": -25.0,
+      "observed_inside_band": true,
+      "admissible_p0": [
+        0.602,
+        0.9
+      ]
+    },
+    "verdict": "PASS (LTD reproduced; held-out LTP PPR DECREASE predicted, -25% inside band)",
+    "encoded_vs_predicted": "PREDICTED: held-out cGMP/LTP PPR DIRECTION (decrease) from the LTD-only release coupling x. ENCODED: the cAMP->LTD / cGMP->LTP SIGN via the receptor hook (Yamada's mechanism, not predicted)."
+  },
+  "test3_davidson": {
+    "n_potentiate": 17,
+    "n_depress": 33,
+    "both_signs": true,
+    "weakest_bouton_dg": 0.4778,
+    "strongest_bouton_dg": -0.5657,
+    "weak_potentiates_strong_depresses": true,
+    "intact_candidate_split": {
+      "n_potentiate": 17,
+      "n_depress": 33
+    },
+    "verdict": "PASS (bidirectional magnitude split preserved, matches intact candidate)",
+    "encoded_vs_predicted": "Davidson split is a WITHIN-bouton magnitude mechanism (reused local_sign), unchanged by the timing kernel at forward pairing."
+  },
+  "test4_regression": {
+    "coincidence_falsifier": {
+      "cyclase_alone_gain": 1.0,
+      "odor_alone_gain": 1.0,
+      "coincidence_gated": true
+    },
+    "stability_60_episodes": {
+      "g_final": 1.9997,
+      "bounded_in_0_2": true,
+      "graceful_no_overshoot": true
+    },
+    "retention_unreinforced": {
+      "g_learned": 1.128525,
+      "drift": 0.0,
+      "perfect_retention": true
+    },
+    "locality": {
+      "kc1_unchanged_kc0_changed": true
+    },
+    "numerical_stability_5x_eta": {
+      "g": 2.0,
+      "finite_and_bounded": true
+    },
+    "verdict": "PASS (no regression)"
+  },
+  "overall": {
+    "axes_pass": {
+      "handler": true,
+      "yamada": true,
+      "davidson": true,
+      "regression": true
+    },
+    "one_rule_captures_all_without_regression": true,
+    "conclusion": "COMPOSE CLEANLY: a single unified local rule reproduces Handler's across-zero timing reversal (which the v2.1 magnitude rule could not), the Yamada cAMP/LTD fit + held-out cGMP/LTP PPR direction, and the Davidson strong-depress/weak-potentiate split, while preserving the PL05 coincidence falsifier and PL06 stability/retention/locality invariants. The axes do NOT conflict: the rule reduces to the magnitude/receptor candidate at forward/coincident timing (Yamada/Davidson) and adds the signed reversal only on the reverse (DA->odor) timing side (Handler).",
+    "encoded_vs_predicted": {
+      "predicted_non_circular": "the timing-kernel SHAPE that yields Handler's across-zero reversal (intrinsic antisymmetry, not fit to Handler points), and the held-out Yamada cGMP/LTP PPR DIRECTION (from the LTD-only release coupling).",
+      "encoded_biological_input": "the receptor/valence SIGN of each arm (cAMP->LTD, cGMP->LTP) via the receptor hook, and the timing direction convention (A_plus>A_minus + DA->post mapping)."
+    },
+    "honest_bound": "summary-qualified; Handler plot-only + Yamada N=5-7 (raw traces not public, audit 12b151c); e3_biological = not_evaluable; synthetic_validation on a modeled rule; no human->fly transfer; no per-delay-point / per-condition fitting underlies any positive claim."
+  },
+  "runtime_s": 0.325
+}

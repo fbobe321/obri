@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "obri"
+version = "0.1.0"
+description = "OBRI — reproducible reconstruction of neural circuits, from connectome to plasticity, measuring honestly how much is recoverable."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "psutil>=5.9"]
+# Deferred (install only when the relevant gate is reached):
+embodiment = ["flygym>=2.0"]      # virtual fly body
+train = ["torch>=2.0"]            # trainable variants
+
+[project.scripts]
+obri-g0-check = "scripts.g0_check:main"
+
+[tool.setuptools.packages.find]
+include = ["obri*", "scripts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,380 @@
+{
+  "experiment": "EXP-PL16",
+  "title": "Preregistered discriminating per-bouton prediction adjudicating the contacts->weight == contacts->sign conflation (Davidson 2023 paired per-bouton test)",
+  "prd": "v2.2 supplemental P0 (Track B)",
+  "evidence_level": "synthetic_validation",
+  "claim_level": "preregistered modeling prediction; biological test AWAITS the paired per-bouton datum; e3_biological = not_evaluable; no human->fly transfer",
+  "preregistered": true,
+  "fit_to_davidson_summaries": false,
+  "frozen_baseline": {
+    "status": "IMMUTABLE \u2014 reused READ-ONLY; not edited",
+    "frozen_map_reproduces_baseline_gain_weights": true,
+    "params": {
+      "ca_gain": 1.0,
+      "tau_ca": 6.0,
+      "ca_ref_activity": 1.0,
+      "theta_mult": 1.0,
+      "sign_width_mult": 0.8
+    },
+    "note": "PL16 does NOT edit plastic_synapse.py / unified_rule.py / baseline.py / EXP-BV01 / EXP-PL13 / EXP-PL14 files. It reuses the PL14 frozen conflated map (map_contact_count) and the frozen median/IQR sign derivation READ-ONLY."
+  },
+  "real_population": {
+    "n_boutons": 14767,
+    "axis": [
+      "gamma1pedc",
+      "gamma2",
+      "gamma3",
+      "gamma4",
+      "gamma5"
+    ],
+    "per_compartment": {
+      "gamma1pedc": {
+        "axis_pos": 1,
+        "n_boutons": 4214,
+        "median_contact": 4.0,
+        "max_contact": 30.0
+      },
+      "gamma2": {
+        "axis_pos": 2,
+        "n_boutons": 3275,
+        "median_contact": 2.0,
+        "max_contact": 13.0
+      },
+      "gamma3": {
+        "axis_pos": 3,
+        "n_boutons": 3290,
+        "median_contact": 4.0,
+        "max_contact": 23.0
+      },
+      "gamma4": {
+        "axis_pos": 4,
+        "n_boutons": 2572,
+        "median_contact": 8.0,
+        "max_contact": 96.0
+      },
+      "gamma5": {
+        "axis_pos": 5,
+        "n_boutons": 1416,
+        "median_contact": 4.0,
+        "max_contact": 33.0
+      }
+    },
+    "weight_proxy": "u = contacts / max(contacts) (frozen bouton scale)",
+    "note": "the REAL per-compartment contact distributions and axial structure drive (w, a); only the sign generation is hypothesis-dependent."
+  },
+  "hypotheses": {
+    "H_conflate": {
+      "generative": "b = u * exp(eps);  s = tanh((theta - ca)/width), ca \u221d b",
+      "claim": "sign-setting magnitude IS the weight (one contact-derived quantity) + unstructured measurement noise; s is a DETERMINISTIC monotone function of w",
+      "predicts_partial_rho": "== 0 (no residual axial structure once weight is controlled)",
+      "predicts_shape_R2": "~ 1 (deterministic sign-vs-weight curve)",
+      "predicts_Ca_vs_release": "HIGH rank corr (both track contacts)"
+    },
+    "H_decouple": {
+      "generative": "b = u * exp(alpha*(a-3) + eps);  s = tanh((theta - ca)/width)",
+      "claim": "sign-setting magnitude has an INDEPENDENT axial component (graded Ca_V2.1/DA-receptor field; PL14 candidate e) BEYOND the weight",
+      "predicts_partial_rho": "!= 0 (negative for alpha>0: distal boutons depress more at fixed weight)",
+      "predicts_shape_R2": "< 1 (axially-modulated scatter around the sign-vs-weight curve)",
+      "predicts_Ca_vs_release": "LOWER rank corr (Ca carries an axial component release lacks -> they DIVERGE; Davidson's qualitative Ca!=ACh is CONSISTENT but NOT credited as confirmation)",
+      "alpha_reference": {
+        "alpha": 0.25,
+        "source": "PL14 value that REPRESENTS Stahl's negative gradient (capacity reference; NOT fit to Davidson)"
+      }
+    }
+  },
+  "discriminating_statistic": {
+    "primary": "partial Spearman corr rho(sign s, axis a | weight w), pooled across boutons",
+    "secondary": "R^2 of monotone (rank-linear) fit of sign on weight",
+    "tertiary": "Spearman rank corr of Ca sign-magnitude b with ACh release r",
+    "decision_rule": "on N~263 paired boutons: REJECT conflation (favor decoupling) iff |rho_hat| > tau, tau = two-sided 0.05 upper quantile of the H_conflate null sampling distribution of rho at N; else consistent with conflation and decoupling with effect > MDE is rejected."
+  },
+  "full_population_separation": {
+    "partial_rho_conflate": -0.0301,
+    "partial_rho_decouple": -0.6941,
+    "monotone_R2_conflate": 0.9418,
+    "monotone_R2_decouple": 0.7581,
+    "ca_release_rankcorr_conflate": 0.955,
+    "ca_release_rankcorr_decouple": 0.8588,
+    "raw_sign_weight_rankcorr": {
+      "conflate": -0.9705,
+      "decouple": -0.8707,
+      "note": "raw (non-partial) sign-weight corr is strongly NEGATIVE under BOTH (strong->depress); the PARTIAL corr on axis is what separates them."
+    },
+    "separates": true
+  },
+  "power_analysis": {
+    "n_davidson": 263,
+    "n_odor_only": 222,
+    "n_boot": 3000,
+    "sigma_meas": 0.15,
+    "sigma_release": 0.15,
+    "sigma_axial_reference": 1.0,
+    "two_sided_alpha": 0.05,
+    "power_vs_alpha_at_N263": {
+      "alpha=0.00": {
+        "N": 263,
+        "alpha": 0.0,
+        "sigma_axial": 1.0,
+        "null_mean": -0.0133,
+        "null_sd": 0.0633,
+        "null_abs_p975_tau": 0.1437,
+        "alt_mean": -0.0192,
+        "alt_sd": 0.0622,
+        "effect_size_partial_rho": -0.0192,
+        "power": 0.029
+      },
+      "alpha=0.10": {
+        "N": 263,
+        "alpha": 0.1,
+        "sigma_axial": 1.0,
+        "null_mean": -0.0055,
+        "null_sd": 0.0622,
+        "null_abs_p975_tau": 0.1384,
+        "alt_mean": -0.5064,
+        "alt_sd": 0.0461,
+        "effect_size_partial_rho": -0.5064,
+        "power": 1.0
+      },
+      "alpha=0.15": {
+        "N": 263,
+        "alpha": 0.15,
+        "sigma_axial": 1.0,
+        "null_mean": -0.01,
+        "null_sd": 0.0613,
+        "null_abs_p975_tau": 0.1382,
+        "alt_mean": -0.602,
+        "alt_sd": 0.039,
+        "effect_size_partial_rho": -0.602,
+        "power": 1.0
+      },
+      "alpha=0.25": {
+        "N": 263,
+        "alpha": 0.25,
+        "sigma_axial": 1.0,
+        "null_mean": -0.0021,
+        "null_sd": 0.0619,
+        "null_abs_p975_tau": 0.1398,
+        "alt_mean": -0.6869,
+        "alt_sd": 0.0321,
+        "effect_size_partial_rho": -0.6869,
+        "power": 1.0
+      },
+      "alpha=0.40": {
+        "N": 263,
+        "alpha": 0.4,
+        "sigma_axial": 1.0,
+        "null_mean": -0.0193,
+        "null_sd": 0.0618,
+        "null_abs_p975_tau": 0.1471,
+        "alt_mean": -0.7284,
+        "alt_sd": 0.0297,
+        "effect_size_partial_rho": -0.7284,
+        "power": 1.0
+      },
+      "alpha=0.50": {
+        "N": 263,
+        "alpha": 0.5,
+        "sigma_axial": 1.0,
+        "null_mean": -0.001,
+        "null_sd": 0.0619,
+        "null_abs_p975_tau": 0.1398,
+        "alt_mean": -0.7415,
+        "alt_sd": 0.0283,
+        "effect_size_partial_rho": -0.7415,
+        "power": 1.0
+      }
+    },
+    "power_vs_axial_scatter_at_N263": {
+      "sigma_axial=0.0": {
+        "N": 263,
+        "alpha": 0.25,
+        "sigma_axial": 0.0,
+        "null_mean": -0.0056,
+        "null_sd": 0.0619,
+        "null_abs_p975_tau": 0.1416,
+        "alt_mean": -0.8189,
+        "alt_sd": 0.0205,
+        "effect_size_partial_rho": -0.8189,
+        "power": 1.0
+      },
+      "sigma_axial=1.0": {
+        "N": 263,
+        "alpha": 0.25,
+        "sigma_axial": 1.0,
+        "null_mean": -0.009,
+        "null_sd": 0.0623,
+        "null_abs_p975_tau": 0.1406,
+        "alt_mean": -0.684,
+        "alt_sd": 0.0324,
+        "effect_size_partial_rho": -0.684,
+        "power": 1.0
+      },
+      "sigma_axial=2.0": {
+        "N": 263,
+        "alpha": 0.25,
+        "sigma_axial": 2.0,
+        "null_mean": 0.0014,
+        "null_sd": 0.0612,
+        "null_abs_p975_tau": 0.1399,
+        "alt_mean": -0.5011,
+        "alt_sd": 0.0458,
+        "effect_size_partial_rho": -0.5011,
+        "power": 1.0
+      },
+      "sigma_axial=4.0": {
+        "N": 263,
+        "alpha": 0.25,
+        "sigma_axial": 4.0,
+        "null_mean": -0.0045,
+        "null_sd": 0.0625,
+        "null_abs_p975_tau": 0.1394,
+        "alt_mean": -0.2883,
+        "alt_sd": 0.0588,
+        "effect_size_partial_rho": -0.2883,
+        "power": 0.994
+      },
+      "sigma_axial=8.0": {
+        "N": 263,
+        "alpha": 0.25,
+        "sigma_axial": 8.0,
+        "null_mean": -0.0156,
+        "null_sd": 0.0626,
+        "null_abs_p975_tau": 0.1454,
+        "alt_mean": -0.1633,
+        "alt_sd": 0.0592,
+        "effect_size_partial_rho": -0.1633,
+        "power": 0.623
+      },
+      "sigma_axial=16.0": {
+        "N": 263,
+        "alpha": 0.25,
+        "sigma_axial": 16.0,
+        "null_mean": 0.001,
+        "null_sd": 0.0628,
+        "null_abs_p975_tau": 0.1389,
+        "alt_mean": -0.0711,
+        "alt_sd": 0.0611,
+        "effect_size_partial_rho": -0.0711,
+        "power": 0.132
+      },
+      "sigma_axial=32.0": {
+        "N": 263,
+        "alpha": 0.25,
+        "sigma_axial": 32.0,
+        "null_mean": -0.0091,
+        "null_sd": 0.0627,
+        "null_abs_p975_tau": 0.1378,
+        "alt_mean": -0.0371,
+        "alt_sd": 0.0605,
+        "effect_size_partial_rho": -0.0371,
+        "power": 0.05
+      }
+    },
+    "power_vs_N_at_reference": {
+      "N=100": {
+        "N": 100,
+        "alpha": 0.25,
+        "sigma_axial": 1.0,
+        "null_mean": 0.006,
+        "null_sd": 0.1034,
+        "null_abs_p975_tau": 0.233,
+        "alt_mean": -0.6728,
+        "alt_sd": 0.0551,
+        "effect_size_partial_rho": -0.6728,
+        "power": 1.0
+      },
+      "N=150": {
+        "N": 150,
+        "alpha": 0.25,
+        "sigma_axial": 1.0,
+        "null_mean": 0.0084,
+        "null_sd": 0.0835,
+        "null_abs_p975_tau": 0.1854,
+        "alt_mean": -0.6684,
+        "alt_sd": 0.0445,
+        "effect_size_partial_rho": -0.6684,
+        "power": 1.0
+      },
+      "N=200": {
+        "N": 200,
+        "alpha": 0.25,
+        "sigma_axial": 1.0,
+        "null_mean": -0.0002,
+        "null_sd": 0.0724,
+        "null_abs_p975_tau": 0.1599,
+        "alt_mean": -0.6808,
+        "alt_sd": 0.0376,
+        "effect_size_partial_rho": -0.6808,
+        "power": 1.0
+      },
+      "N=263": {
+        "N": 263,
+        "alpha": 0.25,
+        "sigma_axial": 1.0,
+        "null_mean": -0.0071,
+        "null_sd": 0.0614,
+        "null_abs_p975_tau": 0.1375,
+        "alt_mean": -0.6841,
+        "alt_sd": 0.0326,
+        "effect_size_partial_rho": -0.6841,
+        "power": 1.0
+      },
+      "N=350": {
+        "N": 350,
+        "alpha": 0.25,
+        "sigma_axial": 1.0,
+        "null_mean": -0.0039,
+        "null_sd": 0.0539,
+        "null_abs_p975_tau": 0.1179,
+        "alt_mean": -0.6828,
+        "alt_sd": 0.0279,
+        "effect_size_partial_rho": -0.6828,
+        "power": 1.0
+      },
+      "N=500": {
+        "N": 500,
+        "alpha": 0.25,
+        "sigma_axial": 1.0,
+        "null_mean": -0.0104,
+        "null_sd": 0.0457,
+        "null_abs_p975_tau": 0.1053,
+        "alt_mean": -0.689,
+        "alt_sd": 0.0229,
+        "effect_size_partial_rho": -0.689,
+        "power": 1.0
+      }
+    },
+    "conflate_null_sd_rho_at_263": 0.0614,
+    "reference_effect_partial_rho": -0.6841,
+    "power_at_reference": 1.0,
+    "n_263_adequate_at_reference": true,
+    "min_alpha_reaching_0p8_power_at_263": 0.1,
+    "min_detectable_partial_rho_at_263_empirical": 0.2883,
+    "min_detectable_partial_rho_at_263_analytic": 0.172,
+    "honest_note": "At the PL14/Stahl reference (alpha=0.25, realistic axial-field scatter sigma_axial=1.0) the decoupled axial effect produces partial rho=-0.6841; Davidson's N~263 gives power 1.00 to reject conflation at two-sided 0.05 -> ADEQUATE. Honest resolution floor: the closed-form minimal detectable partial |rho| at N=263 / 80% power is 0.172 (= 2.80 x null SD 0.0614, Fisher-z, df=N-3). A COHERENT per-compartment axial shift is trivially detectable; N~263 is adequate for ANY axial effect producing |partial rho| above ~0.17. ONLY a very weak / heavily-scattered axial field (|rho| below that floor -- an axial component explaining almost no weight-independent sign variance) is unresolvable at Davidson's N; that regime would need a larger N or finer axial sampling."
+  },
+  "data_request": {
+    "paired_per_bouton_table": "one row per gamma5/beta'2 KC presynaptic bouton, N~263 paired (Davidson 2023, N=10 flies), plus 222 odor-only as control",
+    "required_columns": [
+      "bouton_id \u2014 unique per-bouton identifier",
+      "fly_id \u2014 for mixed-effects / per-animal clustering of the partial correlation",
+      "compartment \u2014 gamma compartment (gamma1pedc..gamma5 / beta'2); the AXIAL position",
+      "axial_coordinate \u2014 distance along the gamma axis if finer than compartment (optional but strengthens the axial-field test)",
+      "kc_mbon_weight \u2014 per-bouton KC->MBON synaptic efficacy / WEIGHT: EM contact count OR EPSC amplitude OR baseline (pre-pairing) response amplitude [the control variable w]",
+      "ca_sign_magnitude \u2014 per-bouton INITIAL presynaptic Ca response magnitude that sets the LTD/LTP sign (pre-pairing GCaMP/jGCaMP7f response strength) [the sign driver]",
+      "plasticity_sign \u2014 post-pairing per-bouton CHANGE: sign (+potentiation / -depression) AND magnitude of the paired-vs-odor-only response change [the measured s]",
+      "ach_release_change \u2014 per-bouton presynaptic ACh3.0 release change at the SAME bouton (for the Ca != ACh-release / divergence test)",
+      "dan_condition \u2014 PAM (VT-006202) vs PPL1 (VT-45661); paired / odor-only / reversal"
+    ],
+    "why_paired": "the discriminating statistic is a PARTIAL correlation across (weight, sign, axis) measured at the SAME bouton; unpaired marginal distributions cannot control weight within bouton and so cannot adjudicate.",
+    "minimum_viable": "the three columns {compartment, kc_mbon_weight, plasticity_sign} on >=263 paired boutons compute the PRIMARY statistic; ca_sign_magnitude + ach_release_change add the secondary (shape) and tertiary (Ca!=release) tests."
+  },
+  "honesty": {
+    "preregistration_not_fitting": "the statistic, decision rule and predictions are committed here BEFORE any Davidson data; no Davidson summary is fit. Davidson's published Ca!=ACh divergence is NOT counted as confirmation (summary-crediting trap).",
+    "frozen_untouched": "the frozen baseline (plastic_synapse/unified_rule/BV01/PL13/PL14) is reused READ-ONLY; map_contact_count reproduces baseline_gain_weights (asserted).",
+    "falsifiable": "H_conflate is falsified by |rho_hat| > tau on the paired boutons; H_decouple is falsified by rho_hat within the conflate null band.",
+    "alpha_not_fit": "alpha is NOT fit to Davidson; the reference alpha=0.25 is PL14's Stahl-representing capacity value. The adjudication does not depend on alpha's value -- only on whether the measured partial rho is distinguishable from 0.",
+    "synthetic_validation": "the separation + power are MODELING claims about what the datum would show under each hypothesis; the biological adjudication awaits the paired per-bouton data."
+  },
+  "runtime_s": 10.51
+}

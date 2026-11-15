@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Project V — large downloaded / derived artifacts are NOT committed.
+# Provenance manifests (data-manifests/*.yaml) ARE committed; the data is not.
+papers/*
+!papers/.gitkeep
+connectomes/*
+!connectomes/.gitkeep
+models/*
+!models/.gitkeep
+
+# Experiment run outputs: keep the directory, ignore the runs themselves.
+results/runs/
+results/*.tmp
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Third-party cloned reference code (pinned by SHA in data-manifests/).
+# Not tracked here — foreign git history; provenance recorded in manifests.
+/external/
+
+# Background run logs (transient; real results live in results/runs/)
+results/*.log
+
+# Track B raw cell downloads (SWC, NWB) — large/binary; provenance in data-manifests/
+cell_data/
+
+# EXP-HUM06 Allen Cell Types raw downloads (SWC morphology + ephys NWB) — raw
+# data NOT committed; provenance in data-manifests/allen_celltypes_subset.json
+data/raw/allen_celltypes/
+
+# Track D — living neural data (raw/processed/cache). Large; provenance in data-manifests/.
+data/raw/
+data/processed/
+data/cache/
+results/living_brain/*.nwb
+
+# Experiment-registry run outputs for all tracks (regenerable; like results/runs/)
+results/**/runs/
+
+# Distributed/parallel runner outputs (logs, summaries, resume markers) — regenerable
+results/distributed/
+results/fly/

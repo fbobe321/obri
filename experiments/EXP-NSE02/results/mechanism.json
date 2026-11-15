@@ -1,0 +1,18 @@
+{
+  "experiment": "EXP-NSE02-mechanism",
+  "note": "single-volley convergent-recruitment probe; explains proportional silence = randomised edge placement scatters fan-out below the ignition threshold. degree+E/I preserved, placement not.",
+  "real_1x": {
+    "exc_out_edges_from_driven": 1547,
+    "downstream_targets_reached": 286,
+    "max_exc_contacts_on_one_target": 464.0,
+    "targets_ge_threshold": 41,
+    "threshold_contacts": 45
+  },
+  "proportional_1x": {
+    "exc_out_edges_from_driven": 1596,
+    "downstream_targets_reached": 1568,
+    "max_exc_contacts_on_one_target": 188.0,
+    "targets_ge_threshold": 8,
+    "threshold_contacts": 45
+  }
+}

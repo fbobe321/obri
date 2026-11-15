@@ -1,0 +1,109 @@
+description: 'Allen Institute Synaptic Physiology (aisynphys) - SMALL released SQLite
+  subset. Native-HUMAN cortical multipatch paired recordings (temporal/frontal/parietal
+  cortex, incl. MTG) plus mouse V1; only native-human source for paired EPSP/IPSP
+  + short-term plasticity (CHEMICAL_SYNAPSE_DATASETS.md cat.1,4). DB holds 338 human
+  + 3938 mouse slices; 487 human chemical synapses (376 ex / 111 in), 268 human with
+  50Hz dynamics. 14 HUMAN connections extracted to data/raw/aisynphys/measured_synapses.json.
+  psp/psc amplitude+kinetics are aisynphys curve-FITS of averaged measured responses;
+  PPR and STP metrics are MEASURED amplitude ratios. Allen Terms of Use + citation
+  policy; no DUA. Raw DB is gitignored (data/raw/). DB tiers (verified via S3 HTTP
+  HEAD 2026-11-07): small=176,771,072 B (~0.16 GB), medium=11,125,997,568 B (~10.36
+  GB), full=267,676,073,984 B (~249 GB). small + medium present; full NOT downloaded.
+  MEDIUM tier downloaded 2026-11-07 (V-038): its per-trial/per-pulse tables ARE populated
+  (pulse_response 23.19M rows, pulse_response_strength 23.00M, pulse_response_fit 1.31M,
+  stim_pulse 7.03M) - unlike the small DB where all were empty. 60 human TCx chemical
+  synapses extracted to single-trial amplitude[pulse][trial] arrays at 10/20/50/100/200 Hz
+  (data/raw/aisynphys/pulse_responses.json).
+  CORRECTION to earlier note: the measured dynamics.stp_all_stimuli column DOES hold
+  multiple induction frequencies (10/20/50/100 Hz, ic clamp) for a large subset; the
+  prior "50 Hz only" claim reflected the model table, not dynamics.'
+artifacts:
+- name: synphys_r2.1_small
+  kind: dataset
+  source: https://allen-synphys.s3-us-west-2.amazonaws.com/synphys_r2.1_small.sqlite
+  version: r2.1 (schema 22); aisynphys @ git 545a990, neuroanalysis @ fab9758
+  size_bytes: 176771072
+  sha256: 7372499fdd874f057565080d5769baaf2659ef39d9f3bc3c7147dd1e1c280a53
+  local_path: data/raw/aisynphys/database/synphys_r2.1_small.sqlite
+  disposition: downloaded (small subset)
+  transformations:
+  - Extracted 14 human connection summaries -> data/raw/aisynphys/measured_synapses.json
+    via sqlite3 (synapse + dynamics + cell + slice joins)
+  notes: Downloaded via aisynphys.synphys_cache.get_db_path with config.cache_path=data/raw/aisynphys.
+    Smallest available DB that contains synapse strength+kinetics+short-term-plasticity
+    summaries. Full DB ~175 GB; medium/full not downloaded. Cite Allen Institute Synaptic
+    Physiology dataset.
+  recorded_at: ''
+- name: measured_synapses_json
+  kind: derived
+  source: derived from synphys_r2.1_small
+  version: extracted 2026-11-06
+  size_bytes: null
+  sha256: ''
+  local_path: data/raw/aisynphys/measured_synapses.json
+  disposition: derived (gitignored; summary table committed to docs/SYNAPSE_MEASUREMENTS.md)
+  transformations: []
+  notes: '14 human connections: type, PSP amp/rise/decay (fitted), PSC fields, latency,
+    PPR@50Hz + STP (measured).'
+  recorded_at: ''
+- name: measured_synapses_expanded_json
+  kind: derived
+  source: derived from synphys_r2.1_small
+  version: extracted 2026-11-07 (expanded, multi-frequency, human+mouse)
+  size_bytes: 9034985
+  sha256: 29738dd7ef737ff5846ff6fd5e3bb8fb6f323e1aba6eaff12069f6910b02ddf4
+  local_path: data/raw/aisynphys/measured_synapses_expanded.json
+  disposition: derived (gitignored; schema+counts in docs/SYNAPSE_MEASUREMENTS.md)
+  transformations:
+  - Extracted ALL 3297 chemical synapses (487 human / 2810 mouse) via sqlite3 joins
+    (synapse + dynamics + synapse_model + pair + cell + cortical_cell_location + experiment
+    + slice)
+  - Parsed dynamics.stp_all_stimuli into per-frequency measured STP (stp_initial/induction/recovery)
+    at 10/20/50/100 Hz (+sparse 25/200 Hz), ic clamp; flagged 1083 multi-frequency
+    connections (174 human, 909 mouse)
+  - Separated measured (avg_response_fit, dynamics STP) from model_fit (synapse_model
+    ml_* release-model params)
+  notes: Multi-frequency measured STP present -> within-synapse fit-one-freq/predict-another
+    held-out test is possible from the small DB alone. Raw single-trial per-pulse
+    tables still empty in small (pulse_response/stim_pulse/recording/baseline=0 rows);
+    would need medium (10.36 GB) or full (249 GB).
+  recorded_at: '2026-11-07T17:14:30.181977+00:00'
+- name: synphys_r2.1_medium
+  kind: dataset
+  source: https://allen-synphys.s3-us-west-2.amazonaws.com/synphys_r2.1_medium.sqlite
+  version: r2.1 (schema 22); medium tier
+  size_bytes: 11125997568
+  sha256: dbf19786f9e0d0d73c26351dc29d69ef8c10a2e67e32e19ac73034a5624d48c5
+  local_path: data/raw/aisynphys/database/synphys_r2.1_medium.sqlite
+  disposition: downloaded (medium subset; ~10.36 GB, within 100 GB budget; full ~249 GB NOT downloaded)
+  transformations:
+  - Downloaded 2026-11-07 via aisynphys.util.download.iter_download_with_resume from the
+    aisynphys S3 medium URL into config.cache_path=data/raw/aisynphys (database/ subdir);
+    final size byte-exact (11,125,997,568) and SHA-256 verified.
+  - 'Confirmed per-trial/per-pulse tables are POPULATED (small DB had them empty) -
+    pulse_response=23,191,476; pulse_response_strength=22,997,863; pulse_response_fit=1,309,302;
+    stim_pulse=7,030,145; recording=874,521.'
+  - Extracted 60 human TCx chemical synapses (43 ex / 17 in) to single-trial per-pulse
+    amplitude[pulse][trial] arrays -> data/raw/aisynphys/pulse_responses.json
+  notes: 'SINGLE-TRIAL per-pulse amplitudes ARE present in the medium DB. Induction
+    frequencies 10/20/50/100/200 Hz (+sparse 25); 12 pulses/train (8 induction + 4 recovery);
+    median ~10 trials/condition (up to 64 at 50 Hz). Both current-clamp (V) and voltage-clamp
+    (A) recordings. A prediction-accuracy-vs-trial-count sweep is now possible. Cite Allen
+    Institute Synaptic Physiology dataset per Allen Terms of Use.'
+  recorded_at: '2026-11-07T00:00:00+00:00'
+- name: pulse_responses_json
+  kind: derived
+  source: derived from synphys_r2.1_medium
+  version: extracted 2026-11-07 (single-trial per-pulse, human TCx)
+  size_bytes: 3986371
+  sha256: 08c1ca2381fc31e5e33f05557f4d80f38b77199452b613abb8ac6e947a5770b3
+  local_path: data/raw/aisynphys/pulse_responses.json
+  disposition: derived (gitignored; schema/units/honesty header in-file; summary in docs/SYNAPSE_MEASUREMENTS.md)
+  transformations:
+  - 60 human TCx connections; per (clamp_mode, induction_freq) a list of trials, each an
+    ordered per-pulse amplitude array (amplitude[pulse][trial]) plus per-pulse mean/std/n.
+  - 'Primary amplitude: deconvolved dec_amp (pulse_response_strength, ~96% populated);
+    secondary: fitted fit_amp (pulse_response_fit, ~56%, null where fit-QC absent).'
+  notes: 'Single-trial per-pulse arrays (not just aggregate). Units: ic=volts (PSP), vc=amperes
+    (PSC). All human; region TCx = temporal cortex / MTG multipatch.'
+  recorded_at: '2026-11-07T00:00:00+00:00'

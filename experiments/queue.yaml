@@ -1,0 +1,73 @@
+# Project V — persistent research queue (PRD v1.4 standing-execution directive).
+# The queue runner (scripts/research_queue.py) auto-selects the highest-priority
+# ELIGIBLE task (pending + deps done), runs it, checkpoints to
+# results/distributed/queue_state.json, and repeats. State survives session end.
+#
+# priority: P0 (do first) < P1 < P2.  deps: task ids that must be 'done' first.
+# Add new experiments here; the runner picks them up on the next pass.
+tasks:
+  - id: V-044
+    priority: P1
+    cmd: ".venv/bin/python experiments/V-044/exp_v044_accommodation.py"
+    deps: []
+    note: constrain ramp-accommodation + subthreshold outward conductance on held-out
+  - id: V-042b
+    priority: P1
+    cmd: ".venv/bin/python experiments/biological_neuron/exp_vf042b_combined.py"
+    deps: []
+    note: combined release-depletion + desensitization vs held-out 100 Hz human synapse
+  - id: LVL3-pair
+    priority: P1
+    cmd: ".venv/bin/python experiments/LVL3/exp_lvl3_pair.py"
+    deps: []
+    note: connected-pair leave-one-frequency-out held-out validation (amplitude-level)
+  - id: V-046
+    priority: P1
+    cmd: ".venv/bin/python experiments/V-046/exp_v046_joint_accommodation.py"
+    deps: []
+    note: joint AdEx-AT fit to steps+ramp -- does it resolve the V-044 steps-vs-ramp tradeoff?
+  - id: V-047
+    priority: P1
+    cmd: ".venv/bin/python experiments/V-047/exp_v047_block_accommodation.py"
+    deps: []
+    note: voltage-dependent slow-inactivation accommodation -- resolve V-046 steps-vs-ramp tradeoff?
+  - id: EXP-TB01
+    priority: P1
+    cmd: ".venv/bin/python experiments/EXP-TB01/exp_tb01_topdown_fmri.py"
+    deps: []
+    note: Track B top-down fMRI POC (NSD subj01) -- predict unseen responses + identity decoding
+  - id: EXP-TB02
+    priority: P1
+    cmd: ".venv/bin/python experiments/EXP-TB02/exp_tb02_image_encoding.py"
+    deps: []
+    note: Track B image-conditioned encoding -- predict fMRI response to UNSEEN images (needs nsd_stimuli.hdf5)
+  - id: EXP-TB03
+    priority: P1
+    cmd: ".venv/bin/python experiments/EXP-TB03/exp_tb03_deep_encoding.py"
+    deps: []
+    note: Track B deep-vs-Gabor encoding (needs torch+torchvision + nsd_stimuli.hdf5)
+  - id: EXP-TB04
+    priority: P1
+    cmd: ".venv/bin/python experiments/EXP-TB04/exp_tb04_repetition_change.py"
+    deps: []
+    note: Track B repetition-change (adaptation vs familiarity vs learning; existing data)
+  - id: EXP-TB05
+    priority: P1
+    cmd: ".venv/bin/python experiments/EXP-TB05/exp_tb05_personalized.py"
+    deps: []
+    note: Track B personalised/person-specific RSA (needs subj01+subj02 + torch)
+  - id: regress-NF01
+    priority: P2
+    cmd: ".venv/bin/python experiments/EXP-NF01/exp_nf01_functional_benchmark.py"
+    deps: []
+    note: reproducibility regression of the functional benchmark
+  - id: regress-NF03
+    priority: P2
+    cmd: ".venv/bin/python experiments/EXP-NF03/exp_nf03_adaptation_variability.py"
+    deps: []
+    note: reproducibility regression of adaptation/variability
+  - id: regress-V043
+    priority: P2
+    cmd: ".venv/bin/python experiments/V-043/exp_v043_richer_neuron.py"
+    deps: []
+    note: reproducibility regression of the richer-model comparison

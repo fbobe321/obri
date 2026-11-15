@@ -1,0 +1,55 @@
+# Provenance manifest -- DANDI 001869 VoltageRecording_0 photodiode (loom-onset recovery)
+# Used by EXP-FLY08d (OBRI PRD v2.0). Streamed only (HTTP range requests); NOTHING downloaded.
+#
+# This manifest SUPERSEDES the "stimulus timing not recoverable" conclusion recorded in
+# data-manifests/dandi_001869_loom_wholebrain.yaml and docs/research/FLY_CONDITION_MATCHED.md.
+# That conclusion assumed the 4-channel VoltageRecording_0 was UNLABELED. It is not: the HDF5
+# attributes label the columns and identify a photodiode, from which discrete, regular, stereotyped
+# visual-stimulus onsets ARE recoverable (see docs/research/FLY_LOOM_RECOVERY.md).
+dataset:
+  id: "DANDI:001869"
+  version: "draft"
+  name: "Unique neural activity states predict action selection in response to visual threat"
+  lab: "Clandinin Lab, Stanford University"
+  license: "CC-BY-4.0"
+  api_base: "https://api.dandiarchive.org/api/dandisets/001869/versions/draft"
+
+session_used:
+  path: "sub-fly-226/sub-fly-226_ses-20240403-0.nwb"
+  asset_id: "9a58bf7a-65ee-43e0-9ad7-2cc17a22f48e"
+  size_bytes: 145126620320
+  has_voltage_recording: true
+  has_processing_behavior: false   # no FicTrac in this session => independent anchor is calcium-based
+
+voltage_recording:
+  path: "acquisition/VoltageRecording_0/data"
+  shape: [18000000, 4]
+  dtype: float64
+  fs_hz: 10000.0                   # from Time(ms) column: median dt = 0.1 ms
+  duration_s: 1800.0               # overlaps the first ~1800 of 3384 functional volumes (both start_time=0)
+  hdf5_comments: "Columns: ['Time(ms)', ' Input 4', ' Input 6', ' Input 7']"
+  hdf5_description: "Voltage recordings (photodiode)"
+  unit: "volts"
+  channel_roles:                   # determined by streaming the full decimated (100 Hz) trace
+    col0_Time_ms: "sample clock (0 .. 1,799,999.9 ms)"
+    col1_In4: "always-on fast sync clock: full 0-3.3 V swing every 10 ms window, flat decimated mean (49% duty) -- NO slow stimulus info (frame/display sync, NOT the stimulus marker)"
+    col2_In6: "low-amplitude correlate carrying the same ~7.5 s rhythm as In7 but incomplete (one long gap)"
+    col3_In7: "STIMULUS PHOTODIODE: flat ~0.002 V baseline, sharp discrete rises to ~0.24 V; ~1 s stereotyped event per presentation"
+
+recovered_onsets:                  # from In7 (intra-window max), threshold = base + 0.3*(p99-base)
+  channel: "In7"
+  n_onsets: 198
+  first_onset_s: 302.09            # ~302 s of pre-stimulus baseline before the train starts
+  last_onset_s: ~1795
+  iei_median_s: 7.58               # highly periodic visual-stimulus train
+  iei_range_s: [6.44, 8.62]
+  iei_cv: 0.08                     # structural-regularity validation (very low CV)
+  waveform_stereotypy_median_corr: 0.907   # per-event peri-waveform correlation to the population mean
+  onset_to_imaging_volume: "round(onset_s * imaging_rate=1.0 Hz); VR and imaging share start_time=0"
+
+non_circularity:
+  find: "onsets defined ONLY from the photodiode (physical stimulus record), never from calcium"
+  anchor: "peri-onset whole-brain mean dF/F transient vs time-shuffle null (GLOBAL summary) + an activity-independent TdTomato control (artifact rejection + clock-alignment check)"
+  test: "held-out REGIONAL pattern (predicted loom-VPN drive vs observed peri-loom calcium) -- disjoint from the anchor summary"
+
+reproduce: ".venv/bin/python experiments/EXP-FLY08d/loom_matched_test.py  ->  results/fly/exp_fly08d_loom_matched.json"

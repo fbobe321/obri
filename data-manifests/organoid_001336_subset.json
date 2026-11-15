@@ -1,0 +1,81 @@
+{
+  "dandiset": "001336",
+  "version": "0.250911.2228",
+  "subject": "BO2",
+  "session": "W1Stim-111723",
+  "pulse_width_us": 233,
+  "sampling_rate_hz": 30000.0,
+  "license": "CC-BY",
+  "dandi_url": "https://dandiarchive.org/dandiset/001336/0.250911.2228",
+  "title": "Neuromodulation in neural organoids with shell MEAs (human brain organoid)",
+  "acquired_utc": "2026-11-12T22:46:47Z",
+  "total_bytes": 843655336,
+  "n_files": 7,
+  "note": "Raw NWB are GITIGNORED (data/raw/organoid_001336/); only this manifest is committed.",
+  "honesty": "Human brain ORGANOID on a shell MEA. An electrode is not a single neuron; evoked responses are electrode-level population signals, not reconstructions.",
+  "files": [
+    {
+      "amplitude_uA": 5,
+      "path": "sub-BO2/sub-BO2_ses-BO2-W1Stim-111723-5uA233uS_ecephys.nwb",
+      "local": "data/raw/organoid_001336/sub-BO2_ses-BO2-W1Stim-111723-5uA233uS_ecephys.nwb",
+      "size_bytes": 122415864,
+      "asset_id": "78c97c1f-15c3-4e5f-a6de-d9bffcf49df8",
+      "s3_url": "https://dandiarchive.s3.amazonaws.com/blobs/38a/1f5/38a1f57b-5db6-4135-a7d1-4e0726fd5d7e",
+      "sha256_head1MiB": "5f41027cfeefd3ceba14cebde0956b6ae80d06924ee2d916d38a93f9b2509451"
+    },
+    {
+      "amplitude_uA": 10,
+      "path": "sub-BO2/sub-BO2_ses-BO2-W1Stim-111723-10uA233uS_ecephys.nwb",
+      "local": "data/raw/organoid_001336/sub-BO2_ses-BO2-W1Stim-111723-10uA233uS_ecephys.nwb",
+      "size_bytes": 125119224,
+      "asset_id": "5fa7eedf-15ff-4c8b-a03b-bc8bf5465431",
+      "s3_url": "https://dandiarchive.s3.amazonaws.com/blobs/4f6/11e/4f611e54-6ea2-4e03-a988-6acf68f238c3",
+      "sha256_head1MiB": "41483d3887560b68496a296409ac29bc3872e197610d27d6eeb6be13dcabc6d3"
+    },
+    {
+      "amplitude_uA": 20,
+      "path": "sub-BO2/sub-BO2_ses-BO2-W1Stim-111723-20uA233uS_ecephys.nwb",
+      "local": "data/raw/organoid_001336/sub-BO2_ses-BO2-W1Stim-111723-20uA233uS_ecephys.nwb",
+      "size_bytes": 131561344,
+      "asset_id": "0d54ec2e-9c6b-4cd6-89ae-2ebfdced12c7",
+      "s3_url": "https://dandiarchive.s3.amazonaws.com/blobs/a54/41c/a5441cfd-173d-486a-bbed-345dae5f1bdb",
+      "sha256_head1MiB": "2f1161378cb7f7c006d5f6450c539c5614e623b96747d7b42f6cf842af43cddd"
+    },
+    {
+      "amplitude_uA": 30,
+      "path": "sub-BO2/sub-BO2_ses-BO2-W1Stim-111723-30uA233uS_ecephys.nwb",
+      "local": "data/raw/organoid_001336/sub-BO2_ses-BO2-W1Stim-111723-30uA233uS_ecephys.nwb",
+      "size_bytes": 119517944,
+      "asset_id": "5fb68ba9-a47a-4e04-838f-2d90dd5da365",
+      "s3_url": "https://dandiarchive.s3.amazonaws.com/blobs/ade/01e/ade01ec4-ac36-4522-9c8f-ea7474a0fecf",
+      "sha256_head1MiB": "9485df5b961d659db442157231ebaa6d503152a4b8a6fe9e481a5bb73d9c1be8"
+    },
+    {
+      "amplitude_uA": 40,
+      "path": "sub-BO2/sub-BO2_ses-BO2-W1Stim-111723-40uA233uS_ecephys.nwb",
+      "local": "data/raw/organoid_001336/sub-BO2_ses-BO2-W1Stim-111723-40uA233uS_ecephys.nwb",
+      "size_bytes": 115979664,
+      "asset_id": "2930bf2c-b607-489a-97fb-5a2fa77c1cd5",
+      "s3_url": "https://dandiarchive.s3.amazonaws.com/blobs/7e7/c6d/7e7c6dbe-637b-44c9-b718-93a92a6d84a6",
+      "sha256_head1MiB": "c21580d2cca5d6581554a607f42b3361d419eddb5e2e7f8a34fd32acc02dc787"
+    },
+    {
+      "amplitude_uA": 50,
+      "path": "sub-BO2/sub-BO2_ses-BO2-W1Stim-111723-50uA233uS_ecephys.nwb",
+      "local": "data/raw/organoid_001336/sub-BO2_ses-BO2-W1Stim-111723-50uA233uS_ecephys.nwb",
+      "size_bytes": 116152664,
+      "asset_id": "9726d393-f125-4f01-a9ae-09dfc300c845",
+      "s3_url": "https://dandiarchive.s3.amazonaws.com/blobs/487/c6f/487c6f3e-47ff-4da5-a71a-6d9996c6c880",
+      "sha256_head1MiB": "ab147b5d497b80f2635b6c572d1ed96711626658de5b30759a16b6946ecc8246"
+    },
+    {
+      "amplitude_uA": 60,
+      "path": "sub-BO2/sub-BO2_ses-BO2-W1Stim-111723-60uA233uS_ecephys.nwb",
+      "local": "data/raw/organoid_001336/sub-BO2_ses-BO2-W1Stim-111723-60uA233uS_ecephys.nwb",
+      "size_bytes": 112908632,
+      "asset_id": "f1d6201e-eb09-4eb7-9457-d6ac97a6ee88",
+      "s3_url": "https://dandiarchive.s3.amazonaws.com/blobs/a3b/4a5/a3b4a5ee-4205-451b-8512-5e9a49ebc036",
+      "sha256_head1MiB": "fdf3bd297c8e3fa338c09df166a647a0a49a740cc0b35e6f25dd1360ff19b09a"
+    }
+  ]
+}

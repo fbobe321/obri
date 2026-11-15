@@ -1,0 +1,1203 @@
+{
+  "dandiset": "001850",
+  "version": "draft",
+  "n_assets": 23,
+  "n_nwb": 14,
+  "n_tif": 9,
+  "total_bytes": 19679253918,
+  "tif_assets": [
+    {
+      "path": "Gcamp8s_mea_mesh_50uA_10ms_20_hz_all_electrodes_0010.tif",
+      "size_mb": 1049.0
+    },
+    {
+      "path": "Mesh_4.15.26_3_pulsesfaprox_0092.tif",
+      "size_mb": 2098.4
+    },
+    {
+      "path": "Mesh_4.15.26_3simulation_0102.tif",
+      "size_mb": 1684.9
+    },
+    {
+      "path": "Mesh_4.15.26_contnius_delivery_0097.tif",
+      "size_mb": 1049.2
+    },
+    {
+      "path": "Mesh_4.15.26_multisite_2_stim200faprox_0078.tif",
+      "size_mb": 1057.4
+    },
+    {
+      "path": "Mesh_4.15.26_multisite_3_stim200faprox_0082.tif",
+      "size_mb": 1049.2
+    },
+    {
+      "path": "Mesh_4.15.26_multisite_4_stim200faprox_0084.tif",
+      "size_mb": 1049.2
+    },
+    {
+      "path": "Mesh_4.15.26_multisite_baselinefaprox_0085.tif",
+      "size_mb": 1049.2
+    },
+    {
+      "path": "Mesh_4.15.26_multisite_glutamate_40ulfaprox_0086.tif",
+      "size_mb": 1049.2
+    }
+  ],
+  "nwb": [
+    {
+      "identifier": "Gcamp8s_mea_mesh_50uA_10ms_20_hz_all_electrodes_0010",
+      "session_description": "Confocal GCaMP8s calcium imaging with \u00b5EFPocket stimulation",
+      "session_start_time": "2026-04-16T00:00:00-04:00",
+      "nwb_core_version": "2.9.0",
+      "subject": {
+        "subject_id": "PGP1hCO",
+        "species": "Homo sapiens",
+        "age": null,
+        "sex": null,
+        "description": null
+      },
+      "calcium_ophys": {
+        "series_type": "OnePhotonSeries(raw, unsegmented)",
+        "shape": [
+          2000,
+          512,
+          512
+        ],
+        "dtype": "uint16",
+        "data_unit": "n.a.",
+        "imaging_rate_attr_hz": 15.2,
+        "indicator": "GCaMP8s",
+        "excitation_lambda_nm": 488.0,
+        "emission_lambda_nm": null,
+        "location": "cortical organoid",
+        "imaging_plane_desc": "Confocal imaging plane \u2014 cortical organoid",
+        "grid_spacing_m": null,
+        "segmented_rois": false
+      },
+      "mea_ecephys": null,
+      "stimulation_epochs": null,
+      "path": "Gcamp8s_mea_mesh_50uA_10ms_20_hz_all_electrodes_0010.nwb",
+      "size_mb": 1048.8,
+      "asset_id": "9dd1cf6e-c89c-4606-b9f8-5a395308f39c",
+      "http_requests": 2
+    },
+    {
+      "identifier": "Mesh_4.15.26_3_pulsesfaprox_0092",
+      "session_description": "Confocal GCaMP8s calcium imaging with \u00b5EFPocket stimulation",
+      "session_start_time": "2026-04-16T00:00:00-04:00",
+      "nwb_core_version": "2.9.0",
+      "subject": {
+        "subject_id": "PGP1hCO",
+        "species": "Homo sapiens",
+        "age": null,
+        "sex": null,
+        "description": null
+      },
+      "calcium_ophys": {
+        "series_type": "OnePhotonSeries(raw, unsegmented)",
+        "shape": [
+          2000,
+          512,
+          512
+        ],
+        "dtype": "uint16",
+        "data_unit": "n.a.",
+        "imaging_rate_attr_hz": 15.2,
+        "indicator": "GCaMP8s",
+        "excitation_lambda_nm": 488.0,
+        "emission_lambda_nm": null,
+        "location": "cortical organoid",
+        "imaging_plane_desc": "Confocal imaging plane \u2014 cortical organoid",
+        "grid_spacing_m": null,
+        "segmented_rois": false
+      },
+      "mea_ecephys": null,
+      "stimulation_epochs": null,
+      "path": "Mesh_4.15.26_3_pulsesfaprox_0092.nwb",
+      "size_mb": 1048.8,
+      "asset_id": "3f8989d7-98fd-4ac3-9014-1b4e45c83a99",
+      "http_requests": 2
+    },
+    {
+      "identifier": "Mesh_4.15.26_3simulation_0102",
+      "session_description": "Confocal GCaMP8s calcium imaging with \u00b5EFPocket stimulation",
+      "session_start_time": "2026-04-16T00:00:00-04:00",
+      "nwb_core_version": "2.9.0",
+      "subject": {
+        "subject_id": "PGP1hCO",
+        "species": "Homo sapiens",
+        "age": null,
+        "sex": null,
+        "description": null
+      },
+      "calcium_ophys": {
+        "series_type": "OnePhotonSeries(raw, unsegmented)",
+        "shape": [
+          1,
+          512,
+          512
+        ],
+        "dtype": "uint16",
+        "data_unit": "n.a.",
+        "imaging_rate_attr_hz": 15.2,
+        "indicator": "GCaMP8s",
+        "excitation_lambda_nm": 488.0,
+        "emission_lambda_nm": null,
+        "location": "cortical organoid",
+        "imaging_plane_desc": "Confocal imaging plane \u2014 cortical organoid",
+        "grid_spacing_m": null,
+        "segmented_rois": false
+      },
+      "mea_ecephys": null,
+      "stimulation_epochs": null,
+      "path": "Mesh_4.15.26_3simulation_0102.nwb",
+      "size_mb": 0.7,
+      "asset_id": "70e846f1-52ab-4140-8227-3604441b85d3",
+      "http_requests": 1
+    },
+    {
+      "identifier": "Mesh_4.15.26_contnius_delivery_0097",
+      "session_description": "Confocal GCaMP8s calcium imaging with \u00b5EFPocket stimulation",
+      "session_start_time": "2026-04-16T00:00:00-04:00",
+      "nwb_core_version": "2.9.0",
+      "subject": {
+        "subject_id": "PGP1hCO",
+        "species": "Homo sapiens",
+        "age": null,
+        "sex": null,
+        "description": null
+      },
+      "calcium_ophys": {
+        "series_type": "OnePhotonSeries(raw, unsegmented)",
+        "shape": [
+          1000,
+          512,
+          512
+        ],
+        "dtype": "uint16",
+        "data_unit": "n.a.",
+        "imaging_rate_attr_hz": 15.2,
+        "indicator": "GCaMP8s",
+        "excitation_lambda_nm": 488.0,
+        "emission_lambda_nm": null,
+        "location": "cortical organoid",
+        "imaging_plane_desc": "Confocal imaging plane \u2014 cortical organoid",
+        "grid_spacing_m": null,
+        "segmented_rois": false
+      },
+      "mea_ecephys": null,
+      "stimulation_epochs": null,
+      "path": "Mesh_4.15.26_contnius_delivery_0097.nwb",
+      "size_mb": 524.5,
+      "asset_id": "dedc62d6-1cfa-4aa6-b105-e6f1fb4a0df5",
+      "http_requests": 2
+    },
+    {
+      "identifier": "Mesh_4.15.26_multisite_2_stim200faprox_0078",
+      "session_description": "Confocal GCaMP8s calcium imaging with \u00b5EFPocket stimulation",
+      "session_start_time": "2026-04-16T00:00:00-04:00",
+      "nwb_core_version": "2.9.0",
+      "subject": {
+        "subject_id": "PGP1hCO",
+        "species": "Homo sapiens",
+        "age": null,
+        "sex": null,
+        "description": null
+      },
+      "calcium_ophys": {
+        "series_type": "OnePhotonSeries(raw, unsegmented)",
+        "shape": [
+          1000,
+          512,
+          512
+        ],
+        "dtype": "uint16",
+        "data_unit": "n.a.",
+        "imaging_rate_attr_hz": 15.2,
+        "indicator": "GCaMP8s",
+        "excitation_lambda_nm": 488.0,
+        "emission_lambda_nm": null,
+        "location": "cortical organoid",
+        "imaging_plane_desc": "Confocal imaging plane \u2014 cortical organoid",
+        "grid_spacing_m": null,
+        "segmented_rois": false
+      },
+      "mea_ecephys": null,
+      "stimulation_epochs": null,
+      "path": "Mesh_4.15.26_multisite_2_stim200faprox_0078.nwb",
+      "size_mb": 524.5,
+      "asset_id": "04142032-237f-4f3b-ae5b-59c60e1f3cdb",
+      "http_requests": 2
+    },
+    {
+      "identifier": "Mesh_4.15.26_multisite_3_stim200faprox_0082",
+      "session_description": "Confocal GCaMP8s calcium imaging with \u00b5EFPocket stimulation",
+      "session_start_time": "2026-04-16T00:00:00-04:00",
+      "nwb_core_version": "2.9.0",
+      "subject": {
+        "subject_id": "PGP1hCO",
+        "species": "Homo sapiens",
+        "age": null,
+        "sex": null,
+        "description": null
+      },
+      "calcium_ophys": {
+        "series_type": "OnePhotonSeries(raw, unsegmented)",
+        "shape": [
+          1000,
+          512,
+          512
+        ],
+        "dtype": "uint16",
+        "data_unit": "n.a.",
+        "imaging_rate_attr_hz": 15.2,
+        "indicator": "GCaMP8s",
+        "excitation_lambda_nm": 488.0,
+        "emission_lambda_nm": null,
+        "location": "cortical organoid",
+        "imaging_plane_desc": "Confocal imaging plane \u2014 cortical organoid",
+        "grid_spacing_m": null,
+        "segmented_rois": false
+      },
+      "mea_ecephys": null,
+      "stimulation_epochs": null,
+      "path": "Mesh_4.15.26_multisite_3_stim200faprox_0082.nwb",
+      "size_mb": 524.5,
+      "asset_id": "32b2a839-89e2-4fdb-a686-a0c00ed3c2f6",
+      "http_requests": 2
+    },
+    {
+      "identifier": "Mesh_4.15.26_multisite_4_stim200faprox_0084",
+      "session_description": "Confocal GCaMP8s calcium imaging with \u00b5EFPocket stimulation",
+      "session_start_time": "2026-04-16T00:00:00-04:00",
+      "nwb_core_version": "2.9.0",
+      "subject": {
+        "subject_id": "PGP1hCO",
+        "species": "Homo sapiens",
+        "age": null,
+        "sex": null,
+        "description": null
+      },
+      "calcium_ophys": {
+        "series_type": "OnePhotonSeries(raw, unsegmented)",
+        "shape": [
+          1000,
+          512,
+          512
+        ],
+        "dtype": "uint16",
+        "data_unit": "n.a.",
+        "imaging_rate_attr_hz": 15.2,
+        "indicator": "GCaMP8s",
+        "excitation_lambda_nm": 488.0,
+        "emission_lambda_nm": null,
+        "location": "cortical organoid",
+        "imaging_plane_desc": "Confocal imaging plane \u2014 cortical organoid",
+        "grid_spacing_m": null,
+        "segmented_rois": false
+      },
+      "mea_ecephys": null,
+      "stimulation_epochs": null,
+      "path": "Mesh_4.15.26_multisite_4_stim200faprox_0084.nwb",
+      "size_mb": 524.5,
+      "asset_id": "796fc2e8-246d-4178-baf7-f9d91d7f02c3",
+      "http_requests": 2
+    },
+    {
+      "identifier": "Mesh_4.15.26_multisite_baselinefaprox_0085",
+      "session_description": "Confocal GCaMP8s calcium imaging with \u00b5EFPocket stimulation",
+      "session_start_time": "2026-04-16T00:00:00-04:00",
+      "nwb_core_version": "2.9.0",
+      "subject": {
+        "subject_id": "PGP1hCO",
+        "species": "Homo sapiens",
+        "age": null,
+        "sex": null,
+        "description": null
+      },
+      "calcium_ophys": {
+        "series_type": "OnePhotonSeries(raw, unsegmented)",
+        "shape": [
+          1000,
+          512,
+          512
+        ],
+        "dtype": "uint16",
+        "data_unit": "n.a.",
+        "imaging_rate_attr_hz": 15.2,
+        "indicator": "GCaMP8s",
+        "excitation_lambda_nm": 488.0,
+        "emission_lambda_nm": null,
+        "location": "cortical organoid",
+        "imaging_plane_desc": "Confocal imaging plane \u2014 cortical organoid",
+        "grid_spacing_m": null,
+        "segmented_rois": false
+      },
+      "mea_ecephys": null,
+      "stimulation_epochs": null,
+      "path": "Mesh_4.15.26_multisite_baselinefaprox_0085.nwb",
+      "size_mb": 524.5,
+      "asset_id": "4e06f2aa-e3f8-4c1c-a260-21adfe0ddbe7",
+      "http_requests": 2
+    },
+    {
+      "identifier": "Mesh_4.15.26_multisite_glutamate_40ulfaprox_0086",
+      "session_description": "Confocal GCaMP8s calcium imaging with \u00b5EFPocket stimulation",
+      "session_start_time": "2026-04-16T00:00:00-04:00",
+      "nwb_core_version": "2.9.0",
+      "subject": {
+        "subject_id": "PGP1hCO",
+        "species": "Homo sapiens",
+        "age": null,
+        "sex": null,
+        "description": null
+      },
+      "calcium_ophys": {
+        "series_type": "OnePhotonSeries(raw, unsegmented)",
+        "shape": [
+          1000,
+          512,
+          512
+        ],
+        "dtype": "uint16",
+        "data_unit": "n.a.",
+        "imaging_rate_attr_hz": 15.2,
+        "indicator": "GCaMP8s",
+        "excitation_lambda_nm": 488.0,
+        "emission_lambda_nm": null,
+        "location": "cortical organoid",
+        "imaging_plane_desc": "Confocal imaging plane \u2014 cortical organoid",
+        "grid_spacing_m": null,
+        "segmented_rois": false
+      },
+      "mea_ecephys": null,
+      "stimulation_epochs": null,
+      "path": "Mesh_4.15.26_multisite_glutamate_40ulfaprox_0086.nwb",
+      "size_mb": 524.5,
+      "asset_id": "baa99051-7ad0-468c-9f25-e72d7facda04",
+      "http_requests": 2
+    },
+    {
+      "identifier": "Exp6_20260216_151400",
+      "session_description": "Exp6: Biphasic electrical stimulation at 20 Hz (all electrodes) with simultaneous GCaMP8s calcium imaging. Stim times: 38.5, 78.5, 111.5 s. Post-stim activity on A-021.",
+      "session_start_time": "2026-02-16T15:14:13.681000-05:00",
+      "nwb_core_version": "2.9.0",
+      "subject": {
+        "subject_id": "hCO_MEA-Fluidpocket-3",
+        "species": "Homo sapiens",
+        "age": "P0D/",
+        "sex": "U",
+        "description": "Human cerebral organoid (hCO) plated on MEA-Fluidpocket-3. 18 active MEA electrodes (~100\u2013200 k\u03a9 at 1000 Hz)."
+      },
+      "calcium_ophys": {
+        "series_type": "OnePhotonSeries(raw, unsegmented)",
+        "shape": [
+          2000,
+          512,
+          512
+        ],
+        "dtype": "uint16",
+        "data_unit": "a.u.",
+        "n_frames": 2000,
+        "frame_dt_s": 0.0657794675,
+        "frame_rate_hz_effective": 15.202,
+        "duration_s": 131.4931555325,
+        "imaging_rate_attr_hz": 1.0,
+        "indicator": "GCaMP8s",
+        "excitation_lambda_nm": 488.0,
+        "emission_lambda_nm": 525.0,
+        "location": "organoid",
+        "imaging_plane_desc": "XYT confocal imaging plane over hCO surface on mesh MEA",
+        "grid_spacing_m": null,
+        "segmented_rois": false
+      },
+      "mea_ecephys": {
+        "n_electrodes": 18,
+        "electrode_table_columns": [
+          "channel_name",
+          "group",
+          "group_color",
+          "group_name",
+          "id",
+          "location"
+        ],
+        "has_xyz_coords": false,
+        "channel_name": [
+          "A-008",
+          "A-009",
+          "A-010",
+          "A-011",
+          "A-030",
+          "A-031",
+          "A-017",
+          "A-018",
+          "A-019",
+          "A-020",
+          "A-021",
+          "A-022",
+          "B-010",
+          "B-011",
+          "B-012",
+          "B-013",
+          "B-014",
+          "B-015"
+        ],
+        "group_color": [
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "orange",
+          "orange",
+          "orange",
+          "orange",
+          "orange",
+          "orange",
+          "purple",
+          "purple",
+          "purple",
+          "purple",
+          "purple",
+          "purple"
+        ],
+        "location": [
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid"
+        ],
+        "electrical_series": {
+          "present": false
+        }
+      },
+      "stimulation_epochs": {
+        "amplitude_uA": [
+          50.0,
+          50.0,
+          50.0
+        ],
+        "frequency_Hz": [
+          20.0,
+          20.0,
+          20.0
+        ],
+        "id": [
+          0,
+          1,
+          2
+        ],
+        "n_pulses": [
+          5,
+          5,
+          5
+        ],
+        "pulse_width_ms": [
+          5.0,
+          5.0,
+          5.0
+        ],
+        "start_time": [
+          38.5,
+          78.5,
+          111.5
+        ],
+        "stim_channels": [
+          "A-005, A-008, A-009, A-010, A-011, A-017, A-018, A-019, A-020, A-021, A-022, A-030, A-031, B-010, B-011, B-012, B-013, B-014, B-015",
+          "A-005, A-008, A-009, A-010, A-011, A-017, A-018, A-019, A-020, A-021, A-022, A-030, A-031, B-010, B-011, B-012, B-013, B-014, B-015",
+          "A-005, A-008, A-009, A-010, A-011, A-017, A-018, A-019, A-020, A-021, A-022, A-030, A-031, B-010, B-011, B-012, B-013, B-014, B-015"
+        ],
+        "stop_time": [
+          38.75,
+          78.75,
+          111.75
+        ]
+      },
+      "path": "sub-hCO-MEA-Fluidpocket-3/sub-hCO-MEA-Fluidpocket-3_ses-20260216T151413_ecephys+ophys.nwb",
+      "size_mb": 635.9,
+      "asset_id": "eed01461-99ac-4c18-af32-d3a27a79f840",
+      "http_requests": 3
+    },
+    {
+      "identifier": "Exp8_20260216_153020",
+      "session_description": "Exp8: Biphasic electrical stimulation at 20 Hz (blue group: A-008, A-009, A-010, A-011, A-030, A-031) with simultaneous GCaMP8s calcium imaging. Stim times: 20.5, 50.5, 81.5, 112 s.",
+      "session_start_time": "2026-02-16T15:30:20.501000-05:00",
+      "nwb_core_version": "2.9.0",
+      "subject": {
+        "subject_id": "hCO_MEA-Fluidpocket-3",
+        "species": "Homo sapiens",
+        "age": "P0D/",
+        "sex": "U",
+        "description": "Human cerebral organoid (hCO) plated on MEA-Fluidpocket-3. 18 active MEA electrodes (~100\u2013200 k\u03a9 at 1000 Hz)."
+      },
+      "calcium_ophys": {
+        "series_type": "OnePhotonSeries(raw, unsegmented)",
+        "shape": [
+          2000,
+          512,
+          512
+        ],
+        "dtype": "uint16",
+        "data_unit": "a.u.",
+        "n_frames": 2000,
+        "frame_dt_s": 0.0657794675,
+        "frame_rate_hz_effective": 15.202,
+        "duration_s": 131.4931555325,
+        "imaging_rate_attr_hz": 1.0,
+        "indicator": "GCaMP8s",
+        "excitation_lambda_nm": 488.0,
+        "emission_lambda_nm": 525.0,
+        "location": "organoid",
+        "imaging_plane_desc": "XYT confocal imaging plane over hCO surface on mesh MEA",
+        "grid_spacing_m": null,
+        "segmented_rois": false
+      },
+      "mea_ecephys": {
+        "n_electrodes": 18,
+        "electrode_table_columns": [
+          "channel_name",
+          "group",
+          "group_color",
+          "group_name",
+          "id",
+          "location"
+        ],
+        "has_xyz_coords": false,
+        "channel_name": [
+          "A-008",
+          "A-009",
+          "A-010",
+          "A-011",
+          "A-030",
+          "A-031",
+          "A-017",
+          "A-018",
+          "A-019",
+          "A-020",
+          "A-021",
+          "A-022",
+          "B-010",
+          "B-011",
+          "B-012",
+          "B-013",
+          "B-014",
+          "B-015"
+        ],
+        "group_color": [
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "orange",
+          "orange",
+          "orange",
+          "orange",
+          "orange",
+          "orange",
+          "purple",
+          "purple",
+          "purple",
+          "purple",
+          "purple",
+          "purple"
+        ],
+        "location": [
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid"
+        ],
+        "electrical_series": {
+          "present": false
+        }
+      },
+      "stimulation_epochs": {
+        "amplitude_uA": [
+          50.0,
+          50.0,
+          50.0,
+          50.0
+        ],
+        "frequency_Hz": [
+          20.0,
+          20.0,
+          20.0,
+          20.0
+        ],
+        "id": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n_pulses": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "pulse_width_ms": [
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "start_time": [
+          20.5,
+          50.5,
+          81.5,
+          112.0
+        ],
+        "stim_channels": [
+          "A-008, A-009, A-010, A-011, A-030, A-031",
+          "A-008, A-009, A-010, A-011, A-030, A-031",
+          "A-008, A-009, A-010, A-011, A-030, A-031",
+          "A-008, A-009, A-010, A-011, A-030, A-031"
+        ],
+        "stop_time": [
+          20.75,
+          50.75,
+          81.75,
+          112.25
+        ]
+      },
+      "path": "sub-hCO-MEA-Fluidpocket-3/sub-hCO-MEA-Fluidpocket-3_ses-20260216T153020_ecephys+ophys.nwb",
+      "size_mb": 637.3,
+      "asset_id": "5e3ecfc7-9338-4203-88cf-2cab771be5b2",
+      "http_requests": 3
+    },
+    {
+      "identifier": "Exp11_20260216_154348",
+      "session_description": "Exp11: Biphasic electrical stimulation at 20 Hz (blue group: A-008, A-009, A-010, A-011, A-030, A-031) with simultaneous GCaMP8s calcium imaging. Stim times: 25, 55, 85, 115 s. Synchronized spiking on blue group at ~55 s and ~86 s.",
+      "session_start_time": "2026-02-16T15:43:48.800631-05:00",
+      "nwb_core_version": "2.9.0",
+      "subject": {
+        "subject_id": "hCO_MEA-Fluidpocket-3",
+        "species": "Homo sapiens",
+        "age": "P0D/",
+        "sex": "U",
+        "description": "Human cerebral organoid (hCO) plated on MEA-Fluidpocket-3. 18 active MEA electrodes (~100\u2013200 k\u03a9 at 1000 Hz)."
+      },
+      "calcium_ophys": {
+        "series_type": "OnePhotonSeries(raw, unsegmented)",
+        "shape": [
+          2000,
+          512,
+          512
+        ],
+        "dtype": "uint16",
+        "data_unit": "a.u.",
+        "n_frames": 2000,
+        "frame_dt_s": 0.06577946750000008,
+        "frame_rate_hz_effective": 15.202,
+        "duration_s": 132.8175245325,
+        "imaging_rate_attr_hz": 1.0,
+        "indicator": "GCaMP8s",
+        "excitation_lambda_nm": 488.0,
+        "emission_lambda_nm": 525.0,
+        "location": "organoid",
+        "imaging_plane_desc": "XYT confocal imaging plane over hCO surface on mesh MEA",
+        "grid_spacing_m": null,
+        "segmented_rois": false
+      },
+      "mea_ecephys": {
+        "n_electrodes": 18,
+        "electrode_table_columns": [
+          "channel_name",
+          "group",
+          "group_color",
+          "group_name",
+          "id",
+          "location"
+        ],
+        "has_xyz_coords": false,
+        "channel_name": [
+          "A-008",
+          "A-009",
+          "A-010",
+          "A-011",
+          "A-030",
+          "A-031",
+          "A-017",
+          "A-018",
+          "A-019",
+          "A-020",
+          "A-021",
+          "A-022",
+          "B-010",
+          "B-011",
+          "B-012",
+          "B-013",
+          "B-014",
+          "B-015"
+        ],
+        "group_color": [
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "orange",
+          "orange",
+          "orange",
+          "orange",
+          "orange",
+          "orange",
+          "purple",
+          "purple",
+          "purple",
+          "purple",
+          "purple",
+          "purple"
+        ],
+        "location": [
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid"
+        ],
+        "electrical_series": {
+          "present": true,
+          "shape": [
+            3750656,
+            18
+          ],
+          "dtype": "float32",
+          "data_unit": "volts",
+          "sampling_rate_hz": 30000.0,
+          "starting_time_s": 0.0,
+          "duration_s": 125.02186666666667
+        }
+      },
+      "stimulation_epochs": {
+        "amplitude_uA": [
+          50.0,
+          50.0,
+          50.0,
+          50.0
+        ],
+        "frequency_Hz": [
+          20.0,
+          20.0,
+          20.0,
+          20.0
+        ],
+        "id": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n_pulses": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "pulse_width_ms": [
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "start_time": [
+          25.0,
+          55.0,
+          85.0,
+          115.0
+        ],
+        "stim_channels": [
+          "A-008, A-009, A-010, A-011, A-030, A-031",
+          "A-008, A-009, A-010, A-011, A-030, A-031",
+          "A-008, A-009, A-010, A-011, A-030, A-031",
+          "A-008, A-009, A-010, A-011, A-030, A-031"
+        ],
+        "stop_time": [
+          25.25,
+          55.25,
+          85.25,
+          115.25
+        ]
+      },
+      "path": "sub-hCO-MEA-Fluidpocket-3/sub-hCO-MEA-Fluidpocket-3_ses-20260216T154348_ecephys+ophys.nwb",
+      "size_mb": 756.6,
+      "asset_id": "63e89686-0499-4f16-8565-954e78dccc82",
+      "http_requests": 5
+    },
+    {
+      "identifier": "Exp14_20260216_155934",
+      "session_description": "Exp14: Biphasic electrical stimulation at 5 Hz (purple group: B-010\u2013B-015) with simultaneous GCaMP8s calcium imaging. Stim times: 25.5, 55, 85, 115 s. Post-stim activity on B-011, B-013.",
+      "session_start_time": "2026-02-16T15:59:33.585000-05:00",
+      "nwb_core_version": "2.9.0",
+      "subject": {
+        "subject_id": "hCO_MEA-Fluidpocket-3",
+        "species": "Homo sapiens",
+        "age": "P0D/",
+        "sex": "U",
+        "description": "Human cerebral organoid (hCO) plated on MEA-Fluidpocket-3. 18 active MEA electrodes (~100\u2013200 k\u03a9 at 1000 Hz)."
+      },
+      "calcium_ophys": {
+        "series_type": "OnePhotonSeries(raw, unsegmented)",
+        "shape": [
+          2000,
+          512,
+          512
+        ],
+        "dtype": "uint16",
+        "data_unit": "a.u.",
+        "n_frames": 2000,
+        "frame_dt_s": 0.0657794675,
+        "frame_rate_hz_effective": 15.202,
+        "duration_s": 131.4931555325,
+        "imaging_rate_attr_hz": 1.0,
+        "indicator": "GCaMP8s",
+        "excitation_lambda_nm": 488.0,
+        "emission_lambda_nm": 525.0,
+        "location": "organoid",
+        "imaging_plane_desc": "XYT confocal imaging plane over hCO surface on mesh MEA",
+        "grid_spacing_m": null,
+        "segmented_rois": false
+      },
+      "mea_ecephys": {
+        "n_electrodes": 18,
+        "electrode_table_columns": [
+          "channel_name",
+          "group",
+          "group_color",
+          "group_name",
+          "id",
+          "location"
+        ],
+        "has_xyz_coords": false,
+        "channel_name": [
+          "A-008",
+          "A-009",
+          "A-010",
+          "A-011",
+          "A-030",
+          "A-031",
+          "A-017",
+          "A-018",
+          "A-019",
+          "A-020",
+          "A-021",
+          "A-022",
+          "B-010",
+          "B-011",
+          "B-012",
+          "B-013",
+          "B-014",
+          "B-015"
+        ],
+        "group_color": [
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "orange",
+          "orange",
+          "orange",
+          "orange",
+          "orange",
+          "orange",
+          "purple",
+          "purple",
+          "purple",
+          "purple",
+          "purple",
+          "purple"
+        ],
+        "location": [
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid"
+        ],
+        "electrical_series": {
+          "present": false
+        }
+      },
+      "stimulation_epochs": {
+        "amplitude_uA": [
+          50.0,
+          50.0,
+          50.0,
+          50.0
+        ],
+        "frequency_Hz": [
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "id": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n_pulses": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "pulse_width_ms": [
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "start_time": [
+          25.5,
+          55.0,
+          85.0,
+          115.0
+        ],
+        "stim_channels": [
+          "B-010, B-011, B-012, B-013, B-014, B-015",
+          "B-010, B-011, B-012, B-013, B-014, B-015",
+          "B-010, B-011, B-012, B-013, B-014, B-015",
+          "B-010, B-011, B-012, B-013, B-014, B-015"
+        ],
+        "stop_time": [
+          26.5,
+          56.0,
+          86.0,
+          116.0
+        ]
+      },
+      "path": "sub-hCO-MEA-Fluidpocket-3/sub-hCO-MEA-Fluidpocket-3_ses-20260216T155933_ecephys+ophys.nwb",
+      "size_mb": 634.4,
+      "asset_id": "f2850e3e-52f8-4b7f-8a22-e6ea65d607f6",
+      "http_requests": 4
+    },
+    {
+      "identifier": "Exp15_20260216_160325",
+      "session_description": "Exp15: Biphasic electrical stimulation at 100 Hz (purple group: B-010\u2013B-015) with simultaneous GCaMP8s calcium imaging. Stim times: 24.5, 54.5, 85, 114.5 s. Post-stim activity on B-011.",
+      "session_start_time": "2026-02-16T16:03:24.024000-05:00",
+      "nwb_core_version": "2.9.0",
+      "subject": {
+        "subject_id": "hCO_MEA-Fluidpocket-3",
+        "species": "Homo sapiens",
+        "age": "P0D/",
+        "sex": "U",
+        "description": "Human cerebral organoid (hCO) plated on MEA-Fluidpocket-3. 18 active MEA electrodes (~100\u2013200 k\u03a9 at 1000 Hz)."
+      },
+      "calcium_ophys": {
+        "series_type": "OnePhotonSeries(raw, unsegmented)",
+        "shape": [
+          2000,
+          512,
+          512
+        ],
+        "dtype": "uint16",
+        "data_unit": "a.u.",
+        "n_frames": 2000,
+        "frame_dt_s": 0.0657794675,
+        "frame_rate_hz_effective": 15.202,
+        "duration_s": 131.4931555325,
+        "imaging_rate_attr_hz": 1.0,
+        "indicator": "GCaMP8s",
+        "excitation_lambda_nm": 488.0,
+        "emission_lambda_nm": 525.0,
+        "location": "organoid",
+        "imaging_plane_desc": "XYT confocal imaging plane over hCO surface on mesh MEA",
+        "grid_spacing_m": null,
+        "segmented_rois": false
+      },
+      "mea_ecephys": {
+        "n_electrodes": 18,
+        "electrode_table_columns": [
+          "channel_name",
+          "group",
+          "group_color",
+          "group_name",
+          "id",
+          "location"
+        ],
+        "has_xyz_coords": false,
+        "channel_name": [
+          "A-008",
+          "A-009",
+          "A-010",
+          "A-011",
+          "A-030",
+          "A-031",
+          "A-017",
+          "A-018",
+          "A-019",
+          "A-020",
+          "A-021",
+          "A-022",
+          "B-010",
+          "B-011",
+          "B-012",
+          "B-013",
+          "B-014",
+          "B-015"
+        ],
+        "group_color": [
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "orange",
+          "orange",
+          "orange",
+          "orange",
+          "orange",
+          "orange",
+          "purple",
+          "purple",
+          "purple",
+          "purple",
+          "purple",
+          "purple"
+        ],
+        "location": [
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid",
+          "organoid"
+        ],
+        "electrical_series": {
+          "present": false
+        }
+      },
+      "stimulation_epochs": {
+        "amplitude_uA": [
+          50.0,
+          50.0,
+          50.0,
+          50.0
+        ],
+        "frequency_Hz": [
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "id": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n_pulses": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "pulse_width_ms": [
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "start_time": [
+          24.5,
+          54.5,
+          85.0,
+          114.5
+        ],
+        "stim_channels": [
+          "B-010, B-011, B-012, B-013, B-014, B-015",
+          "B-010, B-011, B-012, B-013, B-014, B-015",
+          "B-010, B-011, B-012, B-013, B-014, B-015",
+          "B-010, B-011, B-012, B-013, B-014, B-015"
+        ],
+        "stop_time": [
+          24.55,
+          54.55,
+          85.05,
+          114.55
+        ]
+      },
+      "path": "sub-hCO-MEA-Fluidpocket-3/sub-hCO-MEA-Fluidpocket-3_ses-20260216T160324_ecephys+ophys.nwb",
+      "size_mb": 634.0,
+      "asset_id": "a3206482-f819-4a6f-95be-6b42b9b1e0f1",
+      "http_requests": 3
+    }
+  ],
+  "total_http_requests": 35
+}

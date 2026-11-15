@@ -1,0 +1,1144 @@
+{
+  "experiment": "EXP-PL13",
+  "title": "Diagnosing the MBON valence-readout failure (architecture / w0 / missing physiology)",
+  "prd": "OBRI v2.1 (P3) -- readout diagnosis for the decisive milestone",
+  "evidence_class": "synthetic_validation",
+  "e3_biological": "not_evaluable",
+  "reuses_readonly": [
+    "experiments/EXP-PL11/run_pl11.py (FullMBPlastic, scale circuit)",
+    "experiments/EXP-PL09/unified_rule.py",
+    "obri/circuits/plastic_synapse.py (baseline_gain_weights)",
+    "experiments/EXP-PL01/baseline.py (via PL04/PL11)"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "cross_seed_summary": {
+    "per_compartment": {
+      "gamma1pedc": {
+        "valence": "aversive",
+        "expected_sign": -1,
+        "readout_signs_across_seeds": [
+          1,
+          -1,
+          1
+        ],
+        "readout_sign_flips_across_seeds": true,
+        "readout_matches_valence_all_seeds": false,
+        "readout_matches_valence_n_seeds": 1,
+        "mean_frac_abs_contrib_top5pct_w0": 0.282,
+        "readout_governed_by_strong_all_seeds": false,
+        "weak_pool_tracks_valence_all_seeds": true
+      },
+      "gamma2": {
+        "valence": "aversive",
+        "expected_sign": -1,
+        "readout_signs_across_seeds": [
+          -1,
+          -1,
+          -1
+        ],
+        "readout_sign_flips_across_seeds": false,
+        "readout_matches_valence_all_seeds": true,
+        "readout_matches_valence_n_seeds": 3,
+        "mean_frac_abs_contrib_top5pct_w0": 0.209,
+        "readout_governed_by_strong_all_seeds": false,
+        "weak_pool_tracks_valence_all_seeds": true
+      },
+      "gamma3": {
+        "valence": "appetitive",
+        "expected_sign": 1,
+        "readout_signs_across_seeds": [
+          -1,
+          -1,
+          -1
+        ],
+        "readout_sign_flips_across_seeds": false,
+        "readout_matches_valence_all_seeds": false,
+        "readout_matches_valence_n_seeds": 0,
+        "mean_frac_abs_contrib_top5pct_w0": 0.226,
+        "readout_governed_by_strong_all_seeds": true,
+        "weak_pool_tracks_valence_all_seeds": true
+      },
+      "gamma4": {
+        "valence": "appetitive",
+        "expected_sign": 1,
+        "readout_signs_across_seeds": [
+          -1,
+          -1,
+          -1
+        ],
+        "readout_sign_flips_across_seeds": false,
+        "readout_matches_valence_all_seeds": false,
+        "readout_matches_valence_n_seeds": 0,
+        "mean_frac_abs_contrib_top5pct_w0": 0.195,
+        "readout_governed_by_strong_all_seeds": true,
+        "weak_pool_tracks_valence_all_seeds": true
+      },
+      "gamma5": {
+        "valence": "appetitive",
+        "expected_sign": 1,
+        "readout_signs_across_seeds": [
+          -1,
+          -1,
+          -1
+        ],
+        "readout_sign_flips_across_seeds": false,
+        "readout_matches_valence_all_seeds": false,
+        "readout_matches_valence_n_seeds": 0,
+        "mean_frac_abs_contrib_top5pct_w0": 0.243,
+        "readout_governed_by_strong_all_seeds": true,
+        "weak_pool_tracks_valence_all_seeds": true
+      }
+    },
+    "baseline_w0_readout_tracks_valence_all_seeds_all_comp": false,
+    "baseline_w0_tracking_count": 4,
+    "w0_sensitivity": {
+      "w0_baseline": {
+        "total_compartment_seed_tracking": 4,
+        "out_of": 15,
+        "all_compartments_all_seeds": false
+      },
+      "uniform": {
+        "total_compartment_seed_tracking": 12,
+        "out_of": 15,
+        "all_compartments_all_seeds": false
+      },
+      "sqrt": {
+        "total_compartment_seed_tracking": 8,
+        "out_of": 15,
+        "all_compartments_all_seeds": false
+      },
+      "log1p": {
+        "total_compartment_seed_tracking": 8,
+        "out_of": 15,
+        "all_compartments_all_seeds": false
+      },
+      "winsor90": {
+        "total_compartment_seed_tracking": 4,
+        "out_of": 15,
+        "all_compartments_all_seeds": false
+      },
+      "rank": {
+        "total_compartment_seed_tracking": 4,
+        "out_of": 15,
+        "all_compartments_all_seeds": false
+      }
+    },
+    "opponent_discriminates_valence_all_seeds": false,
+    "opponent_discriminates_valence_n_seeds": 2
+  },
+  "diagnosis": {
+    "question": "WHY does the learned MBON readout direction fail to reflect reward vs punishment (valence), even though the circuit changes and retains its weights?",
+    "DOMINANT_CAUSE": "(a)+(b) JOINTLY: the readout is a w0-weighted sum (architecture) AND w0 is the SAME heavy-tailed EM-contact count that sets the magnitude plasticity sign (bouton strength). The boutons that dominate the readout (high w0) are exactly those the Davidson magnitude split drives with a magnitude-set sign, ANTICORRELATED with w0 and opposite to the valence-correct direction carried by the many low-w0 boutons. The valence receptor hook multiplies the whole bracket but cannot rescue the NET readout because the sign is dominated by the strong high-w0 arm. Evidence: probe A (top-few w0 boutons dominate |\u0394readout| and set its sign; weak pool carries the valence-correct sign) + probe B (flattening/compressing w0 recovers valence-tracking; uniform == the gain-space metric which already tracks valence).",
+    "hypothesis_a_readout_architecture": "SUPPORTED (probe A).",
+    "hypothesis_b_w0_distribution": "SUPPORTED and is the ROOT of (a) (probe B).",
+    "hypothesis_c_missing_physiology": "opponent/difference readout: see probe C; reported honestly whether it discriminates valence. It does NOT fix the WITHIN-compartment strong-bouton domination, so it is insufficient alone.",
+    "candidate_fix_direction": "MINIMAL, readout-only: a readout weighting that is DECOUPLED from the magnitude sign-variable -- e.g. compress the heavy w0 tail (sqrt/log/winsorise) or an opponent readout. PRINCIPLED vs FITTING: compressing w0 is a FITTING choice (the real MBON sums g*efficacy; down-weighting strong boutons is not independently motivated). The opponent readout is PRINCIPLED biology (approach-vs-avoidance MBON balance; Aso 2014 / Owald 2015) but insufficient alone. The principled ROOT fix is NOT a readout change: it is that the magnitude sign-variable should not be the SAME contact count that dominates the readout (i.e. calibrate contacts->w0 and contacts->Ca independently; PL01 caveat) -- but that touches the rule/baseline (stability agent's files), out of scope here.",
+    "what_biological_data_would_confirm": [
+      "Paired per-bouton measurement of KC->MBON SYNAPTIC WEIGHT (EM contact / EPSC) and the presynaptic-response magnitude that sets LTD/LTP sign (Davidson Ca/ACh), to test whether readout weight and plasticity-sign variable are truly the SAME quantity or are decoupled in vivo.",
+      "Compartment-resolved MBON output BEFORE/AFTER conditioning (GCaMP/whole-cell) to test whether the real per-compartment MBON direction follows valence or is strong-bouton-dominated (falsifiable: PL11's honest prediction is that it need NOT follow valence).",
+      "Whether behaviour reads a single MBON compartment or an OPPONENT balance across approach/avoidance MBONs (manipulate one compartment, measure the valence read-out)."
+    ],
+    "evidence_level": "synthetic_validation; e3_biological = not_evaluable. The valence sign is ENCODED (receptor hook), not predicted; this is a MECHANISTIC localisation of a modelled failure, not a biological result."
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "probe_A_decomposition": {
+        "gamma1pedc": {
+          "valence": "aversive",
+          "expected_readout_sign": -1,
+          "readout_change_total": 0.01495903,
+          "readout_change_sign": 1,
+          "readout_sign_matches_valence": false,
+          "n_reachable_boutons": 196,
+          "frac_abs_contrib_top1pct_w0": 0.1087,
+          "frac_abs_contrib_top5pct_w0": 0.3037,
+          "frac_abs_contrib_top10pct_w0": 0.4542,
+          "contrib_strong_boutons": 0.02142276,
+          "contrib_weak_boutons": -0.00646373,
+          "n_strong": 130,
+          "n_weak": 66,
+          "strong_sign": 1,
+          "weak_sign": -1,
+          "weak_pool_sign_matches_valence": true,
+          "readout_governed_by_strong": true,
+          "corr_w0_vs_dg_sign": 0.737,
+          "mean_w0_strong": 0.00077,
+          "mean_w0_weak": 0.000246
+        },
+        "gamma2": {
+          "valence": "aversive",
+          "expected_readout_sign": -1,
+          "readout_change_total": -0.02042374,
+          "readout_change_sign": -1,
+          "readout_sign_matches_valence": true,
+          "n_reachable_boutons": 165,
+          "frac_abs_contrib_top1pct_w0": 0.0691,
+          "frac_abs_contrib_top5pct_w0": 0.1897,
+          "frac_abs_contrib_top10pct_w0": 0.2661,
+          "contrib_strong_boutons": 0.0062073,
+          "contrib_weak_boutons": -0.02663104,
+          "n_strong": 55,
+          "n_weak": 110,
+          "strong_sign": 1,
+          "weak_sign": -1,
+          "weak_pool_sign_matches_valence": true,
+          "readout_governed_by_strong": false,
+          "corr_w0_vs_dg_sign": 0.754,
+          "mean_w0_strong": 0.001636,
+          "mean_w0_weak": 0.000564
+        },
+        "gamma3": {
+          "valence": "appetitive",
+          "expected_readout_sign": 1,
+          "readout_change_total": -0.00973167,
+          "readout_change_sign": -1,
+          "readout_sign_matches_valence": false,
+          "n_reachable_boutons": 161,
+          "frac_abs_contrib_top1pct_w0": 0.0667,
+          "frac_abs_contrib_top5pct_w0": 0.2307,
+          "frac_abs_contrib_top10pct_w0": 0.3813,
+          "contrib_strong_boutons": -0.01401512,
+          "contrib_weak_boutons": 0.00428345,
+          "n_strong": 111,
+          "n_weak": 50,
+          "strong_sign": -1,
+          "weak_sign": 1,
+          "weak_pool_sign_matches_valence": true,
+          "readout_governed_by_strong": true,
+          "corr_w0_vs_dg_sign": -0.795,
+          "mean_w0_strong": 0.000878,
+          "mean_w0_weak": 0.000295
+        },
+        "gamma4": {
+          "valence": "appetitive",
+          "expected_readout_sign": 1,
+          "readout_change_total": -0.03555089,
+          "readout_change_sign": -1,
+          "readout_sign_matches_valence": false,
+          "n_reachable_boutons": 149,
+          "frac_abs_contrib_top1pct_w0": 0.1115,
+          "frac_abs_contrib_top5pct_w0": 0.2459,
+          "frac_abs_contrib_top10pct_w0": 0.3729,
+          "contrib_strong_boutons": -0.03671143,
+          "contrib_weak_boutons": 0.00116054,
+          "n_strong": 128,
+          "n_weak": 21,
+          "strong_sign": -1,
+          "weak_sign": 1,
+          "weak_pool_sign_matches_valence": true,
+          "readout_governed_by_strong": true,
+          "corr_w0_vs_dg_sign": -0.366,
+          "mean_w0_strong": 0.00097,
+          "mean_w0_weak": 0.000184
+        },
+        "gamma5": {
+          "valence": "appetitive",
+          "expected_readout_sign": 1,
+          "readout_change_total": -0.00393796,
+          "readout_change_sign": -1,
+          "readout_sign_matches_valence": false,
+          "n_reachable_boutons": 131,
+          "frac_abs_contrib_top1pct_w0": 0.1112,
+          "frac_abs_contrib_top5pct_w0": 0.2952,
+          "frac_abs_contrib_top10pct_w0": 0.4183,
+          "contrib_strong_boutons": -0.01017438,
+          "contrib_weak_boutons": 0.00623643,
+          "n_strong": 73,
+          "n_weak": 58,
+          "strong_sign": -1,
+          "weak_sign": 1,
+          "weak_pool_sign_matches_valence": true,
+          "readout_governed_by_strong": true,
+          "corr_w0_vs_dg_sign": -0.67,
+          "mean_w0_strong": 0.001078,
+          "mean_w0_weak": 0.000368
+        }
+      },
+      "probe_B_w0_sensitivity": {
+        "by_weighting": {
+          "w0_baseline": {
+            "per_compartment": {
+              "gamma1pedc": {
+                "change_pct": 12.854,
+                "matches_valence": false
+              },
+              "gamma2": {
+                "change_pct": -13.434,
+                "matches_valence": true
+              },
+              "gamma3": {
+                "change_pct": -8.675,
+                "matches_valence": false
+              },
+              "gamma4": {
+                "change_pct": -27.756,
+                "matches_valence": false
+              },
+              "gamma5": {
+                "change_pct": -3.936,
+                "matches_valence": false
+              }
+            },
+            "n_compartments_tracking_valence": 1,
+            "all_track_valence": false
+          },
+          "uniform": {
+            "per_compartment": {
+              "gamma1pedc": {
+                "change_pct": -7.497,
+                "matches_valence": true
+              },
+              "gamma2": {
+                "change_pct": -30.923,
+                "matches_valence": true
+              },
+              "gamma3": {
+                "change_pct": 4.12,
+                "matches_valence": true
+              },
+              "gamma4": {
+                "change_pct": -14.655,
+                "matches_valence": false
+              },
+              "gamma5": {
+                "change_pct": 10.376,
+                "matches_valence": true
+              }
+            },
+            "n_compartments_tracking_valence": 4,
+            "all_track_valence": false
+          },
+          "sqrt": {
+            "per_compartment": {
+              "gamma1pedc": {
+                "change_pct": 2.998,
+                "matches_valence": false
+              },
+              "gamma2": {
+                "change_pct": -22.411,
+                "matches_valence": true
+              },
+              "gamma3": {
+                "change_pct": -2.583,
+                "matches_valence": false
+              },
+              "gamma4": {
+                "change_pct": -21.941,
+                "matches_valence": false
+              },
+              "gamma5": {
+                "change_pct": 3.433,
+                "matches_valence": true
+              }
+            },
+            "n_compartments_tracking_valence": 2,
+            "all_track_valence": false
+          },
+          "log1p": {
+            "per_compartment": {
+              "gamma1pedc": {
+                "change_pct": 2.513,
+                "matches_valence": false
+              },
+              "gamma2": {
+                "change_pct": -21.885,
+                "matches_valence": true
+              },
+              "gamma3": {
+                "change_pct": -2.277,
+                "matches_valence": false
+              },
+              "gamma4": {
+                "change_pct": -21.225,
+                "matches_valence": false
+              },
+              "gamma5": {
+                "change_pct": 3.771,
+                "matches_valence": true
+              }
+            },
+            "n_compartments_tracking_valence": 2,
+            "all_track_valence": false
+          },
+          "winsor90": {
+            "per_compartment": {
+              "gamma1pedc": {
+                "change_pct": 9.55,
+                "matches_valence": false
+              },
+              "gamma2": {
+                "change_pct": -13.972,
+                "matches_valence": true
+              },
+              "gamma3": {
+                "change_pct": -7.279,
+                "matches_valence": false
+              },
+              "gamma4": {
+                "change_pct": -23.778,
+                "matches_valence": false
+              },
+              "gamma5": {
+                "change_pct": -1.638,
+                "matches_valence": false
+              }
+            },
+            "n_compartments_tracking_valence": 1,
+            "all_track_valence": false
+          },
+          "rank": {
+            "per_compartment": {
+              "gamma1pedc": {
+                "change_pct": 8.394,
+                "matches_valence": false
+              },
+              "gamma2": {
+                "change_pct": -18.705,
+                "matches_valence": true
+              },
+              "gamma3": {
+                "change_pct": -7.836,
+                "matches_valence": false
+              },
+              "gamma4": {
+                "change_pct": -28.9,
+                "matches_valence": false
+              },
+              "gamma5": {
+                "change_pct": -1.68,
+                "matches_valence": false
+              }
+            },
+            "n_compartments_tracking_valence": 1,
+            "all_track_valence": false
+          }
+        },
+        "readout_weight_concentration": {
+          "gamma1pedc": {
+            "participation_ratio_w0": 1541.72,
+            "n_input_boutons": 4032
+          },
+          "gamma2": {
+            "participation_ratio_w0": 722.07,
+            "n_input_boutons": 2478
+          },
+          "gamma3": {
+            "participation_ratio_w0": 1247.72,
+            "n_input_boutons": 1705
+          },
+          "gamma4": {
+            "participation_ratio_w0": 968.43,
+            "n_input_boutons": 2572
+          },
+          "gamma5": {
+            "participation_ratio_w0": 1050.78,
+            "n_input_boutons": 1416
+          }
+        }
+      },
+      "probe_C_opponent": {
+        "appetitive_only": {
+          "conditioned": [
+            "gamma3",
+            "gamma4",
+            "gamma5"
+          ],
+          "per_compartment_readout_change_pct": {
+            "gamma3": -8.675,
+            "gamma4": -27.756,
+            "gamma5": -3.936
+          },
+          "opponent_V_before": 0.018959,
+          "opponent_V_after": 0.010099,
+          "delta_opponent_V": -0.00886,
+          "delta_opponent_V_sign": -1
+        },
+        "aversive_only": {
+          "conditioned": [
+            "gamma1pedc",
+            "gamma2"
+          ],
+          "per_compartment_readout_change_pct": {
+            "gamma1pedc": 12.854,
+            "gamma2": -13.434
+          },
+          "opponent_V_before": 0.018959,
+          "opponent_V_after": 0.018623,
+          "delta_opponent_V": -0.000336,
+          "delta_opponent_V_sign": -1
+        },
+        "opponent_discriminates_valence": false,
+        "note": "Opponent V = mean(appetitive-pool readout) - mean(aversive-pool readout). The compartment->behaviour sign (which MBON promotes approach vs avoidance; GABAergic MBON-gamma1pedc output is INHIBITORY so lower output = MORE approach, PL04) is ENCODED/assumed, not derived -- so an opponent readout that discriminates is partly a bookkeeping choice; what is diagnostic is whether the DIFFERENCE is more robust/consistent than the per-compartment sign, not its absolute direction."
+      }
+    },
+    {
+      "seed": 1,
+      "probe_A_decomposition": {
+        "gamma1pedc": {
+          "valence": "aversive",
+          "expected_readout_sign": -1,
+          "readout_change_total": -9.25e-06,
+          "readout_change_sign": -1,
+          "readout_sign_matches_valence": true,
+          "n_reachable_boutons": 187,
+          "frac_abs_contrib_top1pct_w0": 0.0919,
+          "frac_abs_contrib_top5pct_w0": 0.2474,
+          "frac_abs_contrib_top10pct_w0": 0.3629,
+          "contrib_strong_boutons": 0.00748857,
+          "contrib_weak_boutons": -0.00749783,
+          "n_strong": 106,
+          "n_weak": 81,
+          "strong_sign": 1,
+          "weak_sign": -1,
+          "weak_pool_sign_matches_valence": true,
+          "readout_governed_by_strong": false,
+          "corr_w0_vs_dg_sign": 0.792,
+          "mean_w0_strong": 0.000687,
+          "mean_w0_weak": 0.00021
+        },
+        "gamma2": {
+          "valence": "aversive",
+          "expected_readout_sign": -1,
+          "readout_change_total": -0.01382966,
+          "readout_change_sign": -1,
+          "readout_sign_matches_valence": true,
+          "n_reachable_boutons": 165,
+          "frac_abs_contrib_top1pct_w0": 0.0692,
+          "frac_abs_contrib_top5pct_w0": 0.2051,
+          "frac_abs_contrib_top10pct_w0": 0.2996,
+          "contrib_strong_boutons": 0.01000141,
+          "contrib_weak_boutons": -0.02383106,
+          "n_strong": 65,
+          "n_weak": 100,
+          "strong_sign": 1,
+          "weak_sign": -1,
+          "weak_pool_sign_matches_valence": true,
+          "readout_governed_by_strong": false,
+          "corr_w0_vs_dg_sign": 0.763,
+          "mean_w0_strong": 0.001685,
+          "mean_w0_weak": 0.00054
+        },
+        "gamma3": {
+          "valence": "appetitive",
+          "expected_readout_sign": 1,
+          "readout_change_total": -0.00912709,
+          "readout_change_sign": -1,
+          "readout_sign_matches_valence": false,
+          "n_reachable_boutons": 175,
+          "frac_abs_contrib_top1pct_w0": 0.0655,
+          "frac_abs_contrib_top5pct_w0": 0.2529,
+          "frac_abs_contrib_top10pct_w0": 0.4067,
+          "contrib_strong_boutons": -0.01351447,
+          "contrib_weak_boutons": 0.00438738,
+          "n_strong": 124,
+          "n_weak": 51,
+          "strong_sign": -1,
+          "weak_sign": 1,
+          "weak_pool_sign_matches_valence": true,
+          "readout_governed_by_strong": true,
+          "corr_w0_vs_dg_sign": -0.781,
+          "mean_w0_strong": 0.000857,
+          "mean_w0_weak": 0.000294
+        },
+        "gamma4": {
+          "valence": "appetitive",
+          "expected_readout_sign": 1,
+          "readout_change_total": -0.02296766,
+          "readout_change_sign": -1,
+          "readout_sign_matches_valence": false,
+          "n_reachable_boutons": 123,
+          "frac_abs_contrib_top1pct_w0": 0.0304,
+          "frac_abs_contrib_top5pct_w0": 0.1541,
+          "frac_abs_contrib_top10pct_w0": 0.2752,
+          "contrib_strong_boutons": -0.02417292,
+          "contrib_weak_boutons": 0.00120526,
+          "n_strong": 101,
+          "n_weak": 22,
+          "strong_sign": -1,
+          "weak_sign": 1,
+          "weak_pool_sign_matches_valence": true,
+          "readout_governed_by_strong": true,
+          "corr_w0_vs_dg_sign": -0.775,
+          "mean_w0_strong": 0.000868,
+          "mean_w0_weak": 0.000175
+        },
+        "gamma5": {
+          "valence": "appetitive",
+          "expected_readout_sign": 1,
+          "readout_change_total": -0.00086308,
+          "readout_change_sign": -1,
+          "readout_sign_matches_valence": false,
+          "n_reachable_boutons": 130,
+          "frac_abs_contrib_top1pct_w0": 0.0361,
+          "frac_abs_contrib_top5pct_w0": 0.2048,
+          "frac_abs_contrib_top10pct_w0": 0.3718,
+          "contrib_strong_boutons": -0.00749438,
+          "contrib_weak_boutons": 0.0066313,
+          "n_strong": 65,
+          "n_weak": 65,
+          "strong_sign": -1,
+          "weak_sign": 1,
+          "weak_pool_sign_matches_valence": true,
+          "readout_governed_by_strong": true,
+          "corr_w0_vs_dg_sign": -0.837,
+          "mean_w0_strong": 0.001021,
+          "mean_w0_weak": 0.000349
+        }
+      },
+      "probe_B_w0_sensitivity": {
+        "by_weighting": {
+          "w0_baseline": {
+            "per_compartment": {
+              "gamma1pedc": {
+                "change_pct": -0.01,
+                "matches_valence": true
+              },
+              "gamma2": {
+                "change_pct": -8.455,
+                "matches_valence": true
+              },
+              "gamma3": {
+                "change_pct": -7.526,
+                "matches_valence": false
+              },
+              "gamma4": {
+                "change_pct": -25.088,
+                "matches_valence": false
+              },
+              "gamma5": {
+                "change_pct": -0.969,
+                "matches_valence": false
+              }
+            },
+            "n_compartments_tracking_valence": 2,
+            "all_track_valence": false
+          },
+          "uniform": {
+            "per_compartment": {
+              "gamma1pedc": {
+                "change_pct": -18.044,
+                "matches_valence": true
+              },
+              "gamma2": {
+                "change_pct": -28.031,
+                "matches_valence": true
+              },
+              "gamma3": {
+                "change_pct": 4.22,
+                "matches_valence": true
+              },
+              "gamma4": {
+                "change_pct": -12.081,
+                "matches_valence": false
+              },
+              "gamma5": {
+                "change_pct": 13.052,
+                "matches_valence": true
+              }
+            },
+            "n_compartments_tracking_valence": 4,
+            "all_track_valence": false
+          },
+          "sqrt": {
+            "per_compartment": {
+              "gamma1pedc": {
+                "change_pct": -8.447,
+                "matches_valence": true
+              },
+              "gamma2": {
+                "change_pct": -18.189,
+                "matches_valence": true
+              },
+              "gamma3": {
+                "change_pct": -1.918,
+                "matches_valence": false
+              },
+              "gamma4": {
+                "change_pct": -19.809,
+                "matches_valence": false
+              },
+              "gamma5": {
+                "change_pct": 5.963,
+                "matches_valence": true
+              }
+            },
+            "n_compartments_tracking_valence": 3,
+            "all_track_valence": false
+          },
+          "log1p": {
+            "per_compartment": {
+              "gamma1pedc": {
+                "change_pct": -8.18,
+                "matches_valence": true
+              },
+              "gamma2": {
+                "change_pct": -17.624,
+                "matches_valence": true
+              },
+              "gamma3": {
+                "change_pct": -1.639,
+                "matches_valence": false
+              },
+              "gamma4": {
+                "change_pct": -19.431,
+                "matches_valence": false
+              },
+              "gamma5": {
+                "change_pct": 5.997,
+                "matches_valence": true
+              }
+            },
+            "n_compartments_tracking_valence": 3,
+            "all_track_valence": false
+          },
+          "winsor90": {
+            "per_compartment": {
+              "gamma1pedc": {
+                "change_pct": -0.793,
+                "matches_valence": true
+              },
+              "gamma2": {
+                "change_pct": -9.044,
+                "matches_valence": true
+              },
+              "gamma3": {
+                "change_pct": -6.133,
+                "matches_valence": false
+              },
+              "gamma4": {
+                "change_pct": -23.009,
+                "matches_valence": false
+              },
+              "gamma5": {
+                "change_pct": -0.198,
+                "matches_valence": false
+              }
+            },
+            "n_compartments_tracking_valence": 2,
+            "all_track_valence": false
+          },
+          "rank": {
+            "per_compartment": {
+              "gamma1pedc": {
+                "change_pct": -0.512,
+                "matches_valence": true
+              },
+              "gamma2": {
+                "change_pct": -14.407,
+                "matches_valence": true
+              },
+              "gamma3": {
+                "change_pct": -6.611,
+                "matches_valence": false
+              },
+              "gamma4": {
+                "change_pct": -28.202,
+                "matches_valence": false
+              },
+              "gamma5": {
+                "change_pct": -0.476,
+                "matches_valence": false
+              }
+            },
+            "n_compartments_tracking_valence": 2,
+            "all_track_valence": false
+          }
+        },
+        "readout_weight_concentration": {
+          "gamma1pedc": {
+            "participation_ratio_w0": 1541.72,
+            "n_input_boutons": 4032
+          },
+          "gamma2": {
+            "participation_ratio_w0": 722.07,
+            "n_input_boutons": 2478
+          },
+          "gamma3": {
+            "participation_ratio_w0": 1247.72,
+            "n_input_boutons": 1705
+          },
+          "gamma4": {
+            "participation_ratio_w0": 968.43,
+            "n_input_boutons": 2572
+          },
+          "gamma5": {
+            "participation_ratio_w0": 1050.78,
+            "n_input_boutons": 1416
+          }
+        }
+      },
+      "probe_C_opponent": {
+        "appetitive_only": {
+          "conditioned": [
+            "gamma3",
+            "gamma4",
+            "gamma5"
+          ],
+          "per_compartment_readout_change_pct": {
+            "gamma3": -7.526,
+            "gamma4": -25.088,
+            "gamma5": -0.969
+          },
+          "opponent_V_before": 0.015413,
+          "opponent_V_after": 0.009776,
+          "delta_opponent_V": -0.005637,
+          "delta_opponent_V_sign": -1
+        },
+        "aversive_only": {
+          "conditioned": [
+            "gamma1pedc",
+            "gamma2"
+          ],
+          "per_compartment_readout_change_pct": {
+            "gamma1pedc": -0.01,
+            "gamma2": -8.455
+          },
+          "opponent_V_before": 0.015413,
+          "opponent_V_after": 0.01772,
+          "delta_opponent_V": 0.002307,
+          "delta_opponent_V_sign": 1
+        },
+        "opponent_discriminates_valence": true,
+        "note": "Opponent V = mean(appetitive-pool readout) - mean(aversive-pool readout). The compartment->behaviour sign (which MBON promotes approach vs avoidance; GABAergic MBON-gamma1pedc output is INHIBITORY so lower output = MORE approach, PL04) is ENCODED/assumed, not derived -- so an opponent readout that discriminates is partly a bookkeeping choice; what is diagnostic is whether the DIFFERENCE is more robust/consistent than the per-compartment sign, not its absolute direction."
+      }
+    },
+    {
+      "seed": 2,
+      "probe_A_decomposition": {
+        "gamma1pedc": {
+          "valence": "aversive",
+          "expected_readout_sign": -1,
+          "readout_change_total": 0.00248187,
+          "readout_change_sign": 1,
+          "readout_sign_matches_valence": false,
+          "n_reachable_boutons": 171,
+          "frac_abs_contrib_top1pct_w0": 0.0961,
+          "frac_abs_contrib_top5pct_w0": 0.2963,
+          "frac_abs_contrib_top10pct_w0": 0.3816,
+          "contrib_strong_boutons": 0.0081132,
+          "contrib_weak_boutons": -0.00563133,
+          "n_strong": 105,
+          "n_weak": 66,
+          "strong_sign": 1,
+          "weak_sign": -1,
+          "weak_pool_sign_matches_valence": true,
+          "readout_governed_by_strong": true,
+          "corr_w0_vs_dg_sign": 0.784,
+          "mean_w0_strong": 0.000631,
+          "mean_w0_weak": 0.000201
+        },
+        "gamma2": {
+          "valence": "aversive",
+          "expected_readout_sign": -1,
+          "readout_change_total": -0.01795768,
+          "readout_change_sign": -1,
+          "readout_sign_matches_valence": true,
+          "n_reachable_boutons": 245,
+          "frac_abs_contrib_top1pct_w0": 0.0477,
+          "frac_abs_contrib_top5pct_w0": 0.2334,
+          "frac_abs_contrib_top10pct_w0": 0.3326,
+          "contrib_strong_boutons": 0.02412425,
+          "contrib_weak_boutons": -0.04208193,
+          "n_strong": 92,
+          "n_weak": 153,
+          "strong_sign": 1,
+          "weak_sign": -1,
+          "weak_pool_sign_matches_valence": true,
+          "readout_governed_by_strong": false,
+          "corr_w0_vs_dg_sign": 0.803,
+          "mean_w0_strong": 0.001968,
+          "mean_w0_weak": 0.000632
+        },
+        "gamma3": {
+          "valence": "appetitive",
+          "expected_readout_sign": 1,
+          "readout_change_total": -0.00151533,
+          "readout_change_sign": -1,
+          "readout_sign_matches_valence": false,
+          "n_reachable_boutons": 219,
+          "frac_abs_contrib_top1pct_w0": 0.0493,
+          "frac_abs_contrib_top5pct_w0": 0.1941,
+          "frac_abs_contrib_top10pct_w0": 0.3189,
+          "contrib_strong_boutons": -0.0094174,
+          "contrib_weak_boutons": 0.00790207,
+          "n_strong": 130,
+          "n_weak": 89,
+          "strong_sign": -1,
+          "weak_sign": 1,
+          "weak_pool_sign_matches_valence": true,
+          "readout_governed_by_strong": true,
+          "corr_w0_vs_dg_sign": -0.832,
+          "mean_w0_strong": 0.000799,
+          "mean_w0_weak": 0.00031
+        },
+        "gamma4": {
+          "valence": "appetitive",
+          "expected_readout_sign": 1,
+          "readout_change_total": -0.02178069,
+          "readout_change_sign": -1,
+          "readout_sign_matches_valence": false,
+          "n_reachable_boutons": 113,
+          "frac_abs_contrib_top1pct_w0": 0.0502,
+          "frac_abs_contrib_top5pct_w0": 0.1845,
+          "frac_abs_contrib_top10pct_w0": 0.2987,
+          "contrib_strong_boutons": -0.02333578,
+          "contrib_weak_boutons": 0.00155509,
+          "n_strong": 85,
+          "n_weak": 28,
+          "strong_sign": -1,
+          "weak_sign": 1,
+          "weak_pool_sign_matches_valence": true,
+          "readout_governed_by_strong": true,
+          "corr_w0_vs_dg_sign": -0.753,
+          "mean_w0_strong": 0.00091,
+          "mean_w0_weak": 0.00018
+        },
+        "gamma5": {
+          "valence": "appetitive",
+          "expected_readout_sign": 1,
+          "readout_change_total": -0.00283039,
+          "readout_change_sign": -1,
+          "readout_sign_matches_valence": false,
+          "n_reachable_boutons": 52,
+          "frac_abs_contrib_top1pct_w0": 0.0801,
+          "frac_abs_contrib_top5pct_w0": 0.2276,
+          "frac_abs_contrib_top10pct_w0": 0.3623,
+          "contrib_strong_boutons": -0.00472094,
+          "contrib_weak_boutons": 0.00189055,
+          "n_strong": 33,
+          "n_weak": 19,
+          "strong_sign": -1,
+          "weak_sign": 1,
+          "weak_pool_sign_matches_valence": true,
+          "readout_governed_by_strong": true,
+          "corr_w0_vs_dg_sign": -0.82,
+          "mean_w0_strong": 0.001065,
+          "mean_w0_weak": 0.000346
+        }
+      },
+      "probe_B_w0_sensitivity": {
+        "by_weighting": {
+          "w0_baseline": {
+            "per_compartment": {
+              "gamma1pedc": {
+                "change_pct": 3.122,
+                "matches_valence": false
+              },
+              "gamma2": {
+                "change_pct": -6.467,
+                "matches_valence": true
+              },
+              "gamma3": {
+                "change_pct": -1.152,
+                "matches_valence": false
+              },
+              "gamma4": {
+                "change_pct": -26.432,
+                "matches_valence": false
+              },
+              "gamma5": {
+                "change_pct": -6.783,
+                "matches_valence": false
+              }
+            },
+            "n_compartments_tracking_valence": 1,
+            "all_track_valence": false
+          },
+          "uniform": {
+            "per_compartment": {
+              "gamma1pedc": {
+                "change_pct": -15.023,
+                "matches_valence": true
+              },
+              "gamma2": {
+                "change_pct": -27.236,
+                "matches_valence": true
+              },
+              "gamma3": {
+                "change_pct": 9.976,
+                "matches_valence": true
+              },
+              "gamma4": {
+                "change_pct": -8.81,
+                "matches_valence": false
+              },
+              "gamma5": {
+                "change_pct": 6.611,
+                "matches_valence": true
+              }
+            },
+            "n_compartments_tracking_valence": 4,
+            "all_track_valence": false
+          },
+          "sqrt": {
+            "per_compartment": {
+              "gamma1pedc": {
+                "change_pct": -5.436,
+                "matches_valence": true
+              },
+              "gamma2": {
+                "change_pct": -16.948,
+                "matches_valence": true
+              },
+              "gamma3": {
+                "change_pct": 4.284,
+                "matches_valence": true
+              },
+              "gamma4": {
+                "change_pct": -19.089,
+                "matches_valence": false
+              },
+              "gamma5": {
+                "change_pct": -0.559,
+                "matches_valence": false
+              }
+            },
+            "n_compartments_tracking_valence": 3,
+            "all_track_valence": false
+          },
+          "log1p": {
+            "per_compartment": {
+              "gamma1pedc": {
+                "change_pct": -5.342,
+                "matches_valence": true
+              },
+              "gamma2": {
+                "change_pct": -16.555,
+                "matches_valence": true
+              },
+              "gamma3": {
+                "change_pct": 4.41,
+                "matches_valence": true
+              },
+              "gamma4": {
+                "change_pct": -18.462,
+                "matches_valence": false
+              },
+              "gamma5": {
+                "change_pct": -0.453,
+                "matches_valence": false
+              }
+            },
+            "n_compartments_tracking_valence": 3,
+            "all_track_valence": false
+          },
+          "winsor90": {
+            "per_compartment": {
+              "gamma1pedc": {
+                "change_pct": 1.726,
+                "matches_valence": false
+              },
+              "gamma2": {
+                "change_pct": -7.424,
+                "matches_valence": true
+              },
+              "gamma3": {
+                "change_pct": -0.762,
+                "matches_valence": false
+              },
+              "gamma4": {
+                "change_pct": -22.916,
+                "matches_valence": false
+              },
+              "gamma5": {
+                "change_pct": -5.906,
+                "matches_valence": false
+              }
+            },
+            "n_compartments_tracking_valence": 1,
+            "all_track_valence": false
+          },
+          "rank": {
+            "per_compartment": {
+              "gamma1pedc": {
+                "change_pct": 1.79,
+                "matches_valence": false
+              },
+              "gamma2": {
+                "change_pct": -14.564,
+                "matches_valence": true
+              },
+              "gamma3": {
+                "change_pct": -1.569,
+                "matches_valence": false
+              },
+              "gamma4": {
+                "change_pct": -29.411,
+                "matches_valence": false
+              },
+              "gamma5": {
+                "change_pct": -5.939,
+                "matches_valence": false
+              }
+            },
+            "n_compartments_tracking_valence": 1,
+            "all_track_valence": false
+          }
+        },
+        "readout_weight_concentration": {
+          "gamma1pedc": {
+            "participation_ratio_w0": 1541.72,
+            "n_input_boutons": 4032
+          },
+          "gamma2": {
+            "participation_ratio_w0": 722.07,
+            "n_input_boutons": 2478
+          },
+          "gamma3": {
+            "participation_ratio_w0": 1247.72,
+            "n_input_boutons": 1705
+          },
+          "gamma4": {
+            "participation_ratio_w0": 968.43,
+            "n_input_boutons": 2572
+          },
+          "gamma5": {
+            "participation_ratio_w0": 1050.78,
+            "n_input_boutons": 1416
+          }
+        }
+      },
+      "probe_C_opponent": {
+        "appetitive_only": {
+          "conditioned": [
+            "gamma3",
+            "gamma4",
+            "gamma5"
+          ],
+          "per_compartment_readout_change_pct": {
+            "gamma3": -1.152,
+            "gamma4": -26.432,
+            "gamma5": -6.783
+          },
+          "opponent_V_before": -0.016593,
+          "opponent_V_after": -0.02142,
+          "delta_opponent_V": -0.004826,
+          "delta_opponent_V_sign": -1
+        },
+        "aversive_only": {
+          "conditioned": [
+            "gamma1pedc",
+            "gamma2"
+          ],
+          "per_compartment_readout_change_pct": {
+            "gamma1pedc": 3.122,
+            "gamma2": -6.467
+          },
+          "opponent_V_before": -0.016593,
+          "opponent_V_after": -0.014221,
+          "delta_opponent_V": 0.002372,
+          "delta_opponent_V_sign": 1
+        },
+        "opponent_discriminates_valence": true,
+        "note": "Opponent V = mean(appetitive-pool readout) - mean(aversive-pool readout). The compartment->behaviour sign (which MBON promotes approach vs avoidance; GABAergic MBON-gamma1pedc output is INHIBITORY so lower output = MORE approach, PL04) is ENCODED/assumed, not derived -- so an opponent readout that discriminates is partly a bookkeeping choice; what is diagnostic is whether the DIFFERENCE is more robust/consistent than the per-compartment sign, not its absolute direction."
+      }
+    }
+  ],
+  "runtime_s": 2.04,
+  "status": "completed"
+}

@@ -1,0 +1,176 @@
+{
+  "task_id": "OBRI-RC-HUMAN-CALCIUM-001",
+  "tier": 5,
+  "title": "Recover the calcium-identifiable \u03c4_Ca from a single human cortical organoid's optical calcium (DANDI 001850 Exp11)",
+  "dataset": "DANDI 001850 Exp11 (ses-20260216T154348), human cortical organoid",
+  "reference_tauCa": {
+    "hat_s": 1.059,
+    "ci95_s": [
+      0.698,
+      1.498
+    ],
+    "source": "EXP-HUM08 (n=1 organoid), effective optical Ca decay"
+  },
+  "train_trains_s": [
+    25.0,
+    55.0
+  ],
+  "heldout_E1_train_s": 85.0,
+  "heldout_E2_train_s": 115.0,
+  "leakage_check": [
+    true,
+    "no reference-parameter leakage; held-out trains disjoint from training"
+  ],
+  "discriminates_tauCa_recovery": true,
+  "discrimination_detail": {
+    "electrical_only_E3": "not_evaluable",
+    "calcium_fit_E3": "within_CI",
+    "reading": "E3 separates the two: electrical-only is not_evaluable (\u03c4_Ca not identifiable from electrical, per NI04) while calcium-fit recovers \u03c4_Ca within the HUM08 CI."
+  },
+  "E1_E2_corr_by_candidate": {
+    "null-calcium": {
+      "E1_corr": 0.0,
+      "E2_corr": 0.0
+    },
+    "electrical-only": {
+      "E1_corr": 0.520569416424495,
+      "E2_corr": 0.4266365544241147
+    },
+    "calcium-fit": {
+      "E1_corr": 0.6092030596404259,
+      "E2_corr": 0.5183472784530447
+    }
+  },
+  "qualification": "n=1 organoid session; biological != synthetic ground truth; E3 = biological identifiability (not synthetic truth, not connectivity)",
+  "scorecards": {
+    "null-calcium": {
+      "E1_output": {
+        "stim_s": 85.0,
+        "n": 53,
+        "corr": 0.0,
+        "nrmse": 1.044969336305261,
+        "condition": "held-out stim train (calcium reproduction)",
+        "vs_null": {
+          "null_corr": 0.0,
+          "null_nrmse": 1.044969336305261
+        }
+      },
+      "E2_functional": {
+        "stim_s": 115.0,
+        "n": 53,
+        "corr": 0.0,
+        "nrmse": 1.026657189180294,
+        "condition": "a different held-out stim train (novel segment, not an E1 repeat)",
+        "vs_null": {
+          "null_corr": 0.0,
+          "null_nrmse": 1.026657189180294
+        }
+      },
+      "E3_mechanistic": {
+        "not_evaluable": "candidate reports no calcium-kinetic mechanism; \u03c4_Ca is UNIDENTIFIABLE from the electrical observable (NI04) \u2014 not scored 0, this is the modality gap"
+      },
+      "task_id": "OBRI-RC-HUMAN-CALCIUM-001",
+      "tier": 5,
+      "candidate": "null-calcium",
+      "dataset": "DANDI 001850 Exp11 (ses-20260216T154348), human cortical organoid",
+      "n_train_trains": 2,
+      "evidence": "held_out_biological_prediction",
+      "qualification": "n=1 organoid session; biological != synthetic ground truth",
+      "leakage_check": {
+        "passed": true,
+        "detail": "no reference-parameter leakage; held-out trains disjoint from training"
+      },
+      "scope": "held-out biological calcium prediction (E1/E2) + biological identifiability of \u03c4_Ca (E3, qualified n=1); NOT synthetic reconstruction and NOT connectivity recovery",
+      "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+    },
+    "electrical-only": {
+      "E1_output": {
+        "stim_s": 85.0,
+        "n": 53,
+        "corr": 0.520569416424495,
+        "nrmse": 1.1141912300031893,
+        "condition": "held-out stim train (calcium reproduction)",
+        "vs_null": {
+          "null_corr": 0.0,
+          "null_nrmse": 1.044969336305261
+        }
+      },
+      "E2_functional": {
+        "stim_s": 115.0,
+        "n": 53,
+        "corr": 0.4266365544241147,
+        "nrmse": 1.1798026061008131,
+        "condition": "a different held-out stim train (novel segment, not an E1 repeat)",
+        "vs_null": {
+          "null_corr": 0.0,
+          "null_nrmse": 1.026657189180294
+        }
+      },
+      "E3_mechanistic": {
+        "not_evaluable": "candidate reports no calcium-kinetic mechanism; \u03c4_Ca is UNIDENTIFIABLE from the electrical observable (NI04) \u2014 not scored 0, this is the modality gap"
+      },
+      "task_id": "OBRI-RC-HUMAN-CALCIUM-001",
+      "tier": 5,
+      "candidate": "electrical-only",
+      "dataset": "DANDI 001850 Exp11 (ses-20260216T154348), human cortical organoid",
+      "n_train_trains": 2,
+      "evidence": "held_out_biological_prediction",
+      "qualification": "n=1 organoid session; biological != synthetic ground truth",
+      "leakage_check": {
+        "passed": true,
+        "detail": "no reference-parameter leakage; held-out trains disjoint from training"
+      },
+      "scope": "held-out biological calcium prediction (E1/E2) + biological identifiability of \u03c4_Ca (E3, qualified n=1); NOT synthetic reconstruction and NOT connectivity recovery",
+      "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+    },
+    "calcium-fit": {
+      "E1_output": {
+        "stim_s": 85.0,
+        "n": 53,
+        "corr": 0.6092030596404259,
+        "nrmse": 1.136546664467131,
+        "condition": "held-out stim train (calcium reproduction)",
+        "vs_null": {
+          "null_corr": 0.0,
+          "null_nrmse": 1.044969336305261
+        }
+      },
+      "E2_functional": {
+        "stim_s": 115.0,
+        "n": 53,
+        "corr": 0.5183472784530447,
+        "nrmse": 1.0852117842392432,
+        "condition": "a different held-out stim train (novel segment, not an E1 repeat)",
+        "vs_null": {
+          "null_corr": 0.0,
+          "null_nrmse": 1.026657189180294
+        }
+      },
+      "E3_mechanistic": {
+        "tau_Ca_s": 0.7482,
+        "hum08_point_s": 1.059,
+        "hum08_ci95_s": [
+          0.698,
+          1.498
+        ],
+        "within_hum08_ci": true,
+        "rel_err_vs_point": 0.2935,
+        "credit": "recovers the calcium-identifiable \u03c4_Ca within the HUM08 CI",
+        "_scope": "BIOLOGICAL identifiability credit (\u03c4_Ca independently measured from the calcium channel, HUM08 n=1 organoid) \u2014 NOT synthetic ground truth, NOT tied to unknown connectivity; qualified by the HUM08 uncertainty"
+      },
+      "task_id": "OBRI-RC-HUMAN-CALCIUM-001",
+      "tier": 5,
+      "candidate": "calcium-fit",
+      "dataset": "DANDI 001850 Exp11 (ses-20260216T154348), human cortical organoid",
+      "n_train_trains": 2,
+      "evidence": "held_out_biological_prediction",
+      "qualification": "n=1 organoid session; biological != synthetic ground truth",
+      "leakage_check": {
+        "passed": true,
+        "detail": "no reference-parameter leakage; held-out trains disjoint from training"
+      },
+      "scope": "held-out biological calcium prediction (E1/E2) + biological identifiability of \u03c4_Ca (E3, qualified n=1); NOT synthetic reconstruction and NOT connectivity recovery",
+      "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+    }
+  }
+}

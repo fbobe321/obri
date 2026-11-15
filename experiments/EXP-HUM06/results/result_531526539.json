@@ -1,0 +1,210 @@
+{
+  "experiment": "EXP-HUM06",
+  "specimen": "531526539",
+  "species": "Homo Sapiens",
+  "age": "26 yrs",
+  "dataset": "Allen Cell Types Database (same-cell SWC morphology + ephys)",
+  "morphology": {
+    "swc": "531526539_recon.swc",
+    "n_sections": 244,
+    "n_active_sections": 156,
+    "total_area_um2": 21107.9,
+    "implied_C_at_cm1_pF": 211.1,
+    "measured": true,
+    "role": "MEASURED structural constraint (not fit)"
+  },
+  "measured_passive": {
+    "rin_Mohm": 84.911,
+    "tau_ms": 15.0,
+    "vrest_mV": -75.969
+  },
+  "measured_C_pF": 176.7,
+  "split": {
+    "n_train_sub": 6,
+    "n_train_supra": 6,
+    "n_heldout": 5,
+    "train_amps": [
+      -110,
+      -90,
+      -70,
+      -50,
+      -30,
+      -10,
+      170,
+      170,
+      190,
+      230,
+      270,
+      310
+    ],
+    "heldout_amps": [
+      170,
+      170,
+      210,
+      250,
+      290
+    ]
+  },
+  "morph_model": {
+    "fit_params": [
+      "g_pas",
+      "gnabar",
+      "gkbar"
+    ],
+    "n_fit_params": 3,
+    "g_pas_S_cm2": 7.732253094136115e-05,
+    "gnabar_S_cm2": 0.5,
+    "gkbar_S_cm2": 0.07,
+    "train_count_err": 51.0,
+    "fit_seconds": 146.4,
+    "heldout": {
+      "sub_corr": 0.982,
+      "sub_rmse_mV": 9.846,
+      "nrmse": 0.759,
+      "gamma": 0.0,
+      "count_err": 9.0
+    },
+    "per_sweep": [
+      {
+        "sub_corr": 0.9848575470133346,
+        "sub_rmse_mV": 9.845586100664732,
+        "nrmse": 0.7588771520026434,
+        "gamma": 0.0,
+        "n_bio": 1,
+        "n_model": 0,
+        "count_err": 1,
+        "amp": 170
+      },
+      {
+        "sub_corr": 0.9838268044309528,
+        "sub_rmse_mV": 9.78704896837231,
+        "nrmse": 0.7500018309271728,
+        "gamma": 0.0,
+        "n_bio": 1,
+        "n_model": 0,
+        "count_err": 1,
+        "amp": 170
+      },
+      {
+        "sub_corr": 0.9821423350175559,
+        "sub_rmse_mV": 10.235286262159278,
+        "nrmse": 0.7663300673362757,
+        "gamma": 0.0,
+        "n_bio": 9,
+        "n_model": 0,
+        "count_err": 9,
+        "amp": 210
+      },
+      {
+        "sub_corr": 0.938464173283861,
+        "sub_rmse_mV": 9.831098840297365,
+        "nrmse": 0.7382478905168894,
+        "gamma": -0.0076443989420697895,
+        "n_bio": 14,
+        "n_model": 1,
+        "count_err": 13,
+        "amp": 250
+      },
+      {
+        "sub_corr": 0.6630933379899219,
+        "sub_rmse_mV": 13.611066924608417,
+        "nrmse": 0.9254946883428118,
+        "gamma": -0.06575129820930278,
+        "n_bio": 18,
+        "n_model": 35,
+        "count_err": 17,
+        "amp": 290
+      }
+    ]
+  },
+  "adex_point_model": {
+    "fit_params": [
+      "vth",
+      "vreset",
+      "DeltaT",
+      "a",
+      "b",
+      "tauw"
+    ],
+    "n_fit_params": 6,
+    "params": {
+      "vth_mV": -55.969,
+      "vreset_mV": -75.969,
+      "DeltaT_mV": 2.0,
+      "a_nS": 1.0,
+      "b_pA": 40.0,
+      "tauw_ms": 100.0
+    },
+    "morphology": "NONE (point model)",
+    "fit_seconds": 7.32,
+    "heldout": {
+      "sub_corr": 0.989,
+      "sub_rmse_mV": 9.192,
+      "nrmse": 0.71,
+      "gamma": 0.0,
+      "count_err": 5.0
+    },
+    "per_sweep": [
+      {
+        "sub_corr": 0.9903837943498311,
+        "sub_rmse_mV": 9.19211843719866,
+        "nrmse": 0.7101439851388236,
+        "gamma": 0.0,
+        "n_bio": 1,
+        "n_model": 0,
+        "count_err": 1,
+        "amp": 170
+      },
+      {
+        "sub_corr": 0.98949853872476,
+        "sub_rmse_mV": 9.130995277284743,
+        "nrmse": 0.7014120913194788,
+        "gamma": 0.0,
+        "n_bio": 1,
+        "n_model": 0,
+        "count_err": 1,
+        "amp": 170
+      },
+      {
+        "sub_corr": 0.9909638302032551,
+        "sub_rmse_mV": 8.721182540935768,
+        "nrmse": 0.6751552265479929,
+        "gamma": 0.0,
+        "n_bio": 9,
+        "n_model": 0,
+        "count_err": 9,
+        "amp": 210
+      },
+      {
+        "sub_corr": 0.932203384507729,
+        "sub_rmse_mV": 9.474206887199552,
+        "nrmse": 0.7319599729091605,
+        "gamma": 0.06738960020904101,
+        "n_bio": 14,
+        "n_model": 6,
+        "count_err": 8,
+        "amp": 250
+      },
+      {
+        "sub_corr": 0.8756560304979288,
+        "sub_rmse_mV": 11.042855723527106,
+        "nrmse": 0.8001941194612675,
+        "gamma": 0.20760497386916563,
+        "n_bio": 18,
+        "n_model": 13,
+        "count_err": 5,
+        "amp": 290
+      }
+    ]
+  },
+  "scope": "Held-out biological PREDICTION (electrical) on ONE real human neuron with a MEASURED morphological constraint (its own SWC). Morphology is validated measured structure, NOT a free parameter. E3 (true channel identities) remains not_evaluable: the cell's real channels/kinetics are unknown (squid-HH used). Single-cell, not circuit.",
+  "verdict": {
+    "morph_sub_rmse_mV": 9.846,
+    "adex_sub_rmse_mV": 9.192,
+    "morph_better_sub_rmse": false,
+    "morph_sub_corr": 0.982,
+    "adex_sub_corr": 0.989,
+    "morph_count_err": 9.0,
+    "adex_count_err": 5.0
+  }
+}

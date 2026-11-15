@@ -1,0 +1,46 @@
+# Provenance manifest — Stahl et al. 2022 (eLife 11:e76712) advertised Dryad deposit.
+# Audited for OBRI PRD v2.1 PL03 (held-out plasticity). STATUS: deposit NOT publicly accessible.
+# Nothing downloaded (deposit is not retrievable); verified by API + landing-page probes only.
+dataset:
+  id: "doi:10.5061/dryad.dfn2z353h"
+  claimed_by: "Stahl et al. 2022, eLife 11:e76712 (PMID 35285796); eLife dataSets.generated[0]"
+  title: "Data from: Associative learning drives longitudinally-graded presynaptic plasticity of neurotransmitter release along axonal compartments"
+  author: "Tomchik SM (2022), Dryad Digital Repository"
+  intended_license: "CC0 (Dryad default) — UNVERIFIED (record not public)"
+
+access_status: "ADVERTISED-BUT-NOT-PUBLIC"   # critical honest finding
+verified_at: "2026-11-13"
+verification:
+  dryad_internal_id: 82163
+  api_dataset_endpoint: "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.dfn2z353h"
+  api_dataset_response: '{"identifier":"doi:10.5061/dryad.dfn2z353h","id":82163,"message":"Identifier cannot be viewed. Either you lack permission to view it, or it is missing required elements."}'
+  api_versions_count: 0                       # zero published versions
+  api_download_endpoint_http: 401             # "Unauthorized, must have current bearer token"
+  landing_page_http: 404                      # datadryad.org/dataset/... and /stash/dataset/... both 404
+  doi_org_resolution_http: 404
+  dryad_title_search_hits: 0                  # dataset not discoverable in Dryad search
+  elife_per_figure_source_data: 0             # eLife API: NO Figure-N-source-data files attached
+  conclusion: >
+    The DOI is registered in Dryad (internal id 82163) but the dataset has ZERO published
+    versions and is not publicly viewable or downloadable as of the audit date. Likely never
+    released from curation, embargoed, or withdrawn. The paper's raw data is therefore NOT
+    obtainable from the public record; eLife attaches no per-figure source-data spreadsheets
+    either. Retrieval would require contacting the Dryad curator or the corresponding author
+    (S.M. Tomchik, Univ. of Iowa / formerly Scripps-FL).
+
+what_it_would_contain_if_unlocked:
+  sensor: "GRAB-ACh (genetically encoded acetylcholine release indicator)"
+  measure: "CS+:CS- ACh-release ratio per MB axonal compartment (longitudinally graded)"
+  compartments: ["gamma1","gamma2","gamma3","gamma4","gamma5","beta'1","alpha/beta"]
+  conditions: ["appetitive conditioning (N=27 flies)","aversive conditioning (N=27)","molecular perturbation (N=12)"]
+  key_effect: >
+    Appetitive: potentiation in proximal gamma1-gamma3 grading to depression in distal gamma5
+    (linear gradient along axon); aversive reverses sign in gamma2-gamma3. Potentiation requires
+    Ca_V2.1 (cacophony). Bidirectional + compartment-graded.
+
+pl03_usability: >
+  Blocked at raw fidelity (deposit inaccessible). The compartment-graded bidirectional gradient
+  is the best-STRUCTURED held-out candidate (predict sign across gamma1->gamma5 + appetitive/
+  aversive reversal) IF the deposit is unlocked via author/curator request. Until then, only
+  DIGITIZED compartment-mean +/- error from the eLife figures are usable, as summary-level
+  targets flagged per PRD v2.1 section 3.

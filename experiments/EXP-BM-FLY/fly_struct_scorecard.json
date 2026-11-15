@@ -1,0 +1,270 @@
+{
+  "experiment": "EXP-BM-FLY",
+  "task_id": "OBRI-RC-FLY-STRUCT-001",
+  "benchmark_family": "fly",
+  "benchmark_version": {
+    "benchmark": "OBRI-RC-v0.1",
+    "evaluator": "eval-0.1.0",
+    "scoring": "score-0.1.0"
+  },
+  "generated": "2026-11-12T23:40:11.536791+00:00",
+  "platform": "Linux-6.8.0-51-generic-x86_64-with-glibc2.39",
+  "n_run_trials": 1,
+  "scope": "OBRI-RC-FLY-STRUCT: software reproducibility of the published Shiu sugarR simulation, NOT biological reconstruction. E2/E3 not_evaluable.",
+  "evidence": "reproduced reference simulation",
+  "protocol": {
+    "experiment": "sugarR activation",
+    "neu_exc": [
+      720575940624963786,
+      720575940630233916,
+      720575940637568838,
+      720575940638202345,
+      720575940617000768,
+      720575940630797113,
+      720575940632889389,
+      720575940621754367,
+      720575940621502051,
+      720575940640649691,
+      720575940639332736,
+      720575940616885538,
+      720575940639198653,
+      720575940620900446,
+      720575940617937543,
+      720575940632425919,
+      720575940633143833,
+      720575940612670570,
+      720575940628853239,
+      720575940629176663,
+      720575940611875570
+    ],
+    "n_activated": 21,
+    "hemisphere": "right",
+    "r_poi_hz": 150.0,
+    "f_poi": 250,
+    "t_run_s": 1.0,
+    "w_syn_mV": 0.275,
+    "connectome_release": "630",
+    "connectome_file": "2023_03_23_connectivity_630_final.parquet",
+    "completeness_file": "2023_03_23_completeness_630_final.csv",
+    "n_neurons": 127400,
+    "n_weighted_edges": 14687178,
+    "n_synaptic_contacts": 52793639,
+    "counting_convention": "weighted edges = unique connected pairs (parquet rows); per-pair synaptic contacts (Connectivity) are collapsed into ONE weighted Brian2 synapse (weight proportional to contacts x w_syn), so simulator 'synapses' != anatomical contacts (FLY_REFERENCE_AUDIT \u00a73)",
+    "model_source": "github.com/philshiu/Drosophila_brain_model (MIT); external/shiu"
+  },
+  "reference_summary": {
+    "spikes_per_trial": 13875.0,
+    "spikes_tol_frac": 0.12,
+    "spikes_observed_range": [
+      13479,
+      14145
+    ],
+    "driven_rate_hz": 150.0,
+    "rate_tol_frac": 0.1,
+    "n_neurons_fired": 394,
+    "n_fired_tol_frac": 0.15,
+    "top_active_are_sugar": true,
+    "top_n_for_sugar": 25,
+    "sugar_in_topN_min_frac": 0.9,
+    "source": "EXP-FLY02 reproduce_sugar.py + EXP-FLY03 run_backend.py (committed results; 630 release)",
+    "evidence": "reproduced reference simulation"
+  },
+  "integrity": {
+    "ok": true,
+    "reason": "reproduction task: no hidden parameters (reference summary is public by design; candidate must independently reproduce by running a model)"
+  },
+  "discrimination": {
+    "baseline_reproduced": true,
+    "null_reproduced": false,
+    "task_discriminates_baseline_from_null": true
+  },
+  "results": [
+    {
+      "task_id": "OBRI-RC-FLY-STRUCT-001",
+      "tier": 0,
+      "candidate": "shiu-baseline",
+      "leakage_check": {
+        "passed": true,
+        "reason": "no private _truth to compare (task exposes no mechanisms)"
+      },
+      "scorecard": {
+        "E1_output": {
+          "reproduced": true,
+          "total_spikes_per_trial": {
+            "value": 13479.0,
+            "reference": 13875.0,
+            "reference_observed_range": [
+              13479,
+              14145
+            ],
+            "rel_err": 0.028540540540540536,
+            "tol_frac": 0.12,
+            "within_tol": true
+          },
+          "driven_neuron_rate_hz": {
+            "value": 149.28571428571428,
+            "reference": 150.0,
+            "rel_err": 0.004761904761904785,
+            "tol_frac": 0.1,
+            "within_tol": true
+          },
+          "top_active_identity": {
+            "top10_sugar_frac": 1.0,
+            "top10_all_sugar": true,
+            "sugar_in_top25_frac": 1.0,
+            "reference": "top-10 most active ARE the sugar set; 21/21 sugar in top-25",
+            "within_tol": true
+          },
+          "n_neurons_fired": {
+            "value": 372,
+            "reference": 394,
+            "rel_err": 0.055837563451776505
+          },
+          "reference_source": "EXP-FLY02 reproduce_sugar.py + EXP-FLY03 run_backend.py (committed results; 630 release)",
+          "evidence": "reproduced reference simulation",
+          "vs_null": {
+            "null_reproduced": false,
+            "null_spikes_within_tol": false,
+            "null_top10_all_sugar": false
+          }
+        },
+        "E2_functional": {
+          "not_evaluable": "reproduction/output task: no genuinely novel condition or generalization is tested. Predicting real fly recordings is the separate FUNC family (depends on registration work, out of scope)."
+        },
+        "E3_mechanistic": {
+          "not_evaluable": "software reproduction of a published simulation: no hidden mechanism is recovered (Shiu parameters are public literature constants; the real fly's biophysics are unknown \u2014 not synthetic ground truth). No mechanistic credit."
+        },
+        "task_id": "OBRI-RC-FLY-STRUCT-001",
+        "tier": 0,
+        "benchmark_family": "fly",
+        "candidate": "shiu-baseline",
+        "candidate_stats": {
+          "spikes_per_trial": 13479.0,
+          "total_spikes": 13479,
+          "n_run": 1,
+          "n_neurons_fired": 372,
+          "n_neurons_fired_union": 372,
+          "driven_rate_hz": 149.28571428571428,
+          "n_sugar_fired": 21,
+          "top_active_ids": [
+            720575940637568838,
+            720575940632425919,
+            720575940617000768,
+            720575940611875570,
+            720575940612670570,
+            720575940628853239,
+            720575940629176663,
+            720575940633143833,
+            720575940639332736,
+            720575940616885538,
+            720575940621502051,
+            720575940638202345,
+            720575940639198653,
+            720575940617937543,
+            720575940630797113,
+            720575940621754367,
+            720575940630233916,
+            720575940622695448,
+            720575940620900446,
+            720575940632889389,
+            720575940640649691,
+            720575940629888530,
+            720575940624963786,
+            720575940627383685,
+            720575940615041430
+          ],
+          "brian2": "2.10.1",
+          "codegen": "cython"
+        },
+        "evidence": "reproduced reference simulation",
+        "scope": "STRUCT reproduction = software reproducibility of the published Shiu simulation, NOT biological reconstruction; E2/E3 not_evaluable",
+        "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+      },
+      "wall_s": 6.57
+    },
+    {
+      "task_id": "OBRI-RC-FLY-STRUCT-001",
+      "tier": 0,
+      "candidate": "null-wrong-stats",
+      "leakage_check": {
+        "passed": true,
+        "reason": "no private _truth to compare (task exposes no mechanisms)"
+      },
+      "scorecard": {
+        "E1_output": {
+          "reproduced": false,
+          "total_spikes_per_trial": {
+            "value": 500.0,
+            "reference": 13875.0,
+            "reference_observed_range": [
+              13479,
+              14145
+            ],
+            "rel_err": 0.9639639639639639,
+            "tol_frac": 0.12,
+            "within_tol": false
+          },
+          "driven_neuron_rate_hz": {
+            "value": 12.0,
+            "reference": 150.0,
+            "rel_err": 0.9199999999999939,
+            "tol_frac": 0.1,
+            "within_tol": false
+          },
+          "top_active_identity": {
+            "top10_sugar_frac": 0.0,
+            "top10_all_sugar": false,
+            "sugar_in_top25_frac": 0.0,
+            "reference": "top-10 most active ARE the sugar set; 21/21 sugar in top-25",
+            "within_tol": false
+          },
+          "n_neurons_fired": {
+            "value": 40,
+            "reference": 394,
+            "rel_err": 0.8984771573604038
+          },
+          "reference_source": "EXP-FLY02 reproduce_sugar.py + EXP-FLY03 run_backend.py (committed results; 630 release)",
+          "evidence": "reproduced reference simulation",
+          "vs_null": {
+            "null_reproduced": false,
+            "null_spikes_within_tol": false,
+            "null_top10_all_sugar": false
+          }
+        },
+        "E2_functional": {
+          "not_evaluable": "reproduction/output task: no genuinely novel condition or generalization is tested. Predicting real fly recordings is the separate FUNC family (depends on registration work, out of scope)."
+        },
+        "E3_mechanistic": {
+          "not_evaluable": "software reproduction of a published simulation: no hidden mechanism is recovered (Shiu parameters are public literature constants; the real fly's biophysics are unknown \u2014 not synthetic ground truth). No mechanistic credit."
+        },
+        "task_id": "OBRI-RC-FLY-STRUCT-001",
+        "tier": 0,
+        "benchmark_family": "fly",
+        "candidate": "null-wrong-stats",
+        "candidate_stats": {
+          "spikes_per_trial": 500.0,
+          "total_spikes": 500.0,
+          "n_run": 1,
+          "n_neurons_fired": 40,
+          "driven_rate_hz": 12.0,
+          "top_active_ids": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "evidence": "reproduced reference simulation",
+        "scope": "STRUCT reproduction = software reproducibility of the published Shiu simulation, NOT biological reconstruction; E2/E3 not_evaluable",
+        "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+      },
+      "wall_s": 0.0
+    }
+  ]
+}

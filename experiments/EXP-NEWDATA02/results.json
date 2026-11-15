@@ -1,0 +1,227 @@
+{
+  "n_flies": 14,
+  "flies": [
+    "sub-17",
+    "sub-18",
+    "sub-19",
+    "sub-20",
+    "sub-21",
+    "sub-26",
+    "sub-29",
+    "sub-32",
+    "sub-33",
+    "sub-34",
+    "sub-35",
+    "sub-38",
+    "sub-45",
+    "sub-66"
+  ],
+  "ring_uniformity": 0.113148786961473,
+  "connectome": {
+    "n_epg": 51,
+    "n_er": 278,
+    "er_anchored": 264
+  },
+  "params_fixed": {
+    "g_rec": 2.0,
+    "g_er": 1.0,
+    "b_tonic": 0.1,
+    "A_norm": 1.0,
+    "kappa": 2.0,
+    "dt_sub": 3
+  },
+  "tau_sweep_s": [
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    0.8
+  ],
+  "V_HI": 1.5,
+  "V_LO": 0.5,
+  "cue_poor_frames_per_fly": {
+    "median": 251,
+    "min": 30,
+    "max": 1202
+  },
+  "summary_mae_deg": {
+    "real_recurrent": {
+      "mean": 84.17,
+      "ci95": [
+        78.16,
+        90.6
+      ]
+    },
+    "raw_cue": {
+      "mean": 67.22,
+      "ci95": [
+        56.92,
+        76.8
+      ]
+    },
+    "feedforward_only": {
+      "mean": 84.35,
+      "ci95": [
+        79.55,
+        89.77
+      ]
+    },
+    "scrambled_recurrence": {
+      "mean": 84.87,
+      "ci95": [
+        79.49,
+        90.89
+      ]
+    },
+    "lowpass_cue": {
+      "mean": 60.37,
+      "ci95": [
+        48.31,
+        71.73
+      ]
+    },
+    "drive_blind": {
+      "mean": 89.57,
+      "ci95": [
+        82.73,
+        96.17
+      ]
+    }
+  },
+  "paired_vs_real": {
+    "raw_cue_minus_real": {
+      "mean": -16.95,
+      "ci95": [
+        -27.26,
+        -6.61
+      ],
+      "real_better": false
+    },
+    "feedforward_only_minus_real": {
+      "mean": 0.18,
+      "ci95": [
+        -3.73,
+        5.32
+      ],
+      "real_better": false
+    },
+    "scrambled_recurrence_minus_real": {
+      "mean": 0.7,
+      "ci95": [
+        -0.81,
+        3.26
+      ],
+      "real_better": false
+    },
+    "lowpass_cue_minus_real": {
+      "mean": -23.8,
+      "ci95": [
+        -35.34,
+        -11.89
+      ],
+      "real_better": false
+    },
+    "drive_blind_minus_real": {
+      "mean": 5.4,
+      "ci95": [
+        1.97,
+        8.38
+      ],
+      "real_better": true
+    }
+  },
+  "tau_selected": {
+    "real_recurrent": {
+      "median": 0.8,
+      "values": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "scrambled_recurrence": {
+      "median": 0.8,
+      "values": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "lowpass_cue": {
+      "median": 0.8,
+      "values": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ]
+    }
+  },
+  "BREAKTHROUGH_raw_minus_real": {
+    "mean": -16.95,
+    "ci95": [
+      -27.26,
+      -6.61
+    ],
+    "recurrent_beats_raw_cue_on_cue_poor": false
+  },
+  "dynamics_lag": {
+    "median_lag_frames": 3.5,
+    "median_lag_ms": 381.0,
+    "mean_lag_benefit_deg": 8.71,
+    "interpretation": "measured bump LAGS the instantaneous cue on cue-poor frames; lag>0 and benefit>0 => dynamics (inertia/indicator) matter there."
+  },
+  "dynamics_velocity_lag_slope_s": {
+    "mean": -0.0925,
+    "note": "slope of (measured_bump - cue) vs cue angular velocity; sign = -lag(s); nonzero => bump phase lags cue proportional to speed (ring-attractor inertia)."
+  },
+  "runtime_s": 113.1,
+  "drive_diagnostic": {
+    "feedforward_mae_cue_rich_deg": 69.2,
+    "feedforward_mae_cue_poor_deg": 84.4,
+    "raw_cue_mae_cue_rich_deg": 51.7,
+    "raw_cue_mae_cue_poor_deg": 67.2,
+    "note": "Connectome ER->EPG routing is a uniformly ~15-17deg NOISIER cue encoder than the raw cue at ALL speeds (rich: 69 vs 52); both degrade ~15deg rich->poor. The connectome's deficit is a constant drive/readout handicap (topographic ER-anchor assumption + concentrated anchors; NEWDATA01 caveat), NOT a speed-specific collapse. Recurrence cannot recover a drive-limited signal; scrambled-recurrence ties real => ring topology adds no predictive value here."
+  },
+  "verdict": {
+    "breakthrough_recurrence_beats_raw_cue_on_cue_poor": false,
+    "recurrence_beats_feedforward": false,
+    "recurrence_beats_scrambled": false,
+    "dynamics_effect_real_but_connectome_free": true,
+    "lowpass_cue_beats_raw_cue_on_cue_poor": true,
+    "evidence_level": "held_out_biological_prediction (NEGATIVE for connectome-recurrence; positive but connectome-FREE dynamics sub-finding: generic low-pass beats instantaneous cue by ~7deg on cue-poor epochs; measured bump lags cue ~381ms, velocity-proportional).",
+    "most_informative_diagnosed_reason": "DRIVE-LIMITED: the connectome ER->EPG routing is a ~15-17deg noisier cue encoder than the raw cue, so feedforward AND recurrent both sit near chance (~84deg) on cue-poor frames while raw cue is 67 and a connectome-free low-pass is 60. The bottleneck is the topographic drive/readout, not the recurrence; adding free params was declined (circuitry-not-params)."
+  }
+}

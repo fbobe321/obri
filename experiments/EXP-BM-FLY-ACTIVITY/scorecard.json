@@ -1,0 +1,1070 @@
+{
+  "benchmark_version": {
+    "benchmark": "OBRI-RC-v0.1",
+    "evaluator": "eval-0.1.0",
+    "scoring": "score-0.1.0"
+  },
+  "task_version": "fly-activity-task-0.1.0",
+  "fixture_version": "fly-activity-fixture-0.1.0 (DANDI 000289 derived slice)",
+  "generated": "2026-11-14T15:34:21.204498Z",
+  "platform": "Linux-6.8.0-51-generic-x86_64-with-glibc2.39",
+  "task_id": "OBRI-RC-FLY-ACTIVITY-001",
+  "tier": 5,
+  "title": "Held-out EPG compass-bump phase prediction from the visual cue, scored against the trivial-baseline ladder (DANDI 000289) -- an OPEN / UNSOLVED challenge",
+  "dataset": "DANDI 000289 (Basnak/Wilson lab, EPG ring attractor; CC-BY-4.0); streamed only; committed slice n=8 signal-bearing flies",
+  "n_flies": 8,
+  "evidence": "held_out_biological_prediction",
+  "status": "OPEN / UNSOLVED by OBRI connectome models (honest open challenge)",
+  "scoring_rule": "beat the TRIVIAL baselines (raw-cue AND low-pass), not just the connectivity-scrambled null",
+  "committed_slice_ladder_mae_deg": {
+    "drive_blind": 84.66,
+    "connectivity_scrambled": 76.76,
+    "connectome_feedforward": 74.99,
+    "connectome_recurrent": 77.75,
+    "raw_cue": 57.66,
+    "lowpass_cue": 56.38
+  },
+  "committed_slice_cue_poor_mae_deg": {
+    "drive_blind": 88.83,
+    "connectivity_scrambled": 83.42,
+    "connectome_feedforward": 80.86,
+    "connectome_recurrent": 84.41,
+    "raw_cue": 60.78,
+    "lowpass_cue": 58.25
+  },
+  "connectome_beats_trivial_baselines": false,
+  "reference_results_full_cohort": {
+    "within_fly_all_frames (EXP-NEWDATA01, n=30)": {
+      "real_connectome_feedforward_mae_deg": [
+        70.2,
+        [
+          66.1,
+          74.0
+        ]
+      ],
+      "raw_cue_mae_deg": [
+        58.1,
+        [
+          50.3,
+          65.0
+        ]
+      ],
+      "scrambled_ER_mae_deg": [
+        77.7,
+        [
+          74.4,
+          80.5
+        ]
+      ],
+      "connectome_beats_raw_cue": false,
+      "paired_raw_minus_real_mae_deg": [
+        -12.2,
+        [
+          -17.4,
+          -7.5
+        ]
+      ]
+    },
+    "cue_poor_epochs (EXP-NEWDATA02, n=14)": {
+      "real_recurrent_mae_deg": [
+        84.2,
+        [
+          78.2,
+          90.6
+        ]
+      ],
+      "feedforward_only_mae_deg": [
+        84.3,
+        [
+          79.5,
+          89.8
+        ]
+      ],
+      "scrambled_recurrence_mae_deg": [
+        84.9,
+        [
+          79.5,
+          90.9
+        ]
+      ],
+      "raw_cue_mae_deg": [
+        67.2,
+        [
+          56.9,
+          76.8
+        ]
+      ],
+      "lowpass_cue_mae_deg": [
+        60.4,
+        [
+          48.3,
+          71.7
+        ]
+      ],
+      "drive_blind_mae_deg": [
+        89.6,
+        [
+          82.7,
+          96.2
+        ]
+      ],
+      "connectome_beats_raw_cue": false,
+      "connectome_beats_lowpass": false,
+      "paired_raw_minus_real_mae_deg": [
+        -16.9,
+        [
+          -27.3,
+          -6.6
+        ]
+      ],
+      "paired_lowpass_minus_real_mae_deg": [
+        -23.8,
+        [
+          -35.3,
+          -11.9
+        ]
+      ]
+    }
+  },
+  "across_fly_variant": {
+    "not_evaluable": "BIOLOGICALLY ILL-POSED. The public PB-midline ROI frame is not co-registered across flies AND the bump<->cue offset is per-fly plastic (verified from the authors' analysis code, CX_DATA_DISCOVERY.md), so a fixed connectome map cannot predict absolute cue-azimuth->bump-phase across individuals even with perfect registration. Documented not_evaluable, NOT a hidden failure; the within-fly test is the correct ceiling."
+  },
+  "diagnosed_reason": "DRIVE-LIMITED: the connectome ER->EPG routing is a ~15-17 deg noisier cue encoder than the raw cue (topographic ER-anchor assumption; needs ER visual receptive fields). Recurrence cannot recover a drive-limited signal; scrambled ties real.",
+  "leakage_check": {
+    "passed": true,
+    "detail": "no measured-phase leakage into public data; candidate sees only the cue; global (offset,sign) fit on train frames by the evaluator for all predictors"
+  },
+  "qualification": "within-fly held-out; biological != synthetic ground truth; R2-R3 cell-class, different individual than the connectome; visual->central complex, not MB plasticity; stream-only",
+  "scorecards": {
+    "drive-blind-null": {
+      "E1_output": {
+        "candidate_mae_deg": {
+          "n": 8,
+          "mean": 84.66,
+          "ci95": [
+            83.61,
+            85.84
+          ]
+        },
+        "candidate_circ_corr_mean": -0.001,
+        "baseline_ladder": {
+          "drive_blind": {
+            "all_frames_mae_deg": {
+              "n": 8,
+              "mean": 84.66,
+              "ci95": [
+                83.61,
+                85.84
+              ]
+            },
+            "cue_poor_mae_deg": {
+              "n": 8,
+              "mean": 88.83,
+              "ci95": [
+                83.41,
+                93.84
+              ]
+            },
+            "circ_corr_mean": -0.001
+          },
+          "connectivity_scrambled": {
+            "all_frames_mae_deg": {
+              "n": 8,
+              "mean": 76.76,
+              "ci95": [
+                74.15,
+                79.12
+              ]
+            },
+            "cue_poor_mae_deg": {
+              "n": 8,
+              "mean": 83.42,
+              "ci95": [
+                78.8,
+                88.26
+              ]
+            },
+            "circ_corr_mean": 0.229
+          },
+          "connectome_feedforward": {
+            "all_frames_mae_deg": {
+              "n": 8,
+              "mean": 74.99,
+              "ci95": [
+                71.75,
+                77.98
+              ]
+            },
+            "cue_poor_mae_deg": {
+              "n": 8,
+              "mean": 80.86,
+              "ci95": [
+                76.67,
+                85.04
+              ]
+            },
+            "circ_corr_mean": 0.202
+          },
+          "connectome_recurrent": {
+            "all_frames_mae_deg": {
+              "n": 8,
+              "mean": 77.75,
+              "ci95": [
+                75.5,
+                79.86
+              ]
+            },
+            "cue_poor_mae_deg": {
+              "n": 8,
+              "mean": 84.41,
+              "ci95": [
+                79.12,
+                89.79
+              ]
+            },
+            "circ_corr_mean": 0.226
+          },
+          "raw_cue": {
+            "all_frames_mae_deg": {
+              "n": 8,
+              "mean": 57.66,
+              "ci95": [
+                50.23,
+                64.59
+              ]
+            },
+            "cue_poor_mae_deg": {
+              "n": 8,
+              "mean": 60.78,
+              "ci95": [
+                52.75,
+                68.49
+              ]
+            },
+            "circ_corr_mean": 0.118
+          },
+          "lowpass_cue": {
+            "all_frames_mae_deg": {
+              "n": 8,
+              "mean": 56.38,
+              "ci95": [
+                49.08,
+                62.89
+              ]
+            },
+            "cue_poor_mae_deg": {
+              "n": 8,
+              "mean": 58.25,
+              "ci95": [
+                47.28,
+                69.64
+              ]
+            },
+            "circ_corr_mean": 0.111
+          }
+        },
+        "decision_rule": "candidate must beat raw-cue AND low-pass (paired bootstrap CI excludes 0)",
+        "candidate_vs_raw_cue": {
+          "n": 8,
+          "mean": -26.99,
+          "ci95": [
+            -33.89,
+            -20.35
+          ],
+          "candidate_better": false
+        },
+        "candidate_vs_lowpass": {
+          "n": 8,
+          "mean": -28.28,
+          "ci95": [
+            -34.94,
+            -21.87
+          ],
+          "candidate_better": false
+        },
+        "candidate_vs_scrambled": {
+          "n": 8,
+          "mean": -7.9,
+          "ci95": [
+            -9.77,
+            -5.97
+          ],
+          "candidate_better": false
+        },
+        "candidate_earns_held_out_biological_prediction": false,
+        "note": "beating the connectivity-scrambled null alone is NOT sufficient -- the NEWDATA01/02 lesson encoded as a rule"
+      },
+      "E2_functional": {
+        "condition": "cue-poor epochs (|cue velocity|>1.5 rad/s or post-jump) -- where dynamics matter",
+        "candidate_mae_deg": {
+          "n": 8,
+          "mean": 88.83,
+          "ci95": [
+            83.41,
+            93.84
+          ]
+        },
+        "raw_cue_mae_deg": {
+          "n": 8,
+          "mean": 60.78,
+          "ci95": [
+            52.75,
+            68.49
+          ]
+        },
+        "lowpass_cue_mae_deg": {
+          "n": 8,
+          "mean": 58.25,
+          "ci95": [
+            47.28,
+            69.64
+          ]
+        },
+        "connectome_recurrent_mae_deg": {
+          "n": 8,
+          "mean": 84.41,
+          "ci95": [
+            79.12,
+            89.79
+          ]
+        },
+        "note": "a generic low-pass beats the instantaneous raw cue here (the real dynamics effect, NEWDATA02); the connectome recurrence does not -- the predictive dynamics are generic inertia/indicator kinetics, NOT the ring attractor"
+      },
+      "E3_mechanistic": {
+        "not_evaluable": "no biological mechanism is recovered from this observable. The bump<->cue offset is set anew each session by PLASTIC ER->EPG synapses (Fisher et al. 2019), so connectivity/mechanism is NOT identifiable here -- a genuine not_evaluable, not 0."
+      },
+      "task_id": "OBRI-RC-FLY-ACTIVITY-001",
+      "tier": 5,
+      "candidate": "drive-blind-null",
+      "dataset": "DANDI 000289 (Basnak/Wilson lab, EPG ring attractor; CC-BY-4.0); streamed only; committed slice n=8 signal-bearing flies",
+      "n_flies": 8,
+      "evidence": "held_out_biological_prediction",
+      "status": "OPEN / UNSOLVED -- OBRI's connectome models (feedforward NEWDATA01, recurrent NEWDATA02) do NOT beat the raw-cue/low-pass baselines",
+      "connectome_beats_trivial_baselines": false,
+      "diagnosed_reason": "DRIVE-LIMITED: the connectome ER->EPG routing is a ~15-17 deg noisier cue encoder than the raw cue (topographic ER-anchor assumption; needs ER visual receptive fields). Recurrence cannot recover a drive-limited signal; scrambled ties real.",
+      "across_fly_variant": {
+        "not_evaluable": "BIOLOGICALLY ILL-POSED. The public PB-midline ROI frame is not co-registered across flies AND the bump<->cue offset is per-fly plastic (verified from the authors' analysis code, CX_DATA_DISCOVERY.md), so a fixed connectome map cannot predict absolute cue-azimuth->bump-phase across individuals even with perfect registration. Documented not_evaluable, NOT a hidden failure; the within-fly test is the correct ceiling."
+      },
+      "reference_results_full_cohort": {
+        "within_fly_all_frames (EXP-NEWDATA01, n=30)": {
+          "real_connectome_feedforward_mae_deg": [
+            70.2,
+            [
+              66.1,
+              74.0
+            ]
+          ],
+          "raw_cue_mae_deg": [
+            58.1,
+            [
+              50.3,
+              65.0
+            ]
+          ],
+          "scrambled_ER_mae_deg": [
+            77.7,
+            [
+              74.4,
+              80.5
+            ]
+          ],
+          "connectome_beats_raw_cue": false,
+          "paired_raw_minus_real_mae_deg": [
+            -12.2,
+            [
+              -17.4,
+              -7.5
+            ]
+          ]
+        },
+        "cue_poor_epochs (EXP-NEWDATA02, n=14)": {
+          "real_recurrent_mae_deg": [
+            84.2,
+            [
+              78.2,
+              90.6
+            ]
+          ],
+          "feedforward_only_mae_deg": [
+            84.3,
+            [
+              79.5,
+              89.8
+            ]
+          ],
+          "scrambled_recurrence_mae_deg": [
+            84.9,
+            [
+              79.5,
+              90.9
+            ]
+          ],
+          "raw_cue_mae_deg": [
+            67.2,
+            [
+              56.9,
+              76.8
+            ]
+          ],
+          "lowpass_cue_mae_deg": [
+            60.4,
+            [
+              48.3,
+              71.7
+            ]
+          ],
+          "drive_blind_mae_deg": [
+            89.6,
+            [
+              82.7,
+              96.2
+            ]
+          ],
+          "connectome_beats_raw_cue": false,
+          "connectome_beats_lowpass": false,
+          "paired_raw_minus_real_mae_deg": [
+            -16.9,
+            [
+              -27.3,
+              -6.6
+            ]
+          ],
+          "paired_lowpass_minus_real_mae_deg": [
+            -23.8,
+            [
+              -35.3,
+              -11.9
+            ]
+          ]
+        }
+      },
+      "qualification": "within-fly held-out; biological != synthetic ground truth; R2-R3 cell-class, different individual than the connectome; visual->central complex, not MB plasticity; stream-only",
+      "leakage_check": {
+        "passed": true,
+        "detail": "no measured-phase leakage into public data; candidate sees only the cue; global (offset,sign) fit on train frames by the evaluator for all predictors"
+      },
+      "scope": "held-out biological ACTIVITY prediction with the correct beat-the-trivial-baseline discipline; an honest OPEN challenge, NOT a passing OBRI result and NOT connectivity recovery",
+      "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+    },
+    "raw-cue": {
+      "E1_output": {
+        "candidate_mae_deg": {
+          "n": 8,
+          "mean": 57.66,
+          "ci95": [
+            50.23,
+            64.59
+          ]
+        },
+        "candidate_circ_corr_mean": 0.118,
+        "baseline_ladder": {
+          "drive_blind": {
+            "all_frames_mae_deg": {
+              "n": 8,
+              "mean": 84.66,
+              "ci95": [
+                83.61,
+                85.84
+              ]
+            },
+            "cue_poor_mae_deg": {
+              "n": 8,
+              "mean": 88.83,
+              "ci95": [
+                83.41,
+                93.84
+              ]
+            },
+            "circ_corr_mean": -0.001
+          },
+          "connectivity_scrambled": {
+            "all_frames_mae_deg": {
+              "n": 8,
+              "mean": 76.76,
+              "ci95": [
+                74.15,
+                79.12
+              ]
+            },
+            "cue_poor_mae_deg": {
+              "n": 8,
+              "mean": 83.42,
+              "ci95": [
+                78.8,
+                88.26
+              ]
+            },
+            "circ_corr_mean": 0.229
+          },
+          "connectome_feedforward": {
+            "all_frames_mae_deg": {
+              "n": 8,
+              "mean": 74.99,
+              "ci95": [
+                71.75,
+                77.98
+              ]
+            },
+            "cue_poor_mae_deg": {
+              "n": 8,
+              "mean": 80.86,
+              "ci95": [
+                76.67,
+                85.04
+              ]
+            },
+            "circ_corr_mean": 0.202
+          },
+          "connectome_recurrent": {
+            "all_frames_mae_deg": {
+              "n": 8,
+              "mean": 77.75,
+              "ci95": [
+                75.5,
+                79.86
+              ]
+            },
+            "cue_poor_mae_deg": {
+              "n": 8,
+              "mean": 84.41,
+              "ci95": [
+                79.12,
+                89.79
+              ]
+            },
+            "circ_corr_mean": 0.226
+          },
+          "raw_cue": {
+            "all_frames_mae_deg": {
+              "n": 8,
+              "mean": 57.66,
+              "ci95": [
+                50.23,
+                64.59
+              ]
+            },
+            "cue_poor_mae_deg": {
+              "n": 8,
+              "mean": 60.78,
+              "ci95": [
+                52.75,
+                68.49
+              ]
+            },
+            "circ_corr_mean": 0.118
+          },
+          "lowpass_cue": {
+            "all_frames_mae_deg": {
+              "n": 8,
+              "mean": 56.38,
+              "ci95": [
+                49.08,
+                62.89
+              ]
+            },
+            "cue_poor_mae_deg": {
+              "n": 8,
+              "mean": 58.25,
+              "ci95": [
+                47.28,
+                69.64
+              ]
+            },
+            "circ_corr_mean": 0.111
+          }
+        },
+        "decision_rule": "candidate must beat raw-cue AND low-pass (paired bootstrap CI excludes 0)",
+        "candidate_vs_raw_cue": {
+          "n": 8,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "candidate_better": false
+        },
+        "candidate_vs_lowpass": {
+          "n": 8,
+          "mean": -1.28,
+          "ci95": [
+            -2.8,
+            0.42
+          ],
+          "candidate_better": false
+        },
+        "candidate_vs_scrambled": {
+          "n": 8,
+          "mean": 19.09,
+          "ci95": [
+            14.14,
+            24.32
+          ],
+          "candidate_better": true
+        },
+        "candidate_earns_held_out_biological_prediction": false,
+        "note": "beating the connectivity-scrambled null alone is NOT sufficient -- the NEWDATA01/02 lesson encoded as a rule"
+      },
+      "E2_functional": {
+        "condition": "cue-poor epochs (|cue velocity|>1.5 rad/s or post-jump) -- where dynamics matter",
+        "candidate_mae_deg": {
+          "n": 8,
+          "mean": 60.78,
+          "ci95": [
+            52.75,
+            68.49
+          ]
+        },
+        "raw_cue_mae_deg": {
+          "n": 8,
+          "mean": 60.78,
+          "ci95": [
+            52.75,
+            68.49
+          ]
+        },
+        "lowpass_cue_mae_deg": {
+          "n": 8,
+          "mean": 58.25,
+          "ci95": [
+            47.28,
+            69.64
+          ]
+        },
+        "connectome_recurrent_mae_deg": {
+          "n": 8,
+          "mean": 84.41,
+          "ci95": [
+            79.12,
+            89.79
+          ]
+        },
+        "note": "a generic low-pass beats the instantaneous raw cue here (the real dynamics effect, NEWDATA02); the connectome recurrence does not -- the predictive dynamics are generic inertia/indicator kinetics, NOT the ring attractor"
+      },
+      "E3_mechanistic": {
+        "not_evaluable": "no biological mechanism is recovered from this observable. The bump<->cue offset is set anew each session by PLASTIC ER->EPG synapses (Fisher et al. 2019), so connectivity/mechanism is NOT identifiable here -- a genuine not_evaluable, not 0."
+      },
+      "task_id": "OBRI-RC-FLY-ACTIVITY-001",
+      "tier": 5,
+      "candidate": "raw-cue",
+      "dataset": "DANDI 000289 (Basnak/Wilson lab, EPG ring attractor; CC-BY-4.0); streamed only; committed slice n=8 signal-bearing flies",
+      "n_flies": 8,
+      "evidence": "held_out_biological_prediction",
+      "status": "OPEN / UNSOLVED -- OBRI's connectome models (feedforward NEWDATA01, recurrent NEWDATA02) do NOT beat the raw-cue/low-pass baselines",
+      "connectome_beats_trivial_baselines": false,
+      "diagnosed_reason": "DRIVE-LIMITED: the connectome ER->EPG routing is a ~15-17 deg noisier cue encoder than the raw cue (topographic ER-anchor assumption; needs ER visual receptive fields). Recurrence cannot recover a drive-limited signal; scrambled ties real.",
+      "across_fly_variant": {
+        "not_evaluable": "BIOLOGICALLY ILL-POSED. The public PB-midline ROI frame is not co-registered across flies AND the bump<->cue offset is per-fly plastic (verified from the authors' analysis code, CX_DATA_DISCOVERY.md), so a fixed connectome map cannot predict absolute cue-azimuth->bump-phase across individuals even with perfect registration. Documented not_evaluable, NOT a hidden failure; the within-fly test is the correct ceiling."
+      },
+      "reference_results_full_cohort": {
+        "within_fly_all_frames (EXP-NEWDATA01, n=30)": {
+          "real_connectome_feedforward_mae_deg": [
+            70.2,
+            [
+              66.1,
+              74.0
+            ]
+          ],
+          "raw_cue_mae_deg": [
+            58.1,
+            [
+              50.3,
+              65.0
+            ]
+          ],
+          "scrambled_ER_mae_deg": [
+            77.7,
+            [
+              74.4,
+              80.5
+            ]
+          ],
+          "connectome_beats_raw_cue": false,
+          "paired_raw_minus_real_mae_deg": [
+            -12.2,
+            [
+              -17.4,
+              -7.5
+            ]
+          ]
+        },
+        "cue_poor_epochs (EXP-NEWDATA02, n=14)": {
+          "real_recurrent_mae_deg": [
+            84.2,
+            [
+              78.2,
+              90.6
+            ]
+          ],
+          "feedforward_only_mae_deg": [
+            84.3,
+            [
+              79.5,
+              89.8
+            ]
+          ],
+          "scrambled_recurrence_mae_deg": [
+            84.9,
+            [
+              79.5,
+              90.9
+            ]
+          ],
+          "raw_cue_mae_deg": [
+            67.2,
+            [
+              56.9,
+              76.8
+            ]
+          ],
+          "lowpass_cue_mae_deg": [
+            60.4,
+            [
+              48.3,
+              71.7
+            ]
+          ],
+          "drive_blind_mae_deg": [
+            89.6,
+            [
+              82.7,
+              96.2
+            ]
+          ],
+          "connectome_beats_raw_cue": false,
+          "connectome_beats_lowpass": false,
+          "paired_raw_minus_real_mae_deg": [
+            -16.9,
+            [
+              -27.3,
+              -6.6
+            ]
+          ],
+          "paired_lowpass_minus_real_mae_deg": [
+            -23.8,
+            [
+              -35.3,
+              -11.9
+            ]
+          ]
+        }
+      },
+      "qualification": "within-fly held-out; biological != synthetic ground truth; R2-R3 cell-class, different individual than the connectome; visual->central complex, not MB plasticity; stream-only",
+      "leakage_check": {
+        "passed": true,
+        "detail": "no measured-phase leakage into public data; candidate sees only the cue; global (offset,sign) fit on train frames by the evaluator for all predictors"
+      },
+      "scope": "held-out biological ACTIVITY prediction with the correct beat-the-trivial-baseline discipline; an honest OPEN challenge, NOT a passing OBRI result and NOT connectivity recovery",
+      "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+    },
+    "low-pass-cue": {
+      "E1_output": {
+        "candidate_mae_deg": {
+          "n": 8,
+          "mean": 56.38,
+          "ci95": [
+            49.08,
+            62.89
+          ]
+        },
+        "candidate_circ_corr_mean": 0.111,
+        "baseline_ladder": {
+          "drive_blind": {
+            "all_frames_mae_deg": {
+              "n": 8,
+              "mean": 84.66,
+              "ci95": [
+                83.61,
+                85.84
+              ]
+            },
+            "cue_poor_mae_deg": {
+              "n": 8,
+              "mean": 88.83,
+              "ci95": [
+                83.41,
+                93.84
+              ]
+            },
+            "circ_corr_mean": -0.001
+          },
+          "connectivity_scrambled": {
+            "all_frames_mae_deg": {
+              "n": 8,
+              "mean": 76.76,
+              "ci95": [
+                74.15,
+                79.12
+              ]
+            },
+            "cue_poor_mae_deg": {
+              "n": 8,
+              "mean": 83.42,
+              "ci95": [
+                78.8,
+                88.26
+              ]
+            },
+            "circ_corr_mean": 0.229
+          },
+          "connectome_feedforward": {
+            "all_frames_mae_deg": {
+              "n": 8,
+              "mean": 74.99,
+              "ci95": [
+                71.75,
+                77.98
+              ]
+            },
+            "cue_poor_mae_deg": {
+              "n": 8,
+              "mean": 80.86,
+              "ci95": [
+                76.67,
+                85.04
+              ]
+            },
+            "circ_corr_mean": 0.202
+          },
+          "connectome_recurrent": {
+            "all_frames_mae_deg": {
+              "n": 8,
+              "mean": 77.75,
+              "ci95": [
+                75.5,
+                79.86
+              ]
+            },
+            "cue_poor_mae_deg": {
+              "n": 8,
+              "mean": 84.41,
+              "ci95": [
+                79.12,
+                89.79
+              ]
+            },
+            "circ_corr_mean": 0.226
+          },
+          "raw_cue": {
+            "all_frames_mae_deg": {
+              "n": 8,
+              "mean": 57.66,
+              "ci95": [
+                50.23,
+                64.59
+              ]
+            },
+            "cue_poor_mae_deg": {
+              "n": 8,
+              "mean": 60.78,
+              "ci95": [
+                52.75,
+                68.49
+              ]
+            },
+            "circ_corr_mean": 0.118
+          },
+          "lowpass_cue": {
+            "all_frames_mae_deg": {
+              "n": 8,
+              "mean": 56.38,
+              "ci95": [
+                49.08,
+                62.89
+              ]
+            },
+            "cue_poor_mae_deg": {
+              "n": 8,
+              "mean": 58.25,
+              "ci95": [
+                47.28,
+                69.64
+              ]
+            },
+            "circ_corr_mean": 0.111
+          }
+        },
+        "decision_rule": "candidate must beat raw-cue AND low-pass (paired bootstrap CI excludes 0)",
+        "candidate_vs_raw_cue": {
+          "n": 8,
+          "mean": 1.28,
+          "ci95": [
+            -0.42,
+            2.8
+          ],
+          "candidate_better": false
+        },
+        "candidate_vs_lowpass": {
+          "n": 8,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "candidate_better": false
+        },
+        "candidate_vs_scrambled": {
+          "n": 8,
+          "mean": 20.37,
+          "ci95": [
+            15.49,
+            25.53
+          ],
+          "candidate_better": true
+        },
+        "candidate_earns_held_out_biological_prediction": false,
+        "note": "beating the connectivity-scrambled null alone is NOT sufficient -- the NEWDATA01/02 lesson encoded as a rule"
+      },
+      "E2_functional": {
+        "condition": "cue-poor epochs (|cue velocity|>1.5 rad/s or post-jump) -- where dynamics matter",
+        "candidate_mae_deg": {
+          "n": 8,
+          "mean": 58.25,
+          "ci95": [
+            47.28,
+            69.64
+          ]
+        },
+        "raw_cue_mae_deg": {
+          "n": 8,
+          "mean": 60.78,
+          "ci95": [
+            52.75,
+            68.49
+          ]
+        },
+        "lowpass_cue_mae_deg": {
+          "n": 8,
+          "mean": 58.25,
+          "ci95": [
+            47.28,
+            69.64
+          ]
+        },
+        "connectome_recurrent_mae_deg": {
+          "n": 8,
+          "mean": 84.41,
+          "ci95": [
+            79.12,
+            89.79
+          ]
+        },
+        "note": "a generic low-pass beats the instantaneous raw cue here (the real dynamics effect, NEWDATA02); the connectome recurrence does not -- the predictive dynamics are generic inertia/indicator kinetics, NOT the ring attractor"
+      },
+      "E3_mechanistic": {
+        "not_evaluable": "no biological mechanism is recovered from this observable. The bump<->cue offset is set anew each session by PLASTIC ER->EPG synapses (Fisher et al. 2019), so connectivity/mechanism is NOT identifiable here -- a genuine not_evaluable, not 0."
+      },
+      "task_id": "OBRI-RC-FLY-ACTIVITY-001",
+      "tier": 5,
+      "candidate": "low-pass-cue",
+      "dataset": "DANDI 000289 (Basnak/Wilson lab, EPG ring attractor; CC-BY-4.0); streamed only; committed slice n=8 signal-bearing flies",
+      "n_flies": 8,
+      "evidence": "held_out_biological_prediction",
+      "status": "OPEN / UNSOLVED -- OBRI's connectome models (feedforward NEWDATA01, recurrent NEWDATA02) do NOT beat the raw-cue/low-pass baselines",
+      "connectome_beats_trivial_baselines": false,
+      "diagnosed_reason": "DRIVE-LIMITED: the connectome ER->EPG routing is a ~15-17 deg noisier cue encoder than the raw cue (topographic ER-anchor assumption; needs ER visual receptive fields). Recurrence cannot recover a drive-limited signal; scrambled ties real.",
+      "across_fly_variant": {
+        "not_evaluable": "BIOLOGICALLY ILL-POSED. The public PB-midline ROI frame is not co-registered across flies AND the bump<->cue offset is per-fly plastic (verified from the authors' analysis code, CX_DATA_DISCOVERY.md), so a fixed connectome map cannot predict absolute cue-azimuth->bump-phase across individuals even with perfect registration. Documented not_evaluable, NOT a hidden failure; the within-fly test is the correct ceiling."
+      },
+      "reference_results_full_cohort": {
+        "within_fly_all_frames (EXP-NEWDATA01, n=30)": {
+          "real_connectome_feedforward_mae_deg": [
+            70.2,
+            [
+              66.1,
+              74.0
+            ]
+          ],
+          "raw_cue_mae_deg": [
+            58.1,
+            [
+              50.3,
+              65.0
+            ]
+          ],
+          "scrambled_ER_mae_deg": [
+            77.7,
+            [
+              74.4,
+              80.5
+            ]
+          ],
+          "connectome_beats_raw_cue": false,
+          "paired_raw_minus_real_mae_deg": [
+            -12.2,
+            [
+              -17.4,
+              -7.5
+            ]
+          ]
+        },
+        "cue_poor_epochs (EXP-NEWDATA02, n=14)": {
+          "real_recurrent_mae_deg": [
+            84.2,
+            [
+              78.2,
+              90.6
+            ]
+          ],
+          "feedforward_only_mae_deg": [
+            84.3,
+            [
+              79.5,
+              89.8
+            ]
+          ],
+          "scrambled_recurrence_mae_deg": [
+            84.9,
+            [
+              79.5,
+              90.9
+            ]
+          ],
+          "raw_cue_mae_deg": [
+            67.2,
+            [
+              56.9,
+              76.8
+            ]
+          ],
+          "lowpass_cue_mae_deg": [
+            60.4,
+            [
+              48.3,
+              71.7
+            ]
+          ],
+          "drive_blind_mae_deg": [
+            89.6,
+            [
+              82.7,
+              96.2
+            ]
+          ],
+          "connectome_beats_raw_cue": false,
+          "connectome_beats_lowpass": false,
+          "paired_raw_minus_real_mae_deg": [
+            -16.9,
+            [
+              -27.3,
+              -6.6
+            ]
+          ],
+          "paired_lowpass_minus_real_mae_deg": [
+            -23.8,
+            [
+              -35.3,
+              -11.9
+            ]
+          ]
+        }
+      },
+      "qualification": "within-fly held-out; biological != synthetic ground truth; R2-R3 cell-class, different individual than the connectome; visual->central complex, not MB plasticity; stream-only",
+      "leakage_check": {
+        "passed": true,
+        "detail": "no measured-phase leakage into public data; candidate sees only the cue; global (offset,sign) fit on train frames by the evaluator for all predictors"
+      },
+      "scope": "held-out biological ACTIVITY prediction with the correct beat-the-trivial-baseline discipline; an honest OPEN challenge, NOT a passing OBRI result and NOT connectivity recovery",
+      "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+    }
+  }
+}

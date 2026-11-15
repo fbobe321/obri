@@ -1,0 +1,120 @@
+{
+  "experiment": "EXP-BM-FLY-PLASTICITY",
+  "family": "OBRI-RC-FLY-PLASTICITY",
+  "benchmark_version": {
+    "benchmark": "OBRI-RC-v0.1",
+    "evaluator": "eval-0.1.0",
+    "scoring": "score-0.1.0"
+  },
+  "family_version": {
+    "family": "OBRI-RC-FLY-PLASTICITY",
+    "version": "0.1",
+    "evaluator": "eval-0.1.0",
+    "scoring": "score-0.1.0",
+    "dataset": {
+      "connectome_structure": "FlyWire/Shiu 630 release (2023_03_23 connectivity+completeness)",
+      "plasticity_dynamics": "modeled (obri/circuits/plastic_synapse.py); NOT fit to biology",
+      "pl03_biological_targets": "Yamada 2024 J Physiol JP285745 published SUMMARY scalars (mean +/- SEM, N=5-7); raw traces NOT public (audit 12b151c)"
+    },
+    "tasks": {
+      "OBRI-RC-FLY-PLASTICITY-PL-B01": "task-0.1.0",
+      "OBRI-RC-FLY-PLASTICITY-PL-B02": "task-0.1.0",
+      "OBRI-RC-FLY-PLASTICITY-PL-B03": "task-0.1.0",
+      "OBRI-RC-FLY-PLASTICITY-PL-B04": "task-0.1.0-pending",
+      "OBRI-RC-FLY-PLASTICITY-PL-B05": "task-0.1.0-pending",
+      "OBRI-RC-FLY-PLASTICITY-PL-B06": "task-0.1.0"
+    }
+  },
+  "generated": "2026-11-13T19:21:59.831689+00:00",
+  "platform": "Linux-6.8.0-51-generic-x86_64-with-glibc2.39",
+  "scope": "OBRI-RC-FLY-PLASTICITY v0.1: real connectome STRUCTURE (FlyWire/Shiu 630) + modeled plasticity DYNAMICS => synthetic_validation, EXCEPT PL-B03 which is a held-out BIOLOGICAL prediction at SUMMARY-LEVEL fidelity (Yamada 2024, N=5-7, raw traces not public). Three levels never collapsed. Fly params kept separate from human.",
+  "packaged_tasks": [
+    "OBRI-RC-FLY-PLASTICITY-PL-B01",
+    "OBRI-RC-FLY-PLASTICITY-PL-B02",
+    "OBRI-RC-FLY-PLASTICITY-PL-B03",
+    "OBRI-RC-FLY-PLASTICITY-PL-B06"
+  ],
+  "pending_tasks": [
+    {
+      "task_id": "OBRI-RC-FLY-PLASTICITY-PL-B04",
+      "status": "pending",
+      "reason": "PUBLIC-DATA-BLOCKED (audit 12b151c / docs/research/FLY_PLASTICITY_DATA.md): Davidson 2023 per-bouton Ca/ACh data is plot-only / on-request; no raw per-bouton traces are publicly retrievable, so a genuine held-out biological test is not achievable from the public record (digitizing figures risks the PRD \u00a713 trap of crediting signs/trends used to pick the rule).",
+      "unblock": "a data request to corresponding author T. Hige (UNC) for raw per-bouton Ca/ACh traces, or an explicitly-caveated digitized-summary fidelity task.",
+      "benchmark_family": "fly",
+      "note": "PENDING stub: no score emitted (not landed+verified); not fabricated.",
+      "E1_output": "not_evaluable",
+      "E2_functional": "not_evaluable",
+      "E3_mechanistic": "not_evaluable"
+    },
+    {
+      "task_id": "OBRI-RC-FLY-PLASTICITY-PL-B05",
+      "status": "pending",
+      "reason": "EXPERIMENT NOT LANDED: PL-B05 wraps EXP-PL04 (in-circuit learning + retention via the circuit's OWN local rule), which has not been run+verified yet. Packaging it now would fabricate an unvalidated result.",
+      "unblock": "land EXP-PL04 (acquisition / conditioned-vs-control / generalization / retention / extinction / reversal with offline fitting kept distinct from in-circuit learning), then wrap its committed results here.",
+      "benchmark_family": "fly",
+      "note": "PENDING stub: no score emitted (not landed+verified); not fabricated.",
+      "E1_output": "not_evaluable",
+      "E2_functional": "not_evaluable",
+      "E3_mechanistic": "not_evaluable"
+    }
+  ],
+  "leakage_note": {
+    "no_reference_params_leaked": "PL-B01/B02/B06 expose no hidden synthetic instance parameters (model class + documented defaults are public by design; candidates must RUN a model, not echo committed numbers).",
+    "pl_b03_held_out": "PL-B03's held-out cGMP/LTP PPR (-25%) is PRIVATE and never enters the fit (only the cAMP/LTD arm is public); verified by the task leakage_check.",
+    "evaluator": "local runner only (no hosted leaderboard; OBRI_RC_SPEC \u00a75)."
+  },
+  "discrimination": {
+    "PL-B01": {
+      "baseline_reproduces": true,
+      "null_reproduces": false,
+      "discriminates": true
+    },
+    "PL-B02": {
+      "candidate_bidirectional": true,
+      "unidirectional_bidirectional": false,
+      "discriminator_fails_as_expected": true,
+      "documented_pl02": {
+        "n_strengthen": 619,
+        "n_weaken": 94,
+        "bidirectional": true
+      }
+    },
+    "PL-B03": {
+      "candidate_functional_pass": true,
+      "unidirectional_reproduces_LTD": true,
+      "unidirectional_functional_pass": false,
+      "discriminator_fails_as_expected": true,
+      "qualification": "summary-level, not raw-trace-validated (Yamada 2024; N=5-7)"
+    },
+    "PL-B06": {
+      "honest_claim_matches_ground_truth": true,
+      "padded_over_claims": [
+        "anatomy_shuffle"
+      ],
+      "complexity_cannot_game": true
+    }
+  },
+  "yamada_targets": {
+    "cAMP_LTD": {
+      "DA_KC": {
+        "epsc_pct": -55.0,
+        "ppr_pct": 91.0
+      },
+      "forskolin_KC": {
+        "epsc_pct": -61.0,
+        "ppr_pct": 72.0
+      }
+    },
+    "cGMP_LTP": {
+      "BAY_KC_x3": {
+        "epsc_pct": 78.0,
+        "ppr_pct": -25.0
+      }
+    },
+    "N_per_condition": "5-7",
+    "paper": "Yamada et al. 2024, J Physiol (JP285745), KC->MBON-gamma1pedc whole-cell V-clamp",
+    "fidelity": "published summary scalars (mean +/- SEM); raw traces not public (audit 12b151c)"
+  },
+  "runtime_s": 7.37,
+  "status": "completed"
+}

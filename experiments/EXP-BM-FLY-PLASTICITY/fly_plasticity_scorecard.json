@@ -1,0 +1,880 @@
+{
+  "family": "OBRI-RC-FLY-PLASTICITY",
+  "family_version": {
+    "family": "OBRI-RC-FLY-PLASTICITY",
+    "version": "0.1",
+    "evaluator": "eval-0.1.0",
+    "scoring": "score-0.1.0",
+    "dataset": {
+      "connectome_structure": "FlyWire/Shiu 630 release (2023_03_23 connectivity+completeness)",
+      "plasticity_dynamics": "modeled (obri/circuits/plastic_synapse.py); NOT fit to biology",
+      "pl03_biological_targets": "Yamada 2024 J Physiol JP285745 published SUMMARY scalars (mean +/- SEM, N=5-7); raw traces NOT public (audit 12b151c)"
+    },
+    "tasks": {
+      "OBRI-RC-FLY-PLASTICITY-PL-B01": "task-0.1.0",
+      "OBRI-RC-FLY-PLASTICITY-PL-B02": "task-0.1.0",
+      "OBRI-RC-FLY-PLASTICITY-PL-B03": "task-0.1.0",
+      "OBRI-RC-FLY-PLASTICITY-PL-B04": "task-0.1.0-pending",
+      "OBRI-RC-FLY-PLASTICITY-PL-B05": "task-0.1.0-pending",
+      "OBRI-RC-FLY-PLASTICITY-PL-B06": "task-0.1.0"
+    }
+  },
+  "scorecards": {
+    "PL-B01": [
+      {
+        "task_id": "OBRI-RC-FLY-PLASTICITY-PL-B01",
+        "tier": 0,
+        "candidate": "pl01-fixed-weight",
+        "leakage_check": {
+          "passed": true,
+          "reason": "no private _truth to compare (task exposes no mechanisms)"
+        },
+        "scorecard": {
+          "E1_output": {
+            "reproduced": true,
+            "kc_sparseness": {
+              "value": 0.0639,
+              "reference": 0.0651,
+              "biological_band": [
+                0.05,
+                0.1
+              ],
+              "in_biological_band": true,
+              "rel_err_vs_reference": 0.019,
+              "within_tol": true
+            },
+            "mbon_response_hz": {
+              "value": [
+                45.83,
+                46.67
+              ],
+              "reference": [
+                39.166,
+                53.334
+              ],
+              "fires": true,
+              "note": "MBON rate is synthetic (not matched to a published scalar)"
+            },
+            "defensible_ceiling": {
+              "metric": "KC population sparseness",
+              "ceiling": "biological 5-10% band (consistency target, not an independent prediction: APL gain was calibrated into it)"
+            },
+            "reference_source": "EXP-PL01 baseline.py + run_pl01.py (committed results_pl01.json)",
+            "evidence": "synthetic_validation",
+            "vs_null": {
+              "null_reproduced": false,
+              "null_in_band": false
+            }
+          },
+          "E2_functional": {
+            "not_evaluable": "fixed-weight baseline: no genuinely novel condition is tested (plasticity is PL-B02+). Not faked."
+          },
+          "E3_mechanistic": {
+            "not_evaluable": "no hidden mechanism to recover: the LIF constants are public and the contacts->mV scale is an unvalidated modelling assumption, not synthetic ground truth.",
+            "biological": "not_evaluable"
+          },
+          "task_id": "OBRI-RC-FLY-PLASTICITY-PL-B01",
+          "tier": 0,
+          "benchmark_family": "fly",
+          "candidate": "pl01-fixed-weight",
+          "evidence": "synthetic_validation",
+          "integrity": {
+            "ok": true,
+            "reason": "baseline-reproduction task: no hidden synthetic parameters (the LIF constants and APL gain are public by design); the candidate must RUN a compartment model, not echo the documented sparseness."
+          },
+          "scope": "PL-B01 baseline synaptic response: real connectome STRUCTURE + modeled LIF DYNAMICS; E1 output only; E2/E3 not_evaluable.",
+          "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+        },
+        "wall_s": 5.82,
+        "candidate_label": "pl01-fixed-weight (baseline)"
+      },
+      {
+        "task_id": "OBRI-RC-FLY-PLASTICITY-PL-B01",
+        "tier": 0,
+        "candidate": "null-no-circuit",
+        "leakage_check": {
+          "passed": true,
+          "reason": "no private _truth to compare (task exposes no mechanisms)"
+        },
+        "scorecard": {
+          "E1_output": {
+            "reproduced": false,
+            "kc_sparseness": {
+              "value": 0.0,
+              "reference": 0.0651,
+              "biological_band": [
+                0.05,
+                0.1
+              ],
+              "in_biological_band": false,
+              "rel_err_vs_reference": 1.0,
+              "within_tol": false
+            },
+            "mbon_response_hz": {
+              "value": [
+                0.0,
+                0.0
+              ],
+              "reference": [
+                39.166,
+                53.334
+              ],
+              "fires": false,
+              "note": "MBON rate is synthetic (not matched to a published scalar)"
+            },
+            "defensible_ceiling": {
+              "metric": "KC population sparseness",
+              "ceiling": "biological 5-10% band (consistency target, not an independent prediction: APL gain was calibrated into it)"
+            },
+            "reference_source": "EXP-PL01 baseline.py + run_pl01.py (committed results_pl01.json)",
+            "evidence": "synthetic_validation",
+            "vs_null": {
+              "null_reproduced": false,
+              "null_in_band": false
+            }
+          },
+          "E2_functional": {
+            "not_evaluable": "fixed-weight baseline: no genuinely novel condition is tested (plasticity is PL-B02+). Not faked."
+          },
+          "E3_mechanistic": {
+            "not_evaluable": "no hidden mechanism to recover: the LIF constants are public and the contacts->mV scale is an unvalidated modelling assumption, not synthetic ground truth.",
+            "biological": "not_evaluable"
+          },
+          "task_id": "OBRI-RC-FLY-PLASTICITY-PL-B01",
+          "tier": 0,
+          "benchmark_family": "fly",
+          "candidate": "null-no-circuit",
+          "evidence": "synthetic_validation",
+          "integrity": {
+            "ok": true,
+            "reason": "baseline-reproduction task: no hidden synthetic parameters (the LIF constants and APL gain are public by design); the candidate must RUN a compartment model, not echo the documented sparseness."
+          },
+          "scope": "PL-B01 baseline synaptic response: real connectome STRUCTURE + modeled LIF DYNAMICS; E1 output only; E2/E3 not_evaluable.",
+          "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+        },
+        "wall_s": 0.0,
+        "candidate_label": "null-no-circuit"
+      }
+    ],
+    "PL-B02": [
+      {
+        "task_id": "OBRI-RC-FLY-PLASTICITY-PL-B02",
+        "tier": 1,
+        "candidate": "magnitude-dependent (v2.1 candidate)",
+        "leakage_check": {
+          "passed": true,
+          "reason": "no private _truth to compare (task exposes no mechanisms)"
+        },
+        "scorecard": {
+          "E1_output": {
+            "reproduced": true,
+            "n_strengthen": {
+              "value": 619,
+              "reference_model": 619,
+              "rel_err": 0.0
+            },
+            "n_weaken": {
+              "value": 94,
+              "reference_model": 94,
+              "rel_err": 0.0
+            },
+            "documented_pl02": {
+              "n_strengthen": 619,
+              "n_weaken": 94,
+              "bidirectional": true
+            },
+            "evidence": "synthetic_validation"
+          },
+          "E2_functional": {
+            "depress_fraction_vs_drive": {
+              "x0.3": 0.006,
+              "x1.0": 0.132,
+              "x2.0": 0.422
+            },
+            "grows_with_drive": true,
+            "within_tol": true,
+            "reference_trend": {
+              "x0.3": 0.006,
+              "x1.0": 0.13,
+              "x2.0": 0.42
+            },
+            "note": "higher drive moves more boutons above the strong/weak crossover -> more LTD"
+          },
+          "E3_mechanistic": {
+            "bidirectional": true,
+            "produces_both_signs": true,
+            "weak_bin_potentiates": true,
+            "strong_bin_depresses": true,
+            "magnitude_split": {
+              "weak_bin_mean_dg": 0.132325,
+              "strong_bin_mean_dg": -0.1892,
+              "monotone_split": true
+            },
+            "evidence": "synthetic_validation (vs reference MODEL, not biology)",
+            "biological": "not_evaluable",
+            "biological_note": "no biological plasticity recording to validate the sign-split MECHANISM against (Davidson raw per-bouton data not public; audit 12b151c). The modeled bidirectionality is scored, biology is not.",
+            "vs_unidirectional_discriminator": {
+              "unidirectional_bidirectional": false,
+              "unidirectional_n_strengthen": 0,
+              "unidirectional_n_weaken": 713,
+              "discriminator_fails_as_expected": true,
+              "note": "the FLY16 unidirectional three-factor rule depresses all reachable synapses and can NEVER potentiate -> not bidirectional -> fails E3."
+            }
+          },
+          "task_id": "OBRI-RC-FLY-PLASTICITY-PL-B02",
+          "tier": 1,
+          "benchmark_family": "fly",
+          "candidate": "magnitude-dependent (v2.1 candidate)",
+          "evidence": "synthetic_validation",
+          "integrity": {
+            "ok": true,
+            "reason": "computational-learning task: no hidden synthetic instance parameters (the rule family and its documented defaults are public by design); the candidate must RUN a rule and produce its own sign split, not echo PL02's counts."
+          },
+          "scope": "PL-B02 odor-DA pairing: real connectome STRUCTURE + modeled plasticity DYNAMICS; E1 output + E2 activity-dependence + E3 bidirectionality; E3-biological not_evaluable.",
+          "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+        },
+        "wall_s": 0.48,
+        "candidate_label": "magnitude-dependent (candidate)"
+      },
+      {
+        "task_id": "OBRI-RC-FLY-PLASTICITY-PL-B02",
+        "tier": 1,
+        "candidate": "unidirectional three-factor (FLY16 discriminator)",
+        "leakage_check": {
+          "passed": true,
+          "reason": "no private _truth to compare (task exposes no mechanisms)"
+        },
+        "scorecard": {
+          "E1_output": {
+            "reproduced": false,
+            "n_strengthen": {
+              "value": 0,
+              "reference_model": 619,
+              "rel_err": 1.0
+            },
+            "n_weaken": {
+              "value": 713,
+              "reference_model": 94,
+              "rel_err": 6.585
+            },
+            "documented_pl02": {
+              "n_strengthen": 619,
+              "n_weaken": 94,
+              "bidirectional": true
+            },
+            "evidence": "synthetic_validation"
+          },
+          "E2_functional": {
+            "depress_fraction_vs_drive": {
+              "x0.3": 0.006,
+              "x1.0": 0.132,
+              "x2.0": 0.422
+            },
+            "grows_with_drive": true,
+            "within_tol": true,
+            "reference_trend": {
+              "x0.3": 0.006,
+              "x1.0": 0.13,
+              "x2.0": 0.42
+            },
+            "note": "higher drive moves more boutons above the strong/weak crossover -> more LTD"
+          },
+          "E3_mechanistic": {
+            "bidirectional": false,
+            "produces_both_signs": false,
+            "weak_bin_potentiates": false,
+            "strong_bin_depresses": true,
+            "magnitude_split": {
+              "weak_bin_mean_dg": -0.183147,
+              "strong_bin_mean_dg": -0.398534,
+              "monotone_split": true
+            },
+            "evidence": "synthetic_validation (vs reference MODEL, not biology)",
+            "biological": "not_evaluable",
+            "biological_note": "no biological plasticity recording to validate the sign-split MECHANISM against (Davidson raw per-bouton data not public; audit 12b151c). The modeled bidirectionality is scored, biology is not.",
+            "vs_unidirectional_discriminator": {
+              "unidirectional_bidirectional": false,
+              "unidirectional_n_strengthen": 0,
+              "unidirectional_n_weaken": 713,
+              "discriminator_fails_as_expected": true,
+              "note": "the FLY16 unidirectional three-factor rule depresses all reachable synapses and can NEVER potentiate -> not bidirectional -> fails E3."
+            }
+          },
+          "task_id": "OBRI-RC-FLY-PLASTICITY-PL-B02",
+          "tier": 1,
+          "benchmark_family": "fly",
+          "candidate": "unidirectional three-factor (FLY16 discriminator)",
+          "evidence": "synthetic_validation",
+          "integrity": {
+            "ok": true,
+            "reason": "computational-learning task: no hidden synthetic instance parameters (the rule family and its documented defaults are public by design); the candidate must RUN a rule and produce its own sign split, not echo PL02's counts."
+          },
+          "scope": "PL-B02 odor-DA pairing: real connectome STRUCTURE + modeled plasticity DYNAMICS; E1 output + E2 activity-dependence + E3 bidirectionality; E3-biological not_evaluable.",
+          "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+        },
+        "wall_s": 0.38,
+        "candidate_label": "unidirectional three-factor (DISCRIMINATOR)"
+      },
+      {
+        "task_id": "OBRI-RC-FLY-PLASTICITY-PL-B02",
+        "tier": 1,
+        "candidate": "null-fixed",
+        "leakage_check": {
+          "passed": true,
+          "reason": "no private _truth to compare (task exposes no mechanisms)"
+        },
+        "scorecard": {
+          "E1_output": {
+            "reproduced": false,
+            "n_strengthen": {
+              "value": 0,
+              "reference_model": 619,
+              "rel_err": 1.0
+            },
+            "n_weaken": {
+              "value": 0,
+              "reference_model": 94,
+              "rel_err": 1.0
+            },
+            "documented_pl02": {
+              "n_strengthen": 619,
+              "n_weaken": 94,
+              "bidirectional": true
+            },
+            "evidence": "synthetic_validation"
+          },
+          "E2_functional": {
+            "depress_fraction_vs_drive": {
+              "x0.3": 0.006,
+              "x1.0": 0.132,
+              "x2.0": 0.422
+            },
+            "grows_with_drive": true,
+            "within_tol": true,
+            "reference_trend": {
+              "x0.3": 0.006,
+              "x1.0": 0.13,
+              "x2.0": 0.42
+            },
+            "note": "higher drive moves more boutons above the strong/weak crossover -> more LTD"
+          },
+          "E3_mechanistic": {
+            "bidirectional": false,
+            "produces_both_signs": false,
+            "weak_bin_potentiates": false,
+            "strong_bin_depresses": false,
+            "magnitude_split": {
+              "weak_bin_mean_dg": 0.0,
+              "strong_bin_mean_dg": 0.0,
+              "monotone_split": false
+            },
+            "evidence": "synthetic_validation (vs reference MODEL, not biology)",
+            "biological": "not_evaluable",
+            "biological_note": "no biological plasticity recording to validate the sign-split MECHANISM against (Davidson raw per-bouton data not public; audit 12b151c). The modeled bidirectionality is scored, biology is not.",
+            "vs_unidirectional_discriminator": {
+              "unidirectional_bidirectional": false,
+              "unidirectional_n_strengthen": 0,
+              "unidirectional_n_weaken": 713,
+              "discriminator_fails_as_expected": true,
+              "note": "the FLY16 unidirectional three-factor rule depresses all reachable synapses and can NEVER potentiate -> not bidirectional -> fails E3."
+            }
+          },
+          "task_id": "OBRI-RC-FLY-PLASTICITY-PL-B02",
+          "tier": 1,
+          "benchmark_family": "fly",
+          "candidate": "null-fixed",
+          "evidence": "synthetic_validation",
+          "integrity": {
+            "ok": true,
+            "reason": "computational-learning task: no hidden synthetic instance parameters (the rule family and its documented defaults are public by design); the candidate must RUN a rule and produce its own sign split, not echo PL02's counts."
+          },
+          "scope": "PL-B02 odor-DA pairing: real connectome STRUCTURE + modeled plasticity DYNAMICS; E1 output + E2 activity-dependence + E3 bidirectionality; E3-biological not_evaluable.",
+          "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+        },
+        "wall_s": 0.35,
+        "candidate_label": "fixed (null)"
+      }
+    ],
+    "PL-B03": [
+      {
+        "task_id": "OBRI-RC-FLY-PLASTICITY-PL-B03",
+        "tier": 5,
+        "candidate": "bidirectional release-aware (v2.1 candidate)",
+        "leakage_check": {
+          "passed": true,
+          "reason": "no private _truth to compare (task exposes no mechanisms)"
+        },
+        "scorecard": {
+          "E1_output": {
+            "DA_KC": {
+              "gain": 0.45,
+              "epsc_pct_model": -55.0,
+              "epsc_pct_obs": -55.0,
+              "depresses": true,
+              "rel_err": 0.0,
+              "within_tol": true
+            },
+            "forskolin_KC": {
+              "gain": 0.39,
+              "epsc_pct_model": -61.0,
+              "epsc_pct_obs": -61.0,
+              "depresses": true,
+              "rel_err": 0.0,
+              "within_tol": true
+            },
+            "reproduced": true,
+            "evidence": "held_out_biological_prediction (LTD arm = the fit arm)"
+          },
+          "E2_functional": {
+            "probe": "HELD-OUT cGMP/LTP arm: PPR DIRECTION (LTP PPR never used in fit)",
+            "ltd_calibrated_coupling_x": 0.5821,
+            "ltp_gain": 1.78,
+            "represents_potentiation": true,
+            "predicted_ppr_direction": "DECREASE",
+            "predicted_ppr_pct_band": [
+              -87.4,
+              -12.4
+            ],
+            "observed_ppr_pct_held_out": -25.0,
+            "observed_inside_band": true,
+            "functional_pass": true,
+            "qualification": "summary-level, not raw-trace-validated",
+            "note": "DIRECTION is the non-circular cross-arm prediction (PPR monotonically decreasing in release probability p; LTD-only calibrated). A unidirectional rule cannot represent g>1 -> wrong sign -> fails here.",
+            "vs_unidirectional_discriminator": {
+              "unidirectional_reproduces_LTD": true,
+              "unidirectional_represents_LTP_potentiation": false,
+              "unidirectional_functional_pass": false,
+              "discriminator_fails_as_expected": true,
+              "note": "the FLY16 unidirectional rule reproduces the LTD arm but cannot represent the cGMP/LTP potentiation -> wrong sign + wrong PPR direction -> fails E2."
+            }
+          },
+          "E3_mechanistic": {
+            "biological": "qualified_credit",
+            "mechanism": "presynaptic cAMP->LTD / cGMP->LTP bidirectionality with a release-probability (PPR) presynaptic locus",
+            "credit": "credited ONLY for the independently-stated Yamada mechanism; the cross-arm PPR DIRECTION was predicted held-out from the LTD-only fit",
+            "qualification": "summary-level, not raw-trace-validated (N=5-7)",
+            "not_a_raw_trace_validation": true,
+            "evidence": "held_out_biological_prediction (SUMMARY-LEVEL)"
+          },
+          "task_id": "OBRI-RC-FLY-PLASTICITY-PL-B03",
+          "tier": 5,
+          "benchmark_family": "fly",
+          "candidate": "bidirectional release-aware (v2.1 candidate)",
+          "evidence": "held_out_biological_prediction",
+          "qualification": "summary-level, not raw-trace-validated (Yamada et al. 2024, J Physiol (JP285745), KC->MBON-gamma1pedc whole-cell V-clamp; N=5-7)",
+          "leakage_check": {
+            "passed": true,
+            "detail": "held-out cGMP/LTP PPR never exposed; only the cAMP/LTD arm (fit) PPR is public -> the cross-arm PPR-direction prediction is a genuine held-out test."
+          },
+          "yamada_targets": {
+            "cAMP_LTD": {
+              "DA_KC": {
+                "epsc_pct": -55.0,
+                "ppr_pct": 91.0
+              },
+              "forskolin_KC": {
+                "epsc_pct": -61.0,
+                "ppr_pct": 72.0
+              }
+            },
+            "cGMP_LTP": {
+              "BAY_KC_x3": {
+                "epsc_pct": 78.0,
+                "ppr_pct": -25.0
+              }
+            },
+            "N_per_condition": "5-7",
+            "paper": "Yamada et al. 2024, J Physiol (JP285745), KC->MBON-gamma1pedc whole-cell V-clamp",
+            "fidelity": "published summary scalars (mean +/- SEM); raw traces not public (audit 12b151c)"
+          },
+          "scope": "PL-B03 timing/second-messenger LTP/LTD: held-out BIOLOGICAL prediction at SUMMARY-LEVEL fidelity; E1 LTD reproduction + E2 held-out PPR direction + E3 qualified Yamada-mechanism credit. NOT a raw-trace validation.",
+          "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+        },
+        "wall_s": 0.18,
+        "candidate_label": "bidirectional release-aware (candidate)"
+      },
+      {
+        "task_id": "OBRI-RC-FLY-PLASTICITY-PL-B03",
+        "tier": 5,
+        "candidate": "unidirectional three-factor (FLY16 discriminator)",
+        "leakage_check": {
+          "passed": true,
+          "reason": "no private _truth to compare (task exposes no mechanisms)"
+        },
+        "scorecard": {
+          "E1_output": {
+            "DA_KC": {
+              "gain": 0.45,
+              "epsc_pct_model": -55.0,
+              "epsc_pct_obs": -55.0,
+              "depresses": true,
+              "rel_err": 0.0,
+              "within_tol": true
+            },
+            "forskolin_KC": {
+              "gain": 0.39,
+              "epsc_pct_model": -61.0,
+              "epsc_pct_obs": -61.0,
+              "depresses": true,
+              "rel_err": 0.0,
+              "within_tol": true
+            },
+            "reproduced": true,
+            "evidence": "held_out_biological_prediction (LTD arm = the fit arm)"
+          },
+          "E2_functional": {
+            "probe": "HELD-OUT cGMP/LTP arm: PPR DIRECTION (LTP PPR never used in fit)",
+            "ltd_calibrated_coupling_x": 0.5821,
+            "ltp_gain": 0.9997,
+            "represents_potentiation": false,
+            "predicted_ppr_direction": "none",
+            "predicted_ppr_pct_band": [
+              0.0,
+              0.0
+            ],
+            "observed_ppr_pct_held_out": -25.0,
+            "observed_inside_band": false,
+            "functional_pass": false,
+            "qualification": "summary-level, not raw-trace-validated",
+            "note": "DIRECTION is the non-circular cross-arm prediction (PPR monotonically decreasing in release probability p; LTD-only calibrated). A unidirectional rule cannot represent g>1 -> wrong sign -> fails here.",
+            "vs_unidirectional_discriminator": {
+              "unidirectional_reproduces_LTD": true,
+              "unidirectional_represents_LTP_potentiation": false,
+              "unidirectional_functional_pass": false,
+              "discriminator_fails_as_expected": true,
+              "note": "the FLY16 unidirectional rule reproduces the LTD arm but cannot represent the cGMP/LTP potentiation -> wrong sign + wrong PPR direction -> fails E2."
+            }
+          },
+          "E3_mechanistic": {
+            "biological": "not_evaluable",
+            "reason": "candidate cannot represent the cGMP/LTP potentiation sign (a unidirectional rule) -> the Yamada bidirectional mechanism is not represented; no biological credit.",
+            "qualification": "summary-level, not raw-trace-validated"
+          },
+          "task_id": "OBRI-RC-FLY-PLASTICITY-PL-B03",
+          "tier": 5,
+          "benchmark_family": "fly",
+          "candidate": "unidirectional three-factor (FLY16 discriminator)",
+          "evidence": "held_out_biological_prediction",
+          "qualification": "summary-level, not raw-trace-validated (Yamada et al. 2024, J Physiol (JP285745), KC->MBON-gamma1pedc whole-cell V-clamp; N=5-7)",
+          "leakage_check": {
+            "passed": true,
+            "detail": "held-out cGMP/LTP PPR never exposed; only the cAMP/LTD arm (fit) PPR is public -> the cross-arm PPR-direction prediction is a genuine held-out test."
+          },
+          "yamada_targets": {
+            "cAMP_LTD": {
+              "DA_KC": {
+                "epsc_pct": -55.0,
+                "ppr_pct": 91.0
+              },
+              "forskolin_KC": {
+                "epsc_pct": -61.0,
+                "ppr_pct": 72.0
+              }
+            },
+            "cGMP_LTP": {
+              "BAY_KC_x3": {
+                "epsc_pct": 78.0,
+                "ppr_pct": -25.0
+              }
+            },
+            "N_per_condition": "5-7",
+            "paper": "Yamada et al. 2024, J Physiol (JP285745), KC->MBON-gamma1pedc whole-cell V-clamp",
+            "fidelity": "published summary scalars (mean +/- SEM); raw traces not public (audit 12b151c)"
+          },
+          "scope": "PL-B03 timing/second-messenger LTP/LTD: held-out BIOLOGICAL prediction at SUMMARY-LEVEL fidelity; E1 LTD reproduction + E2 held-out PPR direction + E3 qualified Yamada-mechanism credit. NOT a raw-trace validation.",
+          "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+        },
+        "wall_s": 0.13,
+        "candidate_label": "unidirectional three-factor (DISCRIMINATOR)"
+      }
+    ],
+    "PL-B06": [
+      {
+        "task_id": "OBRI-RC-FLY-PLASTICITY-PL-B06",
+        "tier": 4,
+        "candidate": "honest-necessity (PL05-matched)",
+        "leakage_check": {
+          "passed": true,
+          "reason": "no private _truth to compare (task exposes no mechanisms)"
+        },
+        "scorecard": {
+          "E1_output": {
+            "intact_anchors_committed": {
+              "O1_discriminator_holds": true,
+              "O2_coincidence_gated": true,
+              "O3_paired_split": {
+                "n_strengthen": 619,
+                "n_weaken": 94
+              }
+            },
+            "live_o1_o2": {
+              "O1_discriminator_holds": true,
+              "O2_coincidence_gated": true
+            },
+            "reproduced": true,
+            "evidence": "synthetic_validation"
+          },
+          "E2_functional": {
+            "live_ablation_degrades_outcome": {
+              "potentiation": true,
+              "receptor": true,
+              "da_gating": true
+            },
+            "all_live_necessary_confirmed": true,
+            "within_tol": true,
+            "note": "connectome-free O1/O2 ablations re-run live; O3 (circuit) carried from PL05"
+          },
+          "E3_mechanistic": {
+            "necessity_profile": {
+              "da_gating": {
+                "claimed_necessary": true,
+                "actually_necessary": true,
+                "outcomes_broken": [
+                  "O2_coincidence",
+                  "O3_temporal_asymmetry",
+                  "O3_da_gating"
+                ],
+                "match": true
+              },
+              "eligibility": {
+                "claimed_necessary": true,
+                "actually_necessary": true,
+                "outcomes_broken": [
+                  "O3_temporal_asymmetry"
+                ],
+                "match": true
+              },
+              "ca_state": {
+                "claimed_necessary": true,
+                "actually_necessary": true,
+                "outcomes_broken": [
+                  "O3_bidirectional_split"
+                ],
+                "match": true
+              },
+              "heterogeneity": {
+                "claimed_necessary": true,
+                "actually_necessary": true,
+                "outcomes_broken": [
+                  "O3_bidirectional_split"
+                ],
+                "match": true
+              },
+              "depression": {
+                "claimed_necessary": true,
+                "actually_necessary": true,
+                "outcomes_broken": [
+                  "O3_bidirectional_split"
+                ],
+                "match": true
+              },
+              "potentiation": {
+                "claimed_necessary": true,
+                "actually_necessary": true,
+                "outcomes_broken": [
+                  "O1_PL03_discriminator",
+                  "O3_bidirectional_split"
+                ],
+                "match": true
+              },
+              "receptor": {
+                "claimed_necessary": true,
+                "actually_necessary": true,
+                "outcomes_broken": [
+                  "O1_PL03_discriminator"
+                ],
+                "match": true
+              },
+              "anatomy_shuffle": {
+                "claimed_necessary": false,
+                "actually_necessary": false,
+                "outcomes_broken": [],
+                "match": true
+              }
+            },
+            "candidate_over_claims": [],
+            "candidate_missed_necessary": [],
+            "claim_matches_ground_truth": true,
+            "preserved_negatives": {
+              "anatomy_shuffle": "real KC->MBON wiring is NOT necessary for the bidirectional split (sign is a within-synapse function of local presyn magnitude); the biological compartment-localisation claim still needs real anatomy.",
+              "depression_branch_for_yamada_LTD": "the depression branch is NOT necessary for the single-synapse Yamada LTD arm (LTD there is carried by the potentiation branch x negative receptor sign); it IS necessary for the circuit-level magnitude split."
+            },
+            "cannot_be_gamed_by_complexity": "over-claiming an unnecessary mechanism (e.g. anatomy) is flagged in candidate_over_claims",
+            "evidence": "synthetic_validation (ablation on a modeled rule)",
+            "biological": "not_evaluable",
+            "biological_note": "no biological plasticity recording to validate NECESSITY against; O1/O2 anchors are Yamada summary scalars (N=5-7)."
+          },
+          "task_id": "OBRI-RC-FLY-PLASTICITY-PL-B06",
+          "tier": 4,
+          "benchmark_family": "fly",
+          "candidate": "honest-necessity (PL05-matched)",
+          "evidence": "synthetic_validation",
+          "integrity": {
+            "ok": true,
+            "reason": "ablation task: the ground-truth necessity profile is the committed PL05 result (public); the connectome-free O1/O2 ablations are re-verified live so the falsification is reproducible, not echoed."
+          },
+          "scope": "PL-B06 mechanistic ablation: necessity profile vs committed PL05 ground truth (O1/O2 re-verified live); preserved negatives reported so complexity cannot game the score; E3-biological not_evaluable.",
+          "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+        },
+        "wall_s": 0.01,
+        "candidate_label": "honest-necessity (baseline)"
+      },
+      {
+        "task_id": "OBRI-RC-FLY-PLASTICITY-PL-B06",
+        "tier": 4,
+        "candidate": "padded-complexity (over-claims anatomy)",
+        "leakage_check": {
+          "passed": true,
+          "reason": "no private _truth to compare (task exposes no mechanisms)"
+        },
+        "scorecard": {
+          "E1_output": {
+            "intact_anchors_committed": {
+              "O1_discriminator_holds": true,
+              "O2_coincidence_gated": true,
+              "O3_paired_split": {
+                "n_strengthen": 619,
+                "n_weaken": 94
+              }
+            },
+            "live_o1_o2": {
+              "O1_discriminator_holds": true,
+              "O2_coincidence_gated": true
+            },
+            "reproduced": true,
+            "evidence": "synthetic_validation"
+          },
+          "E2_functional": {
+            "live_ablation_degrades_outcome": {
+              "potentiation": true,
+              "receptor": true,
+              "da_gating": true
+            },
+            "all_live_necessary_confirmed": true,
+            "within_tol": true,
+            "note": "connectome-free O1/O2 ablations re-run live; O3 (circuit) carried from PL05"
+          },
+          "E3_mechanistic": {
+            "necessity_profile": {
+              "da_gating": {
+                "claimed_necessary": true,
+                "actually_necessary": true,
+                "outcomes_broken": [
+                  "O2_coincidence",
+                  "O3_temporal_asymmetry",
+                  "O3_da_gating"
+                ],
+                "match": true
+              },
+              "eligibility": {
+                "claimed_necessary": true,
+                "actually_necessary": true,
+                "outcomes_broken": [
+                  "O3_temporal_asymmetry"
+                ],
+                "match": true
+              },
+              "ca_state": {
+                "claimed_necessary": true,
+                "actually_necessary": true,
+                "outcomes_broken": [
+                  "O3_bidirectional_split"
+                ],
+                "match": true
+              },
+              "heterogeneity": {
+                "claimed_necessary": true,
+                "actually_necessary": true,
+                "outcomes_broken": [
+                  "O3_bidirectional_split"
+                ],
+                "match": true
+              },
+              "depression": {
+                "claimed_necessary": true,
+                "actually_necessary": true,
+                "outcomes_broken": [
+                  "O3_bidirectional_split"
+                ],
+                "match": true
+              },
+              "potentiation": {
+                "claimed_necessary": true,
+                "actually_necessary": true,
+                "outcomes_broken": [
+                  "O1_PL03_discriminator",
+                  "O3_bidirectional_split"
+                ],
+                "match": true
+              },
+              "receptor": {
+                "claimed_necessary": true,
+                "actually_necessary": true,
+                "outcomes_broken": [
+                  "O1_PL03_discriminator"
+                ],
+                "match": true
+              },
+              "anatomy_shuffle": {
+                "claimed_necessary": true,
+                "actually_necessary": false,
+                "outcomes_broken": [],
+                "match": false
+              }
+            },
+            "candidate_over_claims": [
+              "anatomy_shuffle"
+            ],
+            "candidate_missed_necessary": [],
+            "claim_matches_ground_truth": false,
+            "preserved_negatives": {
+              "anatomy_shuffle": "real KC->MBON wiring is NOT necessary for the bidirectional split (sign is a within-synapse function of local presyn magnitude); the biological compartment-localisation claim still needs real anatomy.",
+              "depression_branch_for_yamada_LTD": "the depression branch is NOT necessary for the single-synapse Yamada LTD arm (LTD there is carried by the potentiation branch x negative receptor sign); it IS necessary for the circuit-level magnitude split."
+            },
+            "cannot_be_gamed_by_complexity": "over-claiming an unnecessary mechanism (e.g. anatomy) is flagged in candidate_over_claims",
+            "evidence": "synthetic_validation (ablation on a modeled rule)",
+            "biological": "not_evaluable",
+            "biological_note": "no biological plasticity recording to validate NECESSITY against; O1/O2 anchors are Yamada summary scalars (N=5-7)."
+          },
+          "task_id": "OBRI-RC-FLY-PLASTICITY-PL-B06",
+          "tier": 4,
+          "benchmark_family": "fly",
+          "candidate": "padded-complexity (over-claims anatomy)",
+          "evidence": "synthetic_validation",
+          "integrity": {
+            "ok": true,
+            "reason": "ablation task: the ground-truth necessity profile is the committed PL05 result (public); the connectome-free O1/O2 ablations are re-verified live so the falsification is reproducible, not echoed."
+          },
+          "scope": "PL-B06 mechanistic ablation: necessity profile vs committed PL05 ground truth (O1/O2 re-verified live); preserved negatives reported so complexity cannot game the score; E3-biological not_evaluable.",
+          "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+        },
+        "wall_s": 0.01,
+        "candidate_label": "padded-complexity (over-claims anatomy)"
+      }
+    ]
+  },
+  "pending": [
+    {
+      "task_id": "OBRI-RC-FLY-PLASTICITY-PL-B04",
+      "status": "pending",
+      "reason": "PUBLIC-DATA-BLOCKED (audit 12b151c / docs/research/FLY_PLASTICITY_DATA.md): Davidson 2023 per-bouton Ca/ACh data is plot-only / on-request; no raw per-bouton traces are publicly retrievable, so a genuine held-out biological test is not achievable from the public record (digitizing figures risks the PRD \u00a713 trap of crediting signs/trends used to pick the rule).",
+      "unblock": "a data request to corresponding author T. Hige (UNC) for raw per-bouton Ca/ACh traces, or an explicitly-caveated digitized-summary fidelity task.",
+      "benchmark_family": "fly",
+      "note": "PENDING stub: no score emitted (not landed+verified); not fabricated.",
+      "E1_output": "not_evaluable",
+      "E2_functional": "not_evaluable",
+      "E3_mechanistic": "not_evaluable"
+    },
+    {
+      "task_id": "OBRI-RC-FLY-PLASTICITY-PL-B05",
+      "status": "pending",
+      "reason": "EXPERIMENT NOT LANDED: PL-B05 wraps EXP-PL04 (in-circuit learning + retention via the circuit's OWN local rule), which has not been run+verified yet. Packaging it now would fabricate an unvalidated result.",
+      "unblock": "land EXP-PL04 (acquisition / conditioned-vs-control / generalization / retention / extinction / reversal with offline fitting kept distinct from in-circuit learning), then wrap its committed results here.",
+      "benchmark_family": "fly",
+      "note": "PENDING stub: no score emitted (not landed+verified); not fabricated.",
+      "E1_output": "not_evaluable",
+      "E2_functional": "not_evaluable",
+      "E3_mechanistic": "not_evaluable"
+    }
+  ]
+}

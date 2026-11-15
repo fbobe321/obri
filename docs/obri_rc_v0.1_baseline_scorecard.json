@@ -1,0 +1,262 @@
+{
+  "benchmark_version": {
+    "benchmark": "OBRI-RC-v0.1",
+    "evaluator": "eval-0.1.0",
+    "scoring": "score-0.1.0"
+  },
+  "note": "OBRI-RC v0.1 baseline scorecard. Three levels scored separately; no global score. Synthetic references -> synthetic_validation, NOT real biological reconstruction.",
+  "results": [
+    {
+      "tier": "T0",
+      "task_id": "OBRI-RC-T0-001",
+      "candidate": "null",
+      "leakage_ok": true,
+      "scorecard": {
+        "E1_output": {
+          "corr": 0.0,
+          "corr_per_channel": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nrmse": 1.1567644133490473,
+          "vs_null_corr": 0.0
+        },
+        "E2_functional": {
+          "corr": 0.0,
+          "corr_per_channel": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "nrmse": 1.147674762193585
+        },
+        "E3_mechanistic": {
+          "not_evaluable": "candidate reported no mechanisms"
+        },
+        "task_id": "OBRI-RC-T0-001",
+        "tier": 0,
+        "evidence": "synthetic_validation",
+        "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+      }
+    },
+    {
+      "tier": "T0",
+      "task_id": "OBRI-RC-T0-001",
+      "candidate": "obri-reconstruct",
+      "leakage_ok": true,
+      "scorecard": {
+        "E1_output": {
+          "corr": 0.9966321390524681,
+          "corr_per_channel": [
+            0.9967913907237501,
+            0.9981979537514866,
+            0.9916852711739788,
+            0.9998539405606569
+          ],
+          "nrmse": 0.420292498761561,
+          "vs_null_corr": 0.0
+        },
+        "E2_functional": {
+          "corr": 0.9829649918962802,
+          "corr_per_channel": [
+            0.9339739023220174,
+            0.9994933833679246,
+            0.9985589313860711,
+            0.9998337505091073
+          ],
+          "nrmse": 0.5686814785753511
+        },
+        "E3_mechanistic": {
+          "W": {
+            "corr": 0.7097661641784937,
+            "rel_err": 0.882093171009612
+          },
+          "tau_Ca": {
+            "value": 819.615233618942,
+            "true": 600.0,
+            "rel_err": 0.3660253893649028
+          }
+        },
+        "task_id": "OBRI-RC-T0-001",
+        "tier": 0,
+        "evidence": "synthetic_validation",
+        "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+      }
+    },
+    {
+      "tier": "T1",
+      "task_id": "OBRI-RC-T1-001",
+      "candidate": "null",
+      "leakage_ok": true,
+      "scorecard": {
+        "E1_output": {
+          "corr": 0.0,
+          "corr_per_channel": [
+            0.0,
+            0.0
+          ],
+          "nrmse": 1.0064920810037328,
+          "vs_null_corr": 0.0
+        },
+        "E2_functional": {
+          "corr": 0.0,
+          "corr_per_channel": [
+            0.0,
+            0.0
+          ],
+          "nrmse": 1.1589733540448681
+        },
+        "E3_mechanistic": {
+          "not_evaluable": "candidate reported no mechanisms"
+        },
+        "task_id": "OBRI-RC-T1-001",
+        "tier": 1,
+        "evidence": "synthetic_validation",
+        "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+      }
+    },
+    {
+      "tier": "T1",
+      "task_id": "OBRI-RC-T1-001",
+      "candidate": "obri-reconstruct",
+      "leakage_ok": true,
+      "scorecard": {
+        "E1_output": {
+          "corr": 0.9540218468703214,
+          "corr_per_channel": [
+            0.9712436154506511,
+            0.9368000782899918
+          ],
+          "nrmse": 0.4701432802094764,
+          "vs_null_corr": 0.0
+        },
+        "E2_functional": {
+          "corr": 0.8796174756036691,
+          "corr_per_channel": [
+            0.9153814378216177,
+            0.8438535133857205
+          ],
+          "nrmse": 0.737006866834618
+        },
+        "E3_mechanistic": {
+          "W": {
+            "corr": 0.6329273443482051,
+            "rel_err": 0.9968197854451295
+          },
+          "tau_Ca": {
+            "value": 957.0527395004207,
+            "true": 600.0,
+            "rel_err": 0.5950878991673668
+          }
+        },
+        "task_id": "OBRI-RC-T1-001",
+        "tier": 1,
+        "evidence": "synthetic_validation",
+        "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+      }
+    },
+    {
+      "tier": "T3",
+      "task_id": "OBRI-RC-T3-001",
+      "candidate": "plastic",
+      "leakage_ok": true,
+      "scorecard": {
+        "E1_output": {
+          "corr": 0.9999295161799814,
+          "corr_per_channel": [
+            0.999887362709119,
+            0.9999716696508437
+          ],
+          "nrmse": 0.018674843961859026
+        },
+        "E2_functional": {
+          "forgetting_curve_corr": 0.9032152567398726,
+          "forgetting_curve_mae": 0.16013522655357962,
+          "ref_curve": [
+            0.3786272195579864,
+            0.37691414497060194,
+            0.06671498377107327,
+            0.0008428573762271543,
+            5.1208028994801855e-05
+          ],
+          "cand_curve": [
+            0.0065516627992713294,
+            0.012269763909580234,
+            0.0036368985264475517,
+            1.610156385865001e-05,
+            -1.458621723526149e-07
+          ]
+        },
+        "E3_mechanistic": {
+          "eta": {
+            "value": 0.013815593570775163,
+            "true": 0.006,
+            "rel_err": 1.3025989282454271
+          },
+          "tau_forget": {
+            "value": 4448.1477853842935,
+            "true": 3000.0,
+            "rel_err": 0.482715928461431
+          }
+        },
+        "task_id": "OBRI-RC-T3-001",
+        "tier": 3,
+        "evidence": "synthetic_validation",
+        "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+      }
+    },
+    {
+      "tier": "T3",
+      "task_id": "OBRI-RC-T3-001",
+      "candidate": "nonplastic-predictor",
+      "leakage_ok": true,
+      "scorecard": {
+        "E1_output": {
+          "corr": 0.999984921379484,
+          "corr_per_channel": [
+            0.9999841125466258,
+            0.9999857302123422
+          ],
+          "nrmse": 0.006453183549039931
+        },
+        "E2_functional": {
+          "forgetting_curve_corr": -0.9708831997054238,
+          "forgetting_curve_mae": 0.1646961973640125,
+          "ref_curve": [
+            0.3786272195579864,
+            0.37691414497060194,
+            0.06671498377107327,
+            0.0008428573762271543,
+            5.1208028994801855e-05
+          ],
+          "cand_curve": [
+            -0.0001299352918705532,
+            -0.0001858121843547611,
+            -3.00448469350012e-05,
+            1.4605166290346944e-05,
+            6.140416909574536e-07
+          ]
+        },
+        "E3_mechanistic": {
+          "eta": {
+            "value": 0.0,
+            "true": 0.006,
+            "rel_err": 0.9999999998333332
+          },
+          "tau_forget": {
+            "value": NaN,
+            "true": 3000.0,
+            "rel_err": NaN
+          }
+        },
+        "task_id": "OBRI-RC-T3-001",
+        "tier": 3,
+        "evidence": "synthetic_validation",
+        "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+      }
+    }
+  ]
+}

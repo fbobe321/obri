@@ -1,0 +1,550 @@
+{
+  "experiment": "EXP-BM-STAHL-GRADIENT",
+  "task_id": "OBRI-RC-STAHL-GRADIENT-001",
+  "title": "Reproduce the confirmed BV01 negative: the FROZEN OBRI rule FAILS Stahl 2022's appetitive gamma1->gamma5 ACh-release gradient (summary-level) -- a MODEL-FAILURE challenge",
+  "challenge_type": "reproduce-the-negative (MODEL FAILURE) -- the frozen baseline FAILS and stays broken",
+  "live_reproduction": {
+    "frozen_gradient": [
+      0.45413,
+      0.32079,
+      0.39119,
+      0.53112,
+      0.52251
+    ],
+    "frozen_slope": 0.03471,
+    "frozen_p_slope_negative": 0.0,
+    "frozen_slope_ci95": [
+      0.02396,
+      0.05402
+    ],
+    "reproduces_bv01_exactly": true,
+    "pl14_decoupled_gradient": [
+      0.5412,
+      0.51384,
+      0.45761,
+      0.38942,
+      0.24476
+    ],
+    "pl14_decoupled_slope": -0.07173,
+    "pl14_decoupled_monotone_decreasing": true
+  },
+  "frozen_baseline_immutable": "PRD \u00a711.2 -- reused READ-ONLY; BV01 outcome unchanged",
+  "scorecards": {
+    "null-flat-gradient": {
+      "E1_output": {
+        "scored_quantity": "appetitive gamma1->gamma5 plasticity gradient: SLOPE SIGN + MONOTONICITY vs the Stahl SUMMARY target (negative, monotone-decreasing)",
+        "stahl_target": {
+          "slope_sign": -1,
+          "monotone_decreasing": true,
+          "fidelity": "summary",
+          "note": "sign pattern / geometry is load-bearing; magnitudes carry wide uncertainty (summary-level). The target is the SCORED answer -- not exposed to the candidate (zero-shot)."
+        },
+        "candidate": {
+          "gradient": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "slope": 0.0,
+          "slope_sign": 0,
+          "monotone_decreasing": true,
+          "spearman_vs_target_norm": 0.0,
+          "reproduces_stahl_negative_gradient": false
+        },
+        "reference_baselines": {
+          "null_flat_gradient": {
+            "gradient": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slope": 0.0,
+            "slope_sign": 0,
+            "monotone_decreasing": true,
+            "spearman_vs_target_norm": 0.0,
+            "reproduces_stahl_negative_gradient": false
+          },
+          "frozen_obri_rule": {
+            "gradient": [
+              0.45413,
+              0.32079,
+              0.39119,
+              0.53112,
+              0.52251
+            ],
+            "slope": 0.03471,
+            "slope_sign": 1,
+            "monotone_decreasing": false,
+            "spearman_vs_target_norm": -0.6,
+            "reproduces_stahl_negative_gradient": false,
+            "reproduces_bv01_committed_negative": true,
+            "bv01_committed_slope": 0.03471,
+            "slope_bootstrap_ci95": [
+              0.02396,
+              0.05402
+            ],
+            "p_slope_negative": 0.0,
+            "why_it_fails": "contacts->w0 == contacts->Ca CONFLATION (BV01/PL13): baseline_gain_weights derives BOTH the readout weight w0 = col_normalise(contacts) AND the plasticity-sign Ca scale bouton = contacts/max from the SAME raw EM contact count. The per-compartment Shiu-630 bouton medians are NON-MONOTONE along the gamma axis ([4,2,4,8,4], gamma4 strongest), so the sign variable inherits that non-monotone anatomy and the appetitive gradient cannot come out negative monotone zero-shot -- for any theta.",
+            "status": "MODEL FAILURE -- this is the reproducible NEGATIVE target, NOT a pass. The frozen rule's slope is POSITIVE / non-monotone where Stahl requires a NEGATIVE monotone gradient; bootstrap over 12 odor draws P(slope<0)=0.00.",
+            "immutable": "PRD \u00a711.2 -- frozen baseline; BV01's outcome does not change"
+          },
+          "pl14_decoupled_sign": {
+            "gradient": [
+              0.5412,
+              0.51384,
+              0.45761,
+              0.38942,
+              0.24476
+            ],
+            "slope": -0.07173,
+            "slope_sign": -1,
+            "monotone_decreasing": true,
+            "spearman_vs_target_norm": 1.0,
+            "reproduces_stahl_negative_gradient": true,
+            "alpha": 0.25,
+            "capacity_not_biological_support": true,
+            "credited_as_validation": false,
+            "note": "Represents Stahl's negative monotone gradient ONLY by DECOUPLING contacts->Ca from contacts->w0 and ADDING an independent axial ramp (alpha=+0.25, NOT fit to Stahl). Per PL14 \u00a77.1 this is a CAPACITY demonstration, explicitly NOT biological validation -- it still needs the Davidson per-bouton datum to adjudicate. Shown as a labeled contrast; NOT credited as a pass."
+          }
+        },
+        "decision_rule": "a predictor reproduces Stahl's gradient IFF slope_sign == -1 AND monotone_decreasing (prox->distal)",
+        "headline": "MODEL-FAILURE challenge: the FROZEN OBRI rule FAILS -- slope +0.0347 (positive, non-monotone) where Stahl requires a NEGATIVE monotone gradient, reproducing BV01 EXACTLY (P(slope<0)=0.00). That reproducible NEGATIVE is the target, NOT a pass. The PL14 decoupled map CAN represent the gradient but only as capacity (added axial DOF, NOT fit) -- NOT biological validation."
+      },
+      "E2_functional": {
+        "condition": "held-out AVERSIVE conditioning (novel valence; a measurement NOT used to derive the rule): the Stahl localized gamma2-gamma3 sign reversal",
+        "target_aversive_sign": [
+          1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "reversal_region": [
+          "gamma2",
+          "gamma3"
+        ],
+        "reference_baselines": {
+          "frozen_obri_rule": {
+            "appetitive_sign": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "aversive_sign": [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "produces_localized_reversal": false,
+            "note": "HELD-OUT NEGATIVE (BV01 Q4, reproduced): uniform aversive conditioning GLOBALLY flips the sign in every compartment (encoded rec=-1), it does NOT produce a localized mid-axis reversal -- same root cause as E1."
+          },
+          "pl14_decoupled_sign": {
+            "not_evaluable": "aversive localized reversal is out of PL14 scope (appetitive-only)"
+          }
+        },
+        "candidate": {
+          "candidate_appetitive_sign": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "candidate_aversive_sign": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "produces_localized_reversal": false
+        }
+      },
+      "E3_mechanistic": {
+        "not_evaluable": "summary-level target (Stahl Dryad deposit NON-PUBLIC); no biological mechanism is recovered. The appetitive<->aversive SIGN is an ENCODED input (receptor hook), not a recovered mechanism. e3_biological = not_evaluable, NOT 0."
+      },
+      "task_id": "OBRI-RC-STAHL-GRADIENT-001",
+      "tier": 5,
+      "task_version": "task-stahl-gradient-0.1.0",
+      "dataset_version": "stahl2022-summary-encoded-bv01-stahl-target-1 (Dryad doi:10.5061/dryad.dfn2z353h NON-PUBLIC)",
+      "candidate": "null-flat-gradient",
+      "evidence": "held_out_biological_prediction (SUMMARY-LEVEL)",
+      "status": "MODEL-FAILURE CHALLENGE -- the FROZEN OBRI rule reproduces the independently-confirmed BV01 negative (slope +0.0347); the headline is the reproducible failure, NOT a pass",
+      "frozen_baseline_fails_and_reproduces_bv01": true,
+      "frozen_baseline_committed_slope": 0.03471,
+      "frozen_baseline_immutable": "PRD \u00a711.2 -- reused READ-ONLY; BV01 outcome unchanged",
+      "root_cause": "contacts->w0 == contacts->Ca CONFLATION (BV01/PL13): baseline_gain_weights derives BOTH the readout weight w0 = col_normalise(contacts) AND the plasticity-sign Ca scale bouton = contacts/max from the SAME raw EM contact count. The per-compartment Shiu-630 bouton medians are NON-MONOTONE along the gamma axis ([4,2,4,8,4], gamma4 strongest), so the sign variable inherits that non-monotone anatomy and the appetitive gradient cannot come out negative monotone zero-shot -- for any theta.",
+      "encoded_vs_predicted": {
+        "encoded_biological_input": [
+          "appetitive<->aversive SIGN per compartment (receptor hook) -- NOT credited"
+        ],
+        "genuinely_tested": [
+          "cross-compartment GEOMETRY within one valence (the gradient slope/monotonicity); the aversive gamma2-gamma3 reversal LOCATION (E2)"
+        ]
+      },
+      "pl14_contrast": "the PL14 decoupled-sign map CAN represent the negative monotone gradient, but only by adding an independent axial DOF (NOT fit to Stahl) -- CAPACITY, not biological support (PL14 \u00a77.1); NOT credited as validation",
+      "summary_qualifier": "Stahl 2022 Dryad deposit NON-PUBLIC; target is an ENCODED SUMMARY (sign pattern / geometry load-bearing; magnitudes wide uncertainty). summary != raw biological reconstruction; no human->fly transfer.",
+      "independent_review": "BV01 independently reviewed (docs/research/BV01_REVIEW.md): CONFIRMED -- the negative is real, reproduces byte-for-byte, corroborated by PL07's independent path",
+      "version_manifest": {
+        "benchmark": null,
+        "task": "task-stahl-gradient-0.1.0",
+        "dataset": "stahl2022-summary-encoded-bv01-stahl-target-1 (Dryad doi:10.5061/dryad.dfn2z353h NON-PUBLIC)",
+        "note": "full manifest emitted by the runner"
+      },
+      "leakage_check": {
+        "passed": true,
+        "detail": "the published qualitative target (negative, monotone-decreasing) is stated as the scoring rule, but the ENCODED per-compartment target vector (the digitized answer) is NEVER handed to the candidate; no reference baseline is fit to Stahl (frozen rule params frozen; PL14 axial alpha swept, NOT fit) -- zero-shot"
+      },
+      "scope": "a reproduce-the-negative MODEL-FAILURE challenge; honest open integrity-first benchmark, NOT a passing OBRI result",
+      "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+    },
+    "frozen-obri-rule (BV01, zero-shot)": {
+      "E1_output": {
+        "scored_quantity": "appetitive gamma1->gamma5 plasticity gradient: SLOPE SIGN + MONOTONICITY vs the Stahl SUMMARY target (negative, monotone-decreasing)",
+        "stahl_target": {
+          "slope_sign": -1,
+          "monotone_decreasing": true,
+          "fidelity": "summary",
+          "note": "sign pattern / geometry is load-bearing; magnitudes carry wide uncertainty (summary-level). The target is the SCORED answer -- not exposed to the candidate (zero-shot)."
+        },
+        "candidate": {
+          "gradient": [
+            0.45413,
+            0.32079,
+            0.39119,
+            0.53112,
+            0.52251
+          ],
+          "slope": 0.03471,
+          "slope_sign": 1,
+          "monotone_decreasing": false,
+          "spearman_vs_target_norm": -0.6,
+          "reproduces_stahl_negative_gradient": false
+        },
+        "reference_baselines": {
+          "null_flat_gradient": {
+            "gradient": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slope": 0.0,
+            "slope_sign": 0,
+            "monotone_decreasing": true,
+            "spearman_vs_target_norm": 0.0,
+            "reproduces_stahl_negative_gradient": false
+          },
+          "frozen_obri_rule": {
+            "gradient": [
+              0.45413,
+              0.32079,
+              0.39119,
+              0.53112,
+              0.52251
+            ],
+            "slope": 0.03471,
+            "slope_sign": 1,
+            "monotone_decreasing": false,
+            "spearman_vs_target_norm": -0.6,
+            "reproduces_stahl_negative_gradient": false,
+            "reproduces_bv01_committed_negative": true,
+            "bv01_committed_slope": 0.03471,
+            "slope_bootstrap_ci95": [
+              0.02396,
+              0.05402
+            ],
+            "p_slope_negative": 0.0,
+            "why_it_fails": "contacts->w0 == contacts->Ca CONFLATION (BV01/PL13): baseline_gain_weights derives BOTH the readout weight w0 = col_normalise(contacts) AND the plasticity-sign Ca scale bouton = contacts/max from the SAME raw EM contact count. The per-compartment Shiu-630 bouton medians are NON-MONOTONE along the gamma axis ([4,2,4,8,4], gamma4 strongest), so the sign variable inherits that non-monotone anatomy and the appetitive gradient cannot come out negative monotone zero-shot -- for any theta.",
+            "status": "MODEL FAILURE -- this is the reproducible NEGATIVE target, NOT a pass. The frozen rule's slope is POSITIVE / non-monotone where Stahl requires a NEGATIVE monotone gradient; bootstrap over 12 odor draws P(slope<0)=0.00.",
+            "immutable": "PRD \u00a711.2 -- frozen baseline; BV01's outcome does not change"
+          },
+          "pl14_decoupled_sign": {
+            "gradient": [
+              0.5412,
+              0.51384,
+              0.45761,
+              0.38942,
+              0.24476
+            ],
+            "slope": -0.07173,
+            "slope_sign": -1,
+            "monotone_decreasing": true,
+            "spearman_vs_target_norm": 1.0,
+            "reproduces_stahl_negative_gradient": true,
+            "alpha": 0.25,
+            "capacity_not_biological_support": true,
+            "credited_as_validation": false,
+            "note": "Represents Stahl's negative monotone gradient ONLY by DECOUPLING contacts->Ca from contacts->w0 and ADDING an independent axial ramp (alpha=+0.25, NOT fit to Stahl). Per PL14 \u00a77.1 this is a CAPACITY demonstration, explicitly NOT biological validation -- it still needs the Davidson per-bouton datum to adjudicate. Shown as a labeled contrast; NOT credited as a pass."
+          }
+        },
+        "decision_rule": "a predictor reproduces Stahl's gradient IFF slope_sign == -1 AND monotone_decreasing (prox->distal)",
+        "headline": "MODEL-FAILURE challenge: the FROZEN OBRI rule FAILS -- slope +0.0347 (positive, non-monotone) where Stahl requires a NEGATIVE monotone gradient, reproducing BV01 EXACTLY (P(slope<0)=0.00). That reproducible NEGATIVE is the target, NOT a pass. The PL14 decoupled map CAN represent the gradient but only as capacity (added axial DOF, NOT fit) -- NOT biological validation."
+      },
+      "E2_functional": {
+        "condition": "held-out AVERSIVE conditioning (novel valence; a measurement NOT used to derive the rule): the Stahl localized gamma2-gamma3 sign reversal",
+        "target_aversive_sign": [
+          1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "reversal_region": [
+          "gamma2",
+          "gamma3"
+        ],
+        "reference_baselines": {
+          "frozen_obri_rule": {
+            "appetitive_sign": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "aversive_sign": [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "produces_localized_reversal": false,
+            "note": "HELD-OUT NEGATIVE (BV01 Q4, reproduced): uniform aversive conditioning GLOBALLY flips the sign in every compartment (encoded rec=-1), it does NOT produce a localized mid-axis reversal -- same root cause as E1."
+          },
+          "pl14_decoupled_sign": {
+            "not_evaluable": "aversive localized reversal is out of PL14 scope (appetitive-only)"
+          }
+        },
+        "candidate": {
+          "candidate_appetitive_sign": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "candidate_aversive_sign": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "produces_localized_reversal": false
+        }
+      },
+      "E3_mechanistic": {
+        "not_evaluable": "summary-level target (Stahl Dryad deposit NON-PUBLIC); no biological mechanism is recovered. The appetitive<->aversive SIGN is an ENCODED input (receptor hook), not a recovered mechanism. e3_biological = not_evaluable, NOT 0."
+      },
+      "task_id": "OBRI-RC-STAHL-GRADIENT-001",
+      "tier": 5,
+      "task_version": "task-stahl-gradient-0.1.0",
+      "dataset_version": "stahl2022-summary-encoded-bv01-stahl-target-1 (Dryad doi:10.5061/dryad.dfn2z353h NON-PUBLIC)",
+      "candidate": "frozen-obri-rule (BV01, zero-shot)",
+      "evidence": "held_out_biological_prediction (SUMMARY-LEVEL)",
+      "status": "MODEL-FAILURE CHALLENGE -- the FROZEN OBRI rule reproduces the independently-confirmed BV01 negative (slope +0.0347); the headline is the reproducible failure, NOT a pass",
+      "frozen_baseline_fails_and_reproduces_bv01": true,
+      "frozen_baseline_committed_slope": 0.03471,
+      "frozen_baseline_immutable": "PRD \u00a711.2 -- reused READ-ONLY; BV01 outcome unchanged",
+      "root_cause": "contacts->w0 == contacts->Ca CONFLATION (BV01/PL13): baseline_gain_weights derives BOTH the readout weight w0 = col_normalise(contacts) AND the plasticity-sign Ca scale bouton = contacts/max from the SAME raw EM contact count. The per-compartment Shiu-630 bouton medians are NON-MONOTONE along the gamma axis ([4,2,4,8,4], gamma4 strongest), so the sign variable inherits that non-monotone anatomy and the appetitive gradient cannot come out negative monotone zero-shot -- for any theta.",
+      "encoded_vs_predicted": {
+        "encoded_biological_input": [
+          "appetitive<->aversive SIGN per compartment (receptor hook) -- NOT credited"
+        ],
+        "genuinely_tested": [
+          "cross-compartment GEOMETRY within one valence (the gradient slope/monotonicity); the aversive gamma2-gamma3 reversal LOCATION (E2)"
+        ]
+      },
+      "pl14_contrast": "the PL14 decoupled-sign map CAN represent the negative monotone gradient, but only by adding an independent axial DOF (NOT fit to Stahl) -- CAPACITY, not biological support (PL14 \u00a77.1); NOT credited as validation",
+      "summary_qualifier": "Stahl 2022 Dryad deposit NON-PUBLIC; target is an ENCODED SUMMARY (sign pattern / geometry load-bearing; magnitudes wide uncertainty). summary != raw biological reconstruction; no human->fly transfer.",
+      "independent_review": "BV01 independently reviewed (docs/research/BV01_REVIEW.md): CONFIRMED -- the negative is real, reproduces byte-for-byte, corroborated by PL07's independent path",
+      "version_manifest": {
+        "benchmark": null,
+        "task": "task-stahl-gradient-0.1.0",
+        "dataset": "stahl2022-summary-encoded-bv01-stahl-target-1 (Dryad doi:10.5061/dryad.dfn2z353h NON-PUBLIC)",
+        "note": "full manifest emitted by the runner"
+      },
+      "leakage_check": {
+        "passed": true,
+        "detail": "the published qualitative target (negative, monotone-decreasing) is stated as the scoring rule, but the ENCODED per-compartment target vector (the digitized answer) is NEVER handed to the candidate; no reference baseline is fit to Stahl (frozen rule params frozen; PL14 axial alpha swept, NOT fit) -- zero-shot"
+      },
+      "scope": "a reproduce-the-negative MODEL-FAILURE challenge; honest open integrity-first benchmark, NOT a passing OBRI result",
+      "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+    },
+    "pl14-decoupled-sign alpha=+0.25 [CAPACITY, not bio-support]": {
+      "E1_output": {
+        "scored_quantity": "appetitive gamma1->gamma5 plasticity gradient: SLOPE SIGN + MONOTONICITY vs the Stahl SUMMARY target (negative, monotone-decreasing)",
+        "stahl_target": {
+          "slope_sign": -1,
+          "monotone_decreasing": true,
+          "fidelity": "summary",
+          "note": "sign pattern / geometry is load-bearing; magnitudes carry wide uncertainty (summary-level). The target is the SCORED answer -- not exposed to the candidate (zero-shot)."
+        },
+        "candidate": {
+          "gradient": [
+            0.5412,
+            0.51384,
+            0.45761,
+            0.38942,
+            0.24476
+          ],
+          "slope": -0.07173,
+          "slope_sign": -1,
+          "monotone_decreasing": true,
+          "spearman_vs_target_norm": 1.0,
+          "reproduces_stahl_negative_gradient": true
+        },
+        "reference_baselines": {
+          "null_flat_gradient": {
+            "gradient": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "slope": 0.0,
+            "slope_sign": 0,
+            "monotone_decreasing": true,
+            "spearman_vs_target_norm": 0.0,
+            "reproduces_stahl_negative_gradient": false
+          },
+          "frozen_obri_rule": {
+            "gradient": [
+              0.45413,
+              0.32079,
+              0.39119,
+              0.53112,
+              0.52251
+            ],
+            "slope": 0.03471,
+            "slope_sign": 1,
+            "monotone_decreasing": false,
+            "spearman_vs_target_norm": -0.6,
+            "reproduces_stahl_negative_gradient": false,
+            "reproduces_bv01_committed_negative": true,
+            "bv01_committed_slope": 0.03471,
+            "slope_bootstrap_ci95": [
+              0.02396,
+              0.05402
+            ],
+            "p_slope_negative": 0.0,
+            "why_it_fails": "contacts->w0 == contacts->Ca CONFLATION (BV01/PL13): baseline_gain_weights derives BOTH the readout weight w0 = col_normalise(contacts) AND the plasticity-sign Ca scale bouton = contacts/max from the SAME raw EM contact count. The per-compartment Shiu-630 bouton medians are NON-MONOTONE along the gamma axis ([4,2,4,8,4], gamma4 strongest), so the sign variable inherits that non-monotone anatomy and the appetitive gradient cannot come out negative monotone zero-shot -- for any theta.",
+            "status": "MODEL FAILURE -- this is the reproducible NEGATIVE target, NOT a pass. The frozen rule's slope is POSITIVE / non-monotone where Stahl requires a NEGATIVE monotone gradient; bootstrap over 12 odor draws P(slope<0)=0.00.",
+            "immutable": "PRD \u00a711.2 -- frozen baseline; BV01's outcome does not change"
+          },
+          "pl14_decoupled_sign": {
+            "gradient": [
+              0.5412,
+              0.51384,
+              0.45761,
+              0.38942,
+              0.24476
+            ],
+            "slope": -0.07173,
+            "slope_sign": -1,
+            "monotone_decreasing": true,
+            "spearman_vs_target_norm": 1.0,
+            "reproduces_stahl_negative_gradient": true,
+            "alpha": 0.25,
+            "capacity_not_biological_support": true,
+            "credited_as_validation": false,
+            "note": "Represents Stahl's negative monotone gradient ONLY by DECOUPLING contacts->Ca from contacts->w0 and ADDING an independent axial ramp (alpha=+0.25, NOT fit to Stahl). Per PL14 \u00a77.1 this is a CAPACITY demonstration, explicitly NOT biological validation -- it still needs the Davidson per-bouton datum to adjudicate. Shown as a labeled contrast; NOT credited as a pass."
+          }
+        },
+        "decision_rule": "a predictor reproduces Stahl's gradient IFF slope_sign == -1 AND monotone_decreasing (prox->distal)",
+        "headline": "MODEL-FAILURE challenge: the FROZEN OBRI rule FAILS -- slope +0.0347 (positive, non-monotone) where Stahl requires a NEGATIVE monotone gradient, reproducing BV01 EXACTLY (P(slope<0)=0.00). That reproducible NEGATIVE is the target, NOT a pass. The PL14 decoupled map CAN represent the gradient but only as capacity (added axial DOF, NOT fit) -- NOT biological validation."
+      },
+      "E2_functional": {
+        "condition": "held-out AVERSIVE conditioning (novel valence; a measurement NOT used to derive the rule): the Stahl localized gamma2-gamma3 sign reversal",
+        "target_aversive_sign": [
+          1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "reversal_region": [
+          "gamma2",
+          "gamma3"
+        ],
+        "reference_baselines": {
+          "frozen_obri_rule": {
+            "appetitive_sign": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "aversive_sign": [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "produces_localized_reversal": false,
+            "note": "HELD-OUT NEGATIVE (BV01 Q4, reproduced): uniform aversive conditioning GLOBALLY flips the sign in every compartment (encoded rec=-1), it does NOT produce a localized mid-axis reversal -- same root cause as E1."
+          },
+          "pl14_decoupled_sign": {
+            "not_evaluable": "aversive localized reversal is out of PL14 scope (appetitive-only)"
+          }
+        },
+        "candidate": {
+          "candidate": "not_provided (candidate submitted no aversive prediction)"
+        }
+      },
+      "E3_mechanistic": {
+        "not_evaluable": "summary-level target (Stahl Dryad deposit NON-PUBLIC); no biological mechanism is recovered. The appetitive<->aversive SIGN is an ENCODED input (receptor hook), not a recovered mechanism. e3_biological = not_evaluable, NOT 0."
+      },
+      "task_id": "OBRI-RC-STAHL-GRADIENT-001",
+      "tier": 5,
+      "task_version": "task-stahl-gradient-0.1.0",
+      "dataset_version": "stahl2022-summary-encoded-bv01-stahl-target-1 (Dryad doi:10.5061/dryad.dfn2z353h NON-PUBLIC)",
+      "candidate": "pl14-decoupled-sign alpha=+0.25 [CAPACITY, not bio-support]",
+      "evidence": "held_out_biological_prediction (SUMMARY-LEVEL)",
+      "status": "MODEL-FAILURE CHALLENGE -- the FROZEN OBRI rule reproduces the independently-confirmed BV01 negative (slope +0.0347); the headline is the reproducible failure, NOT a pass",
+      "frozen_baseline_fails_and_reproduces_bv01": true,
+      "frozen_baseline_committed_slope": 0.03471,
+      "frozen_baseline_immutable": "PRD \u00a711.2 -- reused READ-ONLY; BV01 outcome unchanged",
+      "root_cause": "contacts->w0 == contacts->Ca CONFLATION (BV01/PL13): baseline_gain_weights derives BOTH the readout weight w0 = col_normalise(contacts) AND the plasticity-sign Ca scale bouton = contacts/max from the SAME raw EM contact count. The per-compartment Shiu-630 bouton medians are NON-MONOTONE along the gamma axis ([4,2,4,8,4], gamma4 strongest), so the sign variable inherits that non-monotone anatomy and the appetitive gradient cannot come out negative monotone zero-shot -- for any theta.",
+      "encoded_vs_predicted": {
+        "encoded_biological_input": [
+          "appetitive<->aversive SIGN per compartment (receptor hook) -- NOT credited"
+        ],
+        "genuinely_tested": [
+          "cross-compartment GEOMETRY within one valence (the gradient slope/monotonicity); the aversive gamma2-gamma3 reversal LOCATION (E2)"
+        ]
+      },
+      "pl14_contrast": "the PL14 decoupled-sign map CAN represent the negative monotone gradient, but only by adding an independent axial DOF (NOT fit to Stahl) -- CAPACITY, not biological support (PL14 \u00a77.1); NOT credited as validation",
+      "summary_qualifier": "Stahl 2022 Dryad deposit NON-PUBLIC; target is an ENCODED SUMMARY (sign pattern / geometry load-bearing; magnitudes wide uncertainty). summary != raw biological reconstruction; no human->fly transfer.",
+      "independent_review": "BV01 independently reviewed (docs/research/BV01_REVIEW.md): CONFIRMED -- the negative is real, reproduces byte-for-byte, corroborated by PL07's independent path",
+      "version_manifest": {
+        "benchmark": null,
+        "task": "task-stahl-gradient-0.1.0",
+        "dataset": "stahl2022-summary-encoded-bv01-stahl-target-1 (Dryad doi:10.5061/dryad.dfn2z353h NON-PUBLIC)",
+        "note": "full manifest emitted by the runner"
+      },
+      "leakage_check": {
+        "passed": true,
+        "detail": "the published qualitative target (negative, monotone-decreasing) is stated as the scoring rule, but the ENCODED per-compartment target vector (the digitized answer) is NEVER handed to the candidate; no reference baseline is fit to Stahl (frozen rule params frozen; PL14 axial alpha swept, NOT fit) -- zero-shot"
+      },
+      "scope": "a reproduce-the-negative MODEL-FAILURE challenge; honest open integrity-first benchmark, NOT a passing OBRI result",
+      "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+    }
+  },
+  "headline": "MODEL-FAILURE challenge: the FROZEN OBRI rule FAILS Stahl's appetitive gamma1->gamma5 gradient (slope +0.0347, positive/non-monotone; P(slope<0)=0.00), reproducing the independently-confirmed BV01 negative EXACTLY. The PL14 decoupled-sign map CAN represent the gradient but only as CAPACITY (added axial DOF, NOT fit) -- NOT biological validation. The reproducible NEGATIVE is the target; this is NOT a pass.",
+  "runtime_s": 0.94
+}

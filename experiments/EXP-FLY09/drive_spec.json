@@ -1,0 +1,25 @@
+{
+  "experiment": "EXP-FLY09",
+  "title": "Pre-committed locomotor drive specification (behaviour-matched held-out fly calcium prediction)",
+  "pre_commit_timestamp": "2026-11-13",
+  "pre_commit_note": "This drive is selected on BIOLOGICAL grounds and committed BEFORE any predicted-vs-observed scoring. It is identifiable purely from the FlyWire cell-type annotation (super_class / cell_class); no cell is chosen by looking at how well it fits the recording. The ONLY free quantity is a single global drive magnitude r_poi (reported as a sensitivity sweep, not tuned).",
+  "rationale": "Walking in Drosophila is commanded and controlled by two canonical, cell-type-identifiable populations: (1) DESCENDING NEURONS (super_class=='descending') - the brain's motor-command output pathway to the ventral nerve cord, the final common path for locomotor commands; (2) the CENTRAL COMPLEX (cell_class=='CX') - the insect navigation/steering centre whose activity sets walking direction and vigour and which is densely interconnected within the brain. Driving these populations and letting spikes propagate through the Shiu LIF connectome yields a predicted brain-wide activity pattern for the WALK state. REST = the undriven baseline network (no background drive -> ~silent), so the predicted walk-minus-rest differential is the propagated locomotor-drive map. This is a forward, anatomy-only prediction: the spatial pattern comes entirely from which neurons are driven + where their post-synaptic targets sit (the connectome), never from fitting the recording.",
+  "primary_drive": {
+    "name": "DN_union_CX",
+    "definition": "FlyWire (super_class=='descending') UNION (cell_class=='CX'), intersected with the 127,400 Shiu-model neurons",
+    "selection_fields": ["super_class=='descending'", "cell_class=='CX'"]
+  },
+  "sensitivity_drives": [
+    {"name": "DN_only", "definition": "super_class=='descending' in model (locomotor command output)"},
+    {"name": "CX_only", "definition": "cell_class=='CX' in model (central-complex locomotor control)"}
+  ],
+  "drive_magnitude": {
+    "param": "r_poi (Poisson input rate, Hz)",
+    "primary_hz": 150.0,
+    "primary_rationale": "the published Shiu default (same as EXP-FLY02 sugar), not tuned",
+    "sensitivity_sweep_hz": [50.0, 150.0, 300.0]
+  },
+  "rest_state": "undriven baseline network (r_poi applied to NO neurons); near-silent, so predicted differential = propagated walk-drive map",
+  "fixed_pipeline": "EXP-FLY02 Shiu LIF driving pattern (Poisson input to the drive set) -> per-neuron spike trains -> calcium_obs.spikes_to_calcium with FIXED GCaMP6f params (peak dF/F0 per neuron, averaged over trials) -> fly_atlas R2 anat_grid region assignment -> per-region predicted differential. NO parameter of calcium_obs or fly_atlas is fit.",
+  "scoring_plan": "spatial Spearman rho(predicted differential, observed walk-minus-rest differential) across R2 grid regions, vs (a) anatomy-scrambled null (permute neuron->region among driven neurons) and (b) degree-preserving null (permute region labels within weighted-degree strata). Bootstrap CI across flies and across walk/rest epoch splits. Orientation-flip sensitivity reported, canonical '000' pre-committed. Primary reported drive = DN_union_CX @ r_poi=150Hz REGARDLESS of which variant scores best."
+}

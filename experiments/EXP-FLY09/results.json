@@ -1,0 +1,312 @@
+{
+  "experiment": "EXP-FLY09",
+  "goal": "behaviour-matched held-out regional fly calcium prediction: walk-minus-rest differential from a PRE-COMMITTED locomotor connectome drive (NO free params)",
+  "evidence": "held_out_biological_prediction (qualified: R2 regional, different individuals, voxel data)",
+  "provenance_connectome": {
+    "source": "github.com/flyconnectome/flywire_annotations",
+    "file": "supplemental_files/Supplemental_file1_neuron_annotations.tsv",
+    "url": "https://raw.githubusercontent.com/flyconnectome/flywire_annotations/main/supplemental_files/Supplemental_file1_neuron_annotations.tsv",
+    "flywire_release": "783",
+    "sha256": "b214970b55d2fbe0853bba536fdcb9e28730f4eb7ab06f600491df795da683cd",
+    "citation": "Schlegel et al., Nature 2024 (FlyWire annotations); Dorkenwald et al., Nature 2024 (FlyWire connectome); CC-BY 4.0",
+    "local_raw": "data/raw/flywire/ (gitignored)",
+    "manifest": "data-manifests/flywire_annotations.yaml",
+    "registration_grade": "R2",
+    "registration_grade_note": "R2 = coarse regional correspondence by anatomical soma position (canonical ML/DV/AP axes). Different individuals + unsegmented voxel recording => never R3/R4; cross-individual axis orientation carries a flip ambiguity (documented, tested as sensitivity, never fit).",
+    "n_annotated_neurons": 139248,
+    "available": true
+  },
+  "dataset": "DANDI 000727 (whole-brain GCaMP6f + FicTrac walking; streamed, nothing downloaded)",
+  "pre_committed_drive": "experiments/EXP-FLY09/drive_spec.json",
+  "primary_drive": {
+    "variant": "DN_union_CX",
+    "r_poi_hz": 150
+  },
+  "fixed_params": "GCaMP6f forward-model defaults; cell-type-fixed drive; NO fitting",
+  "walk_rest_def": "per-volume FicTrac MovementSpeed: top tercile=walk, bottom tercile=rest",
+  "condition_note": "BEHAVIOUR-MATCHED (walk vs rest) on the SAME 000727 walking dataset",
+  "observed_meta": [
+    {
+      "asset": "dbb2efb4-f297-4ae7-89b1-b22408765168",
+      "n_blocks": 6,
+      "n_walk_frames": 293,
+      "n_rest_frames": 249,
+      "speed_tercile_lo": 0.006106974184615025,
+      "speed_tercile_hi": 0.015799789854022687,
+      "n_voxels": 8514,
+      "http_requests": 341,
+      "z_planes": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42,
+        48
+      ],
+      "xy_stride": 6
+    },
+    {
+      "asset": "0d19fe7f-aec2-429a-ad9a-23e576f11bde",
+      "n_blocks": 6,
+      "n_walk_frames": 267,
+      "n_rest_frames": 299,
+      "speed_tercile_lo": 0.006328656964049082,
+      "speed_tercile_hi": 0.010798591767436205,
+      "n_voxels": 8514,
+      "http_requests": 348,
+      "z_planes": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42,
+        48
+      ],
+      "xy_stride": 6
+    },
+    {
+      "asset": "0ce7e3b3-2b2e-4f62-9491-be5f1088121a",
+      "n_blocks": 6,
+      "n_walk_frames": 242,
+      "n_rest_frames": 283,
+      "speed_tercile_lo": 0.0053929373710395745,
+      "speed_tercile_hi": 0.008709905919726998,
+      "n_voxels": 8514,
+      "http_requests": 358,
+      "z_planes": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42,
+        48
+      ],
+      "xy_stride": 6
+    }
+  ],
+  "fly_paths": [
+    "sub-fly-089/sub-fly-089_ses-20200618081653_behavior+image+ophys.nwb",
+    "sub-fly-097/sub-fly-097_ses-20200627113329_behavior+image+ophys.nwb",
+    "sub-fly-094/sub-fly-094_ses-20200620122048_behavior+image+ophys.nwb"
+  ],
+  "variant_scores": {
+    "DN_union_CX_r150": {
+      "variant": "DN_union_CX",
+      "r_poi_hz": 150,
+      "n_driven_mapped": 5644,
+      "rho_fly0": -0.1856,
+      "per_fly_rho": [
+        -0.1856,
+        0.1575,
+        -0.1661
+      ],
+      "across_fly_mean_rho": -0.0647,
+      "anatomy_scrambled_null_mean": -0.1644,
+      "anatomy_scrambled_null_ci95": [
+        -0.2033,
+        -0.1312
+      ],
+      "empirical_p_vs_anatomy_null": 0.872,
+      "beats_anatomy_null": false,
+      "degree_null_mean": -0.1846,
+      "degree_null_ci95": [
+        -0.2271,
+        -0.152
+      ],
+      "empirical_p_vs_degree_null": 0.558,
+      "beats_degree_null": false
+    },
+    "DN_only_r150": {
+      "variant": "DN_only",
+      "r_poi_hz": 150,
+      "n_driven_mapped": 2809,
+      "rho_fly0": -0.4817,
+      "per_fly_rho": [
+        -0.4817,
+        0.1636,
+        -0.3046
+      ],
+      "across_fly_mean_rho": -0.2076,
+      "anatomy_scrambled_null_mean": -0.3777,
+      "anatomy_scrambled_null_ci95": [
+        -0.4182,
+        -0.3382
+      ],
+      "empirical_p_vs_anatomy_null": 1.0,
+      "beats_anatomy_null": false,
+      "degree_null_mean": -0.3877,
+      "degree_null_ci95": [
+        -0.428,
+        -0.3498
+      ],
+      "empirical_p_vs_degree_null": 1.0,
+      "beats_degree_null": false
+    },
+    "CX_only_r150": {
+      "variant": "CX_only",
+      "r_poi_hz": 150,
+      "n_driven_mapped": 3536,
+      "rho_fly0": 0.2027,
+      "per_fly_rho": [
+        0.2027,
+        0.1105,
+        0.1123
+      ],
+      "across_fly_mean_rho": 0.1418,
+      "anatomy_scrambled_null_mean": 0.1313,
+      "anatomy_scrambled_null_ci95": [
+        0.0928,
+        0.1673
+      ],
+      "empirical_p_vs_anatomy_null": 0.0,
+      "beats_anatomy_null": true,
+      "degree_null_mean": 0.1503,
+      "degree_null_ci95": [
+        0.1087,
+        0.1868
+      ],
+      "empirical_p_vs_degree_null": 0.005,
+      "beats_degree_null": true
+    },
+    "DN_union_CX_r50": {
+      "variant": "DN_union_CX",
+      "r_poi_hz": 50,
+      "n_driven_mapped": 4748,
+      "rho_fly0": -0.2009,
+      "per_fly_rho": [
+        -0.2009,
+        0.1734,
+        -0.1844
+      ],
+      "across_fly_mean_rho": -0.0706,
+      "anatomy_scrambled_null_mean": -0.2013,
+      "anatomy_scrambled_null_ci95": [
+        -0.2253,
+        -0.1777
+      ],
+      "empirical_p_vs_anatomy_null": 0.501,
+      "beats_anatomy_null": false,
+      "degree_null_mean": -0.2035,
+      "degree_null_ci95": [
+        -0.2295,
+        -0.1746
+      ],
+      "empirical_p_vs_degree_null": 0.436,
+      "beats_degree_null": false
+    },
+    "DN_union_CX_r300": {
+      "variant": "DN_union_CX",
+      "r_poi_hz": 300,
+      "n_driven_mapped": 12431,
+      "rho_fly0": -0.0366,
+      "per_fly_rho": [
+        -0.0366,
+        0.0464,
+        -0.0708
+      ],
+      "across_fly_mean_rho": -0.0204,
+      "anatomy_scrambled_null_mean": 0.0028,
+      "anatomy_scrambled_null_ci95": [
+        -0.0122,
+        0.022
+      ],
+      "empirical_p_vs_anatomy_null": 1.0,
+      "beats_anatomy_null": false,
+      "degree_null_mean": 0.0083,
+      "degree_null_ci95": [
+        -0.0079,
+        0.0287
+      ],
+      "empirical_p_vs_degree_null": 1.0,
+      "beats_degree_null": false
+    }
+  },
+  "primary_detail": {
+    "drive": "DN_union_CX_r150",
+    "boot_ci95_flies_x_epochsplits": [
+      -0.2626,
+      0.2004
+    ],
+    "boot_mean": -0.0451,
+    "flip_sensitivity_rho": {
+      "000": -0.1856,
+      "001": -0.1184,
+      "010": 0.0568,
+      "011": -0.0543,
+      "100": -0.1905,
+      "101": -0.1465,
+      "110": 0.1209,
+      "111": -0.0531
+    },
+    "flip_note": "range over 8 orientations; canonical '000' pre-committed; selecting the best flip would be a free parameter, so it is NOT done.",
+    "predicted_per_region_fly0": {
+      "0": 150.166,
+      "1": 65.465,
+      "2": 342.323,
+      "3": 882.794,
+      "4": 31.294,
+      "5": 134.892,
+      "6": 139.162,
+      "7": 765.322,
+      "8": 213.219,
+      "9": 121.771,
+      "10": 4076.48,
+      "11": 3008.208,
+      "12": 187.216,
+      "13": 0.0,
+      "14": 2362.584,
+      "15": 1135.314,
+      "16": 787.646,
+      "17": 627.322,
+      "18": 135.439,
+      "19": 148.195,
+      "20": 317.442,
+      "21": 953.733,
+      "22": 50.991,
+      "23": 343.372,
+      "24": 394.863,
+      "25": 948.887,
+      "26": 165.975
+    },
+    "observed_diff_per_region_fly0": {
+      "0": 0.00783,
+      "1": 0.00772,
+      "2": 0.00273,
+      "3": 0.01262,
+      "4": 0.01301,
+      "5": 0.00767,
+      "6": -0.00537,
+      "7": -0.00349,
+      "8": 0.00195,
+      "9": 0.02664,
+      "10": 0.03073,
+      "11": 0.0069,
+      "12": 0.04208,
+      "13": 0.03608,
+      "14": 0.01615,
+      "15": 0.00578,
+      "16": -0.0048,
+      "17": 0.00158,
+      "18": 0.0059,
+      "19": 0.0109,
+      "20": -0.00296,
+      "21": 0.02725,
+      "22": 0.01787,
+      "23": -0.00117,
+      "24": 0.00147,
+      "25": 0.00033,
+      "26": 0.00148
+    }
+  },
+  "interpretation": "PRIMARY behaviour-matched drive (DN_union_CX @ 150Hz): predicted-vs-observed walk-rest differential rho(fly0)=-0.186, across-fly mean rho=-0.065; anatomy-scrambled null mean=-0.164 (p=0.872), degree-preserving null mean=-0.1846 (p=0.558). Anatomy does NOT beat the nulls -- an honest NEGATIVE even with behaviour matched; likely limited by voxel resolution, inter-individual variance, or drive mis-specification. The differential design and no-free-param rule are preserved; the drive was NOT tuned to manufacture a positive. Caveats: R2 regional registration; DIFFERENT individuals (connectome fly vs each recording fly); unsegmented voxel calcium; predicted 'rest' is the ~silent undriven network (documented asymmetry). Evidence = held_out_biological_prediction (qualified).",
+  "elapsed_s": 566.4
+}

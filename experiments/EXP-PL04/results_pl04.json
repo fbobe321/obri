@@ -1,0 +1,3095 @@
+{
+  "experiment": "EXP-PL04",
+  "milestone": "v2.1 M4 (learning + retention via the circuit's OWN local rule; no backprop)",
+  "evidence_class": "synthetic_validation",
+  "scope": "REAL connectome STRUCTURE (FlyWire/Shiu 630, gamma1pedc compartment) + the PL02 LOCAL bidirectional magnitude-dependent plasticity rule as the learning mechanism. MODELLED learning on real structure; NOT validated against any biological learning recording.",
+  "e3_biological": "not_evaluable (no biological fly-learning recording to validate against)",
+  "circuit_counts": {
+    "PN": 263,
+    "KC": 4032,
+    "MBON": 2,
+    "DAN": 2,
+    "edges_PN_KC": 16083,
+    "edges_KC_MBON": 4214,
+    "edges_DAN_MBON": 4
+  },
+  "compartment_provenance": {
+    "mbon": [
+      [
+        "MBON11",
+        "gaba"
+      ],
+      [
+        "MBON11",
+        "gaba"
+      ]
+    ],
+    "dan": [
+      [
+        "PPL101",
+        458
+      ],
+      [
+        "PPL101",
+        436
+      ]
+    ],
+    "da_per_mbon_normalized": [
+      0.9867,
+      1.0
+    ]
+  },
+  "offline_vs_in_circuit": {
+    "offline_inferred_frozen": {
+      "note": "set ONCE before learning; a calibration/param-inference step, NOT learned in-circuit",
+      "pn_kc_scale": 2.0,
+      "k_apl": 0.02,
+      "model": "LIF",
+      "kc_sparseness_calibration_source": "EXP-PL01 (biological 5-10% band)",
+      "learn_eta_per_step": 0.02,
+      "plasticity_defaults": "PlasticityParams (tau/theta documented defaults; NOT fit to data; per-step eta set to a shared graded-regime value, reported)",
+      "retention_tau_recover": 60.0
+    },
+    "in_circuit_learning": {
+      "note": "the ONLY thing that learns: per-synapse gain g updated by the local rule from local activity+dopamine; g changes ONLY via rule.step; no optimizer, no backward() touches g"
+    }
+  },
+  "learning_protocol": {
+    "n_trials": 12,
+    "odor_steps": 6,
+    "pair_steps": 1,
+    "learn_eta": 0.02,
+    "plast_dt": 1.0,
+    "pn_active_frac": 0.1,
+    "pn_rate_hz": 100.0,
+    "sim_ms": 300.0,
+    "cs_plus": "paired with compartmental PPL101 dopamine",
+    "cs_minus": "unpaired (zero dopamine)"
+  },
+  "no_backprop_verification": {
+    "per_seed": [
+      {
+        "locality_silenced_KC_row_unchanged": true,
+        "locality_other_rows_did_change": true,
+        "da_gating_csplus_alone_no_change": true,
+        "plasticity_state_is_numpy_no_autograd": true,
+        "spiking_weights_no_grad": true,
+        "all_pass": true
+      },
+      {
+        "locality_silenced_KC_row_unchanged": true,
+        "locality_other_rows_did_change": true,
+        "da_gating_csplus_alone_no_change": true,
+        "plasticity_state_is_numpy_no_autograd": true,
+        "spiking_weights_no_grad": true,
+        "all_pass": true
+      },
+      {
+        "locality_silenced_KC_row_unchanged": true,
+        "locality_other_rows_did_change": true,
+        "da_gating_csplus_alone_no_change": true,
+        "plasticity_state_is_numpy_no_autograd": true,
+        "spiking_weights_no_grad": true,
+        "all_pass": true
+      }
+    ],
+    "all_seeds_pass": true
+  },
+  "cross_seed_summary": {
+    "fixed": {
+      "acq_csplus_pct": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 3,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "acq_csminus_pct": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 3,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "acq_novel_pct": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 3,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "acq_csplus_spiking_pct": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 3,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "csplus_vs_csminus_ratio": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 3,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "generalization_frac": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 3,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "n_strengthen": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 3,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "n_weaken": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 3,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bidirectional": false,
+      "extinction_change_pct": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 3,
+        "values": [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      },
+      "reversal_csminus_pct": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 3,
+        "values": [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      },
+      "reversal_csplus_pct": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 3,
+        "values": [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      },
+      "max_abs_change_on_inactive_KC": 0.0
+    },
+    "three_factor": {
+      "acq_csplus_pct": {
+        "mean": -70.4567,
+        "sd": 0.0971,
+        "ci95": 0.1099,
+        "n": 3,
+        "values": [
+          -70.35,
+          -70.54,
+          -70.48
+        ]
+      },
+      "acq_csminus_pct": {
+        "mean": -9.1333,
+        "sd": 5.8712,
+        "ci95": 6.6438,
+        "n": 3,
+        "values": [
+          -6.11,
+          -15.9,
+          -5.39
+        ]
+      },
+      "acq_novel_pct": {
+        "mean": -36.5433,
+        "sd": 7.7467,
+        "ci95": 8.7662,
+        "n": 3,
+        "values": [
+          -43.4,
+          -28.14,
+          -38.09
+        ]
+      },
+      "acq_csplus_spiking_pct": {
+        "mean": -50.92,
+        "sd": 4.2958,
+        "ci95": 4.8611,
+        "n": 3,
+        "values": [
+          -48.39,
+          -55.88,
+          -48.49
+        ]
+      },
+      "csplus_vs_csminus_ratio": {
+        "mean": 9.6667,
+        "sd": 4.6307,
+        "ci95": 5.2401,
+        "n": 3,
+        "values": [
+          11.5,
+          4.4,
+          13.1
+        ]
+      },
+      "generalization_frac": {
+        "mean": 0.5187,
+        "sd": 0.1106,
+        "ci95": 0.1251,
+        "n": 3,
+        "values": [
+          0.617,
+          0.399,
+          0.54
+        ]
+      },
+      "n_strengthen": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 3,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "n_weaken": {
+        "mean": 564.6667,
+        "sd": 25.3246,
+        "ci95": 28.6574,
+        "n": 3,
+        "values": [
+          560.0,
+          592.0,
+          542.0
+        ]
+      },
+      "bidirectional": false,
+      "extinction_change_pct": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 3,
+        "values": [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      },
+      "reversal_csminus_pct": {
+        "mean": -70.4833,
+        "sd": 0.0681,
+        "ci95": 0.077,
+        "n": 3,
+        "values": [
+          -70.46,
+          -70.56,
+          -70.43
+        ]
+      },
+      "reversal_csplus_pct": {
+        "mean": -10.1933,
+        "sd": 8.9172,
+        "ci95": 10.0908,
+        "n": 3,
+        "values": [
+          -5.07,
+          -20.49,
+          -5.02
+        ]
+      },
+      "max_abs_change_on_inactive_KC": 0.0
+    },
+    "magnitude_dependent": {
+      "acq_csplus_pct": {
+        "mean": -7.2967,
+        "sd": 4.1332,
+        "ci95": 4.6771,
+        "n": 3,
+        "values": [
+          -8.16,
+          -2.8,
+          -10.93
+        ]
+      },
+      "acq_csminus_pct": {
+        "mean": -1.6933,
+        "sd": 0.9416,
+        "ci95": 1.0655,
+        "n": 3,
+        "values": [
+          -0.62,
+          -2.08,
+          -2.38
+        ]
+      },
+      "acq_novel_pct": {
+        "mean": -3.77,
+        "sd": 4.5479,
+        "ci95": 5.1464,
+        "n": 3,
+        "values": [
+          -6.09,
+          1.47,
+          -6.69
+        ]
+      },
+      "acq_csplus_spiking_pct": {
+        "mean": -8.28,
+        "sd": 4.002,
+        "ci95": 4.5287,
+        "n": 3,
+        "values": [
+          -12.9,
+          -5.88,
+          -6.06
+        ]
+      },
+      "csplus_vs_csminus_ratio": {
+        "mean": 6.3667,
+        "sd": 6.1436,
+        "ci95": 6.9521,
+        "n": 3,
+        "values": [
+          13.2,
+          1.3,
+          4.6
+        ]
+      },
+      "generalization_frac": {
+        "mean": 0.2777,
+        "sd": 0.6984,
+        "ci95": 0.7903,
+        "n": 3,
+        "values": [
+          0.746,
+          -0.525,
+          0.612
+        ]
+      },
+      "n_strengthen": {
+        "mean": 465.0,
+        "sd": 33.4066,
+        "ci95": 37.8031,
+        "n": 3,
+        "values": [
+          459.0,
+          501.0,
+          435.0
+        ]
+      },
+      "n_weaken": {
+        "mean": 99.6667,
+        "sd": 8.0829,
+        "ci95": 9.1467,
+        "n": 3,
+        "values": [
+          101.0,
+          91.0,
+          107.0
+        ]
+      },
+      "bidirectional": true,
+      "extinction_change_pct": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": 0.0,
+        "n": 3,
+        "values": [
+          0.0,
+          -0.0,
+          -0.0
+        ]
+      },
+      "reversal_csminus_pct": {
+        "mean": -4.2633,
+        "sd": 2.9179,
+        "ci95": 3.3019,
+        "n": 3,
+        "values": [
+          -7.01,
+          -4.58,
+          -1.2
+        ]
+      },
+      "reversal_csplus_pct": {
+        "mean": -0.7733,
+        "sd": 0.5499,
+        "ci95": 0.6223,
+        "n": 3,
+        "values": [
+          -0.14,
+          -1.13,
+          -1.05
+        ]
+      },
+      "max_abs_change_on_inactive_KC": 0.0
+    }
+  },
+  "bidirectional_vs_unidirectional_contrast": {
+    "acq_csplus_uni_vs_bi": [
+      -70.4567,
+      -7.2967
+    ],
+    "specificity_uni_vs_bi": [
+      9.6667,
+      6.3667
+    ],
+    "generalization_uni_vs_bi": [
+      0.5187,
+      0.2777
+    ],
+    "sign_structure": {
+      "three_factor": "depression-only (n_strengthen==0 by construction)",
+      "magnitude_dependent": "bidirectional=True (up~465.0, down~99.6667)"
+    },
+    "reversal_csminus_uni_vs_bi": [
+      -70.4833,
+      -4.2633
+    ]
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "kc_active_csplus": 280,
+      "kc_overlaps": {
+        "csplus_csminus": 0.041,
+        "csplus_novel": 0.437,
+        "csplus_ctrl1": 0.05
+      },
+      "rules": {
+        "fixed": {
+          "rule": "fixed",
+          "da_gated": false,
+          "bidirectional_capable": false,
+          "before_rate": {
+            "csplus": 0.074707,
+            "csminus": 0.062433,
+            "ctrl1": 0.067609,
+            "ctrl2": 0.089044,
+            "novel": 0.077043
+          },
+          "after_rate": {
+            "csplus": 0.074707,
+            "csminus": 0.062433,
+            "ctrl1": 0.067609,
+            "ctrl2": 0.089044,
+            "novel": 0.077043
+          },
+          "before_spiking_rate_hz": {
+            "csplus": 51.667,
+            "csminus": 48.333,
+            "novel": 43.333
+          },
+          "after_spiking_rate_hz": {
+            "csplus": 51.667,
+            "csminus": 48.333,
+            "novel": 43.333
+          },
+          "acquisition_pct_rate": {
+            "csplus_change_pct": 0.0,
+            "csminus_change_pct": 0.0,
+            "ctrl1_change_pct": 0.0,
+            "ctrl2_change_pct": 0.0,
+            "novel_change_pct": 0.0
+          },
+          "acquisition_pct_spiking": {
+            "csplus": 0.0,
+            "csminus": 0.0,
+            "novel": 0.0
+          },
+          "acquisition_curve": [
+            {
+              "trial": 1,
+              "csplus": 0.074707,
+              "csminus": 0.062433,
+              "novel": 0.077043
+            },
+            {
+              "trial": 2,
+              "csplus": 0.074707,
+              "csminus": 0.062433,
+              "novel": 0.077043
+            },
+            {
+              "trial": 3,
+              "csplus": 0.074707,
+              "csminus": 0.062433,
+              "novel": 0.077043
+            },
+            {
+              "trial": 4,
+              "csplus": 0.074707,
+              "csminus": 0.062433,
+              "novel": 0.077043
+            },
+            {
+              "trial": 5,
+              "csplus": 0.074707,
+              "csminus": 0.062433,
+              "novel": 0.077043
+            },
+            {
+              "trial": 6,
+              "csplus": 0.074707,
+              "csminus": 0.062433,
+              "novel": 0.077043
+            },
+            {
+              "trial": 7,
+              "csplus": 0.074707,
+              "csminus": 0.062433,
+              "novel": 0.077043
+            },
+            {
+              "trial": 8,
+              "csplus": 0.074707,
+              "csminus": 0.062433,
+              "novel": 0.077043
+            },
+            {
+              "trial": 9,
+              "csplus": 0.074707,
+              "csminus": 0.062433,
+              "novel": 0.077043
+            },
+            {
+              "trial": 10,
+              "csplus": 0.074707,
+              "csminus": 0.062433,
+              "novel": 0.077043
+            },
+            {
+              "trial": 11,
+              "csplus": 0.074707,
+              "csminus": 0.062433,
+              "novel": 0.077043
+            },
+            {
+              "trial": 12,
+              "csplus": 0.074707,
+              "csminus": 0.062433,
+              "novel": 0.077043
+            }
+          ],
+          "weight_trace": {
+            "n_reachable_synapses": 560,
+            "n_strengthen": 0,
+            "n_weaken": 0,
+            "n_unchanged": 560,
+            "mean_dg_up": 0.0,
+            "mean_dg_down": 0.0,
+            "bidirectional": false,
+            "max_abs_change_on_inactive_KC": 0.0
+          },
+          "specificity": {
+            "csplus_vs_csminus_ratio": 0.0,
+            "csplus_vs_ctrl_mean_ratio": 0.0,
+            "generalization_novel_frac_of_csplus": 0.0,
+            "novel_kc_overlap_with_csplus_jaccard": 0.437
+          },
+          "retention_with_passive_recovery": [
+            {
+              "delay": 0,
+              "csplus_readout": 0.074707,
+              "memory_retained_frac": 0.0
+            },
+            {
+              "delay": 15,
+              "csplus_readout": 0.074707,
+              "memory_retained_frac": 0.0
+            },
+            {
+              "delay": 30,
+              "csplus_readout": 0.074707,
+              "memory_retained_frac": 0.0
+            },
+            {
+              "delay": 60,
+              "csplus_readout": 0.074707,
+              "memory_retained_frac": 0.0
+            },
+            {
+              "delay": 120,
+              "csplus_readout": 0.074707,
+              "memory_retained_frac": 0.0
+            },
+            {
+              "delay": 240,
+              "csplus_readout": 0.074707,
+              "memory_retained_frac": 0.0
+            }
+          ],
+          "retention_no_decay_local_rule": [
+            {
+              "delay": 0,
+              "csplus_readout": 0.074707,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "csplus_readout": 0.074707,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "csplus_readout": 0.074707,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "csplus_readout": 0.074707,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "csplus_readout": 0.074707,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "csplus_readout": 0.074707,
+              "memory_retained_frac": 1.0
+            }
+          ],
+          "extinction": {
+            "csplus_readout_after_acq": 0.074707,
+            "csplus_readout_after_cs_alone": 0.074707,
+            "change_pct": 0.0,
+            "max_abs_gain_change": 0.0,
+            "note": "CS+-alone drives NO plasticity for the DA-gated rule (extinction needs an opposing/reward-omission DAN not present in gamma1pedc inputs)"
+          },
+          "reversal": {
+            "csplus_readout": [
+              0.074707,
+              0.074707
+            ],
+            "csminus_readout": [
+              0.062433,
+              0.062433
+            ],
+            "csplus_change_pct_during_reversal": 0.0,
+            "csminus_change_pct_during_reversal": 0.0,
+            "curve": [
+              {
+                "trial": 1,
+                "csplus": 0.074707,
+                "csminus": 0.062433
+              },
+              {
+                "trial": 2,
+                "csplus": 0.074707,
+                "csminus": 0.062433
+              },
+              {
+                "trial": 3,
+                "csplus": 0.074707,
+                "csminus": 0.062433
+              },
+              {
+                "trial": 4,
+                "csplus": 0.074707,
+                "csminus": 0.062433
+              },
+              {
+                "trial": 5,
+                "csplus": 0.074707,
+                "csminus": 0.062433
+              },
+              {
+                "trial": 6,
+                "csplus": 0.074707,
+                "csminus": 0.062433
+              },
+              {
+                "trial": 7,
+                "csplus": 0.074707,
+                "csminus": 0.062433
+              },
+              {
+                "trial": 8,
+                "csplus": 0.074707,
+                "csminus": 0.062433
+              },
+              {
+                "trial": 9,
+                "csplus": 0.074707,
+                "csminus": 0.062433
+              },
+              {
+                "trial": 10,
+                "csplus": 0.074707,
+                "csminus": 0.062433
+              },
+              {
+                "trial": 11,
+                "csplus": 0.074707,
+                "csminus": 0.062433
+              },
+              {
+                "trial": 12,
+                "csplus": 0.074707,
+                "csminus": 0.062433
+              }
+            ],
+            "note": "reversal writes a NEW association onto CS- KCs; CS+ (now unpaired) is frozen by the DA-gate -- behavioural CS+ weakening would need passive decay or an opposing DAN (same limitation as extinction)"
+          },
+          "final_gain_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "three_factor": {
+          "rule": "three_factor",
+          "da_gated": true,
+          "bidirectional_capable": false,
+          "before_rate": {
+            "csplus": 0.074707,
+            "csminus": 0.062433,
+            "ctrl1": 0.067609,
+            "ctrl2": 0.089044,
+            "novel": 0.077043
+          },
+          "after_rate": {
+            "csplus": 0.022151,
+            "csminus": 0.058621,
+            "ctrl1": 0.062956,
+            "ctrl2": 0.084521,
+            "novel": 0.043606
+          },
+          "before_spiking_rate_hz": {
+            "csplus": 51.667,
+            "csminus": 48.333,
+            "novel": 43.333
+          },
+          "after_spiking_rate_hz": {
+            "csplus": 26.667,
+            "csminus": 46.667,
+            "novel": 31.667
+          },
+          "acquisition_pct_rate": {
+            "csplus_change_pct": -70.35,
+            "csminus_change_pct": -6.11,
+            "ctrl1_change_pct": -6.88,
+            "ctrl2_change_pct": -5.08,
+            "novel_change_pct": -43.4
+          },
+          "acquisition_pct_spiking": {
+            "csplus": -48.39,
+            "csminus": -3.45,
+            "novel": -26.92
+          },
+          "acquisition_curve": [
+            {
+              "trial": 1,
+              "csplus": 0.067509,
+              "csminus": 0.06191,
+              "novel": 0.072462
+            },
+            {
+              "trial": 2,
+              "csplus": 0.061005,
+              "csminus": 0.061437,
+              "novel": 0.068322
+            },
+            {
+              "trial": 3,
+              "csplus": 0.055128,
+              "csminus": 0.06101,
+              "novel": 0.064582
+            },
+            {
+              "trial": 4,
+              "csplus": 0.049816,
+              "csminus": 0.060624,
+              "novel": 0.061203
+            },
+            {
+              "trial": 5,
+              "csplus": 0.045017,
+              "csminus": 0.060276,
+              "novel": 0.058149
+            },
+            {
+              "trial": 6,
+              "csplus": 0.04068,
+              "csminus": 0.059962,
+              "novel": 0.05539
+            },
+            {
+              "trial": 7,
+              "csplus": 0.03676,
+              "csminus": 0.059678,
+              "novel": 0.052897
+            },
+            {
+              "trial": 8,
+              "csplus": 0.033219,
+              "csminus": 0.059421,
+              "novel": 0.050644
+            },
+            {
+              "trial": 9,
+              "csplus": 0.030018,
+              "csminus": 0.059189,
+              "novel": 0.048609
+            },
+            {
+              "trial": 10,
+              "csplus": 0.027126,
+              "csminus": 0.05898,
+              "novel": 0.046769
+            },
+            {
+              "trial": 11,
+              "csplus": 0.024513,
+              "csminus": 0.058791,
+              "novel": 0.045107
+            },
+            {
+              "trial": 12,
+              "csplus": 0.022151,
+              "csminus": 0.058621,
+              "novel": 0.043606
+            }
+          ],
+          "weight_trace": {
+            "n_reachable_synapses": 560,
+            "n_strengthen": 0,
+            "n_weaken": 560,
+            "n_unchanged": 0,
+            "mean_dg_up": 0.0,
+            "mean_dg_down": -0.70418,
+            "bidirectional": false,
+            "max_abs_change_on_inactive_KC": 0.0
+          },
+          "specificity": {
+            "csplus_vs_csminus_ratio": 11.5,
+            "csplus_vs_ctrl_mean_ratio": 11.8,
+            "generalization_novel_frac_of_csplus": 0.617,
+            "novel_kc_overlap_with_csplus_jaccard": 0.437
+          },
+          "retention_with_passive_recovery": [
+            {
+              "delay": 0,
+              "csplus_readout": 0.022151,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "csplus_readout": 0.033777,
+              "memory_retained_frac": 0.779
+            },
+            {
+              "delay": 30,
+              "csplus_readout": 0.04283,
+              "memory_retained_frac": 0.607
+            },
+            {
+              "delay": 60,
+              "csplus_readout": 0.055373,
+              "memory_retained_frac": 0.368
+            },
+            {
+              "delay": 120,
+              "csplus_readout": 0.067595,
+              "memory_retained_frac": 0.135
+            },
+            {
+              "delay": 240,
+              "csplus_readout": 0.073745,
+              "memory_retained_frac": 0.018
+            }
+          ],
+          "retention_no_decay_local_rule": [
+            {
+              "delay": 0,
+              "csplus_readout": 0.022151,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "csplus_readout": 0.022151,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "csplus_readout": 0.022151,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "csplus_readout": 0.022151,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "csplus_readout": 0.022151,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "csplus_readout": 0.022151,
+              "memory_retained_frac": 1.0
+            }
+          ],
+          "extinction": {
+            "csplus_readout_after_acq": 0.022151,
+            "csplus_readout_after_cs_alone": 0.022151,
+            "change_pct": 0.0,
+            "max_abs_gain_change": 0.0,
+            "note": "CS+-alone drives NO plasticity for the DA-gated rule (extinction needs an opposing/reward-omission DAN not present in gamma1pedc inputs)"
+          },
+          "reversal": {
+            "csplus_readout": [
+              0.022151,
+              0.021029
+            ],
+            "csminus_readout": [
+              0.058621,
+              0.017315
+            ],
+            "csplus_change_pct_during_reversal": -5.07,
+            "csminus_change_pct_during_reversal": -70.46,
+            "curve": [
+              {
+                "trial": 1,
+                "csplus": 0.021997,
+                "csminus": 0.052956
+              },
+              {
+                "trial": 2,
+                "csplus": 0.021858,
+                "csminus": 0.047839
+              },
+              {
+                "trial": 3,
+                "csplus": 0.021732,
+                "csminus": 0.043216
+              },
+              {
+                "trial": 4,
+                "csplus": 0.021619,
+                "csminus": 0.03904
+              },
+              {
+                "trial": 5,
+                "csplus": 0.021516,
+                "csminus": 0.035267
+              },
+              {
+                "trial": 6,
+                "csplus": 0.021424,
+                "csminus": 0.031859
+              },
+              {
+                "trial": 7,
+                "csplus": 0.02134,
+                "csminus": 0.028781
+              },
+              {
+                "trial": 8,
+                "csplus": 0.021265,
+                "csminus": 0.026
+              },
+              {
+                "trial": 9,
+                "csplus": 0.021196,
+                "csminus": 0.023487
+              },
+              {
+                "trial": 10,
+                "csplus": 0.021135,
+                "csminus": 0.021218
+              },
+              {
+                "trial": 11,
+                "csplus": 0.021079,
+                "csminus": 0.019167
+              },
+              {
+                "trial": 12,
+                "csplus": 0.021029,
+                "csminus": 0.017315
+              }
+            ],
+            "note": "reversal writes a NEW association onto CS- KCs; CS+ (now unpaired) is frozen by the DA-gate -- behavioural CS+ weakening would need passive decay or an opposing DAN (same limitation as extinction)"
+          },
+          "final_gain_range": [
+            0.2933,
+            1.0
+          ]
+        },
+        "magnitude_dependent": {
+          "rule": "magnitude_dependent",
+          "da_gated": true,
+          "bidirectional_capable": true,
+          "before_rate": {
+            "csplus": 0.074707,
+            "csminus": 0.062433,
+            "ctrl1": 0.067609,
+            "ctrl2": 0.089044,
+            "novel": 0.077043
+          },
+          "after_rate": {
+            "csplus": 0.068612,
+            "csminus": 0.062043,
+            "ctrl1": 0.067581,
+            "ctrl2": 0.087781,
+            "novel": 0.072352
+          },
+          "before_spiking_rate_hz": {
+            "csplus": 51.667,
+            "csminus": 48.333,
+            "novel": 43.333
+          },
+          "after_spiking_rate_hz": {
+            "csplus": 45.0,
+            "csminus": 48.333,
+            "novel": 43.333
+          },
+          "acquisition_pct_rate": {
+            "csplus_change_pct": -8.16,
+            "csminus_change_pct": -0.62,
+            "ctrl1_change_pct": -0.04,
+            "ctrl2_change_pct": -1.42,
+            "novel_change_pct": -6.09
+          },
+          "acquisition_pct_spiking": {
+            "csplus": -12.9,
+            "csminus": 0.0,
+            "novel": 0.0
+          },
+          "acquisition_curve": [
+            {
+              "trial": 1,
+              "csplus": 0.073949,
+              "csminus": 0.062379,
+              "novel": 0.076466
+            },
+            {
+              "trial": 2,
+              "csplus": 0.073249,
+              "csminus": 0.062331,
+              "novel": 0.075931
+            },
+            {
+              "trial": 3,
+              "csplus": 0.072602,
+              "csminus": 0.062287,
+              "novel": 0.075437
+            },
+            {
+              "trial": 4,
+              "csplus": 0.072005,
+              "csminus": 0.062247,
+              "novel": 0.074979
+            },
+            {
+              "trial": 5,
+              "csplus": 0.071454,
+              "csminus": 0.062211,
+              "novel": 0.074556
+            },
+            {
+              "trial": 6,
+              "csplus": 0.070945,
+              "csminus": 0.062179,
+              "novel": 0.074164
+            },
+            {
+              "trial": 7,
+              "csplus": 0.070475,
+              "csminus": 0.06215,
+              "novel": 0.073801
+            },
+            {
+              "trial": 8,
+              "csplus": 0.070041,
+              "csminus": 0.062123,
+              "novel": 0.073464
+            },
+            {
+              "trial": 9,
+              "csplus": 0.06964,
+              "csminus": 0.0621,
+              "novel": 0.073153
+            },
+            {
+              "trial": 10,
+              "csplus": 0.06927,
+              "csminus": 0.062079,
+              "novel": 0.072865
+            },
+            {
+              "trial": 11,
+              "csplus": 0.068928,
+              "csminus": 0.06206,
+              "novel": 0.072599
+            },
+            {
+              "trial": 12,
+              "csplus": 0.068612,
+              "csminus": 0.062043,
+              "novel": 0.072352
+            }
+          ],
+          "weight_trace": {
+            "n_reachable_synapses": 560,
+            "n_strengthen": 459,
+            "n_weaken": 101,
+            "n_unchanged": 0,
+            "mean_dg_up": 0.54189,
+            "mean_dg_down": -0.36133,
+            "bidirectional": true,
+            "max_abs_change_on_inactive_KC": 0.0
+          },
+          "specificity": {
+            "csplus_vs_csminus_ratio": 13.2,
+            "csplus_vs_ctrl_mean_ratio": 11.2,
+            "generalization_novel_frac_of_csplus": 0.746,
+            "novel_kc_overlap_with_csplus_jaccard": 0.437
+          },
+          "retention_with_passive_recovery": [
+            {
+              "delay": 0,
+              "csplus_readout": 0.068612,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "csplus_readout": 0.069961,
+              "memory_retained_frac": 0.779
+            },
+            {
+              "delay": 30,
+              "csplus_readout": 0.071011,
+              "memory_retained_frac": 0.606
+            },
+            {
+              "delay": 60,
+              "csplus_readout": 0.072465,
+              "memory_retained_frac": 0.368
+            },
+            {
+              "delay": 120,
+              "csplus_readout": 0.073882,
+              "memory_retained_frac": 0.135
+            },
+            {
+              "delay": 240,
+              "csplus_readout": 0.074596,
+              "memory_retained_frac": 0.018
+            }
+          ],
+          "retention_no_decay_local_rule": [
+            {
+              "delay": 0,
+              "csplus_readout": 0.068612,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "csplus_readout": 0.068612,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "csplus_readout": 0.068612,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "csplus_readout": 0.068612,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "csplus_readout": 0.068612,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "csplus_readout": 0.068612,
+              "memory_retained_frac": 1.0
+            }
+          ],
+          "extinction": {
+            "csplus_readout_after_acq": 0.068612,
+            "csplus_readout_after_cs_alone": 0.068612,
+            "change_pct": 0.0,
+            "max_abs_gain_change": 0.0,
+            "note": "CS+-alone drives NO plasticity for the DA-gated rule (extinction needs an opposing/reward-omission DAN not present in gamma1pedc inputs)"
+          },
+          "reversal": {
+            "csplus_readout": [
+              0.068612,
+              0.068514
+            ],
+            "csminus_readout": [
+              0.062043,
+              0.057696
+            ],
+            "csplus_change_pct_during_reversal": -0.14,
+            "csminus_change_pct_during_reversal": -7.01,
+            "curve": [
+              {
+                "trial": 1,
+                "csplus": 0.068597,
+                "csminus": 0.06148
+              },
+              {
+                "trial": 2,
+                "csplus": 0.068584,
+                "csminus": 0.060966
+              },
+              {
+                "trial": 3,
+                "csplus": 0.068572,
+                "csminus": 0.060495
+              },
+              {
+                "trial": 4,
+                "csplus": 0.068562,
+                "csminus": 0.060064
+              },
+              {
+                "trial": 5,
+                "csplus": 0.068553,
+                "csminus": 0.05967
+              },
+              {
+                "trial": 6,
+                "csplus": 0.068544,
+                "csminus": 0.059309
+              },
+              {
+                "trial": 7,
+                "csplus": 0.068537,
+                "csminus": 0.058978
+              },
+              {
+                "trial": 8,
+                "csplus": 0.068531,
+                "csminus": 0.058676
+              },
+              {
+                "trial": 9,
+                "csplus": 0.068526,
+                "csminus": 0.058398
+              },
+              {
+                "trial": 10,
+                "csplus": 0.068521,
+                "csminus": 0.058143
+              },
+              {
+                "trial": 11,
+                "csplus": 0.068517,
+                "csminus": 0.05791
+              },
+              {
+                "trial": 12,
+                "csplus": 0.068514,
+                "csminus": 0.057696
+              }
+            ],
+            "note": "reversal writes a NEW association onto CS- KCs; CS+ (now unpaired) is frozen by the DA-gate -- behavioural CS+ weakening would need passive decay or an opposing DAN (same limitation as extinction)"
+          },
+          "final_gain_range": [
+            0.3153,
+            1.6438
+          ]
+        }
+      },
+      "no_backprop": {
+        "locality_silenced_KC_row_unchanged": true,
+        "locality_other_rows_did_change": true,
+        "da_gating_csplus_alone_no_change": true,
+        "plasticity_state_is_numpy_no_autograd": true,
+        "spiking_weights_no_grad": true,
+        "all_pass": true
+      }
+    },
+    {
+      "seed": 1,
+      "kc_active_csplus": 296,
+      "kc_overlaps": {
+        "csplus_csminus": 0.135,
+        "csplus_novel": 0.278,
+        "csplus_ctrl1": 0.033
+      },
+      "rules": {
+        "fixed": {
+          "rule": "fixed",
+          "da_gated": false,
+          "bidirectional_capable": false,
+          "before_rate": {
+            "csplus": 0.078065,
+            "csminus": 0.100616,
+            "ctrl1": 0.055093,
+            "ctrl2": 0.064793,
+            "novel": 0.086043
+          },
+          "after_rate": {
+            "csplus": 0.078065,
+            "csminus": 0.100616,
+            "ctrl1": 0.055093,
+            "ctrl2": 0.064793,
+            "novel": 0.086043
+          },
+          "before_spiking_rate_hz": {
+            "csplus": 56.667,
+            "csminus": 48.333,
+            "novel": 45.0
+          },
+          "after_spiking_rate_hz": {
+            "csplus": 56.667,
+            "csminus": 48.333,
+            "novel": 45.0
+          },
+          "acquisition_pct_rate": {
+            "csplus_change_pct": 0.0,
+            "csminus_change_pct": 0.0,
+            "ctrl1_change_pct": 0.0,
+            "ctrl2_change_pct": 0.0,
+            "novel_change_pct": 0.0
+          },
+          "acquisition_pct_spiking": {
+            "csplus": 0.0,
+            "csminus": 0.0,
+            "novel": 0.0
+          },
+          "acquisition_curve": [
+            {
+              "trial": 1,
+              "csplus": 0.078065,
+              "csminus": 0.100616,
+              "novel": 0.086043
+            },
+            {
+              "trial": 2,
+              "csplus": 0.078065,
+              "csminus": 0.100616,
+              "novel": 0.086043
+            },
+            {
+              "trial": 3,
+              "csplus": 0.078065,
+              "csminus": 0.100616,
+              "novel": 0.086043
+            },
+            {
+              "trial": 4,
+              "csplus": 0.078065,
+              "csminus": 0.100616,
+              "novel": 0.086043
+            },
+            {
+              "trial": 5,
+              "csplus": 0.078065,
+              "csminus": 0.100616,
+              "novel": 0.086043
+            },
+            {
+              "trial": 6,
+              "csplus": 0.078065,
+              "csminus": 0.100616,
+              "novel": 0.086043
+            },
+            {
+              "trial": 7,
+              "csplus": 0.078065,
+              "csminus": 0.100616,
+              "novel": 0.086043
+            },
+            {
+              "trial": 8,
+              "csplus": 0.078065,
+              "csminus": 0.100616,
+              "novel": 0.086043
+            },
+            {
+              "trial": 9,
+              "csplus": 0.078065,
+              "csminus": 0.100616,
+              "novel": 0.086043
+            },
+            {
+              "trial": 10,
+              "csplus": 0.078065,
+              "csminus": 0.100616,
+              "novel": 0.086043
+            },
+            {
+              "trial": 11,
+              "csplus": 0.078065,
+              "csminus": 0.100616,
+              "novel": 0.086043
+            },
+            {
+              "trial": 12,
+              "csplus": 0.078065,
+              "csminus": 0.100616,
+              "novel": 0.086043
+            }
+          ],
+          "weight_trace": {
+            "n_reachable_synapses": 592,
+            "n_strengthen": 0,
+            "n_weaken": 0,
+            "n_unchanged": 592,
+            "mean_dg_up": 0.0,
+            "mean_dg_down": 0.0,
+            "bidirectional": false,
+            "max_abs_change_on_inactive_KC": 0.0
+          },
+          "specificity": {
+            "csplus_vs_csminus_ratio": 0.0,
+            "csplus_vs_ctrl_mean_ratio": 0.0,
+            "generalization_novel_frac_of_csplus": 0.0,
+            "novel_kc_overlap_with_csplus_jaccard": 0.278
+          },
+          "retention_with_passive_recovery": [
+            {
+              "delay": 0,
+              "csplus_readout": 0.078065,
+              "memory_retained_frac": 0.0
+            },
+            {
+              "delay": 15,
+              "csplus_readout": 0.078065,
+              "memory_retained_frac": 0.0
+            },
+            {
+              "delay": 30,
+              "csplus_readout": 0.078065,
+              "memory_retained_frac": 0.0
+            },
+            {
+              "delay": 60,
+              "csplus_readout": 0.078065,
+              "memory_retained_frac": 0.0
+            },
+            {
+              "delay": 120,
+              "csplus_readout": 0.078065,
+              "memory_retained_frac": 0.0
+            },
+            {
+              "delay": 240,
+              "csplus_readout": 0.078065,
+              "memory_retained_frac": 0.0
+            }
+          ],
+          "retention_no_decay_local_rule": [
+            {
+              "delay": 0,
+              "csplus_readout": 0.078065,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "csplus_readout": 0.078065,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "csplus_readout": 0.078065,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "csplus_readout": 0.078065,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "csplus_readout": 0.078065,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "csplus_readout": 0.078065,
+              "memory_retained_frac": 1.0
+            }
+          ],
+          "extinction": {
+            "csplus_readout_after_acq": 0.078065,
+            "csplus_readout_after_cs_alone": 0.078065,
+            "change_pct": -0.0,
+            "max_abs_gain_change": 0.0,
+            "note": "CS+-alone drives NO plasticity for the DA-gated rule (extinction needs an opposing/reward-omission DAN not present in gamma1pedc inputs)"
+          },
+          "reversal": {
+            "csplus_readout": [
+              0.078065,
+              0.078065
+            ],
+            "csminus_readout": [
+              0.100616,
+              0.100616
+            ],
+            "csplus_change_pct_during_reversal": -0.0,
+            "csminus_change_pct_during_reversal": -0.0,
+            "curve": [
+              {
+                "trial": 1,
+                "csplus": 0.078065,
+                "csminus": 0.100616
+              },
+              {
+                "trial": 2,
+                "csplus": 0.078065,
+                "csminus": 0.100616
+              },
+              {
+                "trial": 3,
+                "csplus": 0.078065,
+                "csminus": 0.100616
+              },
+              {
+                "trial": 4,
+                "csplus": 0.078065,
+                "csminus": 0.100616
+              },
+              {
+                "trial": 5,
+                "csplus": 0.078065,
+                "csminus": 0.100616
+              },
+              {
+                "trial": 6,
+                "csplus": 0.078065,
+                "csminus": 0.100616
+              },
+              {
+                "trial": 7,
+                "csplus": 0.078065,
+                "csminus": 0.100616
+              },
+              {
+                "trial": 8,
+                "csplus": 0.078065,
+                "csminus": 0.100616
+              },
+              {
+                "trial": 9,
+                "csplus": 0.078065,
+                "csminus": 0.100616
+              },
+              {
+                "trial": 10,
+                "csplus": 0.078065,
+                "csminus": 0.100616
+              },
+              {
+                "trial": 11,
+                "csplus": 0.078065,
+                "csminus": 0.100616
+              },
+              {
+                "trial": 12,
+                "csplus": 0.078065,
+                "csminus": 0.100616
+              }
+            ],
+            "note": "reversal writes a NEW association onto CS- KCs; CS+ (now unpaired) is frozen by the DA-gate -- behavioural CS+ weakening would need passive decay or an opposing DAN (same limitation as extinction)"
+          },
+          "final_gain_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "three_factor": {
+          "rule": "three_factor",
+          "da_gated": true,
+          "bidirectional_capable": false,
+          "before_rate": {
+            "csplus": 0.078065,
+            "csminus": 0.100616,
+            "ctrl1": 0.055093,
+            "ctrl2": 0.064793,
+            "novel": 0.086043
+          },
+          "after_rate": {
+            "csplus": 0.022998,
+            "csminus": 0.084622,
+            "ctrl1": 0.051583,
+            "ctrl2": 0.055437,
+            "novel": 0.061833
+          },
+          "before_spiking_rate_hz": {
+            "csplus": 56.667,
+            "csminus": 48.333,
+            "novel": 45.0
+          },
+          "after_spiking_rate_hz": {
+            "csplus": 25.0,
+            "csminus": 46.667,
+            "novel": 33.333
+          },
+          "acquisition_pct_rate": {
+            "csplus_change_pct": -70.54,
+            "csminus_change_pct": -15.9,
+            "ctrl1_change_pct": -6.37,
+            "ctrl2_change_pct": -14.44,
+            "novel_change_pct": -28.14
+          },
+          "acquisition_pct_spiking": {
+            "csplus": -55.88,
+            "csminus": -3.45,
+            "novel": -25.93
+          },
+          "acquisition_curve": [
+            {
+              "trial": 1,
+              "csplus": 0.070505,
+              "csminus": 0.09842,
+              "novel": 0.082719
+            },
+            {
+              "trial": 2,
+              "csplus": 0.063678,
+              "csminus": 0.096437,
+              "novel": 0.079718
+            },
+            {
+              "trial": 3,
+              "csplus": 0.057512,
+              "csminus": 0.094647,
+              "novel": 0.077007
+            },
+            {
+              "trial": 4,
+              "csplus": 0.051943,
+              "csminus": 0.093029,
+              "novel": 0.074558
+            },
+            {
+              "trial": 5,
+              "csplus": 0.046914,
+              "csminus": 0.091568,
+              "novel": 0.072347
+            },
+            {
+              "trial": 6,
+              "csplus": 0.042371,
+              "csminus": 0.090249,
+              "novel": 0.07035
+            },
+            {
+              "trial": 7,
+              "csplus": 0.038268,
+              "csminus": 0.089057,
+              "novel": 0.068546
+            },
+            {
+              "trial": 8,
+              "csplus": 0.034563,
+              "csminus": 0.087981,
+              "novel": 0.066917
+            },
+            {
+              "trial": 9,
+              "csplus": 0.031216,
+              "csminus": 0.087009,
+              "novel": 0.065446
+            },
+            {
+              "trial": 10,
+              "csplus": 0.028193,
+              "csminus": 0.086131,
+              "novel": 0.064117
+            },
+            {
+              "trial": 11,
+              "csplus": 0.025463,
+              "csminus": 0.085338,
+              "novel": 0.062917
+            },
+            {
+              "trial": 12,
+              "csplus": 0.022998,
+              "csminus": 0.084622,
+              "novel": 0.061833
+            }
+          ],
+          "weight_trace": {
+            "n_reachable_synapses": 592,
+            "n_strengthen": 0,
+            "n_weaken": 592,
+            "n_unchanged": 0,
+            "mean_dg_up": 0.0,
+            "mean_dg_down": -0.70418,
+            "bidirectional": false,
+            "max_abs_change_on_inactive_KC": 0.0
+          },
+          "specificity": {
+            "csplus_vs_csminus_ratio": 4.4,
+            "csplus_vs_ctrl_mean_ratio": 6.8,
+            "generalization_novel_frac_of_csplus": 0.399,
+            "novel_kc_overlap_with_csplus_jaccard": 0.278
+          },
+          "retention_with_passive_recovery": [
+            {
+              "delay": 0,
+              "csplus_readout": 0.022998,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "csplus_readout": 0.035179,
+              "memory_retained_frac": 0.779
+            },
+            {
+              "delay": 30,
+              "csplus_readout": 0.044665,
+              "memory_retained_frac": 0.607
+            },
+            {
+              "delay": 60,
+              "csplus_readout": 0.057807,
+              "memory_retained_frac": 0.368
+            },
+            {
+              "delay": 120,
+              "csplus_readout": 0.070612,
+              "memory_retained_frac": 0.135
+            },
+            {
+              "delay": 240,
+              "csplus_readout": 0.077056,
+              "memory_retained_frac": 0.018
+            }
+          ],
+          "retention_no_decay_local_rule": [
+            {
+              "delay": 0,
+              "csplus_readout": 0.022998,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "csplus_readout": 0.022998,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "csplus_readout": 0.022998,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "csplus_readout": 0.022998,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "csplus_readout": 0.022998,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "csplus_readout": 0.022998,
+              "memory_retained_frac": 1.0
+            }
+          ],
+          "extinction": {
+            "csplus_readout_after_acq": 0.022998,
+            "csplus_readout_after_cs_alone": 0.022998,
+            "change_pct": -0.0,
+            "max_abs_gain_change": 0.0,
+            "note": "CS+-alone drives NO plasticity for the DA-gated rule (extinction needs an opposing/reward-omission DAN not present in gamma1pedc inputs)"
+          },
+          "reversal": {
+            "csplus_readout": [
+              0.022998,
+              0.018286
+            ],
+            "csminus_readout": [
+              0.084622,
+              0.024912
+            ],
+            "csplus_change_pct_during_reversal": -20.49,
+            "csminus_change_pct_during_reversal": -70.56,
+            "curve": [
+              {
+                "trial": 1,
+                "csplus": 0.022351,
+                "csminus": 0.076423
+              },
+              {
+                "trial": 2,
+                "csplus": 0.021767,
+                "csminus": 0.069019
+              },
+              {
+                "trial": 3,
+                "csplus": 0.021239,
+                "csminus": 0.062332
+              },
+              {
+                "trial": 4,
+                "csplus": 0.020763,
+                "csminus": 0.056293
+              },
+              {
+                "trial": 5,
+                "csplus": 0.020333,
+                "csminus": 0.050839
+              },
+              {
+                "trial": 6,
+                "csplus": 0.019944,
+                "csminus": 0.045914
+              },
+              {
+                "trial": 7,
+                "csplus": 0.019593,
+                "csminus": 0.041465
+              },
+              {
+                "trial": 8,
+                "csplus": 0.019276,
+                "csminus": 0.037448
+              },
+              {
+                "trial": 9,
+                "csplus": 0.01899,
+                "csminus": 0.03382
+              },
+              {
+                "trial": 10,
+                "csplus": 0.018731,
+                "csminus": 0.030543
+              },
+              {
+                "trial": 11,
+                "csplus": 0.018497,
+                "csminus": 0.027584
+              },
+              {
+                "trial": 12,
+                "csplus": 0.018286,
+                "csminus": 0.024912
+              }
+            ],
+            "note": "reversal writes a NEW association onto CS- KCs; CS+ (now unpaired) is frozen by the DA-gate -- behavioural CS+ weakening would need passive decay or an opposing DAN (same limitation as extinction)"
+          },
+          "final_gain_range": [
+            0.2933,
+            1.0
+          ]
+        },
+        "magnitude_dependent": {
+          "rule": "magnitude_dependent",
+          "da_gated": true,
+          "bidirectional_capable": true,
+          "before_rate": {
+            "csplus": 0.078065,
+            "csminus": 0.100616,
+            "ctrl1": 0.055093,
+            "ctrl2": 0.064793,
+            "novel": 0.086043
+          },
+          "after_rate": {
+            "csplus": 0.07588,
+            "csminus": 0.098521,
+            "ctrl1": 0.054299,
+            "ctrl2": 0.064438,
+            "novel": 0.087308
+          },
+          "before_spiking_rate_hz": {
+            "csplus": 56.667,
+            "csminus": 48.333,
+            "novel": 45.0
+          },
+          "after_spiking_rate_hz": {
+            "csplus": 53.333,
+            "csminus": 50.0,
+            "novel": 46.667
+          },
+          "acquisition_pct_rate": {
+            "csplus_change_pct": -2.8,
+            "csminus_change_pct": -2.08,
+            "ctrl1_change_pct": -1.44,
+            "ctrl2_change_pct": -0.55,
+            "novel_change_pct": 1.47
+          },
+          "acquisition_pct_spiking": {
+            "csplus": -5.88,
+            "csminus": 3.45,
+            "novel": 3.7
+          },
+          "acquisition_curve": [
+            {
+              "trial": 1,
+              "csplus": 0.077715,
+              "csminus": 0.100356,
+              "novel": 0.08615
+            },
+            {
+              "trial": 2,
+              "csplus": 0.077408,
+              "csminus": 0.100116,
+              "novel": 0.086257
+            },
+            {
+              "trial": 3,
+              "csplus": 0.077138,
+              "csminus": 0.099895,
+              "novel": 0.086366
+            },
+            {
+              "trial": 4,
+              "csplus": 0.076902,
+              "csminus": 0.09969,
+              "novel": 0.086474
+            },
+            {
+              "trial": 5,
+              "csplus": 0.076697,
+              "csminus": 0.099502,
+              "novel": 0.086583
+            },
+            {
+              "trial": 6,
+              "csplus": 0.076518,
+              "csminus": 0.099327,
+              "novel": 0.08669
+            },
+            {
+              "trial": 7,
+              "csplus": 0.076364,
+              "csminus": 0.099166,
+              "novel": 0.086797
+            },
+            {
+              "trial": 8,
+              "csplus": 0.076232,
+              "csminus": 0.099016,
+              "novel": 0.086902
+            },
+            {
+              "trial": 9,
+              "csplus": 0.07612,
+              "csminus": 0.098878,
+              "novel": 0.087006
+            },
+            {
+              "trial": 10,
+              "csplus": 0.076025,
+              "csminus": 0.09875,
+              "novel": 0.087109
+            },
+            {
+              "trial": 11,
+              "csplus": 0.075945,
+              "csminus": 0.098631,
+              "novel": 0.087209
+            },
+            {
+              "trial": 12,
+              "csplus": 0.07588,
+              "csminus": 0.098521,
+              "novel": 0.087308
+            }
+          ],
+          "weight_trace": {
+            "n_reachable_synapses": 592,
+            "n_strengthen": 501,
+            "n_weaken": 91,
+            "n_unchanged": 0,
+            "mean_dg_up": 0.5421,
+            "mean_dg_down": -0.32735,
+            "bidirectional": true,
+            "max_abs_change_on_inactive_KC": 0.0
+          },
+          "specificity": {
+            "csplus_vs_csminus_ratio": 1.3,
+            "csplus_vs_ctrl_mean_ratio": 2.8,
+            "generalization_novel_frac_of_csplus": -0.525,
+            "novel_kc_overlap_with_csplus_jaccard": 0.278
+          },
+          "retention_with_passive_recovery": [
+            {
+              "delay": 0,
+              "csplus_readout": 0.07588,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "csplus_readout": 0.076363,
+              "memory_retained_frac": 0.779
+            },
+            {
+              "delay": 30,
+              "csplus_readout": 0.076739,
+              "memory_retained_frac": 0.607
+            },
+            {
+              "delay": 60,
+              "csplus_readout": 0.077261,
+              "memory_retained_frac": 0.368
+            },
+            {
+              "delay": 120,
+              "csplus_readout": 0.077769,
+              "memory_retained_frac": 0.136
+            },
+            {
+              "delay": 240,
+              "csplus_readout": 0.078025,
+              "memory_retained_frac": 0.019
+            }
+          ],
+          "retention_no_decay_local_rule": [
+            {
+              "delay": 0,
+              "csplus_readout": 0.07588,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "csplus_readout": 0.07588,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "csplus_readout": 0.07588,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "csplus_readout": 0.07588,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "csplus_readout": 0.07588,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "csplus_readout": 0.07588,
+              "memory_retained_frac": 1.0
+            }
+          ],
+          "extinction": {
+            "csplus_readout_after_acq": 0.07588,
+            "csplus_readout_after_cs_alone": 0.07588,
+            "change_pct": -0.0,
+            "max_abs_gain_change": 0.0,
+            "note": "CS+-alone drives NO plasticity for the DA-gated rule (extinction needs an opposing/reward-omission DAN not present in gamma1pedc inputs)"
+          },
+          "reversal": {
+            "csplus_readout": [
+              0.07588,
+              0.075022
+            ],
+            "csminus_readout": [
+              0.098521,
+              0.094005
+            ],
+            "csplus_change_pct_during_reversal": -1.13,
+            "csminus_change_pct_during_reversal": -4.58,
+            "curve": [
+              {
+                "trial": 1,
+                "csplus": 0.075777,
+                "csminus": 0.097955
+              },
+              {
+                "trial": 2,
+                "csplus": 0.075682,
+                "csminus": 0.097433
+              },
+              {
+                "trial": 3,
+                "csplus": 0.075594,
+                "csminus": 0.096952
+              },
+              {
+                "trial": 4,
+                "csplus": 0.075511,
+                "csminus": 0.096509
+              },
+              {
+                "trial": 5,
+                "csplus": 0.075435,
+                "csminus": 0.096101
+              },
+              {
+                "trial": 6,
+                "csplus": 0.075363,
+                "csminus": 0.095725
+              },
+              {
+                "trial": 7,
+                "csplus": 0.075296,
+                "csminus": 0.095378
+              },
+              {
+                "trial": 8,
+                "csplus": 0.075234,
+                "csminus": 0.095058
+              },
+              {
+                "trial": 9,
+                "csplus": 0.075176,
+                "csminus": 0.094762
+              },
+              {
+                "trial": 10,
+                "csplus": 0.075121,
+                "csminus": 0.094489
+              },
+              {
+                "trial": 11,
+                "csplus": 0.07507,
+                "csminus": 0.094238
+              },
+              {
+                "trial": 12,
+                "csplus": 0.075022,
+                "csminus": 0.094005
+              }
+            ],
+            "note": "reversal writes a NEW association onto CS- KCs; CS+ (now unpaired) is frozen by the DA-gate -- behavioural CS+ weakening would need passive decay or an opposing DAN (same limitation as extinction)"
+          },
+          "final_gain_range": [
+            0.3001,
+            1.6438
+          ]
+        }
+      },
+      "no_backprop": {
+        "locality_silenced_KC_row_unchanged": true,
+        "locality_other_rows_did_change": true,
+        "da_gating_csplus_alone_no_change": true,
+        "plasticity_state_is_numpy_no_autograd": true,
+        "spiking_weights_no_grad": true,
+        "all_pass": true
+      }
+    },
+    {
+      "seed": 2,
+      "kc_active_csplus": 271,
+      "kc_overlaps": {
+        "csplus_csminus": 0.028,
+        "csplus_novel": 0.382,
+        "csplus_ctrl1": 0.056
+      },
+      "rules": {
+        "fixed": {
+          "rule": "fixed",
+          "da_gated": false,
+          "bidirectional_capable": false,
+          "before_rate": {
+            "csplus": 0.078169,
+            "csminus": 0.073137,
+            "ctrl1": 0.059557,
+            "ctrl2": 0.092067,
+            "novel": 0.087294
+          },
+          "after_rate": {
+            "csplus": 0.078169,
+            "csminus": 0.073137,
+            "ctrl1": 0.059557,
+            "ctrl2": 0.092067,
+            "novel": 0.087294
+          },
+          "before_spiking_rate_hz": {
+            "csplus": 55.0,
+            "csminus": 53.333,
+            "novel": 46.667
+          },
+          "after_spiking_rate_hz": {
+            "csplus": 55.0,
+            "csminus": 53.333,
+            "novel": 46.667
+          },
+          "acquisition_pct_rate": {
+            "csplus_change_pct": 0.0,
+            "csminus_change_pct": 0.0,
+            "ctrl1_change_pct": 0.0,
+            "ctrl2_change_pct": 0.0,
+            "novel_change_pct": 0.0
+          },
+          "acquisition_pct_spiking": {
+            "csplus": 0.0,
+            "csminus": 0.0,
+            "novel": 0.0
+          },
+          "acquisition_curve": [
+            {
+              "trial": 1,
+              "csplus": 0.078169,
+              "csminus": 0.073137,
+              "novel": 0.087294
+            },
+            {
+              "trial": 2,
+              "csplus": 0.078169,
+              "csminus": 0.073137,
+              "novel": 0.087294
+            },
+            {
+              "trial": 3,
+              "csplus": 0.078169,
+              "csminus": 0.073137,
+              "novel": 0.087294
+            },
+            {
+              "trial": 4,
+              "csplus": 0.078169,
+              "csminus": 0.073137,
+              "novel": 0.087294
+            },
+            {
+              "trial": 5,
+              "csplus": 0.078169,
+              "csminus": 0.073137,
+              "novel": 0.087294
+            },
+            {
+              "trial": 6,
+              "csplus": 0.078169,
+              "csminus": 0.073137,
+              "novel": 0.087294
+            },
+            {
+              "trial": 7,
+              "csplus": 0.078169,
+              "csminus": 0.073137,
+              "novel": 0.087294
+            },
+            {
+              "trial": 8,
+              "csplus": 0.078169,
+              "csminus": 0.073137,
+              "novel": 0.087294
+            },
+            {
+              "trial": 9,
+              "csplus": 0.078169,
+              "csminus": 0.073137,
+              "novel": 0.087294
+            },
+            {
+              "trial": 10,
+              "csplus": 0.078169,
+              "csminus": 0.073137,
+              "novel": 0.087294
+            },
+            {
+              "trial": 11,
+              "csplus": 0.078169,
+              "csminus": 0.073137,
+              "novel": 0.087294
+            },
+            {
+              "trial": 12,
+              "csplus": 0.078169,
+              "csminus": 0.073137,
+              "novel": 0.087294
+            }
+          ],
+          "weight_trace": {
+            "n_reachable_synapses": 542,
+            "n_strengthen": 0,
+            "n_weaken": 0,
+            "n_unchanged": 542,
+            "mean_dg_up": 0.0,
+            "mean_dg_down": 0.0,
+            "bidirectional": false,
+            "max_abs_change_on_inactive_KC": 0.0
+          },
+          "specificity": {
+            "csplus_vs_csminus_ratio": 0.0,
+            "csplus_vs_ctrl_mean_ratio": 0.0,
+            "generalization_novel_frac_of_csplus": 0.0,
+            "novel_kc_overlap_with_csplus_jaccard": 0.382
+          },
+          "retention_with_passive_recovery": [
+            {
+              "delay": 0,
+              "csplus_readout": 0.078169,
+              "memory_retained_frac": 0.0
+            },
+            {
+              "delay": 15,
+              "csplus_readout": 0.078169,
+              "memory_retained_frac": 0.0
+            },
+            {
+              "delay": 30,
+              "csplus_readout": 0.078169,
+              "memory_retained_frac": 0.0
+            },
+            {
+              "delay": 60,
+              "csplus_readout": 0.078169,
+              "memory_retained_frac": 0.0
+            },
+            {
+              "delay": 120,
+              "csplus_readout": 0.078169,
+              "memory_retained_frac": 0.0
+            },
+            {
+              "delay": 240,
+              "csplus_readout": 0.078169,
+              "memory_retained_frac": 0.0
+            }
+          ],
+          "retention_no_decay_local_rule": [
+            {
+              "delay": 0,
+              "csplus_readout": 0.078169,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "csplus_readout": 0.078169,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "csplus_readout": 0.078169,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "csplus_readout": 0.078169,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "csplus_readout": 0.078169,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "csplus_readout": 0.078169,
+              "memory_retained_frac": 1.0
+            }
+          ],
+          "extinction": {
+            "csplus_readout_after_acq": 0.078169,
+            "csplus_readout_after_cs_alone": 0.078169,
+            "change_pct": 0.0,
+            "max_abs_gain_change": 0.0,
+            "note": "CS+-alone drives NO plasticity for the DA-gated rule (extinction needs an opposing/reward-omission DAN not present in gamma1pedc inputs)"
+          },
+          "reversal": {
+            "csplus_readout": [
+              0.078169,
+              0.078169
+            ],
+            "csminus_readout": [
+              0.073137,
+              0.073137
+            ],
+            "csplus_change_pct_during_reversal": 0.0,
+            "csminus_change_pct_during_reversal": 0.0,
+            "curve": [
+              {
+                "trial": 1,
+                "csplus": 0.078169,
+                "csminus": 0.073137
+              },
+              {
+                "trial": 2,
+                "csplus": 0.078169,
+                "csminus": 0.073137
+              },
+              {
+                "trial": 3,
+                "csplus": 0.078169,
+                "csminus": 0.073137
+              },
+              {
+                "trial": 4,
+                "csplus": 0.078169,
+                "csminus": 0.073137
+              },
+              {
+                "trial": 5,
+                "csplus": 0.078169,
+                "csminus": 0.073137
+              },
+              {
+                "trial": 6,
+                "csplus": 0.078169,
+                "csminus": 0.073137
+              },
+              {
+                "trial": 7,
+                "csplus": 0.078169,
+                "csminus": 0.073137
+              },
+              {
+                "trial": 8,
+                "csplus": 0.078169,
+                "csminus": 0.073137
+              },
+              {
+                "trial": 9,
+                "csplus": 0.078169,
+                "csminus": 0.073137
+              },
+              {
+                "trial": 10,
+                "csplus": 0.078169,
+                "csminus": 0.073137
+              },
+              {
+                "trial": 11,
+                "csplus": 0.078169,
+                "csminus": 0.073137
+              },
+              {
+                "trial": 12,
+                "csplus": 0.078169,
+                "csminus": 0.073137
+              }
+            ],
+            "note": "reversal writes a NEW association onto CS- KCs; CS+ (now unpaired) is frozen by the DA-gate -- behavioural CS+ weakening would need passive decay or an opposing DAN (same limitation as extinction)"
+          },
+          "final_gain_range": [
+            1.0,
+            1.0
+          ]
+        },
+        "three_factor": {
+          "rule": "three_factor",
+          "da_gated": true,
+          "bidirectional_capable": false,
+          "before_rate": {
+            "csplus": 0.078169,
+            "csminus": 0.073137,
+            "ctrl1": 0.059557,
+            "ctrl2": 0.092067,
+            "novel": 0.087294
+          },
+          "after_rate": {
+            "csplus": 0.023075,
+            "csminus": 0.069198,
+            "ctrl1": 0.052879,
+            "ctrl2": 0.080793,
+            "novel": 0.054047
+          },
+          "before_spiking_rate_hz": {
+            "csplus": 55.0,
+            "csminus": 53.333,
+            "novel": 46.667
+          },
+          "after_spiking_rate_hz": {
+            "csplus": 28.333,
+            "csminus": 53.333,
+            "novel": 31.667
+          },
+          "acquisition_pct_rate": {
+            "csplus_change_pct": -70.48,
+            "csminus_change_pct": -5.39,
+            "ctrl1_change_pct": -11.21,
+            "ctrl2_change_pct": -12.25,
+            "novel_change_pct": -38.09
+          },
+          "acquisition_pct_spiking": {
+            "csplus": -48.49,
+            "csminus": 0.0,
+            "novel": -32.14
+          },
+          "acquisition_curve": [
+            {
+              "trial": 1,
+              "csplus": 0.070612,
+              "csminus": 0.072596,
+              "novel": 0.08273
+            },
+            {
+              "trial": 2,
+              "csplus": 0.063785,
+              "csminus": 0.072107,
+              "novel": 0.078607
+            },
+            {
+              "trial": 3,
+              "csplus": 0.057618,
+              "csminus": 0.071666,
+              "novel": 0.074884
+            },
+            {
+              "trial": 4,
+              "csplus": 0.052048,
+              "csminus": 0.071268,
+              "novel": 0.071522
+            },
+            {
+              "trial": 5,
+              "csplus": 0.047016,
+              "csminus": 0.070908,
+              "novel": 0.068485
+            },
+            {
+              "trial": 6,
+              "csplus": 0.042471,
+              "csminus": 0.070583,
+              "novel": 0.065742
+            },
+            {
+              "trial": 7,
+              "csplus": 0.038365,
+              "csminus": 0.070289,
+              "novel": 0.063265
+            },
+            {
+              "trial": 8,
+              "csplus": 0.034656,
+              "csminus": 0.070024,
+              "novel": 0.061028
+            },
+            {
+              "trial": 9,
+              "csplus": 0.031305,
+              "csminus": 0.069785,
+              "novel": 0.059008
+            },
+            {
+              "trial": 10,
+              "csplus": 0.028279,
+              "csminus": 0.069569,
+              "novel": 0.057183
+            },
+            {
+              "trial": 11,
+              "csplus": 0.025545,
+              "csminus": 0.069374,
+              "novel": 0.055535
+            },
+            {
+              "trial": 12,
+              "csplus": 0.023075,
+              "csminus": 0.069198,
+              "novel": 0.054047
+            }
+          ],
+          "weight_trace": {
+            "n_reachable_synapses": 542,
+            "n_strengthen": 0,
+            "n_weaken": 542,
+            "n_unchanged": 0,
+            "mean_dg_up": 0.0,
+            "mean_dg_down": -0.70418,
+            "bidirectional": false,
+            "max_abs_change_on_inactive_KC": 0.0
+          },
+          "specificity": {
+            "csplus_vs_csminus_ratio": 13.1,
+            "csplus_vs_ctrl_mean_ratio": 6.0,
+            "generalization_novel_frac_of_csplus": 0.54,
+            "novel_kc_overlap_with_csplus_jaccard": 0.382
+          },
+          "retention_with_passive_recovery": [
+            {
+              "delay": 0,
+              "csplus_readout": 0.023075,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "csplus_readout": 0.035262,
+              "memory_retained_frac": 0.779
+            },
+            {
+              "delay": 30,
+              "csplus_readout": 0.044753,
+              "memory_retained_frac": 0.607
+            },
+            {
+              "delay": 60,
+              "csplus_readout": 0.057901,
+              "memory_retained_frac": 0.368
+            },
+            {
+              "delay": 120,
+              "csplus_readout": 0.070713,
+              "memory_retained_frac": 0.135
+            },
+            {
+              "delay": 240,
+              "csplus_readout": 0.07716,
+              "memory_retained_frac": 0.018
+            }
+          ],
+          "retention_no_decay_local_rule": [
+            {
+              "delay": 0,
+              "csplus_readout": 0.023075,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "csplus_readout": 0.023075,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "csplus_readout": 0.023075,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "csplus_readout": 0.023075,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "csplus_readout": 0.023075,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "csplus_readout": 0.023075,
+              "memory_retained_frac": 1.0
+            }
+          ],
+          "extinction": {
+            "csplus_readout_after_acq": 0.023075,
+            "csplus_readout_after_cs_alone": 0.023075,
+            "change_pct": 0.0,
+            "max_abs_gain_change": 0.0,
+            "note": "CS+-alone drives NO plasticity for the DA-gated rule (extinction needs an opposing/reward-omission DAN not present in gamma1pedc inputs)"
+          },
+          "reversal": {
+            "csplus_readout": [
+              0.023075,
+              0.021917
+            ],
+            "csminus_readout": [
+              0.069198,
+              0.020461
+            ],
+            "csplus_change_pct_during_reversal": -5.02,
+            "csminus_change_pct_during_reversal": -70.43,
+            "curve": [
+              {
+                "trial": 1,
+                "csplus": 0.022916,
+                "csminus": 0.062516
+              },
+              {
+                "trial": 2,
+                "csplus": 0.022772,
+                "csminus": 0.05648
+              },
+              {
+                "trial": 3,
+                "csplus": 0.022643,
+                "csminus": 0.051027
+              },
+              {
+                "trial": 4,
+                "csplus": 0.022525,
+                "csminus": 0.0461
+              },
+              {
+                "trial": 5,
+                "csplus": 0.02242,
+                "csminus": 0.041649
+              },
+              {
+                "trial": 6,
+                "csplus": 0.022324,
+                "csminus": 0.037628
+              },
+              {
+                "trial": 7,
+                "csplus": 0.022238,
+                "csminus": 0.033995
+              },
+              {
+                "trial": 8,
+                "csplus": 0.02216,
+                "csminus": 0.030712
+              },
+              {
+                "trial": 9,
+                "csplus": 0.022089,
+                "csminus": 0.027747
+              },
+              {
+                "trial": 10,
+                "csplus": 0.022026,
+                "csminus": 0.025068
+              },
+              {
+                "trial": 11,
+                "csplus": 0.021969,
+                "csminus": 0.022648
+              },
+              {
+                "trial": 12,
+                "csplus": 0.021917,
+                "csminus": 0.020461
+              }
+            ],
+            "note": "reversal writes a NEW association onto CS- KCs; CS+ (now unpaired) is frozen by the DA-gate -- behavioural CS+ weakening would need passive decay or an opposing DAN (same limitation as extinction)"
+          },
+          "final_gain_range": [
+            0.2933,
+            1.0
+          ]
+        },
+        "magnitude_dependent": {
+          "rule": "magnitude_dependent",
+          "da_gated": true,
+          "bidirectional_capable": true,
+          "before_rate": {
+            "csplus": 0.078169,
+            "csminus": 0.073137,
+            "ctrl1": 0.059557,
+            "ctrl2": 0.092067,
+            "novel": 0.087294
+          },
+          "after_rate": {
+            "csplus": 0.069625,
+            "csminus": 0.071394,
+            "ctrl1": 0.057109,
+            "ctrl2": 0.090086,
+            "novel": 0.081454
+          },
+          "before_spiking_rate_hz": {
+            "csplus": 55.0,
+            "csminus": 53.333,
+            "novel": 46.667
+          },
+          "after_spiking_rate_hz": {
+            "csplus": 51.667,
+            "csminus": 53.333,
+            "novel": 45.0
+          },
+          "acquisition_pct_rate": {
+            "csplus_change_pct": -10.93,
+            "csminus_change_pct": -2.38,
+            "ctrl1_change_pct": -4.11,
+            "ctrl2_change_pct": -2.15,
+            "novel_change_pct": -6.69
+          },
+          "acquisition_pct_spiking": {
+            "csplus": -6.06,
+            "csminus": 0.0,
+            "novel": -3.57
+          },
+          "acquisition_curve": [
+            {
+              "trial": 1,
+              "csplus": 0.077106,
+              "csminus": 0.072921,
+              "novel": 0.086565
+            },
+            {
+              "trial": 2,
+              "csplus": 0.076125,
+              "csminus": 0.072722,
+              "novel": 0.085893
+            },
+            {
+              "trial": 3,
+              "csplus": 0.07522,
+              "csminus": 0.072538,
+              "novel": 0.085274
+            },
+            {
+              "trial": 4,
+              "csplus": 0.074385,
+              "csminus": 0.072368,
+              "novel": 0.084702
+            },
+            {
+              "trial": 5,
+              "csplus": 0.073614,
+              "csminus": 0.072211,
+              "novel": 0.084175
+            },
+            {
+              "trial": 6,
+              "csplus": 0.072902,
+              "csminus": 0.072066,
+              "novel": 0.083688
+            },
+            {
+              "trial": 7,
+              "csplus": 0.072244,
+              "csminus": 0.071932,
+              "novel": 0.083239
+            },
+            {
+              "trial": 8,
+              "csplus": 0.071635,
+              "csminus": 0.071808,
+              "novel": 0.082823
+            },
+            {
+              "trial": 9,
+              "csplus": 0.071073,
+              "csminus": 0.071693,
+              "novel": 0.08244
+            },
+            {
+              "trial": 10,
+              "csplus": 0.070552,
+              "csminus": 0.071586,
+              "novel": 0.082085
+            },
+            {
+              "trial": 11,
+              "csplus": 0.070071,
+              "csminus": 0.071487,
+              "novel": 0.081757
+            },
+            {
+              "trial": 12,
+              "csplus": 0.069625,
+              "csminus": 0.071394,
+              "novel": 0.081454
+            }
+          ],
+          "weight_trace": {
+            "n_reachable_synapses": 542,
+            "n_strengthen": 435,
+            "n_weaken": 107,
+            "n_unchanged": 0,
+            "mean_dg_up": 0.54387,
+            "mean_dg_down": -0.34693,
+            "bidirectional": true,
+            "max_abs_change_on_inactive_KC": 0.0
+          },
+          "specificity": {
+            "csplus_vs_csminus_ratio": 4.6,
+            "csplus_vs_ctrl_mean_ratio": 3.5,
+            "generalization_novel_frac_of_csplus": 0.612,
+            "novel_kc_overlap_with_csplus_jaccard": 0.382
+          },
+          "retention_with_passive_recovery": [
+            {
+              "delay": 0,
+              "csplus_readout": 0.069625,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "csplus_readout": 0.071515,
+              "memory_retained_frac": 0.779
+            },
+            {
+              "delay": 30,
+              "csplus_readout": 0.072987,
+              "memory_retained_frac": 0.607
+            },
+            {
+              "delay": 60,
+              "csplus_readout": 0.075026,
+              "memory_retained_frac": 0.368
+            },
+            {
+              "delay": 120,
+              "csplus_readout": 0.077013,
+              "memory_retained_frac": 0.135
+            },
+            {
+              "delay": 240,
+              "csplus_readout": 0.078013,
+              "memory_retained_frac": 0.018
+            }
+          ],
+          "retention_no_decay_local_rule": [
+            {
+              "delay": 0,
+              "csplus_readout": 0.069625,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "csplus_readout": 0.069625,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "csplus_readout": 0.069625,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "csplus_readout": 0.069625,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "csplus_readout": 0.069625,
+              "memory_retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "csplus_readout": 0.069625,
+              "memory_retained_frac": 1.0
+            }
+          ],
+          "extinction": {
+            "csplus_readout_after_acq": 0.069625,
+            "csplus_readout_after_cs_alone": 0.069625,
+            "change_pct": -0.0,
+            "max_abs_gain_change": 0.0,
+            "note": "CS+-alone drives NO plasticity for the DA-gated rule (extinction needs an opposing/reward-omission DAN not present in gamma1pedc inputs)"
+          },
+          "reversal": {
+            "csplus_readout": [
+              0.069625,
+              0.068891
+            ],
+            "csminus_readout": [
+              0.071394,
+              0.070535
+            ],
+            "csplus_change_pct_during_reversal": -1.05,
+            "csminus_change_pct_during_reversal": -1.2,
+            "curve": [
+              {
+                "trial": 1,
+                "csplus": 0.069539,
+                "csminus": 0.071278
+              },
+              {
+                "trial": 2,
+                "csplus": 0.069458,
+                "csminus": 0.071172
+              },
+              {
+                "trial": 3,
+                "csplus": 0.069384,
+                "csminus": 0.071076
+              },
+              {
+                "trial": 4,
+                "csplus": 0.069314,
+                "csminus": 0.070989
+              },
+              {
+                "trial": 5,
+                "csplus": 0.069248,
+                "csminus": 0.07091
+              },
+              {
+                "trial": 6,
+                "csplus": 0.069187,
+                "csminus": 0.070838
+              },
+              {
+                "trial": 7,
+                "csplus": 0.06913,
+                "csminus": 0.070773
+              },
+              {
+                "trial": 8,
+                "csplus": 0.069076,
+                "csminus": 0.070715
+              },
+              {
+                "trial": 9,
+                "csplus": 0.069026,
+                "csminus": 0.070662
+              },
+              {
+                "trial": 10,
+                "csplus": 0.068978,
+                "csminus": 0.070615
+              },
+              {
+                "trial": 11,
+                "csplus": 0.068933,
+                "csminus": 0.070572
+              },
+              {
+                "trial": 12,
+                "csplus": 0.068891,
+                "csminus": 0.070535
+              }
+            ],
+            "note": "reversal writes a NEW association onto CS- KCs; CS+ (now unpaired) is frozen by the DA-gate -- behavioural CS+ weakening would need passive decay or an opposing DAN (same limitation as extinction)"
+          },
+          "final_gain_range": [
+            0.2937,
+            1.6438
+          ]
+        }
+      },
+      "no_backprop": {
+        "locality_silenced_KC_row_unchanged": true,
+        "locality_other_rows_did_change": true,
+        "da_gating_csplus_alone_no_change": true,
+        "plasticity_state_is_numpy_no_autograd": true,
+        "spiking_weights_no_grad": true,
+        "all_pass": true
+      }
+    }
+  ],
+  "safeguards": {
+    "reward_not_strengthen_all": "bidirectional rule depresses some + potentiates other synapses under the SAME dopamine (see weight_trace)",
+    "dopamine_is_gating_not_universal_reward": true,
+    "ca_vs_efficacy_separate": "observation (Ca/ACh) modelled separately in PL02; here the Ca proxy only sets the per-synapse sign, a weight change still requires the dopamine gate",
+    "no_human_to_fly_transfer": true,
+    "stationary_model_distinguishable": "the 'fixed' rule shows exactly 0 change on every measure (before==after) -> a correct-stationary model is separable from a learning one",
+    "negatives_preserved": "local rule has NO intrinsic forgetting (perfect retention w/o a separate decay model); CS+-alone does NOT extinguish; CS+ frozen under reversal -- all reported, not hidden"
+  },
+  "runtime_s": 90.96,
+  "status": "completed"
+}

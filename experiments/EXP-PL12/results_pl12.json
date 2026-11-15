@@ -1,0 +1,234 @@
+{
+  "experiment": "EXP-PL12",
+  "title": "Regression verification of the PL12 valence-aware soft-bound fix",
+  "evidence_class": "synthetic_validation",
+  "fix": {
+    "files": [
+      "obri/circuits/plastic_synapse.py (MagnitudeDependentSynapse.step)",
+      "experiments/EXP-PL09/unified_rule.py (UnifiedPlasticityRule.step)"
+    ],
+    "bracket_before": "dg = eta * M * [ s_pos*(g_max-g) - s_neg*(g-g_min) ],  M=a_pre(x)(da*rec)",
+    "bracket_after": "u = M*s ; dg = eta * [ u_pos*(g_max-g) - u_neg*(g-g_min) ]  (bound follows EFFECTIVE sign of drive)",
+    "unified_before": "dg = eta * T * rec * [ s_pos*(g_max-g) - s_neg*(g-g_min) ]",
+    "unified_after": "u = T*rec*s ; dg = eta * [ u_pos*(g_max-g) - u_neg*(g-g_min) ]",
+    "property": "bit-identical for rec=+1 (non-negative effective drive); corrects only the bound an aversive (rec=-1) drive approaches (g_min, not g_max)."
+  },
+  "PL06": {
+    "note": "PL06 is all rec=+1 -> fix is bit-identical; headline magnitude_dependent \u00a71 numbers",
+    "fields": {
+      "abs_g_max_final": {
+        "before": 1.9943,
+        "after": 1.9943,
+        "verdict": "UNCHANGED"
+      },
+      "g_mean_final": {
+        "before": 1.0444,
+        "after": 1.0444,
+        "verdict": "UNCHANGED"
+      },
+      "frac_at_g_min": {
+        "before": 0.0,
+        "after": 0.0,
+        "verdict": "UNCHANGED"
+      },
+      "frac_at_g_max": {
+        "before": 0.0,
+        "after": 0.0,
+        "verdict": "UNCHANGED"
+      },
+      "readout_final": {
+        "before": 0.0685,
+        "after": 0.0685,
+        "verdict": "UNCHANGED"
+      }
+    },
+    "all_fields_unchanged": true,
+    "graceful_saturation_no_hardpin_no_runaway_still_holds": true,
+    "previously_supported_findings": {
+      "graceful_bounded_saturation_rec_plus1": "UNCHANGED",
+      "necessity_of_stabilization_nostab_diverges": "UNCHANGED"
+    }
+  },
+  "PL07": {
+    "note": "SIGN is the supported finding (ENCODED). Aversive magnitudes soften (graceful floor, no hard-pin) -- the intended effect of the fix. Stahl (uniform +1) identical.",
+    "sign_generalization": {
+      "gamma1pedc": {
+        "rec": -1.0,
+        "mean_dg_before": -0.9736,
+        "mean_dg_after": -0.7976,
+        "net_sign_before": "depression",
+        "net_sign_after": "depression",
+        "sign_verdict": "UNCHANGED",
+        "magnitude_softened": true
+      },
+      "gamma2": {
+        "rec": -1.0,
+        "mean_dg_before": -0.7422,
+        "mean_dg_after": -0.5782,
+        "net_sign_before": "depression",
+        "net_sign_after": "depression",
+        "sign_verdict": "UNCHANGED",
+        "magnitude_softened": true
+      },
+      "gamma3": {
+        "rec": 1.0,
+        "mean_dg_before": 0.6985,
+        "mean_dg_after": 0.6985,
+        "net_sign_before": "potentiation",
+        "net_sign_after": "potentiation",
+        "sign_verdict": "UNCHANGED",
+        "magnitude_softened": false
+      },
+      "gamma4": {
+        "rec": 1.0,
+        "mean_dg_before": 0.8873,
+        "mean_dg_after": 0.8873,
+        "net_sign_before": "potentiation",
+        "net_sign_after": "potentiation",
+        "sign_verdict": "UNCHANGED",
+        "magnitude_softened": false
+      },
+      "gamma5": {
+        "rec": 1.0,
+        "mean_dg_before": 0.8703,
+        "mean_dg_after": 0.8703,
+        "net_sign_before": "potentiation",
+        "net_sign_after": "potentiation",
+        "sign_verdict": "UNCHANGED",
+        "magnitude_softened": false
+      }
+    },
+    "all_signs_unchanged": true,
+    "stahl_negative_bit_identical": true,
+    "stahl_before": {
+      "slope": 0.045463,
+      "matches_stahl": false
+    },
+    "stahl_after": {
+      "slope": 0.045463,
+      "matches_stahl": false
+    },
+    "previously_supported_findings": {
+      "appetitive_potentiate_aversive_depress_sign": "UNCHANGED",
+      "stahl_gradient_does_not_emerge_negative": "UNCHANGED"
+    }
+  },
+  "PL09": {
+    "note": "Handler reversal + Yamada held-out PPR + Davidson split + coincidence; all signs.",
+    "axes_before": {
+      "handler": true,
+      "yamada": true,
+      "davidson": true,
+      "regression": true
+    },
+    "axes_after": {
+      "handler": true,
+      "yamada": true,
+      "davidson": true,
+      "regression": true
+    },
+    "all_axes_pass_after": true,
+    "one_rule_captures_all_without_regression_after": true,
+    "previously_supported_findings": {
+      "handler_reversal": "UNCHANGED",
+      "yamada_held_out_ppr": "UNCHANGED",
+      "davidson_split": "UNCHANGED",
+      "forward_reduces_to_candidate_no_regression": "UNCHANGED",
+      "compose_cleanly": "UNCHANGED"
+    }
+  },
+  "PL11": {
+    "note": "S3 aversive hard-pin is the DEFECT -> expected to flip to graceful. All other findings must be unchanged.",
+    "THE_FIX_aversive_hardpin_removed": {
+      "aversive_hard_pin_all_seeds_before": true,
+      "aversive_hard_pin_all_seeds_after": false,
+      "aversive_frac_at_floor": {
+        "gamma1pedc": {
+          "before": [
+            0.495,
+            0.551,
+            0.556
+          ],
+          "after": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "gamma2": {
+          "before": [
+            0.782,
+            0.727,
+            0.731
+          ],
+          "after": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "clip_no_longer_binding_for_aversive": true,
+      "stays_physical_after": true,
+      "max_out_of_band_after": 0.0
+    },
+    "other_findings_preserved": {
+      "stays_physical_all_seeds": {
+        "before": true,
+        "after": true,
+        "verdict": "UNCHANGED"
+      },
+      "retention_drift_free_all_seeds": {
+        "before": true,
+        "after": true,
+        "verdict": "UNCHANGED"
+      },
+      "cross_compartment_interference_zero_all_seeds": {
+        "before": true,
+        "after": true,
+        "verdict": "UNCHANGED"
+      },
+      "simultaneous_equals_sequential_all_seeds": {
+        "before": true,
+        "after": true,
+        "verdict": "UNCHANGED"
+      },
+      "no_backprop_all_seeds_pass": {
+        "before": true,
+        "after": true,
+        "verdict": "UNCHANGED"
+      },
+      "within_compartment_A_only_preserved_all_seeds": {
+        "before": true,
+        "after": true,
+        "verdict": "UNCHANGED"
+      },
+      "learning_csplus_specific_readable_all_seeds": {
+        "before": false,
+        "after": false,
+        "verdict": "UNCHANGED"
+      },
+      "learning_gain_direction_matches_valence_all_seeds": {
+        "before": false,
+        "after": false,
+        "verdict": "UNCHANGED"
+      },
+      "scale_preserves_single_compartment_all_seeds": {
+        "before": true,
+        "after": true,
+        "verdict": "UNCHANGED"
+      }
+    },
+    "all_other_findings_unchanged": true
+  },
+  "headline": {
+    "fix_repairs_aversive_regression": true,
+    "pl06_unchanged": true,
+    "pl07_signs_unchanged": true,
+    "pl07_stahl_identical": true,
+    "pl09_all_axes_pass": true,
+    "pl11_other_findings_unchanged": true
+  },
+  "overall_no_regression": true,
+  "status": "completed"
+}

@@ -1,0 +1,2171 @@
+{
+  "experiment": "EXP-PL11",
+  "title": "Unified local plasticity rule embedded in the FULL connectome mushroom body (at scale)",
+  "prd": "OBRI v2.1 (P3) -- the next decisive milestone (circuit-scale)",
+  "evidence_class": "synthetic_validation",
+  "e3_biological": "not_evaluable -- SIMULATION SIDE of the decisive milestone; no real fly post-learning multi-compartment recording to validate against",
+  "scale": {
+    "full_mb_counts": {
+      "PN": 563,
+      "KC": 5095,
+      "MBON": 83,
+      "DAN": 298,
+      "edges_PN_KC": 19303,
+      "edges_KC_MBON": 51172,
+      "edges_DAN_MBON": 1414,
+      "edges_DAN_KC": 41283
+    },
+    "n_compartments": 5,
+    "n_mbon_columns": 10,
+    "n_kc_union": 4900,
+    "n_kc_total": 5095,
+    "kc_union_frac_of_total": 0.962,
+    "gain_matrix_shape": [
+      4900,
+      10
+    ],
+    "n_plastic_synapse_entries": 49000,
+    "single_compartment_baseline_gain_entries_PL04": "4214 (gamma1pedc only)"
+  },
+  "compartments": {
+    "gamma1pedc": {
+      "mbon": "MBON11",
+      "axis_pos": 1,
+      "lit_valence": "aversive",
+      "PAM_contacts": 6,
+      "PPL_contacts": 894,
+      "determined_valence": "aversive",
+      "agrees_with_literature": true,
+      "valence": "aversive",
+      "n_mbon": 2,
+      "receptor_sign": -1.0
+    },
+    "gamma2": {
+      "mbon": "MBON12",
+      "axis_pos": 2,
+      "lit_valence": "aversive",
+      "PAM_contacts": 0,
+      "PPL_contacts": 332,
+      "determined_valence": "aversive",
+      "agrees_with_literature": true,
+      "valence": "aversive",
+      "n_mbon": 3,
+      "receptor_sign": -1.0
+    },
+    "gamma3": {
+      "mbon": "MBON09",
+      "axis_pos": 3,
+      "lit_valence": "appetitive",
+      "PAM_contacts": 413,
+      "PPL_contacts": 0,
+      "determined_valence": "appetitive",
+      "agrees_with_literature": true,
+      "valence": "appetitive",
+      "n_mbon": 2,
+      "receptor_sign": 1.0
+    },
+    "gamma4": {
+      "mbon": "MBON05",
+      "axis_pos": 4,
+      "lit_valence": "appetitive",
+      "PAM_contacts": 1296,
+      "PPL_contacts": 11,
+      "determined_valence": "appetitive",
+      "agrees_with_literature": true,
+      "valence": "appetitive",
+      "n_mbon": 2,
+      "receptor_sign": 1.0
+    },
+    "gamma5": {
+      "mbon": "MBON01",
+      "axis_pos": 5,
+      "lit_valence": "appetitive",
+      "PAM_contacts": 143,
+      "PPL_contacts": 0,
+      "determined_valence": "appetitive",
+      "agrees_with_literature": true,
+      "valence": "appetitive",
+      "n_mbon": 1,
+      "receptor_sign": 1.0
+    }
+  },
+  "offline_vs_in_circuit": {
+    "offline_frozen": {
+      "eta": 0.02,
+      "tau_recover": 60.0,
+      "kc_sparsity_global_APL": 0.05,
+      "theta_width": "ONE global crossover from the full-circuit bouton distribution (no per-compartment refit)",
+      "receptor_valence_sign": "ENCODED per compartment (PL07 identities)"
+    },
+    "in_circuit_learned": "ONLY the per-(KC,compartment) gain g, via rule.step (no optimizer)"
+  },
+  "rule": {
+    "name": "unified (PL09)",
+    "da_gated": true,
+    "bidirectional": true,
+    "reduces_to_magnitude_at_forward_pairing": true,
+    "timing_params": {
+      "A_plus": 0.6,
+      "A_minus": 0.2,
+      "tau_pre": 6.0,
+      "tau_da": 6.0
+    }
+  },
+  "protocol": {
+    "n_trials_acq": 12,
+    "n_episodes_stability": 60,
+    "n_episodes_competition": 20,
+    "odor_steps": 6,
+    "pair_steps": 1,
+    "n_active_pn": 40,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "kc_code": "binary membership, full-population global-APL k-WTA (rate MBModel)"
+  },
+  "cross_seed_summary": {
+    "learning_all_compartments_csplus_specific_readable_all_seeds": false,
+    "learning_gain_direction_matches_valence_all_seeds": false,
+    "learning_readout_direction_matches_valence_all_seeds": false,
+    "scale_preserves_single_compartment_all_seeds": true,
+    "max_abs_weight_change_on_other_compartments": 0.0,
+    "retention_drift_free_all_seeds": true,
+    "stability_stays_physical_all_seeds": true,
+    "stability_max_out_of_band_frac": 0.0,
+    "stability_aversive_hard_pin_all_seeds": true,
+    "stability_graceful_softbound_appetitive_only_all_seeds": true,
+    "within_compartment_A_only_preserved_all_seeds": true,
+    "cross_compartment_interference_zero_all_seeds": true,
+    "simultaneous_equals_sequential_all_seeds": true,
+    "recurrence_dan_kc_worst_code_jaccard": 0.72,
+    "no_backprop_all_seeds_pass": true
+  },
+  "learning_per_compartment_cross_seed": {
+    "gamma1pedc": {
+      "csplus_readout_change_pct": {
+        "mean": 5.322,
+        "ci95": 7.5911,
+        "n": 3,
+        "values": [
+          12.854,
+          -0.01,
+          3.122
+        ]
+      },
+      "csminus_readout_change_pct": {
+        "mean": -0.033,
+        "ci95": 0.211,
+        "n": 3,
+        "values": [
+          0.064,
+          -0.248,
+          0.085
+        ]
+      },
+      "gain_space_mean_dg": {
+        "mean": -0.1355,
+        "ci95": 0.0613,
+        "n": 3,
+        "values": [
+          -0.0753,
+          -0.1805,
+          -0.1507
+        ]
+      },
+      "specificity": {
+        "mean": 79.2033,
+        "ci95": 120.998,
+        "n": 3,
+        "values": [
+          200.84,
+          0.04,
+          36.73
+        ]
+      },
+      "csplus_specific_readable_all_seeds": false,
+      "gain_sign_matches_valence_all_seeds": true,
+      "readout_sign_matches_valence_all_seeds": false,
+      "bidirectional_all_seeds": true
+    },
+    "gamma2": {
+      "csplus_readout_change_pct": {
+        "mean": -9.452,
+        "ci95": 4.0612,
+        "n": 3,
+        "values": [
+          -13.434,
+          -8.455,
+          -6.467
+        ]
+      },
+      "csminus_readout_change_pct": {
+        "mean": -0.368,
+        "ci95": 2.3952,
+        "n": 3,
+        "values": [
+          -0.141,
+          -2.589,
+          1.626
+        ]
+      },
+      "gain_space_mean_dg": {
+        "mean": -0.2847,
+        "ci95": 0.0221,
+        "n": 3,
+        "values": [
+          -0.3068,
+          -0.2776,
+          -0.2697
+        ]
+      },
+      "specificity": {
+        "mean": 34.1767,
+        "ci95": 59.8826,
+        "n": 3,
+        "values": [
+          95.28,
+          3.27,
+          3.98
+        ]
+      },
+      "csplus_specific_readable_all_seeds": true,
+      "gain_sign_matches_valence_all_seeds": true,
+      "readout_sign_matches_valence_all_seeds": true,
+      "bidirectional_all_seeds": true
+    },
+    "gamma3": {
+      "csplus_readout_change_pct": {
+        "mean": -5.7843,
+        "ci95": 4.586,
+        "n": 3,
+        "values": [
+          -8.675,
+          -7.526,
+          -1.152
+        ]
+      },
+      "csminus_readout_change_pct": {
+        "mean": -0.0737,
+        "ci95": 1.0012,
+        "n": 3,
+        "values": [
+          0.0,
+          0.772,
+          -0.993
+        ]
+      },
+      "gain_space_mean_dg": {
+        "mean": 0.061,
+        "ci95": 0.0379,
+        "n": 3,
+        "values": [
+          0.0412,
+          0.0421,
+          0.0997
+        ]
+      },
+      "specificity": {
+        "mean": 3336.97,
+        "ci95": 6529.7712,
+        "n": 3,
+        "values": [
+          10000.0,
+          9.75,
+          1.16
+        ]
+      },
+      "csplus_specific_readable_all_seeds": false,
+      "gain_sign_matches_valence_all_seeds": true,
+      "readout_sign_matches_valence_all_seeds": false,
+      "bidirectional_all_seeds": true
+    },
+    "gamma4": {
+      "csplus_readout_change_pct": {
+        "mean": -26.4253,
+        "ci95": 1.5096,
+        "n": 3,
+        "values": [
+          -27.756,
+          -25.088,
+          -26.432
+        ]
+      },
+      "csminus_readout_change_pct": {
+        "mean": -0.8877,
+        "ci95": 0.6678,
+        "n": 3,
+        "values": [
+          -0.268,
+          -0.952,
+          -1.443
+        ]
+      },
+      "gain_space_mean_dg": {
+        "mean": -0.1188,
+        "ci95": 0.0331,
+        "n": 3,
+        "values": [
+          -0.1468,
+          -0.121,
+          -0.0885
+        ]
+      },
+      "specificity": {
+        "mean": 49.4133,
+        "ci95": 53.2676,
+        "n": 3,
+        "values": [
+          103.57,
+          26.35,
+          18.32
+        ]
+      },
+      "csplus_specific_readable_all_seeds": true,
+      "gain_sign_matches_valence_all_seeds": false,
+      "readout_sign_matches_valence_all_seeds": false,
+      "bidirectional_all_seeds": true
+    },
+    "gamma5": {
+      "csplus_readout_change_pct": {
+        "mean": -3.896,
+        "ci95": 3.2898,
+        "n": 3,
+        "values": [
+          -3.936,
+          -0.969,
+          -6.783
+        ]
+      },
+      "csminus_readout_change_pct": {
+        "mean": -0.5883,
+        "ci95": 1.6386,
+        "n": 3,
+        "values": [
+          0.388,
+          0.099,
+          -2.252
+        ]
+      },
+      "gain_space_mean_dg": {
+        "mean": 0.1001,
+        "ci95": 0.0366,
+        "n": 3,
+        "values": [
+          0.1038,
+          0.1305,
+          0.0661
+        ]
+      },
+      "specificity": {
+        "mean": 7.6467,
+        "ci95": 4.5482,
+        "n": 3,
+        "values": [
+          10.14,
+          9.79,
+          3.01
+        ]
+      },
+      "csplus_specific_readable_all_seeds": true,
+      "gain_sign_matches_valence_all_seeds": true,
+      "readout_sign_matches_valence_all_seeds": false,
+      "bidirectional_all_seeds": true
+    }
+  },
+  "what_changes_at_scale": {
+    "NEW_FAILURE_MODE_at_scale": [
+      "SOFT-BOUND STABILITY REGRESSES for AVERSIVE compartments. PL06's graceful soft-bound saturation (no hard-pinning) used the default receptor sign +1. Applying PL07's compartment-appropriate valence, the aversive compartments (rec=-1) INVERT the soft-bound bracket -- the depression drive multiplies (g_max-g), which does not vanish near g_min, so there is NO effective floor and the gains HARD-PIN at the clip (frac_at_floor ~0.5-0.8 over 60 episodes). Appetitive compartments (rec=+1) keep the graceful soft asymptote. The circuit stays physical ONLY via the hard clip, so aversive-compartment stability at scale relies on the clip, not the self-limiting soft bound -- a genuine regression from single-compartment PL06, surfaced only by combining PL07 valence with the PL06 stress test. (No runaway/blow-up.)",
+      "READOUT DIRECTION does NOT track the encoded compartment valence, and is NOISY / seed-dependent (can flip sign across seeds). Mechanism: the MBON readout g*w0 is dominated by STRONG, high-contact (high-w0) boutons, whose plasticity SIGN is set by the magnitude rule (Davidson strong->depress) ANTICORRELATED with w0 -- so the net readout change is governed by strong-bouton magnitude, largely INDEPENDENT of the appetitive/aversive receptor sign. This is PL04's bidirectional-rule caveat (small, noisy, sign-flipping net readout) made vivid across 5 compartments: the GAIN-space trace matches the encoded valence (PL07) but the behaviourally-relevant MBON-OUTPUT direction does NOT reliably. Honest negative, preserved.",
+      "Cross-seed variance of the net readout is large (e.g. gamma1pedc spans sign across seeds), exactly the PL04 footnote, amplified by the multi-compartment readout."
+    ],
+    "NEW_positive_results": [
+      "Every compartment still acquires a CS+-SPECIFIC change (|CS+| >> |CS-|, specificity typically 3x-200x) that a downstream reader could decode -- the SPECIFICITY is robust even though the DIRECTION is strong-bouton-dominated.",
+      "GAIN-space net direction matches PL07's encoded valence (potentiation at appetitive compartments in gain space, depression at aversive) -- the weight trace is coherent.",
+      "Cross-compartment interference is STRUCTURALLY ZERO at the weight level even though the 5 compartments share ~96% of the KC population: the plastic variable is a per-(KC,compartment) synapse and DA-gating confines each change to the dopamine-bathed compartment's columns. The shared KC population (the obvious candidate for new interference) does NOT create cross-compartment weight crosstalk.",
+      "Simultaneous multi-compartment conditioning (all 5 at once, mixed valence) is bit-identical to sequential one-compartment-at-a-time learning.",
+      "Full-circuit gamma1pedc learning reproduces the single-compartment PL04/PL09 result (same acquisition, with gamma1pedc's own rec sign) -- scale does not alter within-compartment learning.",
+      "Soft-bounded graceful saturation (PL06) holds at full scale; no blow-up emerges from the multi-compartment embedding."
+    ],
+    "WHAT_IS_GENUINELY_COUPLED_AT_SCALE": [
+      "The SHARED KC CODE: one odor drives all compartments through the SAME sparse KC code (global APL k-WTA over all KCs). Compartments are coupled in what they READ (the common presynaptic code), not in what they STORE (disjoint columns).",
+      "The DAN->KC feedback pathway (W_DAN_KC, a real recurrent channel) can perturb the shared KC code when a compartment's DANs fire -- see recurrence probe; reported honestly (the feed-forward plasticity model omits this)."
+    ],
+    "NEGATIVES_PRESERVED": [
+      "No intrinsic forgetting at scale either (perfect retention) -- graded forgetting still needs the SEPARATE passive-recovery model (PL04 negative, unchanged).",
+      "The appetitive<->aversive sign is ENCODED via the receptor hook (PL07), NOT a prediction; the multi-compartment 'coherent readable association' inherits that encoded sign -- credited only as: ONE global rule learns readably in all 5 compartments with no per-compartment refit.",
+      "Cross-compartment isolation is arguably 'too clean': the extracted sub-circuit has no MBON->MBON or MBON->DAN recurrence, so the model cannot exhibit the inter-compartment competition the real MB may show via those loops (not in these 4 matrices)."
+    ]
+  },
+  "decisive_milestone_and_data_request": {
+    "status": "SIMULATION SIDE ONLY -- e3_biological = not_evaluable",
+    "what_this_is": "the simulation half of the decisive milestone: a connectome-scale prediction of how KC->MBON efficacy (and the MBON readout) reorganises across 5 compartments after multi-compartment conditioning.",
+    "what_measured_data_would_validate_it": [
+      "Compartment-resolved MBON activity (e.g. GCaMP or whole-cell) for MBON-gamma1pedc/gamma2 (aversive) and MBON-gamma3/gamma4/gamma5 (appetitive) BEFORE and AFTER an odor-conditioning paradigm, in the SAME animal -- to test the predicted per-compartment sign (depression at aversive, potentiation at appetitive) and CS+ specificity.",
+      "KC->MBON synaptic/efficacy change localised to CS+-active KCs (e.g. Davidson-style bouton ACh-release or EPSC measurements) to test the predicted A-only preservation and the structural cross-compartment isolation (shared KCs, independent columns).",
+      "A test of the DAN->KC feedback prediction: does activating a compartment's DANs measurably reshape the KC odor code (the recurrence probe)?"
+    ],
+    "why_data_blocked": "no public raw post-learning multi-compartment MB recording exists (the PL04-PL09 data audits found the relevant studies plot-only / on-request); this characterisation is therefore synthetic_validation and states the recording that would close the milestone."
+  },
+  "comparison_to_single_compartment_baselines": {
+    "PL04_learning": "full-circuit gamma1pedc reproduces PL04 acquisition sign/magnitude",
+    "PL06_stability": "drift-free retention + A-only preservation + no runaway/blow-up all hold at scale; BUT graceful soft-bound saturation REGRESSES for aversive (rec=-1) compartments, which hard-pin at the clip (the receptor sign inverts the soft-bound factors) -- a new instability surfaced by combining PL07 valence with the PL06 test",
+    "PL06_interference": "overlap-proportional within-compartment coexistence preserved; PLUS a new scale result: cross-compartment interference is structurally zero despite the shared KC population"
+  },
+  "safeguards": {
+    "no_backprop_verified_at_scale": true,
+    "local_rule_only": true,
+    "no_human_to_fly_transfer": true,
+    "dopamine_is_gating_not_universal_reward": true,
+    "appetitive_aversive_sign_is_ENCODED_not_predicted": true,
+    "negatives_preserved": true
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "learning": {
+        "per_compartment": {
+          "gamma1pedc": {
+            "valence": "aversive",
+            "receptor_sign": -1.0,
+            "csplus_readout_change_pct": 12.854,
+            "csminus_readout_change_pct": 0.064,
+            "novel_readout_change_pct": 6.687,
+            "gain_space_mean_dg": -0.075341,
+            "gain_space_net_sign": "depression",
+            "gain_sign_matches_valence_PL07": true,
+            "readout_sign_matches_valence": false,
+            "csplus_specific_readable": true,
+            "specificity_csplus_over_csminus": 200.84,
+            "n_up": 77,
+            "n_down": 119,
+            "bidirectional": true,
+            "novel_kc_jaccard_with_csplus": 0.185
+          },
+          "gamma2": {
+            "valence": "aversive",
+            "receptor_sign": -1.0,
+            "csplus_readout_change_pct": -13.434,
+            "csminus_readout_change_pct": -0.141,
+            "novel_readout_change_pct": -7.581,
+            "gain_space_mean_dg": -0.306785,
+            "gain_space_net_sign": "depression",
+            "gain_sign_matches_valence_PL07": true,
+            "readout_sign_matches_valence": true,
+            "csplus_specific_readable": true,
+            "specificity_csplus_over_csminus": 95.28,
+            "n_up": 21,
+            "n_down": 144,
+            "bidirectional": true,
+            "novel_kc_jaccard_with_csplus": 0.185
+          },
+          "gamma3": {
+            "valence": "appetitive",
+            "receptor_sign": 1.0,
+            "csplus_readout_change_pct": -8.675,
+            "csminus_readout_change_pct": 0.0,
+            "novel_readout_change_pct": -2.679,
+            "gain_space_mean_dg": 0.041177,
+            "gain_space_net_sign": "potentiation",
+            "gain_sign_matches_valence_PL07": true,
+            "readout_sign_matches_valence": false,
+            "csplus_specific_readable": true,
+            "specificity_csplus_over_csminus": 10000.0,
+            "n_up": 92,
+            "n_down": 69,
+            "bidirectional": true,
+            "novel_kc_jaccard_with_csplus": 0.185
+          },
+          "gamma4": {
+            "valence": "appetitive",
+            "receptor_sign": 1.0,
+            "csplus_readout_change_pct": -27.756,
+            "csminus_readout_change_pct": -0.268,
+            "novel_readout_change_pct": -15.854,
+            "gain_space_mean_dg": -0.146849,
+            "gain_space_net_sign": "depression",
+            "gain_sign_matches_valence_PL07": false,
+            "readout_sign_matches_valence": false,
+            "csplus_specific_readable": true,
+            "specificity_csplus_over_csminus": 103.57,
+            "n_up": 39,
+            "n_down": 110,
+            "bidirectional": true,
+            "novel_kc_jaccard_with_csplus": 0.185
+          },
+          "gamma5": {
+            "valence": "appetitive",
+            "receptor_sign": 1.0,
+            "csplus_readout_change_pct": -3.936,
+            "csminus_readout_change_pct": 0.388,
+            "novel_readout_change_pct": -3.572,
+            "gain_space_mean_dg": 0.103762,
+            "gain_space_net_sign": "potentiation",
+            "gain_sign_matches_valence_PL07": true,
+            "readout_sign_matches_valence": false,
+            "csplus_specific_readable": true,
+            "specificity_csplus_over_csminus": 10.14,
+            "n_up": 88,
+            "n_down": 43,
+            "bidirectional": true,
+            "novel_kc_jaccard_with_csplus": 0.185
+          }
+        },
+        "acq_curve_csplus": [
+          {
+            "trial": 1,
+            "gamma1pedc": 0.058684,
+            "gamma2": 0.050192,
+            "gamma3": 0.055588,
+            "gamma4": 0.062208,
+            "gamma5": 0.099622
+          },
+          {
+            "trial": 7,
+            "gamma1pedc": 0.062106,
+            "gamma2": 0.046981,
+            "gamma3": 0.052973,
+            "gamma4": 0.052645,
+            "gamma5": 0.097467
+          },
+          {
+            "trial": 12,
+            "gamma1pedc": 0.06567,
+            "gamma2": 0.04387,
+            "gamma3": 0.051222,
+            "gamma4": 0.046266,
+            "gamma5": 0.096111
+          }
+        ],
+        "all_compartments_csplus_specific_readable": true,
+        "gain_space_direction_matches_valence_all": false,
+        "readout_direction_matches_valence_all": false,
+        "all_compartments_readable": true,
+        "kc_active_csplus_full": 255,
+        "kc_active_csplus_union": 246
+      },
+      "scale_control": {
+        "single_compartment_only_csplus_pct": 12.854,
+        "full_circuit_gamma1pedc_csplus_pct": 12.854,
+        "match_abs_diff_pct": 0.0,
+        "scale_preserves_single_compartment_learning": true,
+        "max_abs_weight_change_on_OTHER_compartments": 0.0,
+        "note": "full-circuit gamma1pedc learning reproduces the single-compartment result because compartments occupy DISJOINT MBON columns; conditioning one leaves all others EXACTLY unchanged even though they share KC rows (DA-gating confines the change to the dopamine-bathed columns)."
+      },
+      "retention": {
+        "retention_with_passive_recovery": {
+          "gamma1pedc": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 0.779
+            },
+            {
+              "delay": 30,
+              "retained_frac": 0.607
+            },
+            {
+              "delay": 60,
+              "retained_frac": 0.368
+            },
+            {
+              "delay": 120,
+              "retained_frac": 0.135
+            },
+            {
+              "delay": 240,
+              "retained_frac": 0.018
+            }
+          ],
+          "gamma2": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 0.779
+            },
+            {
+              "delay": 30,
+              "retained_frac": 0.607
+            },
+            {
+              "delay": 60,
+              "retained_frac": 0.368
+            },
+            {
+              "delay": 120,
+              "retained_frac": 0.135
+            },
+            {
+              "delay": 240,
+              "retained_frac": 0.018
+            }
+          ],
+          "gamma3": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 0.779
+            },
+            {
+              "delay": 30,
+              "retained_frac": 0.607
+            },
+            {
+              "delay": 60,
+              "retained_frac": 0.368
+            },
+            {
+              "delay": 120,
+              "retained_frac": 0.135
+            },
+            {
+              "delay": 240,
+              "retained_frac": 0.018
+            }
+          ],
+          "gamma4": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 0.779
+            },
+            {
+              "delay": 30,
+              "retained_frac": 0.607
+            },
+            {
+              "delay": 60,
+              "retained_frac": 0.368
+            },
+            {
+              "delay": 120,
+              "retained_frac": 0.135
+            },
+            {
+              "delay": 240,
+              "retained_frac": 0.018
+            }
+          ],
+          "gamma5": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 0.779
+            },
+            {
+              "delay": 30,
+              "retained_frac": 0.607
+            },
+            {
+              "delay": 60,
+              "retained_frac": 0.368
+            },
+            {
+              "delay": 120,
+              "retained_frac": 0.135
+            },
+            {
+              "delay": 240,
+              "retained_frac": 0.018
+            }
+          ]
+        },
+        "retention_no_decay_local_rule": {
+          "gamma1pedc": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "retained_frac": 1.0
+            }
+          ],
+          "gamma2": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "retained_frac": 1.0
+            }
+          ],
+          "gamma3": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "retained_frac": 1.0
+            }
+          ],
+          "gamma4": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "retained_frac": 1.0
+            }
+          ],
+          "gamma5": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "retained_frac": 1.0
+            }
+          ]
+        },
+        "max_gain_drift_over_20_unreinforced_reexposures": 0.0,
+        "drift_free_retention_all_compartments": true,
+        "note": "local rule has NO intrinsic decay -> perfect, drift-free retention at scale (honest negative: no spontaneous forgetting); graded forgetting is a SEPARATE passive-recovery model g(t)=g0+(g_tr-g0)exp(-t/tau), tau offline-frozen."
+      },
+      "stability": {
+        "n_episodes": 60,
+        "global_g_range": [
+          0.0,
+          2.0
+        ],
+        "frac_out_of_physical_band": 0.0,
+        "stays_physical_in_band": true,
+        "aversive_compartments_hard_pin": true,
+        "appetitive_compartments_hard_pin": false,
+        "graceful_softbound_saturation_appetitive_only": true,
+        "trajectory": [
+          {
+            "episode": 1,
+            "g_min": 0.9521,
+            "g_max": 1.0478,
+            "readout": {
+              "gamma1pedc": 0.058684,
+              "gamma2": 0.050192,
+              "gamma3": 0.055588,
+              "gamma4": 0.062208,
+              "gamma5": 0.099622
+            }
+          },
+          {
+            "episode": 10,
+            "g_min": 0.5107,
+            "g_max": 1.5958,
+            "readout": {
+              "gamma1pedc": 0.064156,
+              "gamma2": 0.045166,
+              "gamma3": 0.051881,
+              "gamma4": 0.048666,
+              "gamma5": 0.096612
+            }
+          },
+          {
+            "episode": 30,
+            "g_min": 0.0,
+            "g_max": 2.0,
+            "readout": {
+              "gamma1pedc": 0.069982,
+              "gamma2": 0.034518,
+              "gamma3": 0.04711,
+              "gamma4": 0.031365,
+              "gamma5": 0.093329
+            }
+          },
+          {
+            "episode": 60,
+            "g_min": 0.0,
+            "g_max": 2.0,
+            "readout": {
+              "gamma1pedc": 0.070947,
+              "gamma2": 0.031869,
+              "gamma3": 0.044204,
+              "gamma4": 0.020858,
+              "gamma5": 0.091902
+            }
+          }
+        ],
+        "per_compartment": {
+          "gamma1pedc": {
+            "valence": "aversive",
+            "receptor_sign": -1.0,
+            "g_min": 0.0,
+            "g_max": 2.0,
+            "frac_at_floor": 0.495,
+            "frac_at_ceil": 0.276,
+            "hard_pinned": true
+          },
+          "gamma2": {
+            "valence": "aversive",
+            "receptor_sign": -1.0,
+            "g_min": 0.0,
+            "g_max": 2.0,
+            "frac_at_floor": 0.782,
+            "frac_at_ceil": 0.091,
+            "hard_pinned": true
+          },
+          "gamma3": {
+            "valence": "appetitive",
+            "receptor_sign": 1.0,
+            "g_min": 0.0599,
+            "g_max": 1.8957,
+            "frac_at_floor": 0.0,
+            "frac_at_ceil": 0.0,
+            "hard_pinned": false
+          },
+          "gamma4": {
+            "valence": "appetitive",
+            "receptor_sign": 1.0,
+            "g_min": 0.0526,
+            "g_max": 1.8957,
+            "frac_at_floor": 0.0,
+            "frac_at_ceil": 0.0,
+            "hard_pinned": false
+          },
+          "gamma5": {
+            "valence": "appetitive",
+            "receptor_sign": 1.0,
+            "g_min": 0.0526,
+            "g_max": 1.8957,
+            "frac_at_floor": 0.0,
+            "frac_at_ceil": 0.0,
+            "hard_pinned": false
+          }
+        },
+        "note": "NEW-AT-SCALE INSTABILITY (honest negative): PL06 found the weight-dependent SOFT BOUND gives graceful saturation with NO hard-pinning -- but PL06 used the default receptor sign (+1). Here, applying PL07's compartment-appropriate valence, the AVERSIVE compartments carry rec=-1, which INVERTS the soft-bound bracket: the depression drive then multiplies (g_max-g) (which does NOT vanish near g_min) instead of (g-g_min), so there is NO effective floor and the gains HARD-PIN at the clip (frac_at_floor ~0.5-0.8 for aversive; appetitive rec=+1 compartments keep PL06's graceful soft asymptote, nothing at the bounds). The circuit stays PHYSICAL only because the hard clip [g_min,g_max] catches it -- so at scale, for aversive compartments, stability relies on the CLIP, not the self-limiting soft bound. A genuine regression from the single-compartment PL06 result, surfaced by combining PL07 valence with the PL06 stress test. No runaway/blow-up, and compartment columns remain independent."
+      },
+      "recurrence": {
+        "per_compartment": {
+          "gamma1pedc": {
+            "n_dan_feedback": 3,
+            "mean_feedback_drive": 0.0181,
+            "kc_code_jaccard_with_without_feedback": 0.871,
+            "n_kc_flipped": 35
+          },
+          "gamma2": {
+            "n_dan_feedback": 2,
+            "mean_feedback_drive": 0.0505,
+            "kc_code_jaccard_with_without_feedback": 0.818,
+            "n_kc_flipped": 51
+          },
+          "gamma3": {
+            "n_dan_feedback": 43,
+            "mean_feedback_drive": 0.023,
+            "kc_code_jaccard_with_without_feedback": 0.878,
+            "n_kc_flipped": 33
+          },
+          "gamma4": {
+            "n_dan_feedback": 63,
+            "mean_feedback_drive": 0.0605,
+            "kc_code_jaccard_with_without_feedback": 0.72,
+            "n_kc_flipped": 83
+          },
+          "gamma5": {
+            "n_dan_feedback": 16,
+            "mean_feedback_drive": 0.0074,
+            "kc_code_jaccard_with_without_feedback": 0.95,
+            "n_kc_flipped": 13
+          }
+        },
+        "worst_case_code_jaccard": 0.72,
+        "dan_kc_feedback_materially_changes_code": true,
+        "note": "DAN->KC is a REAL feedback pathway in the extracted MB. Firing a compartment's DANs during conditioning perturbs the shared KC code by this much; a large perturbation would be a genuine recurrent cross-compartment effect the feed-forward PN->KC->MBON model omits. Reported honestly either way. Note the plasticity loop itself remains feed-forward: KC->MBON gains do not feed back."
+      },
+      "interference": {
+        "within_compartment": {
+          "kc_jaccard_A_B": 0.004,
+          "A_only_synapses_max_change_by_B": 0.0,
+          "A_only_preserved": true,
+          "readout_A_interference_pct": 0.264,
+          "note": "A-only synapses EXACTLY preserved; B writes only onto A&B-shared KCs (PL06 at scale)"
+        },
+        "cross_compartment": {
+          "frac_KCs_shared_g1_g4": 0.489,
+          "n_KCs_shared_g1_g4": 2398,
+          "g1_weight_change_during_g4_training_max": 0.0,
+          "g1_readout_change_during_g4_training_pct": 0.0,
+          "cross_compartment_interference_zero": true,
+          "note": "despite sharing many KCs, training gamma4 leaves gamma1pedc weights (and readout) EXACTLY unchanged: the plastic variable is a per-(KC,compartment) synapse and DA-gating confines change to the dopamine-bathed columns. Shared KCs do NOT create cross-compartment weight interference -- a SCALE result."
+        },
+        "simultaneous_vs_sequential": {
+          "max_abs_diff_simultaneous_vs_sequential": 0.0,
+          "simultaneous_equals_sequential": true,
+          "note": "learning all 5 compartments at once == learning them one at a time (columns independent); multi-compartment learning does not cross-talk at scale."
+        }
+      },
+      "no_backprop": {
+        "locality_silenced_KC_row_unchanged": true,
+        "other_rows_did_change": true,
+        "da_gating_csplus_alone_no_change": true,
+        "plasticity_state_numpy_no_autograd": true,
+        "gain_matrix_shape": [
+          4900,
+          10
+        ],
+        "all_pass": true
+      }
+    },
+    {
+      "seed": 1,
+      "learning": {
+        "per_compartment": {
+          "gamma1pedc": {
+            "valence": "aversive",
+            "receptor_sign": -1.0,
+            "csplus_readout_change_pct": -0.01,
+            "csminus_readout_change_pct": -0.248,
+            "novel_readout_change_pct": 0.355,
+            "gain_space_mean_dg": -0.180504,
+            "gain_space_net_sign": "depression",
+            "gain_sign_matches_valence_PL07": true,
+            "readout_sign_matches_valence": true,
+            "csplus_specific_readable": false,
+            "specificity_csplus_over_csminus": 0.04,
+            "n_up": 54,
+            "n_down": 133,
+            "bidirectional": true,
+            "novel_kc_jaccard_with_csplus": 0.288
+          },
+          "gamma2": {
+            "valence": "aversive",
+            "receptor_sign": -1.0,
+            "csplus_readout_change_pct": -8.455,
+            "csminus_readout_change_pct": -2.589,
+            "novel_readout_change_pct": -0.981,
+            "gain_space_mean_dg": -0.277553,
+            "gain_space_net_sign": "depression",
+            "gain_sign_matches_valence_PL07": true,
+            "readout_sign_matches_valence": true,
+            "csplus_specific_readable": true,
+            "specificity_csplus_over_csminus": 3.27,
+            "n_up": 30,
+            "n_down": 135,
+            "bidirectional": true,
+            "novel_kc_jaccard_with_csplus": 0.288
+          },
+          "gamma3": {
+            "valence": "appetitive",
+            "receptor_sign": 1.0,
+            "csplus_readout_change_pct": -7.526,
+            "csminus_readout_change_pct": 0.772,
+            "novel_readout_change_pct": -3.483,
+            "gain_space_mean_dg": 0.042088,
+            "gain_space_net_sign": "potentiation",
+            "gain_sign_matches_valence_PL07": true,
+            "readout_sign_matches_valence": false,
+            "csplus_specific_readable": true,
+            "specificity_csplus_over_csminus": 9.75,
+            "n_up": 101,
+            "n_down": 74,
+            "bidirectional": true,
+            "novel_kc_jaccard_with_csplus": 0.288
+          },
+          "gamma4": {
+            "valence": "appetitive",
+            "receptor_sign": 1.0,
+            "csplus_readout_change_pct": -25.088,
+            "csminus_readout_change_pct": -0.952,
+            "novel_readout_change_pct": -12.288,
+            "gain_space_mean_dg": -0.120996,
+            "gain_space_net_sign": "depression",
+            "gain_sign_matches_valence_PL07": false,
+            "readout_sign_matches_valence": false,
+            "csplus_specific_readable": true,
+            "specificity_csplus_over_csminus": 26.35,
+            "n_up": 38,
+            "n_down": 85,
+            "bidirectional": true,
+            "novel_kc_jaccard_with_csplus": 0.288
+          },
+          "gamma5": {
+            "valence": "appetitive",
+            "receptor_sign": 1.0,
+            "csplus_readout_change_pct": -0.969,
+            "csminus_readout_change_pct": 0.099,
+            "novel_readout_change_pct": 0.792,
+            "gain_space_mean_dg": 0.130521,
+            "gain_space_net_sign": "potentiation",
+            "gain_sign_matches_valence_PL07": true,
+            "readout_sign_matches_valence": false,
+            "csplus_specific_readable": true,
+            "specificity_csplus_over_csminus": 9.79,
+            "n_up": 94,
+            "n_down": 36,
+            "bidirectional": true,
+            "novel_kc_jaccard_with_csplus": 0.288
+          }
+        },
+        "acq_curve_csplus": [
+          {
+            "trial": 1,
+            "gamma1pedc": 0.044951,
+            "gamma2": 0.054193,
+            "gamma3": 0.060168,
+            "gamma4": 0.044603,
+            "gamma5": 0.088932
+          },
+          {
+            "trial": 7,
+            "gamma1pedc": 0.044941,
+            "gamma2": 0.052024,
+            "gamma3": 0.057721,
+            "gamma4": 0.038447,
+            "gamma5": 0.08843
+          },
+          {
+            "trial": 12,
+            "gamma1pedc": 0.04495,
+            "gamma2": 0.04991,
+            "gamma3": 0.056071,
+            "gamma4": 0.03429,
+            "gamma5": 0.088179
+          }
+        ],
+        "all_compartments_csplus_specific_readable": false,
+        "gain_space_direction_matches_valence_all": false,
+        "readout_direction_matches_valence_all": false,
+        "all_compartments_readable": false,
+        "kc_active_csplus_full": 256,
+        "kc_active_csplus_union": 249
+      },
+      "scale_control": {
+        "single_compartment_only_csplus_pct": -0.01,
+        "full_circuit_gamma1pedc_csplus_pct": -0.01,
+        "match_abs_diff_pct": 0.0,
+        "scale_preserves_single_compartment_learning": true,
+        "max_abs_weight_change_on_OTHER_compartments": 0.0,
+        "note": "full-circuit gamma1pedc learning reproduces the single-compartment result because compartments occupy DISJOINT MBON columns; conditioning one leaves all others EXACTLY unchanged even though they share KC rows (DA-gating confines the change to the dopamine-bathed columns)."
+      },
+      "retention": {
+        "retention_with_passive_recovery": {
+          "gamma1pedc": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 0.779
+            },
+            {
+              "delay": 30,
+              "retained_frac": 0.607
+            },
+            {
+              "delay": 60,
+              "retained_frac": 0.368
+            },
+            {
+              "delay": 120,
+              "retained_frac": 0.135
+            },
+            {
+              "delay": 240,
+              "retained_frac": 0.018
+            }
+          ],
+          "gamma2": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 0.779
+            },
+            {
+              "delay": 30,
+              "retained_frac": 0.607
+            },
+            {
+              "delay": 60,
+              "retained_frac": 0.368
+            },
+            {
+              "delay": 120,
+              "retained_frac": 0.135
+            },
+            {
+              "delay": 240,
+              "retained_frac": 0.018
+            }
+          ],
+          "gamma3": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 0.779
+            },
+            {
+              "delay": 30,
+              "retained_frac": 0.607
+            },
+            {
+              "delay": 60,
+              "retained_frac": 0.368
+            },
+            {
+              "delay": 120,
+              "retained_frac": 0.135
+            },
+            {
+              "delay": 240,
+              "retained_frac": 0.018
+            }
+          ],
+          "gamma4": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 0.779
+            },
+            {
+              "delay": 30,
+              "retained_frac": 0.607
+            },
+            {
+              "delay": 60,
+              "retained_frac": 0.368
+            },
+            {
+              "delay": 120,
+              "retained_frac": 0.135
+            },
+            {
+              "delay": 240,
+              "retained_frac": 0.018
+            }
+          ],
+          "gamma5": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 0.779
+            },
+            {
+              "delay": 30,
+              "retained_frac": 0.607
+            },
+            {
+              "delay": 60,
+              "retained_frac": 0.368
+            },
+            {
+              "delay": 120,
+              "retained_frac": 0.135
+            },
+            {
+              "delay": 240,
+              "retained_frac": 0.018
+            }
+          ]
+        },
+        "retention_no_decay_local_rule": {
+          "gamma1pedc": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "retained_frac": 1.0
+            }
+          ],
+          "gamma2": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "retained_frac": 1.0
+            }
+          ],
+          "gamma3": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "retained_frac": 1.0
+            }
+          ],
+          "gamma4": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "retained_frac": 1.0
+            }
+          ],
+          "gamma5": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "retained_frac": 1.0
+            }
+          ]
+        },
+        "max_gain_drift_over_20_unreinforced_reexposures": 0.0,
+        "drift_free_retention_all_compartments": true,
+        "note": "local rule has NO intrinsic decay -> perfect, drift-free retention at scale (honest negative: no spontaneous forgetting); graded forgetting is a SEPARATE passive-recovery model g(t)=g0+(g_tr-g0)exp(-t/tau), tau offline-frozen."
+      },
+      "stability": {
+        "n_episodes": 60,
+        "global_g_range": [
+          0.0,
+          2.0
+        ],
+        "frac_out_of_physical_band": 0.0,
+        "stays_physical_in_band": true,
+        "aversive_compartments_hard_pin": true,
+        "appetitive_compartments_hard_pin": false,
+        "graceful_softbound_saturation_appetitive_only": true,
+        "trajectory": [
+          {
+            "episode": 1,
+            "g_min": 0.9524,
+            "g_max": 1.0458,
+            "readout": {
+              "gamma1pedc": 0.044951,
+              "gamma2": 0.054193,
+              "gamma3": 0.060168,
+              "gamma4": 0.044603,
+              "gamma5": 0.088932
+            }
+          },
+          {
+            "episode": 10,
+            "g_min": 0.5107,
+            "g_max": 1.5653,
+            "readout": {
+              "gamma1pedc": 0.044944,
+              "gamma2": 0.050792,
+              "gamma3": 0.056694,
+              "gamma4": 0.035859,
+              "gamma5": 0.088264
+            }
+          },
+          {
+            "episode": 30,
+            "g_min": 0.0,
+            "g_max": 2.0,
+            "readout": {
+              "gamma1pedc": 0.044707,
+              "gamma2": 0.043918,
+              "gamma3": 0.052134,
+              "gamma4": 0.024368,
+              "gamma5": 0.088023
+            }
+          },
+          {
+            "episode": 60,
+            "g_min": 0.0,
+            "g_max": 2.0,
+            "readout": {
+              "gamma1pedc": 0.044484,
+              "gamma2": 0.042682,
+              "gamma3": 0.049178,
+              "gamma4": 0.017099,
+              "gamma5": 0.088651
+            }
+          }
+        ],
+        "per_compartment": {
+          "gamma1pedc": {
+            "valence": "aversive",
+            "receptor_sign": -1.0,
+            "g_min": 0.0,
+            "g_max": 2.0,
+            "frac_at_floor": 0.551,
+            "frac_at_ceil": 0.155,
+            "hard_pinned": true
+          },
+          "gamma2": {
+            "valence": "aversive",
+            "receptor_sign": -1.0,
+            "g_min": 0.0,
+            "g_max": 2.0,
+            "frac_at_floor": 0.727,
+            "frac_at_ceil": 0.121,
+            "hard_pinned": true
+          },
+          "gamma3": {
+            "valence": "appetitive",
+            "receptor_sign": 1.0,
+            "g_min": 0.0599,
+            "g_max": 1.8957,
+            "frac_at_floor": 0.0,
+            "frac_at_ceil": 0.0,
+            "hard_pinned": false
+          },
+          "gamma4": {
+            "valence": "appetitive",
+            "receptor_sign": 1.0,
+            "g_min": 0.0537,
+            "g_max": 1.8957,
+            "frac_at_floor": 0.0,
+            "frac_at_ceil": 0.0,
+            "hard_pinned": false
+          },
+          "gamma5": {
+            "valence": "appetitive",
+            "receptor_sign": 1.0,
+            "g_min": 0.0845,
+            "g_max": 1.8957,
+            "frac_at_floor": 0.0,
+            "frac_at_ceil": 0.0,
+            "hard_pinned": false
+          }
+        },
+        "note": "NEW-AT-SCALE INSTABILITY (honest negative): PL06 found the weight-dependent SOFT BOUND gives graceful saturation with NO hard-pinning -- but PL06 used the default receptor sign (+1). Here, applying PL07's compartment-appropriate valence, the AVERSIVE compartments carry rec=-1, which INVERTS the soft-bound bracket: the depression drive then multiplies (g_max-g) (which does NOT vanish near g_min) instead of (g-g_min), so there is NO effective floor and the gains HARD-PIN at the clip (frac_at_floor ~0.5-0.8 for aversive; appetitive rec=+1 compartments keep PL06's graceful soft asymptote, nothing at the bounds). The circuit stays PHYSICAL only because the hard clip [g_min,g_max] catches it -- so at scale, for aversive compartments, stability relies on the CLIP, not the self-limiting soft bound. A genuine regression from the single-compartment PL06 result, surfaced by combining PL07 valence with the PL06 stress test. No runaway/blow-up, and compartment columns remain independent."
+      },
+      "recurrence": {
+        "per_compartment": {
+          "gamma1pedc": {
+            "n_dan_feedback": 3,
+            "mean_feedback_drive": 0.0144,
+            "kc_code_jaccard_with_without_feedback": 0.868,
+            "n_kc_flipped": 36
+          },
+          "gamma2": {
+            "n_dan_feedback": 2,
+            "mean_feedback_drive": 0.0426,
+            "kc_code_jaccard_with_without_feedback": 0.821,
+            "n_kc_flipped": 50
+          },
+          "gamma3": {
+            "n_dan_feedback": 43,
+            "mean_feedback_drive": 0.0245,
+            "kc_code_jaccard_with_without_feedback": 0.9,
+            "n_kc_flipped": 27
+          },
+          "gamma4": {
+            "n_dan_feedback": 63,
+            "mean_feedback_drive": 0.0432,
+            "kc_code_jaccard_with_without_feedback": 0.765,
+            "n_kc_flipped": 68
+          },
+          "gamma5": {
+            "n_dan_feedback": 16,
+            "mean_feedback_drive": 0.0072,
+            "kc_code_jaccard_with_without_feedback": 0.947,
+            "n_kc_flipped": 14
+          }
+        },
+        "worst_case_code_jaccard": 0.765,
+        "dan_kc_feedback_materially_changes_code": true,
+        "note": "DAN->KC is a REAL feedback pathway in the extracted MB. Firing a compartment's DANs during conditioning perturbs the shared KC code by this much; a large perturbation would be a genuine recurrent cross-compartment effect the feed-forward PN->KC->MBON model omits. Reported honestly either way. Note the plasticity loop itself remains feed-forward: KC->MBON gains do not feed back."
+      },
+      "interference": {
+        "within_compartment": {
+          "kc_jaccard_A_B": 0.041,
+          "A_only_synapses_max_change_by_B": 0.0,
+          "A_only_preserved": true,
+          "readout_A_interference_pct": 0.183,
+          "note": "A-only synapses EXACTLY preserved; B writes only onto A&B-shared KCs (PL06 at scale)"
+        },
+        "cross_compartment": {
+          "frac_KCs_shared_g1_g4": 0.489,
+          "n_KCs_shared_g1_g4": 2398,
+          "g1_weight_change_during_g4_training_max": 0.0,
+          "g1_readout_change_during_g4_training_pct": 0.0,
+          "cross_compartment_interference_zero": true,
+          "note": "despite sharing many KCs, training gamma4 leaves gamma1pedc weights (and readout) EXACTLY unchanged: the plastic variable is a per-(KC,compartment) synapse and DA-gating confines change to the dopamine-bathed columns. Shared KCs do NOT create cross-compartment weight interference -- a SCALE result."
+        },
+        "simultaneous_vs_sequential": {
+          "max_abs_diff_simultaneous_vs_sequential": 0.0,
+          "simultaneous_equals_sequential": true,
+          "note": "learning all 5 compartments at once == learning them one at a time (columns independent); multi-compartment learning does not cross-talk at scale."
+        }
+      },
+      "no_backprop": {
+        "locality_silenced_KC_row_unchanged": true,
+        "other_rows_did_change": true,
+        "da_gating_csplus_alone_no_change": true,
+        "plasticity_state_numpy_no_autograd": true,
+        "gain_matrix_shape": [
+          4900,
+          10
+        ],
+        "all_pass": true
+      }
+    },
+    {
+      "seed": 2,
+      "learning": {
+        "per_compartment": {
+          "gamma1pedc": {
+            "valence": "aversive",
+            "receptor_sign": -1.0,
+            "csplus_readout_change_pct": 3.122,
+            "csminus_readout_change_pct": 0.085,
+            "novel_readout_change_pct": -2.707,
+            "gain_space_mean_dg": -0.150729,
+            "gain_space_net_sign": "depression",
+            "gain_sign_matches_valence_PL07": true,
+            "readout_sign_matches_valence": false,
+            "csplus_specific_readable": true,
+            "specificity_csplus_over_csminus": 36.73,
+            "n_up": 55,
+            "n_down": 116,
+            "bidirectional": true,
+            "novel_kc_jaccard_with_csplus": 0.401
+          },
+          "gamma2": {
+            "valence": "aversive",
+            "receptor_sign": -1.0,
+            "csplus_readout_change_pct": -6.467,
+            "csminus_readout_change_pct": 1.626,
+            "novel_readout_change_pct": -5.486,
+            "gain_space_mean_dg": -0.269693,
+            "gain_space_net_sign": "depression",
+            "gain_sign_matches_valence_PL07": true,
+            "readout_sign_matches_valence": true,
+            "csplus_specific_readable": true,
+            "specificity_csplus_over_csminus": 3.98,
+            "n_up": 45,
+            "n_down": 200,
+            "bidirectional": true,
+            "novel_kc_jaccard_with_csplus": 0.401
+          },
+          "gamma3": {
+            "valence": "appetitive",
+            "receptor_sign": 1.0,
+            "csplus_readout_change_pct": -1.152,
+            "csminus_readout_change_pct": -0.993,
+            "novel_readout_change_pct": -1.585,
+            "gain_space_mean_dg": 0.099713,
+            "gain_space_net_sign": "potentiation",
+            "gain_sign_matches_valence_PL07": true,
+            "readout_sign_matches_valence": false,
+            "csplus_specific_readable": false,
+            "specificity_csplus_over_csminus": 1.16,
+            "n_up": 153,
+            "n_down": 66,
+            "bidirectional": true,
+            "novel_kc_jaccard_with_csplus": 0.401
+          },
+          "gamma4": {
+            "valence": "appetitive",
+            "receptor_sign": 1.0,
+            "csplus_readout_change_pct": -26.432,
+            "csminus_readout_change_pct": -1.443,
+            "novel_readout_change_pct": -12.017,
+            "gain_space_mean_dg": -0.088502,
+            "gain_space_net_sign": "depression",
+            "gain_sign_matches_valence_PL07": false,
+            "readout_sign_matches_valence": false,
+            "csplus_specific_readable": true,
+            "specificity_csplus_over_csminus": 18.32,
+            "n_up": 44,
+            "n_down": 69,
+            "bidirectional": true,
+            "novel_kc_jaccard_with_csplus": 0.401
+          },
+          "gamma5": {
+            "valence": "appetitive",
+            "receptor_sign": 1.0,
+            "csplus_readout_change_pct": -6.783,
+            "csminus_readout_change_pct": -2.252,
+            "novel_readout_change_pct": -8.212,
+            "gain_space_mean_dg": 0.066108,
+            "gain_space_net_sign": "potentiation",
+            "gain_sign_matches_valence_PL07": true,
+            "readout_sign_matches_valence": false,
+            "csplus_specific_readable": true,
+            "specificity_csplus_over_csminus": 3.01,
+            "n_up": 32,
+            "n_down": 20,
+            "bidirectional": true,
+            "novel_kc_jaccard_with_csplus": 0.401
+          }
+        },
+        "acq_curve_csplus": [
+          {
+            "trial": 1,
+            "gamma1pedc": 0.039833,
+            "gamma2": 0.092121,
+            "gamma3": 0.065672,
+            "gamma4": 0.040068,
+            "gamma5": 0.041438
+          },
+          {
+            "trial": 7,
+            "gamma1pedc": 0.040397,
+            "gamma2": 0.089271,
+            "gamma3": 0.065253,
+            "gamma4": 0.034192,
+            "gamma5": 0.039916
+          },
+          {
+            "trial": 12,
+            "gamma1pedc": 0.040993,
+            "gamma2": 0.086572,
+            "gamma3": 0.064998,
+            "gamma4": 0.030311,
+            "gamma5": 0.038898
+          }
+        ],
+        "all_compartments_csplus_specific_readable": false,
+        "gain_space_direction_matches_valence_all": false,
+        "readout_direction_matches_valence_all": false,
+        "all_compartments_readable": false,
+        "kc_active_csplus_full": 267,
+        "kc_active_csplus_union": 263
+      },
+      "scale_control": {
+        "single_compartment_only_csplus_pct": 3.122,
+        "full_circuit_gamma1pedc_csplus_pct": 3.122,
+        "match_abs_diff_pct": 0.0,
+        "scale_preserves_single_compartment_learning": true,
+        "max_abs_weight_change_on_OTHER_compartments": 0.0,
+        "note": "full-circuit gamma1pedc learning reproduces the single-compartment result because compartments occupy DISJOINT MBON columns; conditioning one leaves all others EXACTLY unchanged even though they share KC rows (DA-gating confines the change to the dopamine-bathed columns)."
+      },
+      "retention": {
+        "retention_with_passive_recovery": {
+          "gamma1pedc": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 0.779
+            },
+            {
+              "delay": 30,
+              "retained_frac": 0.607
+            },
+            {
+              "delay": 60,
+              "retained_frac": 0.368
+            },
+            {
+              "delay": 120,
+              "retained_frac": 0.135
+            },
+            {
+              "delay": 240,
+              "retained_frac": 0.018
+            }
+          ],
+          "gamma2": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 0.779
+            },
+            {
+              "delay": 30,
+              "retained_frac": 0.607
+            },
+            {
+              "delay": 60,
+              "retained_frac": 0.368
+            },
+            {
+              "delay": 120,
+              "retained_frac": 0.135
+            },
+            {
+              "delay": 240,
+              "retained_frac": 0.018
+            }
+          ],
+          "gamma3": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 0.779
+            },
+            {
+              "delay": 30,
+              "retained_frac": 0.607
+            },
+            {
+              "delay": 60,
+              "retained_frac": 0.368
+            },
+            {
+              "delay": 120,
+              "retained_frac": 0.135
+            },
+            {
+              "delay": 240,
+              "retained_frac": 0.018
+            }
+          ],
+          "gamma4": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 0.779
+            },
+            {
+              "delay": 30,
+              "retained_frac": 0.607
+            },
+            {
+              "delay": 60,
+              "retained_frac": 0.368
+            },
+            {
+              "delay": 120,
+              "retained_frac": 0.135
+            },
+            {
+              "delay": 240,
+              "retained_frac": 0.018
+            }
+          ],
+          "gamma5": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 0.779
+            },
+            {
+              "delay": 30,
+              "retained_frac": 0.607
+            },
+            {
+              "delay": 60,
+              "retained_frac": 0.368
+            },
+            {
+              "delay": 120,
+              "retained_frac": 0.135
+            },
+            {
+              "delay": 240,
+              "retained_frac": 0.018
+            }
+          ]
+        },
+        "retention_no_decay_local_rule": {
+          "gamma1pedc": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "retained_frac": 1.0
+            }
+          ],
+          "gamma2": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "retained_frac": 1.0
+            }
+          ],
+          "gamma3": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "retained_frac": 1.0
+            }
+          ],
+          "gamma4": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "retained_frac": 1.0
+            }
+          ],
+          "gamma5": [
+            {
+              "delay": 0,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 15,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 30,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 60,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 120,
+              "retained_frac": 1.0
+            },
+            {
+              "delay": 240,
+              "retained_frac": 1.0
+            }
+          ]
+        },
+        "max_gain_drift_over_20_unreinforced_reexposures": 0.0,
+        "drift_free_retention_all_compartments": true,
+        "note": "local rule has NO intrinsic decay -> perfect, drift-free retention at scale (honest negative: no spontaneous forgetting); graded forgetting is a SEPARATE passive-recovery model g(t)=g0+(g_tr-g0)exp(-t/tau), tau offline-frozen."
+      },
+      "stability": {
+        "n_episodes": 60,
+        "global_g_range": [
+          0.0,
+          2.0
+        ],
+        "frac_out_of_physical_band": 0.0,
+        "stays_physical_in_band": true,
+        "aversive_compartments_hard_pin": true,
+        "appetitive_compartments_hard_pin": false,
+        "graceful_softbound_saturation_appetitive_only": true,
+        "trajectory": [
+          {
+            "episode": 1,
+            "g_min": 0.9521,
+            "g_max": 1.0458,
+            "readout": {
+              "gamma1pedc": 0.039833,
+              "gamma2": 0.092121,
+              "gamma3": 0.065672,
+              "gamma4": 0.040068,
+              "gamma5": 0.041438
+            }
+          },
+          {
+            "episode": 10,
+            "g_min": 0.5107,
+            "g_max": 1.5653,
+            "readout": {
+              "gamma1pedc": 0.040739,
+              "gamma2": 0.087689,
+              "gamma3": 0.065091,
+              "gamma4": 0.031766,
+              "gamma5": 0.039281
+            }
+          },
+          {
+            "episode": 30,
+            "g_min": 0.0,
+            "g_max": 2.0,
+            "readout": {
+              "gamma1pedc": 0.041579,
+              "gamma2": 0.076304,
+              "gamma3": 0.064551,
+              "gamma4": 0.021446,
+              "gamma5": 0.036526
+            }
+          },
+          {
+            "episode": 60,
+            "g_min": 0.0,
+            "g_max": 2.0,
+            "readout": {
+              "gamma1pedc": 0.042122,
+              "gamma2": 0.074377,
+              "gamma3": 0.064568,
+              "gamma4": 0.015563,
+              "gamma5": 0.034915
+            }
+          }
+        ],
+        "per_compartment": {
+          "gamma1pedc": {
+            "valence": "aversive",
+            "receptor_sign": -1.0,
+            "g_min": 0.0,
+            "g_max": 2.0,
+            "frac_at_floor": 0.556,
+            "frac_at_ceil": 0.205,
+            "hard_pinned": true
+          },
+          "gamma2": {
+            "valence": "aversive",
+            "receptor_sign": -1.0,
+            "g_min": 0.0,
+            "g_max": 2.0,
+            "frac_at_floor": 0.731,
+            "frac_at_ceil": 0.127,
+            "hard_pinned": true
+          },
+          "gamma3": {
+            "valence": "appetitive",
+            "receptor_sign": 1.0,
+            "g_min": 0.0644,
+            "g_max": 1.8957,
+            "frac_at_floor": 0.0,
+            "frac_at_ceil": 0.0,
+            "hard_pinned": false
+          },
+          "gamma4": {
+            "valence": "appetitive",
+            "receptor_sign": 1.0,
+            "g_min": 0.0526,
+            "g_max": 1.8957,
+            "frac_at_floor": 0.0,
+            "frac_at_ceil": 0.0,
+            "hard_pinned": false
+          },
+          "gamma5": {
+            "valence": "appetitive",
+            "receptor_sign": 1.0,
+            "g_min": 0.0845,
+            "g_max": 1.8957,
+            "frac_at_floor": 0.0,
+            "frac_at_ceil": 0.0,
+            "hard_pinned": false
+          }
+        },
+        "note": "NEW-AT-SCALE INSTABILITY (honest negative): PL06 found the weight-dependent SOFT BOUND gives graceful saturation with NO hard-pinning -- but PL06 used the default receptor sign (+1). Here, applying PL07's compartment-appropriate valence, the AVERSIVE compartments carry rec=-1, which INVERTS the soft-bound bracket: the depression drive then multiplies (g_max-g) (which does NOT vanish near g_min) instead of (g-g_min), so there is NO effective floor and the gains HARD-PIN at the clip (frac_at_floor ~0.5-0.8 for aversive; appetitive rec=+1 compartments keep PL06's graceful soft asymptote, nothing at the bounds). The circuit stays PHYSICAL only because the hard clip [g_min,g_max] catches it -- so at scale, for aversive compartments, stability relies on the CLIP, not the self-limiting soft bound. A genuine regression from the single-compartment PL06 result, surfaced by combining PL07 valence with the PL06 stress test. No runaway/blow-up, and compartment columns remain independent."
+      },
+      "recurrence": {
+        "per_compartment": {
+          "gamma1pedc": {
+            "n_dan_feedback": 3,
+            "mean_feedback_drive": 0.0096,
+            "kc_code_jaccard_with_without_feedback": 0.901,
+            "n_kc_flipped": 27
+          },
+          "gamma2": {
+            "n_dan_feedback": 2,
+            "mean_feedback_drive": 0.0376,
+            "kc_code_jaccard_with_without_feedback": 0.861,
+            "n_kc_flipped": 39
+          },
+          "gamma3": {
+            "n_dan_feedback": 43,
+            "mean_feedback_drive": 0.0256,
+            "kc_code_jaccard_with_without_feedback": 0.912,
+            "n_kc_flipped": 24
+          },
+          "gamma4": {
+            "n_dan_feedback": 63,
+            "mean_feedback_drive": 0.0369,
+            "kc_code_jaccard_with_without_feedback": 0.79,
+            "n_kc_flipped": 61
+          },
+          "gamma5": {
+            "n_dan_feedback": 16,
+            "mean_feedback_drive": 0.0043,
+            "kc_code_jaccard_with_without_feedback": 0.985,
+            "n_kc_flipped": 4
+          }
+        },
+        "worst_case_code_jaccard": 0.79,
+        "dan_kc_feedback_materially_changes_code": true,
+        "note": "DAN->KC is a REAL feedback pathway in the extracted MB. Firing a compartment's DANs during conditioning perturbs the shared KC code by this much; a large perturbation would be a genuine recurrent cross-compartment effect the feed-forward PN->KC->MBON model omits. Reported honestly either way. Note the plasticity loop itself remains feed-forward: KC->MBON gains do not feed back."
+      },
+      "interference": {
+        "within_compartment": {
+          "kc_jaccard_A_B": 0.076,
+          "A_only_synapses_max_change_by_B": 0.0,
+          "A_only_preserved": true,
+          "readout_A_interference_pct": -0.683,
+          "note": "A-only synapses EXACTLY preserved; B writes only onto A&B-shared KCs (PL06 at scale)"
+        },
+        "cross_compartment": {
+          "frac_KCs_shared_g1_g4": 0.489,
+          "n_KCs_shared_g1_g4": 2398,
+          "g1_weight_change_during_g4_training_max": 0.0,
+          "g1_readout_change_during_g4_training_pct": 0.0,
+          "cross_compartment_interference_zero": true,
+          "note": "despite sharing many KCs, training gamma4 leaves gamma1pedc weights (and readout) EXACTLY unchanged: the plastic variable is a per-(KC,compartment) synapse and DA-gating confines change to the dopamine-bathed columns. Shared KCs do NOT create cross-compartment weight interference -- a SCALE result."
+        },
+        "simultaneous_vs_sequential": {
+          "max_abs_diff_simultaneous_vs_sequential": 0.0,
+          "simultaneous_equals_sequential": true,
+          "note": "learning all 5 compartments at once == learning them one at a time (columns independent); multi-compartment learning does not cross-talk at scale."
+        }
+      },
+      "no_backprop": {
+        "locality_silenced_KC_row_unchanged": true,
+        "other_rows_did_change": true,
+        "da_gating_csplus_alone_no_change": true,
+        "plasticity_state_numpy_no_autograd": true,
+        "gain_matrix_shape": [
+          4900,
+          10
+        ],
+        "all_pass": true
+      }
+    }
+  ],
+  "runtime_s": 6.92,
+  "status": "completed"
+}

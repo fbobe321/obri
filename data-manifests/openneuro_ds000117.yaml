@@ -1,0 +1,69 @@
+description: 'OpenNeuro ds000117 ''Multisubject, multimodal face processing'' (Wakeman
+  & Henson 2015). 16 subjects, face-recognition task. Modalities: MEG (306ch Elekta
+  Neuromag) with 70-channel EEG recorded SIMULTANEOUSLY inside the same .fif files,
+  plus a separate MRI session (anat T1w, func BOLD fMRI, fieldmaps). MEG+EEG and fMRI
+  are in different sessions (ses-meg vs ses-mri) - there is NO simultaneous MEG/EEG/fMRI
+  acquisition. License CC0. Inventory only; no data downloaded.'
+artifacts:
+- name: ds000117_dataset_root
+  kind: dataset
+  source: https://openneuro.org/datasets/ds000117
+  version: v2.0.0 (doi:10.18112/openneuro.ds000117.v2.0.0)
+  size_bytes: 90138923451
+  sha256: ''
+  local_path: ''
+  disposition: inventory only (download one subject when EXP-D04 begins)
+  transformations: []
+  notes: S3 public mirror s3://openneuro.org/ds000117/ (path-style host s3.amazonaws.com;
+    dotted bucket breaks virtual-host TLS). 2076 objects, 16 subjects (sub-01..sub-16),
+    ~5.6 GB/subject. BIDS 1.8.0, CC0. Cite PMID 25977808.
+  recorded_at: ''
+- name: ds000117_sub-01_all
+  kind: dataset
+  source: s3://openneuro.org/ds000117/sub-01/
+  version: v2.0.0
+  size_bytes: 5585359610
+  sha256: ''
+  local_path: ''
+  disposition: inventory only (download one subject when EXP-D04 begins)
+  transformations: []
+  notes: One full subject = 5.59 GB (ses-meg 5.24 GB + ses-mri 0.35 GB). Minimal first
+    analysis needs the 6 MEG runs (+embedded EEG) and/or the 9 fMRI BOLD runs with
+    events.tsv.
+  recorded_at: ''
+- name: ds000117_sub-01_meg_run-01
+  kind: dataset
+  source: s3://openneuro.org/ds000117/sub-01/ses-meg/meg/sub-01_ses-meg_task-facerecognition_run-01_meg.fif
+  version: v2.0.0
+  size_bytes: 860225132
+  sha256: ''
+  local_path: ''
+  disposition: inventory only (download one subject when EXP-D04 begins)
+  transformations: []
+  notes: 'Elekta Neuromag .fif: 102 MEGMAG + 204 MEGGRADPLANAR + 70 EEG + EOG/ECG/TRIG
+    channels (EEG recorded simultaneously with MEG). 6 such runs per subject, ~0.86-0.88
+    GB each.'
+  recorded_at: ''
+- name: ds000117_sub-01_anat_T1w
+  kind: dataset
+  source: s3://openneuro.org/ds000117/sub-01/ses-mri/anat/sub-01_ses-mri_T1w.nii.gz
+  version: v2.0.0
+  size_bytes: 11297919
+  sha256: ''
+  local_path: ''
+  disposition: inventory only (download one subject when EXP-D04 begins)
+  transformations: []
+  notes: Structural T1w MRI (separate ses-mri session).
+  recorded_at: ''
+- name: ds000117_sub-01_func_bold_run-01
+  kind: dataset
+  source: s3://openneuro.org/ds000117/sub-01/ses-mri/func/sub-01_ses-mri_task-facerecognition_run-01_bold.nii.gz
+  version: v2.0.0
+  size_bytes: 36903902
+  sha256: ''
+  local_path: ''
+  disposition: inventory only (download one subject when EXP-D04 begins)
+  transformations: []
+  notes: Task fMRI BOLD, 9 runs per subject ~37 MB each + per-run events.tsv. Fieldmaps
+    in ses-mri/fmap.
+  recorded_at: ''

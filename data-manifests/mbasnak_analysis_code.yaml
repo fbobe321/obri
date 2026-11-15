@@ -1,0 +1,61 @@
+# Provenance manifest — Basnak/Wilson 000289 analysis code (the NEWDATA01 across-fly-unblock TARGET)
+# Discovered + VERIFIED 2026-11-14 by the OBRI Track-C discovery agent (PRD v2.2 supplemental P0).
+# Read-only inspection over HTTPS (raw.githubusercontent); NOTHING committed; code NOT copied (no license).
+artifact:
+  type: "github_repository (analysis code)"
+  url: "https://github.com/mbasnak/analysis_code"
+  default_branch: "main"
+  size_mb: 9.06
+  pushed_at: "2023-08-07"
+  language: "MATLAB (+ R)"
+  description: "code to analyze all of my thesis experiments (Melanie Basnak)"
+  authors: ["Basnak, Melanie Ailin", "Wilson, Rachel I. (Wilson Lab, Harvard Medical School / HHMI)"]
+
+provenance:
+  linked_from: "DANDI:000289 metadata relatedResource"
+  relation: "dcite:IsSupplementTo"
+  resource_name: "Analysis code"
+  maps_to_public_dataset: "DANDI:000289 == the cue_brightness_experiment/ subtree"
+  match_evidence:
+    - "convert_to_nwb.m session_description == 'fly presented with visual cues of varying contrast' (000289 = 'cues of varying reliability')"
+    - "subject_id == strcat('Fly',num2str(fly)); imaging_rate 9.18 Hz; location PB; indicator GCaMP7f  -- all match the public NWB"
+
+access:
+  class: "accessible-code (public, retrievable)"
+  license: "NONE (no LICENSE file; GitHub /license -> 404; README empty). All-rights-reserved by default."
+  reuse: "readable for understanding the ROI/phase spec ONLY; redistribution of the code is NOT granted. OBRI documents the spec in its own words; does not vendor the code."
+  retrieval_proof:
+    - "GET raw.githubusercontent.com/mbasnak/analysis_code/main/cue_brightness_experiment/convert_to_nwb.m -> 200"
+    - "GET .../continuous_PB_data_analysis.m -> 200"
+    - "GET .../ROI_selector.m -> 200"
+    - "GET .../open_loop_analysis.m -> 200"
+
+what_it_defines:   # VERIFIED by reading the files
+  roi_axis:
+    source: "ROI_selector.m"
+    construction: "PB midline drawn by hand via drawpolyline(ax) / imfreehand; a glomerulus_number UI field EXISTS but is COMMENTED OUT and unused."
+    implication: "ROI axis has a per-session ARBITRARY origin + L/R direction; no stored per-glomerulus label."
+  nwb_roi_mapping:
+    source: "convert_to_nwb.m"
+    rule: "RoiResponseSeries ROIs == ordered segments of the drawn midline: midline_segment_mask{1..n} built along roi(roi_mid).xi/.yi (clicked points)."
+    meaning: "ROI index == arc-length position along the hand-drawn midline, in CLICK ORDER."
+  bump_phase:
+    source: "continuous_PB_data_analysis.m"
+    rule: "bump_pos = fitVonMises(midline_distances, dff); wrapToPi(bump_pos). Phase along the SAME arbitrary midline arc-length (== NEWDATA01's k-harmonic phase)."
+  cross_fly_registration:
+    present: false
+    evidence: "No absolute glomerulus<->azimuth frame anywhere. All downstream analyses (open_loop_analysis.m, group analyses) use ONLY within-fly offset = circ_dist(bump_pos, panel_angle/heading). The single flip(dff_matrix) is an imagesc DISPLAY convention ('flip to match heading'), per-figure, NOT stored, NOT an absolute map."
+
+unblock_verdict:
+  across_fly_absolute_phase_test: "NOT UNBLOCKED, and NOT unblockable from these artifacts."
+  reasons:
+    - "ROI gauge (origin + L/R) is not standardized in the code (hand-drawn; glomerulus labeling disabled)."
+    - "Bump<->world offset is BIOLOGICALLY arbitrary per fly/session (plastic ER->EPG; Fisher et al. 2019 'Sensorimotor experience REMAPS visual input...'; Kim et al. 2019). A fixed feedforward connectome model cannot predict absolute cue-azimuth->bump-phase across flies even with perfect ROI registration."
+  consequence: "NEWDATA01's within-fly test (its 3b) is the correct ceiling; its honest across-fly NEGATIVE stands as biology, not a missing file. Do NOT force it positive."
+
+obri_relevance:
+  open_questions: ["FLY11 (why connectome->activity fails)", "FLY12 (sensory-entry evoked)"]
+  spec_captured: "experiments/EXP-NEWDATA01-UNBLOCK/roi_ordering_spec.md (+ roi_spec.py)"
+
+acquisition_policy:
+  downloaded: "NONE (read-only HTTPS inspection of source files; code not vendored)"

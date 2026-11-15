@@ -1,0 +1,48 @@
+description: >
+  Eon Systems (eonsystemspbc) Drosophila fly-brain inventory provenance.
+  Two repositories shallow-cloned and pinned by commit SHA for an architecture
+  comparison against the Shiu et al. connectome LIF model. fly-brain is an
+  Eon-authored multi-backend performance benchmark of the Shiu LIF model
+  (FlyWire v783). flybody is an UNMODIFIED mirror of the upstream
+  Google DeepMind / HHMI Janelia TuragaLab MuJoCo body model (no Eon commits).
+  No brain<->body integration code is present in either repo.
+artifacts:
+  - name: eon_fly_brain
+    kind: code
+    source: https://github.com/eonsystemspbc/fly-brain
+    version: a3db62f9436074e485c0278290c2164ed6150808
+    local_path: external/fly-brain
+    disposition: cloned (pinned by commit, --depth 1)
+    notes: >
+      Multi-backend reimplementation/benchmark of the Shiu et al. whole-brain
+      LIF model. Six backends: Brian2 C++ (CPU), Brian2CUDA, PyTorch, NEST GPU
+      (custom user_m1 CUDA kernel), GeNN/PyGeNN 5.4.0, Brian2GeNN. FlyWire
+      connectome v783 (~138k neurons, ~5M synapses); legacy v630 in data/archive.
+      Identical LIF parameters to Shiu (v0/v_rst=-52mV, v_th=-45mV, tau_mem=20ms,
+      tau_syn=5ms, t_rfc=2.2ms, t_dly=1.8ms, w_syn=0.275mV, alpha synapse).
+      No plasticity, no STDP, no learning (weights fixed from connectome),
+      no chemical signaling, no body/embodiment. Last commit by "Alexis"
+      2026-08-29. Includes a verbatim copy of Shiu's Brian2 code at
+      code/paper-phil-drosophila/ (upstream MIT). Repo is GPL-2.0-or-later.
+      Spike parquet bundle (nature_2026_07, 600 files) is gitignored and hosted
+      on Google Drive -- NOT in the clone. Only manifest.csv + checksums.sha256
+      metadata are committed.
+  - name: eon_flybody
+    kind: code
+    source: https://github.com/eonsystemspbc/flybody
+    version: dd72f4138d2c4a4dc6797227a12d1e89ffc104c9
+    local_path: external/flybody
+    disposition: cloned (pinned by commit, --depth 1)
+    notes: >
+      Unmodified fork/mirror of TuragaLab/flybody (Vaxenburg et al.,
+      Nature 2025, s41586-025-09029-4). Anatomically detailed MuJoCo body of
+      Drosophila melanogaster with dm_control composer RL tasks: flight
+      imitation, walk imitation, tethered walk-on-ball, vision-guided flight.
+      Sensory input = eye cameras (32x32, fovy 150 deg) + proprioception;
+      motor output = joint/tendon actuators (walking action dim 59). Policies
+      are artificial neural nets (LayerNormMLP via DeepMind Acme/Sonnet,
+      DMPO/D4PG reinforcement learning, TensorFlow 2.8) -- NOT spiking.
+      Latest commit authored by upstream author Roman Vaxenburg 2025-07-21
+      ("Optionally use alternative walker xml."); no Eon-authored commits.
+      Contains NO connectome, NO spiking neurons, NO link to fly-brain. Trained
+      policy weights are fetched externally (flybody/download_data.py), not in repo.

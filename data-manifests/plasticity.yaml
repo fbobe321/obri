@@ -1,0 +1,64 @@
+description: Workstream-B LONG-TERM plasticity validation data (EXP-P01 frequency-dependence
+  of spike-timing plasticity). Digitized measured summary statistics from Sjostrom,
+  Turrigiano & Nelson 2001 (Neuron 32:1149-1164), rat V1 layer-5 pyramidal paired
+  recordings, acute slice -- CROSS-SPECIES (rodent, NOT human; any human claim stays
+  INFERRED). Redistributed as CSV by the SL-STDP repo (Ahokainen et al.), commit 99aa5577,
+  Apache-2.0. Points extracted to data/raw/plasticity/measured_plasticity.json. mean_change
+  = fractional dEPSP (0=no change); values are plot-digitized means+/-SEM, not raw
+  traces. No large data downloaded (~0.6 KB total).
+artifacts:
+- name: sjostrom2001_regular_csv
+  kind: dataset
+  source: https://raw.githubusercontent.com/IiroAhokainen/SL-STDP/99aa5577ac5ce87647ecce7ceb30d36c37b10011/experimental_data/sjostrom_regular.csv
+  version: SL-STDP @ 99aa5577 (Apache-2.0); orig DOI 10.1016/S0896-6273(01)00542-6
+  size_bytes: 185
+  sha256: 03d48de63101bbe8e5cce9ae389fdb0f5e21072657d4186978765168f68e8836
+  local_path: data/raw/plasticity/sjostrom_regular.csv
+  disposition: downloaded (tiny digitized CSV; raw traces NOT available)
+  transformations:
+  - parsed Hz,dt,Change,SEM into measured_plasticity.json datasets.frequency_timing
+  notes: 'Sjostrom 2001 Fig 1 frequency-dependence of STDP. Rat V1 L5 pyr->pyr, slice.
+    10 points: pairing freq {0.1,10,20,40,50} Hz x dt {+10,-10} ms. PRIMARY EXP-P01
+    target. Cross-species (rodent).'
+  recorded_at: '2026-11-07T17:11:54.913168+00:00'
+- name: sjostrom2001_stochastic_csv
+  kind: dataset
+  source: https://raw.githubusercontent.com/IiroAhokainen/SL-STDP/99aa5577ac5ce87647ecce7ceb30d36c37b10011/experimental_data/sjostrom_stochastic.csv
+  version: SL-STDP @ 99aa5577 (Apache-2.0); orig DOI 10.1016/S0896-6273(01)00542-6
+  size_bytes: 103
+  sha256: 209fe1f497bda9b18dd4eed8dd97f624b55008e983dcd9902d9cae075cef31e4
+  local_path: data/raw/plasticity/sjostrom_stochastic.csv
+  disposition: downloaded (tiny digitized CSV)
+  transformations:
+  - parsed Hz,Change,SEM into measured_plasticity.json datasets.frequency_poisson
+  notes: 'Sjostrom 2001 Poisson/stochastic-firing frequency dependence (BCM-like:
+    LTD low rate, crossover ~35 Hz, LTP by 50 Hz). 4 points. Rat V1 L5, slice. Cross-species
+    (rodent).'
+  recorded_at: '2026-11-07T17:11:54.913214+00:00'
+- name: fig7c_comb_csv_uncertain
+  kind: dataset
+  source: https://raw.githubusercontent.com/IiroAhokainen/SL-STDP/99aa5577ac5ce87647ecce7ceb30d36c37b10011/experimental_data/Fig_7C_comb.csv
+  version: SL-STDP @ 99aa5577 (Apache-2.0)
+  size_bytes: 305
+  sha256: fffaef743f6357909d061b534cd8b1e207240cc4f1520f588d9bde5ae50880fd
+  local_path: data/raw/plasticity/Fig_7C_comb.csv
+  disposition: downloaded but UNCERTAIN provenance; not used for validation
+  transformations: []
+  notes: '''Fig_7C_comb.csv'' from same repo. Change in percent-of-baseline (~100=no
+    change), dt -25..+25 ms at 0.1/20/50 Hz. Originating figure/paper NOT confirmed
+    -> flagged uncertain, logged only in measured_plasticity.json ''uncertain'' block.'
+  recorded_at: '2026-11-07T17:11:54.913236+00:00'
+- name: measured_plasticity_json
+  kind: derived
+  source: derived from sjostrom2001_regular_csv + sjostrom2001_stochastic_csv
+  version: extracted 2026-11-07
+  size_bytes: 4964
+  sha256: 51828a40d2fdafe3d910bbf505d2c297a97bedc8c2c0df42ef5398d240b2d60d
+  local_path: data/raw/plasticity/measured_plasticity.json
+  disposition: derived (gitignored under data/raw/; extracted points committed to docs/PLASTICITY_DATASETS.md)
+  transformations:
+  - merged the two Sjostrom CSVs with units/provenance metadata and cross-species
+    labels
+  notes: 14 measured frequency/timing plasticity points (10 timing+freq, 4 Poisson-freq).
+    Rodent.
+  recorded_at: '2026-11-07T17:11:54.913265+00:00'

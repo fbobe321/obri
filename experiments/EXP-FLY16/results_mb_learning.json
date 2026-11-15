@@ -1,0 +1,206 @@
+{
+  "experiment": "EXP-FLY16",
+  "evidence_class": "synthetic_validation",
+  "scope": "real connectome STRUCTURE (FlyWire/Shiu 630) + biologically-motivated MODEL learning dynamics; NOT biological-learning validation; no real fly memory reconstructed",
+  "e3_biological": "not_evaluable (no biological fly-learning recording to validate against)",
+  "circuit_counts": {
+    "PN": 563,
+    "KC": 5095,
+    "MBON": 83,
+    "DAN": 298,
+    "edges_PN_KC": 19303,
+    "edges_KC_MBON": 51172,
+    "edges_DAN_MBON": 1414,
+    "edges_DAN_KC": 41283
+  },
+  "kc_code_stats": {
+    "n_kc_active_csplus": 255,
+    "jaccard_csplus_csminus": 0.024,
+    "jaccard_csplus_similar": 0.586
+  },
+  "n_dan_targeted_mbons": 18,
+  "params": {
+    "kc_sparsity": 0.05,
+    "eta": 0.2,
+    "tau_recover": 60.0,
+    "n_train_trials": 20,
+    "n_pn_active_per_odor": 40
+  },
+  "plasticity_rule": "dopamine-gated associative depression: dg_ij = -eta * r_KC_i * d_j * g_ij (d_j = compartmental DAN from real DAN->MBON wiring); recovery dg_ij = (1-g_ij)/tau_recover",
+  "three_level": {
+    "output": {
+      "before": {
+        "csplus": 0.03506064923631774,
+        "csminus": 0.026932134347429724,
+        "similar": 0.035676093386610416
+      },
+      "after": {
+        "csplus": 0.022462144400804955,
+        "csminus": 0.026596519073309385,
+        "similar": 0.0250788457791876
+      },
+      "acquisition_pct": {
+        "csplus_change_pct": -35.93,
+        "csminus_change_pct": -1.25,
+        "similar_change_pct": -29.7
+      }
+    },
+    "functional": {
+      "discrimination": {
+        "csplus_vs_csminus_change_ratio": 28.7,
+        "generalisation_to_similar_frac": 0.827
+      },
+      "acquisition_curve": [
+        {
+          "trial": 1,
+          "csplus": 0.03405257798050218,
+          "csminus": 0.026907815910581168
+        },
+        {
+          "trial": 2,
+          "csplus": 0.03311506640327364,
+          "csminus": 0.026884637714377622
+        },
+        {
+          "trial": 3,
+          "csplus": 0.032239397583294055,
+          "csminus": 0.02686252209944423
+        },
+        {
+          "trial": 4,
+          "csplus": 0.03141818476821017,
+          "csminus": 0.026841397307103214
+        },
+        {
+          "trial": 5,
+          "csplus": 0.030645148875806556,
+          "csminus": 0.026821197016789842
+        },
+        {
+          "trial": 6,
+          "csplus": 0.02991493519266191,
+          "csminus": 0.026801859920189724
+        },
+        {
+          "trial": 7,
+          "csplus": 0.029222962137453415,
+          "csminus": 0.0267833293291602
+        },
+        {
+          "trial": 8,
+          "csplus": 0.028565296281547962,
+          "csminus": 0.02676555281473503
+        },
+        {
+          "trial": 9,
+          "csplus": 0.027938548895253365,
+          "csminus": 0.02674848187472863
+        },
+        {
+          "trial": 10,
+          "csplus": 0.02733979016158153,
+          "csminus": 0.02673207162765588
+        },
+        {
+          "trial": 11,
+          "csplus": 0.02676647790901317,
+          "csminus": 0.026716280530866943
+        },
+        {
+          "trial": 12,
+          "csplus": 0.02621639829161476,
+          "csminus": 0.02670107012096543
+        },
+        {
+          "trial": 13,
+          "csplus": 0.02568761631407353,
+          "csminus": 0.02668640477473304
+        },
+        {
+          "trial": 14,
+          "csplus": 0.02517843448112406,
+          "csminus": 0.026672251488926654
+        },
+        {
+          "trial": 15,
+          "csplus": 0.024687358161899268,
+          "csminus": 0.02665857967744467
+        },
+        {
+          "trial": 16,
+          "csplus": 0.02421306651328225,
+          "csminus": 0.026645360984480122
+        },
+        {
+          "trial": 17,
+          "csplus": 0.023754388013157973,
+          "csminus": 0.026632569112388624
+        },
+        {
+          "trial": 18,
+          "csplus": 0.023310279823316432,
+          "csminus": 0.02662017966310132
+        },
+        {
+          "trial": 19,
+          "csplus": 0.022879810339733617,
+          "csminus": 0.026608169992006468
+        },
+        {
+          "trial": 20,
+          "csplus": 0.022462144400804955,
+          "csminus": 0.026596519073309385
+        }
+      ],
+      "retention": [
+        {
+          "delay": 0,
+          "csplus_readout": 0.0225,
+          "memory_retained_frac": 0.0
+        },
+        {
+          "delay": 15,
+          "csplus_readout": 0.0253,
+          "memory_retained_frac": 0.777
+        },
+        {
+          "delay": 30,
+          "csplus_readout": 0.0275,
+          "memory_retained_frac": 0.604
+        },
+        {
+          "delay": 60,
+          "csplus_readout": 0.0305,
+          "memory_retained_frac": 0.365
+        },
+        {
+          "delay": 120,
+          "csplus_readout": 0.0334,
+          "memory_retained_frac": 0.133
+        },
+        {
+          "delay": 240,
+          "csplus_readout": 0.0348,
+          "memory_retained_frac": 0.018
+        }
+      ]
+    },
+    "internal": {
+      "n_synapses_depressed": 9945,
+      "mean_depression_csplus_kc": 0.3857,
+      "mean_depression_other_kc": 0.0,
+      "total_memory_trace_L1": 2312.54,
+      "depression_specificity_ratio": "inf (other-KC depression exactly 0)",
+      "csplus_readout_targeted_naive_vs_trained": [
+        0.0351,
+        0.0225
+      ],
+      "csplus_readout_untargeted_naive_vs_trained": [
+        0.0271,
+        0.0264
+      ]
+    }
+  },
+  "runtime_s": 0.6,
+  "status": "completed"
+}

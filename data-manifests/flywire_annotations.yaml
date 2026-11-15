@@ -1,0 +1,29 @@
+description: >
+  FlyWire neuron-annotation table (Schlegel et al., Nature 2024; extended by Berg et al.,
+  bioRxiv 2025), per-neuron hierarchical cell-type class, soma coordinates (FAFB 4x4x40 nm
+  voxel space), side and top predicted neurotransmitter for FlyWire materialization 783.
+  Acquired to provide the connectome side of the OBRI EXP-FLY07 anatomical registration:
+  the Shiu model's connectivity files carry only root IDs + edges, no region/coordinate.
+  Bounded one-time fetch (31.7 MB) from the public GitHub repo; raw TSV is gitignored
+  (data/raw/) and summarized to a 2.1 MB compact parquet used by obri/living/fly_atlas.py.
+  License CC-BY 4.0; cite Schlegel et al. 2024 and Dorkenwald et al. 2024.
+artifacts:
+- name: flywire_neuron_annotations_783
+  kind: dataset
+  source: https://github.com/flyconnectome/flywire_annotations
+          (supplemental_files/Supplemental_file1_neuron_annotations.tsv)
+  version: "783"
+  size_bytes: 31720298
+  sha256: b214970b55d2fbe0853bba536fdcb9e28730f4eb7ab06f600491df795da683cd
+  local_path: data/raw/flywire/Supplemental_file1_neuron_annotations.tsv
+  disposition: downloaded (gitignored)
+  transformations:
+  - "subset columns [root_id, soma_x/y/z, super_class, cell_class, side, top_nt] ->
+     data/raw/flywire/neuron_annotations_compact.parquet (2.1 MB, 139248 rows)"
+  notes: >
+    139,248 annotated neurons. 83.4% of the Shiu 630-release IDs and 100% of the 783-release
+    IDs resolve here; 87.8% of the EXP-FLY02 sugarR active neurons map (316/394 with soma
+    coords). super_class: optic 77541, central 32383, sensory 16907, visual_projection 8038,
+    ascending 1750, descending 1303, sensory_ascending 612, visual_centrifugal 524,
+    motor 110, endocrine 80.
+  recorded_at: "2026-11-12"

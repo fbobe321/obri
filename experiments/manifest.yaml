@@ -1,0 +1,26 @@
+# Project V — independent experiment manifest for parallel local execution
+# (PRD v1.4 Workstream E). Each job is INDEPENDENT (separate process, isolated
+# output dir) so they run concurrently on local CPU cores. Roles follow PRD §8.3.
+# Run:  .venv/bin/python scripts/run_experiments.py
+description: >
+  Independent, reproducible Project V experiments. The runner pins the code
+  revision, isolates per-job output, retries transient failures, and resumes
+  (skips already-succeeded jobs). CPU-only; GPUs are busy with unrelated work and
+  these models are small (PRD §8.4).
+defaults:
+  cwd: .
+  retries: 1
+  cpu: 1
+jobs:
+  - id: exp-nf01-functional
+    role: validation            # Worker 2 — held-out biological validation
+    cmd: ".venv/bin/python experiments/EXP-NF01/exp_nf01_functional_benchmark.py"
+  - id: exp-nf02-switch
+    role: demonstration
+    cmd: ".venv/bin/python experiments/EXP-NF02/exp_nf02_neuron_switch.py"
+  - id: vf042-measurement-check
+    role: synapse               # Worker 3 — synapse research
+    cmd: ".venv/bin/python experiments/biological_neuron/exp_vf042_measurement_check.py"
+  - id: vf040-residual-diagnostics
+    role: analysis              # Worker 4 — residual / identifiability analysis
+    cmd: ".venv/bin/python experiments/biological_neuron/exp_vf040_residual_diagnostics.py"

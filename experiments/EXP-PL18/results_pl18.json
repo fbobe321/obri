@@ -1,0 +1,337 @@
+{
+  "experiment": "EXP-PL18",
+  "title": "Axis-C null for plasticity: real MB wiring vs a COMPETENT GENERIC of the matched architecture class",
+  "closes": "META_WHAT_WIRING_BUYS.md \u00a74/\u00a76 (the biggest UNTESTED axis-C gap)",
+  "evidence_class": "synthetic_validation",
+  "e3_biological": "not_evaluable",
+  "no_external_data": true,
+  "no_human_to_fly_transfer": true,
+  "frozen_reused_readonly": [
+    "EXP-PL02/run_pl02.py",
+    "EXP-PL08/run_pl08.py",
+    "obri/circuits/mushroom_body.py",
+    "obri/circuits/plastic_synapse.py"
+  ],
+  "n_seeds": 16,
+  "real_kc_mbon_class_stats": {
+    "n_kc": 5095,
+    "n_mbon": 83,
+    "n_edges": 51172,
+    "density": 0.12100689312697305,
+    "mbon_indegree_median": 441,
+    "mbon_indegree_mean": 616.5301204819277,
+    "kc_outdegree_median": 10,
+    "kc_outdegree_mean": 10.043572129538763,
+    "contact_median_nonzero": 3.0,
+    "contact_mean_nonzero": 4.29219104197608,
+    "contact_max": 96.0
+  },
+  "generic_matched_class_check": {
+    "n_edges_match": true,
+    "density_match": true,
+    "mbon_indegree_mean_match": true,
+    "contact_mean_close": true
+  },
+  "part_a_single_synapse_reclassification": {
+    "confirmed_single_synapse_no_wiring": true,
+    "evidence": {
+      "PL03_synapse_shape": [
+        1,
+        1
+      ],
+      "PL03_mechanism": "single KC->MBON synapse W0=[[1.0]] + a one-variable release-probability model (synapse_ppr.ReleaseModel: EPSC/PPR from a single presynaptic p) + the frozen magnitude_dependent RULE + an ENCODED receptor sign. No KC->MBON network, no PN->KC code, no compartment wiring.",
+      "PL08_synapse_shape": [
+        1,
+        1
+      ],
+      "PL08_mechanism": "single KC->MBON synapse timeline; timing->sign comes from the STDP kernel / two-pathway eligibility kinetics (the RULE), not wiring.",
+      "PL09_synapse_shape": [
+        1,
+        1
+      ],
+      "PL09_mechanism": "capstone on a single synapse (Handler + Yamada) and a SYNTHETIC bouton sweep for the Davidson split (bo=linspace(0.05,1.0,50), w0=ones) \u2014 a parametric bouton distribution, NOT real connectivity."
+    },
+    "reclassification": "PL03 / PL08 / PL09 are SINGLE-SYNAPSE: their biological-looking content (held-out Yamada PPR direction, Handler timing sign, the capstone composition) is a property of the SYNAPSE MODEL + the frozen RULE + an ENCODED sign \u2014 there is NO connectome wiring to credit. => NEUTRAL for axis C (not 'connectome predicts biology'). This REMOVES them as apparent connectome-prediction wins, consistent with the thesis. The meta-analysis's proposed 'real vs generic WIRING on PL03' is ILL-POSED; the generic-class null belongs on the wiring-using phenomena (PART B)."
+  },
+  "part_b": {
+    "generic_model": "generic_mb.build_generic_kc_mbon \u2014 FRESH random KC->MBON matched to real per-MBON convergence + sparsity + contact marginal; real PAM/PPL1 valence; SAME frozen magnitude_dependent rule (theta/width derived per-instance). NOT a scramble/permutation of the real edges.",
+    "pl02_bidirectional_split": {
+      "metric_note": "split_gap = mean dg(weak-Ca bin) - mean dg(strong-Ca bin); >0 means the Davidson magnitude split (weak boutons potentiate above strong boutons). bidirectional = both signs present over touched synapses.",
+      "example_seeds": [
+        {
+          "seed": 0,
+          "real": {
+            "n_pot": 619,
+            "n_dep": 94,
+            "bidirectional": true,
+            "split_gap": 0.3215250942668426,
+            "frac_pot_weakbin": 1.0,
+            "frac_dep_strongbin": 1.0,
+            "n_touch": 713
+          },
+          "generic": {
+            "n_pot": 522,
+            "n_dep": 89,
+            "bidirectional": true,
+            "split_gap": 0.4087795902369096,
+            "frac_pot_weakbin": 1.0,
+            "frac_dep_strongbin": 1.0,
+            "n_touch": 611
+          }
+        },
+        {
+          "seed": 1,
+          "real": {
+            "n_pot": 559,
+            "n_dep": 70,
+            "bidirectional": true,
+            "split_gap": 0.35919465876379264,
+            "frac_pot_weakbin": 1.0,
+            "frac_dep_strongbin": 0.8974358974358975,
+            "n_touch": 629
+          },
+          "generic": {
+            "n_pot": 559,
+            "n_dep": 64,
+            "bidirectional": true,
+            "split_gap": 0.32985917267565684,
+            "frac_pot_weakbin": 1.0,
+            "frac_dep_strongbin": 0.8311688311688312,
+            "n_touch": 623
+          }
+        },
+        {
+          "seed": 2,
+          "real": {
+            "n_pot": 458,
+            "n_dep": 114,
+            "bidirectional": true,
+            "split_gap": 0.5640559587630303,
+            "frac_pot_weakbin": 1.0,
+            "frac_dep_strongbin": 1.0,
+            "n_touch": 572
+          },
+          "generic": {
+            "n_pot": 505,
+            "n_dep": 111,
+            "bidirectional": true,
+            "split_gap": 0.4770268327738927,
+            "frac_pot_weakbin": 1.0,
+            "frac_dep_strongbin": 1.0,
+            "n_touch": 616
+          }
+        }
+      ],
+      "split_gap_paired": {
+        "real_mean": 0.488606,
+        "generic_mean": 0.474206,
+        "mean_diff_real_minus_generic": 0.0144,
+        "ci95": [
+          -0.020189,
+          0.048988
+        ],
+        "direction": "TIE (CI includes 0)"
+      },
+      "frac_depress_strongbin_paired": {
+        "real_mean": 0.974741,
+        "generic_mean": 0.965994,
+        "mean_diff_real_minus_generic": 0.008746,
+        "ci95": [
+          -0.001035,
+          0.018527
+        ],
+        "direction": "TIE (CI includes 0)"
+      },
+      "bidirectional_real_frac": 1.0,
+      "bidirectional_generic_frac": 1.0
+    },
+    "pl04_learning_specificity": {
+      "metric_note": "acquisition = |CS+ readout %-change|; specificity = |CS+|/|CS-|; generalization_frac = novel/CS+ readout change (overlap-graded). KC code (PN->KC) is REAL in both arms; only KC->MBON differs.",
+      "mean_jaccard_csplus_novel": 0.297,
+      "example_seeds": [
+        {
+          "seed": 0,
+          "jaccard_csplus_novel": 0.269,
+          "real": {
+            "csplus_pct": -15.4256,
+            "csminus_pct": -1.8721,
+            "novel_pct": 1.3989,
+            "specificity_ratio": 8.2397,
+            "generalization_frac": -0.0907
+          },
+          "generic": {
+            "csplus_pct": -30.2757,
+            "csminus_pct": -1.5174,
+            "novel_pct": -10.8109,
+            "specificity_ratio": 19.9517,
+            "generalization_frac": 0.3571
+          }
+        },
+        {
+          "seed": 1,
+          "jaccard_csplus_novel": 0.319,
+          "real": {
+            "csplus_pct": -25.0015,
+            "csminus_pct": -3.3474,
+            "novel_pct": -6.7857,
+            "specificity_ratio": 7.4689,
+            "generalization_frac": 0.2714
+          },
+          "generic": {
+            "csplus_pct": -13.5934,
+            "csminus_pct": -1.6368,
+            "novel_pct": 6.2673,
+            "specificity_ratio": 8.3051,
+            "generalization_frac": -0.4611
+          }
+        },
+        {
+          "seed": 2,
+          "jaccard_csplus_novel": 0.431,
+          "real": {
+            "csplus_pct": -9.8438,
+            "csminus_pct": 0.3211,
+            "novel_pct": -0.9045,
+            "specificity_ratio": 30.6609,
+            "generalization_frac": 0.0919
+          },
+          "generic": {
+            "csplus_pct": -11.1602,
+            "csminus_pct": -0.3728,
+            "novel_pct": -7.0399,
+            "specificity_ratio": 29.936,
+            "generalization_frac": 0.6308
+          }
+        }
+      ],
+      "acquisition_abs_pct_paired": {
+        "real_mean": 29.272883,
+        "generic_mean": 25.541081,
+        "mean_diff_real_minus_generic": 3.731802,
+        "ci95": [
+          -2.260315,
+          9.723918
+        ],
+        "direction": "TIE (CI includes 0)"
+      },
+      "specificity_ratio_paired": {
+        "real_mean": 21.767045,
+        "generic_mean": 16.29987,
+        "mean_diff_real_minus_generic": 5.467175,
+        "ci95": [
+          -6.312005,
+          17.246355
+        ],
+        "direction": "TIE (CI includes 0)"
+      },
+      "generalization_frac_paired": {
+        "real_mean": 0.330544,
+        "generic_mean": 0.274995,
+        "mean_diff_real_minus_generic": 0.055549,
+        "ci95": [
+          -0.128948,
+          0.240046
+        ],
+        "direction": "TIE (CI includes 0)"
+      },
+      "competence_wrong_sign_acquisition": {
+        "real": 0,
+        "generic": 0,
+        "of_n_seeds": 16,
+        "note": "aversive conditioning must DEPRESS CS+; a competent learner has ~0 wrong-sign seeds."
+      }
+    },
+    "pl11_cross_compartment_interference": {
+      "metric_note": "max_leak_onto_B = max |gain change| on the UNconditioned compartment's columns after conditioning compartment A. Storage is per-(KC,compartment) and DA-gated, so leak should be ~0 for ANY matched-column model.",
+      "mean_shared_active_kc_frac_A_into_B": 0.236,
+      "real_max_leak_onto_B": 0.0,
+      "generic_max_leak_onto_B": 0.0,
+      "real_mean_change_in_A": 1.0,
+      "generic_mean_change_in_A": 1.0,
+      "leak_paired": {
+        "real_mean": 0.0,
+        "generic_mean": 0.0,
+        "mean_diff_real_minus_generic": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "direction": "TIE (CI includes 0)"
+      },
+      "both_structurally_zero": true
+    }
+  },
+  "controls_generic_must_be_competent": {
+    "real": {
+      "acq_abs_pct": [
+        29.27,
+        6.38
+      ],
+      "specificity": [
+        21.77,
+        10.31
+      ],
+      "wrong_sign_acq_of_n": [
+        0,
+        16
+      ]
+    },
+    "competent": {
+      "acq_abs_pct": [
+        24.21,
+        6.78
+      ],
+      "specificity": [
+        12.97,
+        7.13
+      ],
+      "wrong_sign_acq_of_n": [
+        0,
+        16
+      ]
+    },
+    "global": {
+      "acq_abs_pct": [
+        9.12,
+        4.33
+      ],
+      "specificity": [
+        18.24,
+        20.83
+      ],
+      "wrong_sign_acq_of_n": [
+        7,
+        16
+      ]
+    },
+    "scramble": {
+      "acq_abs_pct": [
+        20.58,
+        5.65
+      ],
+      "specificity": [
+        12.68,
+        5.79
+      ],
+      "wrong_sign_acq_of_n": [
+        0,
+        16
+      ]
+    },
+    "interpretation": "The GLOBAL-marginal generic is an INCOMPETENT learner: it draws KC->MBON contacts from the whole-MB marginal, which mis-sets the frozen rule's per-instance theta for the atypical high-convergence gamma1pedc compartment, so it produces wrong-sign (potentiating) acquisition on many odors and 'loses' to real \u2014 a FALSE axis-C counter. The COMPETENT generic (per-compartment convergence + bouton distribution matched) and the relabel SCRAMBLE both learn competently (wrong-sign ~0) and TIE the real wiring. => the apparent advantage of the real wiring was a generic-construction artifact, not an axis-C effect."
+  },
+  "axis_c_plasticity_verdict": "SUPPORTS",
+  "verdict_checks": {
+    "pl02_split_gap": "TIE (CI includes 0)",
+    "pl02_depress_strongbin": "TIE (CI includes 0)",
+    "pl04_acquisition": "TIE (CI includes 0)",
+    "pl04_specificity": "TIE (CI includes 0)",
+    "pl04_generalization": "TIE (CI includes 0)",
+    "pl11_interference_leak": "TIE (CI includes 0)"
+  },
+  "real_wins_ci_excludes_0": [],
+  "generic_wins_ci_excludes_0": [],
+  "interpretation": "PART A removes PL03/PL08/PL09 as apparent connectome-prediction wins (single-synapse -> NEUTRAL for axis C). PART B runs the competent-generic null on the three wiring-using plasticity phenomena. SUPPORTS: a competent matched-class generic ties-or-beats the real wiring on every phenomenon (Davidson split is a bouton-magnitude property; CS+/CS- specificity + overlap-graded generalisation are sparse-code properties; zero cross-compartment interference is ARCHITECTURAL \u2014 per-(KC,compartment) DA-gated storage gives it for ANY matched-column model). The specific KC->MBON wiring adds no functional value over the matched class + the frozen rule \u2014 extending the axis-C thesis from the central complex to the mushroom-body plasticity program, as PL05's split-shuffle predicted.",
+  "runtime_s": 198.61,
+  "status": "completed"
+}

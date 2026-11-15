@@ -1,0 +1,385 @@
+{
+  "experiment": "EXP-PL05",
+  "milestone": "M5 \u2014 mechanistic falsification by controlled ablation",
+  "prd": "v2.1 \u00a79 (PL05) + \u00a713",
+  "evidence_level": "synthetic_validation (ablation on a modeled rule); the O1/O2 BIOLOGICAL-prediction piece stays SUMMARY-QUALIFIED",
+  "qualifier_biological": "summary-level, not raw-trace-validated (Yamada 2024 N=5-7; raw traces not public, audit 12b151c)",
+  "no_human_to_fly_transfer": true,
+  "strict_note": "a complex model wins ONLY with demonstrated advantage; ablations that change NOTHING are reported explicitly (not hidden) and are findings.",
+  "outcomes": {
+    "O1": "PL03 cross-arm PPR prediction / discriminator (held-out cGMP/LTP from cAMP/LTD fit)",
+    "O2": "coincidence falsifier (cyclase-alone AND KC-alone must both be flat)",
+    "O3": "PL02 bidirectional magnitude split + odor->DA vs DA->odor temporal asymmetry"
+  },
+  "ltd_coupling_x": 0.5821,
+  "per_ablation": {
+    "intact": {
+      "O1_O2": {
+        "g_LTD_cAMP": 0.1243,
+        "reproduces_LTD_depression": true,
+        "g_LTP_cGMP": 1.8757,
+        "represents_LTP_potentiation": true,
+        "LTP_ppr_pct_model": -35.5,
+        "predicts_LTP_PPR_decrease": true,
+        "O1_discriminator_holds": true,
+        "cyclase_alone_gain": 1.0,
+        "cyclase_alone_flat": true,
+        "kc_alone_gain": 1.0,
+        "kc_alone_flat": true,
+        "O2_coincidence_gated": true
+      },
+      "O3": {
+        "paired_n_strengthen": 619,
+        "paired_n_weaken": 94,
+        "paired_bidirectional": true,
+        "mean_dg_up": 0.160743,
+        "mean_dg_down": -0.18076,
+        "magnitude_split": {
+          "weak_bin_mean_dg": 0.132325,
+          "strong_bin_mean_dg": -0.1892,
+          "split_gap": 0.321525,
+          "frac_potentiate_weakbin": 1.0,
+          "frac_depress_strongbin": 1.0
+        },
+        "odor_then_da_n_changed": 713,
+        "da_then_odor_n_changed": 0,
+        "odor_alone_n_changed": 0,
+        "temporal_asymmetry_holds": true,
+        "da_gating_holds": true
+      }
+    },
+    "da_gating": {
+      "O1_O2": {
+        "g_LTD_cAMP": 0.0148,
+        "reproduces_LTD_depression": true,
+        "g_LTP_cGMP": 1.9852,
+        "represents_LTP_potentiation": true,
+        "LTP_ppr_pct_model": -35.5,
+        "predicts_LTP_PPR_decrease": true,
+        "O1_discriminator_holds": true,
+        "cyclase_alone_gain": 1.0,
+        "cyclase_alone_flat": true,
+        "kc_alone_gain": 1.9852,
+        "kc_alone_flat": false,
+        "O2_coincidence_gated": false
+      },
+      "O3": {
+        "paired_n_strengthen": 614,
+        "paired_n_weaken": 99,
+        "paired_bidirectional": true,
+        "mean_dg_up": 0.568323,
+        "mean_dg_down": -0.482877,
+        "magnitude_split": {
+          "weak_bin_mean_dg": 0.677678,
+          "strong_bin_mean_dg": -0.533282,
+          "split_gap": 1.210959,
+          "frac_potentiate_weakbin": 1.0,
+          "frac_depress_strongbin": 1.0
+        },
+        "odor_then_da_n_changed": 713,
+        "da_then_odor_n_changed": 713,
+        "odor_alone_n_changed": 713,
+        "temporal_asymmetry_holds": false,
+        "da_gating_holds": false
+      }
+    },
+    "eligibility": {
+      "O1_O2": {
+        "g_LTD_cAMP": 0.5215,
+        "reproduces_LTD_depression": true,
+        "g_LTP_cGMP": 1.4785,
+        "represents_LTP_potentiation": true,
+        "LTP_ppr_pct_model": -35.5,
+        "predicts_LTP_PPR_decrease": true,
+        "O1_discriminator_holds": true,
+        "cyclase_alone_gain": 1.0,
+        "cyclase_alone_flat": true,
+        "kc_alone_gain": 1.0,
+        "kc_alone_flat": true,
+        "O2_coincidence_gated": true
+      },
+      "O3": {
+        "paired_n_strengthen": 649,
+        "paired_n_weaken": 64,
+        "paired_bidirectional": true,
+        "mean_dg_up": 0.067318,
+        "mean_dg_down": -0.072103,
+        "magnitude_split": {
+          "weak_bin_mean_dg": 0.049037,
+          "strong_bin_mean_dg": -0.047941,
+          "split_gap": 0.096978,
+          "frac_potentiate_weakbin": 1.0,
+          "frac_depress_strongbin": 0.719
+        },
+        "odor_then_da_n_changed": 0,
+        "da_then_odor_n_changed": 0,
+        "odor_alone_n_changed": 0,
+        "temporal_asymmetry_holds": false,
+        "da_gating_holds": true
+      }
+    },
+    "ca_state": {
+      "O1_O2": {
+        "g_LTD_cAMP": 0.0826,
+        "reproduces_LTD_depression": true,
+        "g_LTP_cGMP": 1.9174,
+        "represents_LTP_potentiation": true,
+        "LTP_ppr_pct_model": -35.5,
+        "predicts_LTP_PPR_decrease": true,
+        "O1_discriminator_holds": true,
+        "cyclase_alone_gain": 1.0,
+        "cyclase_alone_flat": true,
+        "kc_alone_gain": 1.0,
+        "kc_alone_flat": true,
+        "O2_coincidence_gated": true
+      },
+      "O3": {
+        "paired_n_strengthen": 713,
+        "paired_n_weaken": 0,
+        "paired_bidirectional": false,
+        "mean_dg_up": 0.250526,
+        "mean_dg_down": 0.0,
+        "magnitude_split": {
+          "weak_bin_mean_dg": 0.13827,
+          "strong_bin_mean_dg": 0.324681,
+          "split_gap": -0.186411,
+          "frac_potentiate_weakbin": 1.0,
+          "frac_depress_strongbin": 0.0
+        },
+        "odor_then_da_n_changed": 713,
+        "da_then_odor_n_changed": 0,
+        "odor_alone_n_changed": 0,
+        "temporal_asymmetry_holds": true,
+        "da_gating_holds": true
+      }
+    },
+    "heterogeneity": {
+      "O1_O2": {
+        "g_LTD_cAMP": 0.1243,
+        "reproduces_LTD_depression": true,
+        "g_LTP_cGMP": 1.8757,
+        "represents_LTP_potentiation": true,
+        "LTP_ppr_pct_model": -35.5,
+        "predicts_LTP_PPR_decrease": true,
+        "O1_discriminator_holds": true,
+        "cyclase_alone_gain": 1.0,
+        "cyclase_alone_flat": true,
+        "kc_alone_gain": 1.0,
+        "kc_alone_flat": true,
+        "O2_coincidence_gated": true
+      },
+      "O3": {
+        "paired_n_strengthen": 713,
+        "paired_n_weaken": 0,
+        "paired_bidirectional": false,
+        "mean_dg_up": 0.310386,
+        "mean_dg_down": 0.0,
+        "magnitude_split": {
+          "weak_bin_mean_dg": 0.188971,
+          "strong_bin_mean_dg": 0.44981,
+          "split_gap": -0.26084,
+          "frac_potentiate_weakbin": 1.0,
+          "frac_depress_strongbin": 0.0
+        },
+        "odor_then_da_n_changed": 713,
+        "da_then_odor_n_changed": 0,
+        "odor_alone_n_changed": 0,
+        "temporal_asymmetry_holds": true,
+        "da_gating_holds": true
+      }
+    },
+    "depression": {
+      "O1_O2": {
+        "g_LTD_cAMP": 0.1243,
+        "reproduces_LTD_depression": true,
+        "g_LTP_cGMP": 1.8757,
+        "represents_LTP_potentiation": true,
+        "LTP_ppr_pct_model": -35.5,
+        "predicts_LTP_PPR_decrease": true,
+        "O1_discriminator_holds": true,
+        "cyclase_alone_gain": 1.0,
+        "cyclase_alone_flat": true,
+        "kc_alone_gain": 1.0,
+        "kc_alone_flat": true,
+        "O2_coincidence_gated": true
+      },
+      "O3": {
+        "paired_n_strengthen": 708,
+        "paired_n_weaken": 0,
+        "paired_bidirectional": false,
+        "mean_dg_up": 0.147185,
+        "mean_dg_down": 0.0,
+        "magnitude_split": {
+          "weak_bin_mean_dg": 0.132325,
+          "strong_bin_mean_dg": 0.029398,
+          "split_gap": 0.102927,
+          "frac_potentiate_weakbin": 1.0,
+          "frac_depress_strongbin": 0.0
+        },
+        "odor_then_da_n_changed": 700,
+        "da_then_odor_n_changed": 0,
+        "odor_alone_n_changed": 0,
+        "temporal_asymmetry_holds": true,
+        "da_gating_holds": true
+      }
+    },
+    "potentiation": {
+      "O1_O2": {
+        "g_LTD_cAMP": 1.0,
+        "reproduces_LTD_depression": false,
+        "g_LTP_cGMP": 1.0,
+        "represents_LTP_potentiation": false,
+        "LTP_ppr_pct_model": 0.0,
+        "predicts_LTP_PPR_decrease": false,
+        "O1_discriminator_holds": false,
+        "cyclase_alone_gain": 1.0,
+        "cyclase_alone_flat": true,
+        "kc_alone_gain": 1.0,
+        "kc_alone_flat": true,
+        "O2_coincidence_gated": true
+      },
+      "O3": {
+        "paired_n_strengthen": 0,
+        "paired_n_weaken": 157,
+        "paired_bidirectional": false,
+        "mean_dg_up": 0.0,
+        "mean_dg_down": -0.130777,
+        "magnitude_split": {
+          "weak_bin_mean_dg": 0.0,
+          "strong_bin_mean_dg": -0.209624,
+          "split_gap": 0.209624,
+          "frac_potentiate_weakbin": 0.0,
+          "frac_depress_strongbin": 1.0
+        },
+        "odor_then_da_n_changed": 58,
+        "da_then_odor_n_changed": 0,
+        "odor_alone_n_changed": 0,
+        "temporal_asymmetry_holds": true,
+        "da_gating_holds": true
+      }
+    },
+    "receptor": {
+      "O1_O2": {
+        "g_LTD_cAMP": 1.8757,
+        "reproduces_LTD_depression": false,
+        "g_LTP_cGMP": 1.8757,
+        "represents_LTP_potentiation": true,
+        "LTP_ppr_pct_model": -35.5,
+        "predicts_LTP_PPR_decrease": true,
+        "O1_discriminator_holds": false,
+        "cyclase_alone_gain": 1.0,
+        "cyclase_alone_flat": true,
+        "kc_alone_gain": 1.0,
+        "kc_alone_flat": true,
+        "O2_coincidence_gated": true
+      },
+      "O3": {
+        "paired_n_strengthen": 619,
+        "paired_n_weaken": 94,
+        "paired_bidirectional": true,
+        "mean_dg_up": 0.160743,
+        "mean_dg_down": -0.18076,
+        "magnitude_split": {
+          "weak_bin_mean_dg": 0.132325,
+          "strong_bin_mean_dg": -0.1892,
+          "split_gap": 0.321525,
+          "frac_potentiate_weakbin": 1.0,
+          "frac_depress_strongbin": 1.0
+        },
+        "odor_then_da_n_changed": 713,
+        "da_then_odor_n_changed": 0,
+        "odor_alone_n_changed": 0,
+        "temporal_asymmetry_holds": true,
+        "da_gating_holds": true
+      }
+    },
+    "anatomy_shuffle": {
+      "O1_O2": {
+        "g_LTD_cAMP": 0.1243,
+        "reproduces_LTD_depression": true,
+        "g_LTP_cGMP": 1.8757,
+        "represents_LTP_potentiation": true,
+        "LTP_ppr_pct_model": -35.5,
+        "predicts_LTP_PPR_decrease": true,
+        "O1_discriminator_holds": true,
+        "cyclase_alone_gain": 1.0,
+        "cyclase_alone_flat": true,
+        "kc_alone_gain": 1.0,
+        "kc_alone_flat": true,
+        "O2_coincidence_gated": true
+      },
+      "O3": {
+        "paired_n_strengthen": 658,
+        "paired_n_weaken": 55,
+        "paired_bidirectional": true,
+        "mean_dg_up": 0.190467,
+        "mean_dg_down": -0.119117,
+        "magnitude_split": {
+          "weak_bin_mean_dg": 0.175398,
+          "strong_bin_mean_dg": -0.054684,
+          "split_gap": 0.230081,
+          "frac_potentiate_weakbin": 1.0,
+          "frac_depress_strongbin": 0.618
+        },
+        "odor_then_da_n_changed": 713,
+        "da_then_odor_n_changed": 0,
+        "odor_alone_n_changed": 0,
+        "temporal_asymmetry_holds": true,
+        "da_gating_holds": true
+      }
+    }
+  },
+  "necessity_verdict": {
+    "da_gating": {
+      "outcomes_broken": [
+        "O2_coincidence",
+        "O3_temporal_asymmetry",
+        "O3_da_gating(odor_alone)"
+      ],
+      "necessary": true
+    },
+    "eligibility": {
+      "outcomes_broken": [
+        "O3_temporal_asymmetry"
+      ],
+      "necessary": true
+    },
+    "ca_state": {
+      "outcomes_broken": [
+        "O3_bidirectional_split"
+      ],
+      "necessary": true
+    },
+    "heterogeneity": {
+      "outcomes_broken": [
+        "O3_bidirectional_split"
+      ],
+      "necessary": true
+    },
+    "depression": {
+      "outcomes_broken": [
+        "O3_bidirectional_split"
+      ],
+      "necessary": true
+    },
+    "potentiation": {
+      "outcomes_broken": [
+        "O1_PL03_discriminator",
+        "O3_bidirectional_split"
+      ],
+      "necessary": true
+    },
+    "receptor": {
+      "outcomes_broken": [
+        "O1_PL03_discriminator"
+      ],
+      "necessary": true
+    },
+    "anatomy_shuffle": {
+      "outcomes_broken": [],
+      "necessary": false
+    }
+  },
+  "runtime_s": 3.49,
+  "status": "completed"
+}

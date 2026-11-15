@@ -1,0 +1,627 @@
+{
+  "meta": {
+    "in_silico": true,
+    "NOT_a_biological_claim": true,
+    "evidence": "synthetic_validation / in-silico path-integration",
+    "regime": "PATH INTEGRATION: target (true EPG heading) = connectome-INDEPENDENT integral of self-motion omega(t); visual cue ABSENT in darkness. Target DIVERGES from the cue (not cue-tracking), so cue-smoothing baselines MUST fail in darkness.",
+    "connectome_model": "phase reduction of the ring attractor carrying the FlyWire PEN heading-dependent velocity gain g_conn(psi) (metric-free extraction); free scalars c_vel + kappa_cue, held-out.",
+    "load_bearing_null": "GENERIC leaky angular-velocity integrator: identical update, UNIFORM gain (no wiring); free scalars g_vel + kappa_cue (same count), held-out. connectome vs generic isolates the effect of the FlyWire heading-gain SHAPE.",
+    "circularity_firewall": "true heading is a pure omega integral, defined with NO reference to the connectome or any model; the generic integrator gets the SAME omega and the SAME number of free scalars, best-fit held-out; the connectome's heading-gain shape is a metric-free connectome extraction, not fit-to-win.",
+    "n_trajectories": 8,
+    "frames_per_traj": 2500,
+    "rate_hz": 9.18,
+    "c_vel_grid": [
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "kappa_cue_grid": [
+      2.0,
+      4.0,
+      8.0
+    ],
+    "kappa_bump": 2.0,
+    "n_pen": 42,
+    "n_epg": 51
+  },
+  "connectome_velocity_gain_diagnostics": {
+    "description": "PEN angular-velocity integration gain g_conn(psi), extracted from the FlyWire wiring with NO task/baseline/metric. coherent_sign_fraction ~1 => the wiring IS a coherent integrator (always the correct rotation direction). gain_shape_std/mean >0 and range far from [1,1] => a HEADING-DEPENDENT gain (geometric distortion) that a generic UNIFORM integrator does not have; robust across reliability thresholds.",
+    "by_threshold": {
+      "thr_0": {
+        "coherent_sign_fraction": 1.0,
+        "gain_shape_std_over_mean": 0.63,
+        "gain_shape_range": [
+          0.04,
+          1.79
+        ]
+      },
+      "thr_3": {
+        "coherent_sign_fraction": 1.0,
+        "gain_shape_std_over_mean": 0.622,
+        "gain_shape_range": [
+          0.04,
+          1.75
+        ]
+      },
+      "thr_5": {
+        "coherent_sign_fraction": 1.0,
+        "gain_shape_std_over_mean": 0.643,
+        "gain_shape_range": [
+          0.0,
+          1.82
+        ]
+      },
+      "thr_8": {
+        "coherent_sign_fraction": 0.889,
+        "gain_shape_std_over_mean": 0.811,
+        "gain_shape_range": [
+          -0.3,
+          2.08
+        ]
+      }
+    }
+  },
+  "mask_dark": {
+    "mae_deg": {
+      "connectome": {
+        "mean": 44.62,
+        "ci95": [
+          36.81,
+          52.99
+        ]
+      },
+      "generic_integrator": {
+        "mean": 4.6,
+        "ci95": [
+          4.14,
+          5.1
+        ]
+      },
+      "lowpass_cue": {
+        "mean": 69.42,
+        "ci95": [
+          61.58,
+          77.76
+        ]
+      },
+      "raw_cue": {
+        "mean": 68.96,
+        "ci95": [
+          61.31,
+          76.91
+        ]
+      },
+      "drive_blind": {
+        "mean": 80.85,
+        "ci95": [
+          74.68,
+          87.66
+        ]
+      },
+      "scrambled_connectome": {
+        "mean": 24.97,
+        "ci95": [
+          23.34,
+          26.63
+        ]
+      }
+    },
+    "comparisons": {
+      "raw_cue_minus_connectome": {
+        "mean": 24.33,
+        "ci95": [
+          15.03,
+          34.56
+        ],
+        "ref_better": true
+      },
+      "lowpass_cue_minus_connectome": {
+        "mean": 24.79,
+        "ci95": [
+          15.32,
+          35.27
+        ],
+        "ref_better": true
+      },
+      "drive_blind_minus_connectome": {
+        "mean": 36.23,
+        "ci95": [
+          26.96,
+          44.84
+        ],
+        "ref_better": true
+      },
+      "generic_minus_connectome": {
+        "mean": -40.02,
+        "ci95": [
+          -48.57,
+          -32.26
+        ],
+        "ref_better": false
+      },
+      "connectome_minus_generic": {
+        "mean": 40.02,
+        "ci95": [
+          32.26,
+          48.57
+        ],
+        "ref_better": true
+      },
+      "scrambled_minus_connectome": {
+        "mean": -19.66,
+        "ci95": [
+          -27.1,
+          -12.71
+        ],
+        "ref_better": false
+      }
+    },
+    "connectome_beats_cue_baselines": true,
+    "connectome_beats_generic_integrator": false,
+    "generic_beats_connectome": true
+  },
+  "tau_cfg_selected_dark": {
+    "connectome": [
+      [
+        0.75,
+        8.0
+      ],
+      [
+        0.75,
+        8.0
+      ],
+      [
+        0.75,
+        8.0
+      ],
+      [
+        0.75,
+        8.0
+      ],
+      [
+        0.75,
+        8.0
+      ],
+      [
+        0.75,
+        8.0
+      ],
+      [
+        0.75,
+        8.0
+      ],
+      [
+        0.75,
+        8.0
+      ]
+    ],
+    "generic": [
+      [
+        1.0,
+        2.0
+      ],
+      [
+        1.0,
+        2.0
+      ],
+      [
+        1.0,
+        2.0
+      ],
+      [
+        1.0,
+        2.0
+      ],
+      [
+        1.0,
+        2.0
+      ],
+      [
+        1.0,
+        2.0
+      ],
+      [
+        1.0,
+        2.0
+      ],
+      [
+        1.0,
+        2.0
+      ]
+    ]
+  },
+  "mask_deep": {
+    "mae_deg": {
+      "connectome": {
+        "mean": 48.93,
+        "ci95": [
+          40.12,
+          58.36
+        ]
+      },
+      "generic_integrator": {
+        "mean": 4.92,
+        "ci95": [
+          4.38,
+          5.49
+        ]
+      },
+      "lowpass_cue": {
+        "mean": 75.74,
+        "ci95": [
+          66.3,
+          86.17
+        ]
+      },
+      "raw_cue": {
+        "mean": 74.66,
+        "ci95": [
+          66.09,
+          83.58
+        ]
+      },
+      "drive_blind": {
+        "mean": 80.65,
+        "ci95": [
+          74.73,
+          87.54
+        ]
+      },
+      "scrambled_connectome": {
+        "mean": 27.04,
+        "ci95": [
+          25.42,
+          28.65
+        ]
+      }
+    },
+    "comparisons": {
+      "raw_cue_minus_connectome": {
+        "mean": 25.73,
+        "ci95": [
+          15.37,
+          36.97
+        ],
+        "ref_better": true
+      },
+      "lowpass_cue_minus_connectome": {
+        "mean": 26.82,
+        "ci95": [
+          15.59,
+          39.35
+        ],
+        "ref_better": true
+      },
+      "drive_blind_minus_connectome": {
+        "mean": 31.72,
+        "ci95": [
+          20.52,
+          41.66
+        ],
+        "ref_better": true
+      },
+      "generic_minus_connectome": {
+        "mean": -44.01,
+        "ci95": [
+          -53.58,
+          -35.16
+        ],
+        "ref_better": false
+      },
+      "connectome_minus_generic": {
+        "mean": 44.01,
+        "ci95": [
+          35.16,
+          53.58
+        ],
+        "ref_better": true
+      },
+      "scrambled_minus_connectome": {
+        "mean": -21.89,
+        "ci95": [
+          -30.74,
+          -13.86
+        ],
+        "ref_better": false
+      }
+    },
+    "connectome_beats_cue_baselines": true,
+    "connectome_beats_generic_integrator": false,
+    "generic_beats_connectome": true
+  },
+  "mask_light": {
+    "mae_deg": {
+      "connectome": {
+        "mean": 4.28,
+        "ci95": [
+          4.21,
+          4.36
+        ]
+      },
+      "generic_integrator": {
+        "mean": 1.94,
+        "ci95": [
+          1.89,
+          2.0
+        ]
+      },
+      "lowpass_cue": {
+        "mean": 4.17,
+        "ci95": [
+          4.11,
+          4.24
+        ]
+      },
+      "raw_cue": {
+        "mean": 4.73,
+        "ci95": [
+          4.66,
+          4.8
+        ]
+      },
+      "drive_blind": {
+        "mean": 71.26,
+        "ci95": [
+          63.56,
+          77.56
+        ]
+      },
+      "scrambled_connectome": {
+        "mean": 3.61,
+        "ci95": [
+          3.53,
+          3.68
+        ]
+      }
+    },
+    "comparisons": {
+      "raw_cue_minus_connectome": {
+        "mean": 0.45,
+        "ci95": [
+          0.41,
+          0.49
+        ],
+        "ref_better": true
+      },
+      "lowpass_cue_minus_connectome": {
+        "mean": -0.11,
+        "ci95": [
+          -0.18,
+          -0.03
+        ],
+        "ref_better": false
+      },
+      "drive_blind_minus_connectome": {
+        "mean": 66.98,
+        "ci95": [
+          59.29,
+          73.25
+        ],
+        "ref_better": true
+      },
+      "generic_minus_connectome": {
+        "mean": -2.34,
+        "ci95": [
+          -2.45,
+          -2.22
+        ],
+        "ref_better": false
+      },
+      "connectome_minus_generic": {
+        "mean": 2.34,
+        "ci95": [
+          2.22,
+          2.45
+        ],
+        "ref_better": true
+      },
+      "scrambled_minus_connectome": {
+        "mean": -0.67,
+        "ci95": [
+          -0.74,
+          -0.6
+        ],
+        "ref_better": false
+      }
+    },
+    "connectome_beats_cue_baselines": false,
+    "connectome_beats_generic_integrator": false,
+    "generic_beats_connectome": true
+  },
+  "mask_all": {
+    "mae_deg": {
+      "connectome": {
+        "mean": 35.01,
+        "ci95": [
+          29.12,
+          41.17
+        ]
+      },
+      "generic_integrator": {
+        "mean": 3.98,
+        "ci95": [
+          3.6,
+          4.37
+        ]
+      },
+      "lowpass_cue": {
+        "mean": 53.99,
+        "ci95": [
+          47.73,
+          60.98
+        ]
+      },
+      "raw_cue": {
+        "mean": 53.77,
+        "ci95": [
+          47.7,
+          60.49
+        ]
+      },
+      "drive_blind": {
+        "mean": 78.55,
+        "ci95": [
+          72.4,
+          84.96
+        ]
+      },
+      "scrambled_connectome": {
+        "mean": 19.99,
+        "ci95": [
+          18.62,
+          21.36
+        ]
+      }
+    },
+    "comparisons": {
+      "raw_cue_minus_connectome": {
+        "mean": 18.76,
+        "ci95": [
+          11.51,
+          26.79
+        ],
+        "ref_better": true
+      },
+      "lowpass_cue_minus_connectome": {
+        "mean": 18.99,
+        "ci95": [
+          11.61,
+          27.23
+        ],
+        "ref_better": true
+      },
+      "drive_blind_minus_connectome": {
+        "mean": 43.54,
+        "ci95": [
+          36.73,
+          50.73
+        ],
+        "ref_better": true
+      },
+      "generic_minus_connectome": {
+        "mean": -31.03,
+        "ci95": [
+          -37.19,
+          -25.16
+        ],
+        "ref_better": false
+      },
+      "connectome_minus_generic": {
+        "mean": 31.03,
+        "ci95": [
+          25.16,
+          37.19
+        ],
+        "ref_better": true
+      },
+      "scrambled_minus_connectome": {
+        "mean": -15.02,
+        "ci95": [
+          -20.53,
+          -9.79
+        ],
+        "ref_better": false
+      }
+    },
+    "connectome_beats_cue_baselines": true,
+    "connectome_beats_generic_integrator": false,
+    "generic_beats_connectome": true
+  },
+  "cue_conflict_dark": {
+    "mae_deg": {
+      "connectome": {
+        "mean": 50.92,
+        "ci95": [
+          44.9,
+          57.22
+        ]
+      },
+      "generic_integrator": {
+        "mean": 21.73,
+        "ci95": [
+          18.91,
+          24.11
+        ]
+      },
+      "lowpass_cue": {
+        "mean": 70.67,
+        "ci95": [
+          63.49,
+          78.29
+        ]
+      },
+      "raw_cue": {
+        "mean": 70.35,
+        "ci95": [
+          63.24,
+          77.91
+        ]
+      },
+      "drive_blind": {
+        "mean": 80.85,
+        "ci95": [
+          74.68,
+          87.66
+        ]
+      },
+      "scrambled_connectome": {
+        "mean": 35.66,
+        "ci95": [
+          33.44,
+          38.21
+        ]
+      }
+    },
+    "comparisons": {
+      "raw_cue_minus_connectome": {
+        "mean": 19.43,
+        "ci95": [
+          12.84,
+          27.49
+        ],
+        "ref_better": true
+      },
+      "lowpass_cue_minus_connectome": {
+        "mean": 19.75,
+        "ci95": [
+          13.01,
+          28.08
+        ],
+        "ref_better": true
+      },
+      "generic_minus_connectome": {
+        "mean": -29.18,
+        "ci95": [
+          -34.83,
+          -23.49
+        ],
+        "ref_better": false
+      },
+      "connectome_minus_generic": {
+        "mean": 29.18,
+        "ci95": [
+          23.49,
+          34.83
+        ],
+        "ref_better": true
+      }
+    },
+    "note": "darkness MAE when some light epochs carry a LYING cue; both integrators re-anchor to the (sometimes wrong) cue -- tests robustness of the path-integration comparison."
+  },
+  "VERDICT": {
+    "connectome_beats_cue_baselines_in_darkness": true,
+    "connectome_beats_generic_integrator": false,
+    "generic_beats_connectome": true,
+    "darkness_mae_deg": {
+      "connectome": 44.62,
+      "generic": 4.6,
+      "raw_cue": 68.96,
+      "lowpass_cue": 69.42,
+      "chance": 90
+    },
+    "summary": "PATH-INTEGRATION regime (target = connectome-independent self-motion integral; cue absent in darkness). (i) CUE BASELINES: the connectome ring attractor BEATS the raw/low-pass cue in darkness (connectome 44.62 vs raw 68.96 / low-pass 69.42 deg) -- as expected, a cue-smoother cannot track heading with no cue, so INTEGRATION matters here (the first regime in the EPG arc where the ring-attractor computation beats cue-tracking). (ii) GENERIC INTEGRATOR (load-bearing): connectome 44.62 vs generic 4.6 deg -- SPECIFIC WIRING DOES NOT HELP (and HURTS): the generic uniform integrator beats the connectome in darkness. The FlyWire PEN wiring integrates self-motion COHERENTLY (correct direction everywhere) but with a HEADING-DEPENDENT gain (g_conn std/mean ~0.643, range [0.0, 1.82]) that distorts the integral; one calibration cannot flatten it. So the VALUE is the integrator ARCHITECTURE CLASS, not the specific wiring -- the specific readout even adds geometric distortion. Connectome-only, in-silico, held-out + bootstrapped; true heading is connectome-independent (no circularity); the generic null is granted matched free params; result preserved either way."
+  },
+  "runtime_s": 267.8
+}

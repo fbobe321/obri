@@ -1,0 +1,332 @@
+{
+  "experiment": "EXP-HUM05",
+  "probe": "paired human structure+function discovery",
+  "dandi": {
+    "000023": {
+      "identifier": "000023",
+      "name": "Patch-seq recordings from human cortex (June 2020)",
+      "size_bytes": 12401578899,
+      "asset_count": 318,
+      "species": [],
+      "measurementTechnique": [],
+      "license": null,
+      "asset_extensions": {
+        "nwb": 100
+      },
+      "sample_paths": [
+        "sub-567704703/sub-567704703_ses-567754895_icephys.nwb",
+        "sub-569800644/sub-569800644_ses-569835791_icephys.nwb",
+        "sub-571458187/sub-571458187_ses-571640515_icephys.nwb",
+        "sub-571458187/sub-571458187_ses-571732666_icephys.nwb",
+        "sub-569800644/sub-569800644_ses-569860104_icephys.nwb",
+        "sub-576060516/sub-576060516_ses-576110705_icephys.nwb"
+      ]
+    },
+    "001336": {
+      "identifier": "001336",
+      "name": "Neuromodulation in neural organoids with shell MEAs",
+      "size_bytes": 34478821456,
+      "asset_count": 32,
+      "species": [],
+      "measurementTechnique": [],
+      "license": null,
+      "asset_extensions": {
+        "nwb": 32
+      },
+      "sample_paths": [
+        "sub-SO1/sub-SO1_ses-SO1-230613-PostStim_ecephys.nwb",
+        "sub-SO1/sub-SO1_ses-SO1-230615-PostStim_ecephys.nwb",
+        "sub-SO1/sub-SO1_ses-SO1-230620-PostStim_ecephys.nwb",
+        "sub-SO1/sub-SO1_ses-SO1-230622-Full_ecephys.nwb",
+        "sub-SO1/sub-SO1_ses-SO1-230622-PostStim_ecephys.nwb",
+        "sub-SO1/sub-SO1_ses-SO1-230629-PostStim_ecephys.nwb"
+      ]
+    },
+    "001603": {
+      "identifier": "001603",
+      "name": "Preconfigured neuronal firing sequences in human brain organoids",
+      "size_bytes": 322237314228,
+      "asset_count": 111,
+      "species": [],
+      "measurementTechnique": [],
+      "license": null,
+      "asset_extensions": {
+        "nwb": 100
+      },
+      "sample_paths": [
+        "sub-HO2/sub-HO2_ses-20250916T190927_obj-1s1jcwl.nwb",
+        "sub-HO2/sub-HO2_ses-20250916T190927_obj-vm83mt.nwb",
+        "sub-HO2/sub-HO2_ses-20250916T190928_obj-86y47o.nwb",
+        "sub-HO2/sub-HO2_ses-20250916T190936.nwb",
+        "sub-HO2/sub-HO2_ses-20250912T144839_ecephys.nwb",
+        "sub-HO2/sub-HO2_ses-20250912T144835_obj-77d92a_ecephys.nwb"
+      ]
+    },
+    "001850": {
+      "identifier": "001850",
+      "name": "3D \u00b5EFPocket for Multimodal Communications with Brain Organoids",
+      "size_bytes": 19679253918,
+      "asset_count": 23,
+      "species": [],
+      "measurementTechnique": [],
+      "license": null,
+      "asset_extensions": {
+        "nwb": 14,
+        "tif": 9
+      },
+      "sample_paths": [
+        "sub-hCO-MEA-Fluidpocket-3/sub-hCO-MEA-Fluidpocket-3_ses-20260216T151413_ecephys+ophys.nwb",
+        "sub-hCO-MEA-Fluidpocket-3/sub-hCO-MEA-Fluidpocket-3_ses-20260216T153020_ecephys+ophys.nwb",
+        "sub-hCO-MEA-Fluidpocket-3/sub-hCO-MEA-Fluidpocket-3_ses-20260216T154348_ecephys+ophys.nwb",
+        "sub-hCO-MEA-Fluidpocket-3/sub-hCO-MEA-Fluidpocket-3_ses-20260216T155933_ecephys+ophys.nwb",
+        "sub-hCO-MEA-Fluidpocket-3/sub-hCO-MEA-Fluidpocket-3_ses-20260216T160324_ecephys+ophys.nwb",
+        "Mesh_4.15.26_contnius_delivery_0097.tif"
+      ]
+    }
+  },
+  "dandi_searches": [
+    {
+      "term": "human organoid morphology",
+      "count": 0,
+      "results": []
+    },
+    {
+      "term": "human patch-seq morphology",
+      "count": 0,
+      "results": []
+    },
+    {
+      "term": "human cortex electron microscopy",
+      "count": 0,
+      "results": []
+    },
+    {
+      "term": "human cortical organoid imaging",
+      "count": 1,
+      "results": [
+        {
+          "identifier": "001850",
+          "name": "3D \u00b5EFPocket for Multimodal Communications with Brain Organoids"
+        }
+      ]
+    },
+    {
+      "term": "human connectomics calcium",
+      "count": 0,
+      "results": []
+    }
+  ],
+  "allen_pairing": {
+    "n_human_cells_with_ephys": 413,
+    "n_human_cells_with_recon_AND_ephys": 164,
+    "n_unique_recon_specimens": 158,
+    "recon_specimen_ids": [
+      "488386504",
+      "488386626",
+      "488418027",
+      "508279351",
+      "508282493",
+      "508298270",
+      "508305938",
+      "508309649",
+      "508378649",
+      "508405843",
+      "508410761",
+      "508417989",
+      "508421103",
+      "517673596",
+      "519832676",
+      "520454345",
+      "520631294",
+      "525018757",
+      "525133308",
+      "526714733",
+      "526725807",
+      "526727406",
+      "526734407",
+      "526785799",
+      "526800653",
+      "527891102",
+      "527941296",
+      "527942865",
+      "527952884",
+      "528015670",
+      "528022041",
+      "528038990",
+      "528042185",
+      "528602977",
+      "528614014",
+      "528623840",
+      "528636794",
+      "528638057",
+      "528687520",
+      "528706755",
+      "529807751",
+      "529845713",
+      "529863215",
+      "529878215",
+      "529889679",
+      "529898751",
+      "530062215",
+      "530081951",
+      "531517732",
+      "531517778",
+      "531520401",
+      "531520637",
+      "531523484",
+      "531526539",
+      "537204107",
+      "537218493",
+      "537261100",
+      "537266147",
+      "537297470",
+      "537313158",
+      "537313600",
+      "539537094",
+      "539542640",
+      "539640410",
+      "539653924",
+      "539661667",
+      "541536216",
+      "541540569",
+      "541545716",
+      "541563728",
+      "542137330",
+      "542143598",
+      "545604343",
+      "545612828",
+      "548408551",
+      "548421866",
+      "548425467",
+      "548440226",
+      "548457754",
+      "548459652",
+      "548473051",
+      "548494556",
+      "558211203",
+      "561432315",
+      "561435279",
+      "561465305",
+      "561469082",
+      "562381210",
+      "567731428",
+      "567742660",
+      "567763632",
+      "569095789",
+      "569100745",
+      "569107566",
+      "569818704",
+      "569820026",
+      "569820130",
+      "569821470",
+      "569825715",
+      "569844159",
+      "569849486",
+      "571427524",
+      "571429412",
+      "571430815",
+      "571435969",
+      "571450870",
+      "571464200",
+      "571471295",
+      "571483807",
+      "571500474",
+      "571520182",
+      "571525618",
+      "571527806",
+      "571624532",
+      "571624971",
+      "571642127",
+      "571654895",
+      "571659461",
+      "571666289",
+      "571691416",
+      "571700636",
+      "571709783",
+      "571718621",
+      "571735073",
+      "576084692",
+      "576095991",
+      "576107598",
+      "576120017",
+      "576132767",
+      "587710671",
+      "595562635",
+      "595568262",
+      "595570553",
+      "595999306",
+      "596020931",
+      "596028822",
+      "596036453",
+      "596052605",
+      "596887423",
+      "601927090",
+      "601958555",
+      "611598198",
+      "611610514",
+      "611623402",
+      "613396614",
+      "613442532",
+      "613468354",
+      "614197612",
+      "614230805",
+      "614635228",
+      "614651270",
+      "614659629",
+      "616647103",
+      "637034000",
+      "637038252",
+      "643572206",
+      "643575207",
+      "643582610"
+    ]
+  },
+  "allen_cell_probe": {
+    "specimen_id": "531526539",
+    "reconstruction_id": 582653938,
+    "swc_morphology_files": [
+      {
+        "wkf_id": 582653940,
+        "download": "http://api.brain-map.org/api/v2/well_known_file_download/582653940"
+      },
+      {
+        "wkf_id": 582653948,
+        "download": "http://api.brain-map.org/api/v2/well_known_file_download/582653948"
+      },
+      {
+        "wkf_id": 606633192,
+        "download": "http://api.brain-map.org/api/v2/well_known_file_download/606633192"
+      }
+    ],
+    "ephys_nwb_files": [
+      {
+        "wkf_id": 616981155,
+        "download": "http://api.brain-map.org/api/v2/well_known_file_download/616981155"
+      },
+      {
+        "wkf_id": 544850420,
+        "download": "http://api.brain-map.org/api/v2/well_known_file_download/544850420"
+      },
+      {
+        "wkf_id": 544850422,
+        "download": "http://api.brain-map.org/api/v2/well_known_file_download/544850422"
+      }
+    ]
+  },
+  "local_000023": {
+    "n_local_files": 9,
+    "local_subject_ids": [
+      "674562997",
+      "676839274",
+      "685740095",
+      "695464588",
+      "695464588",
+      "717026464",
+      "767377358",
+      "770227957",
+      "774230643"
+    ],
+    "morphology_bundled_in_nwb": false,
+    "note": "subject_ids are Allen specimen ids; ephys-only deposit"
+  }
+}

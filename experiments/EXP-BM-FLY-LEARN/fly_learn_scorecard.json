@@ -1,0 +1,273 @@
+{
+  "experiment": "EXP-BM-FLY-LEARN",
+  "task_id": "OBRI-RC-FLY-LEARN-001",
+  "benchmark_family": "fly",
+  "benchmark_version": {
+    "benchmark": "OBRI-RC-v0.1",
+    "evaluator": "eval-0.1.0",
+    "scoring": "score-0.1.0"
+  },
+  "generated": "2026-11-13T13:25:14.988134+00:00",
+  "platform": "Linux-6.8.0-51-generic-x86_64-with-glibc2.39",
+  "scope": "OBRI-RC-FLY-LEARN: real connectome STRUCTURE (FlyWire/Shiu 630) + modeled dopamine-gated KC->MBON learning DYNAMICS. Three levels never collapsed; E3-biological not_evaluable (no biological fly-learning recording).",
+  "evidence": "synthetic_validation",
+  "scorable_levels": [
+    "E1",
+    "E2",
+    "E3"
+  ],
+  "reference_summary": {
+    "experiment": "EXP-FLY16",
+    "evidence_class": "synthetic_validation (real connectome STRUCTURE + modeled learning DYNAMICS)",
+    "params": {
+      "kc_sparsity": 0.05,
+      "eta": 0.2,
+      "tau_recover": 60.0,
+      "n_train_trials": 20,
+      "n_pn_active_per_odor": 40
+    },
+    "acquisition_pct": {
+      "csplus": -35.93,
+      "csminus": -1.25,
+      "similar": -29.7
+    },
+    "discrimination_csplus_vs_csminus_ratio": 28.7,
+    "generalisation_to_similar_frac": 0.827,
+    "retention_delays": [
+      0,
+      15,
+      30,
+      60,
+      120,
+      240
+    ],
+    "retention_csplus_readout": [
+      0.0225,
+      0.0253,
+      0.0275,
+      0.0305,
+      0.0334,
+      0.0348
+    ],
+    "naive_csplus_readout": 0.0351,
+    "compartment_localisation": "CS+ readout drops in DAN-targeted MBONs (0.0351->0.0225) but is nearly unchanged in untargeted MBONs (0.0271->0.0264)",
+    "internal_memory_trace": {
+      "n_synapses_depressed": 9945,
+      "depression_specificity": "depression only on CS+-active KCs (inactive-KC synapses stay exactly at baseline)"
+    },
+    "source": "EXP-FLY16 run_mb_learning.py (committed results; FlyWire/Shiu 630 structure)",
+    "evidence": "synthetic_validation"
+  },
+  "integrity": {
+    "ok": true,
+    "reason": "learning-reproduction task: no hidden synthetic parameters (model class public by design); novel-odor answer kept private so the candidate must genuinely learn, not echo"
+  },
+  "discrimination": {
+    "reference_learner_passes_E1_output": true,
+    "reference_learner_passes_E2_functional": true,
+    "output_predictor_passes_E1_output": true,
+    "output_predictor_passes_E2_functional": false,
+    "task_distinguishes_genuine_learning_from_output_prediction": true,
+    "note": "the output-predictor emits the documented post-state (passes E1) but cannot learn the NOVEL association (private answer) -> fails E2 acquisition/retention/specificity. TC06 lesson realised."
+  },
+  "results": [
+    {
+      "task_id": "OBRI-RC-FLY-LEARN-001",
+      "tier": 3,
+      "candidate": "fly16-reference-learner",
+      "leakage_check": {
+        "passed": true,
+        "reason": "no private _truth to compare (task exposes no mechanisms)"
+      },
+      "scorecard": {
+        "E1_output": {
+          "csplus_post": {
+            "value": 0.022462144400804955,
+            "reference": 0.022462144400804955,
+            "rel_err": 0.0,
+            "tol_frac": 0.2,
+            "within_tol": true
+          },
+          "csminus_post": {
+            "value": 0.026596519073309385,
+            "reference": 0.026596519073309385,
+            "rel_err": 0.0,
+            "tol_frac": 0.2,
+            "within_tol": true
+          },
+          "post_discrimination_index": {
+            "value": 0.15544796147771023,
+            "reference": 0.15544796147771023
+          },
+          "reproduced": true,
+          "reference_source": "EXP-FLY16 run_mb_learning.py (committed results; FlyWire/Shiu 630 structure)",
+          "evidence": "synthetic_validation"
+        },
+        "E2_functional": {
+          "probe": "NOVEL odor (answer not in public summary); scored before AND after learning",
+          "acquisition": {
+            "csplus_change_pct": -45.16977034056107,
+            "csminus_change_pct": -4.872724189129726,
+            "reference_csplus_change_pct": -45.16977034056107,
+            "reference_csminus_change_pct": -4.872724189129726,
+            "discrimination_ratio": 9.269921419327968,
+            "reference_discrimination_ratio": 9.269921419327968,
+            "within_tol": true
+          },
+          "retention_curve": {
+            "corr": 1.0,
+            "mae": 0.0,
+            "has_forgetting_dynamics": true,
+            "cand_curve": [
+              0.01722167733305836,
+              0.020383175978115675,
+              0.0228401718052875,
+              0.02623363228434326,
+              0.02952112415542753,
+              0.031157853730995413
+            ],
+            "ref_curve": [
+              0.01722167733305836,
+              0.020383175978115675,
+              0.0228401718052875,
+              0.02623363228434326,
+              0.02952112415542753,
+              0.031157853730995413
+            ],
+            "within_tol": true
+          },
+          "specificity": {
+            "generalisation_to_similar_frac": 0.45583680252362635,
+            "csminus_rejected": true,
+            "within_tol": true
+          },
+          "functional_pass": true,
+          "note": "A non-plastic output-predictor emits a static post-state: no before->after change, flat retention, wrong novel magnitude -> fails here (TC06 lesson).",
+          "vs_output_predictor": {
+            "output_predictor_passes_E1_output": true,
+            "output_predictor_passes_E2_functional": false,
+            "task_distinguishes_genuine_learning": true,
+            "note": "the output-predictor can pass E1 (emits the expected post-state) but fails E2 (cannot learn a NEW association) -> the task discriminates"
+          }
+        },
+        "E3_mechanistic": {
+          "internal_weight_trace": {
+            "dg_trace_corr_vs_reference_model": 1.0,
+            "n_synapses_depressed": 9945,
+            "reference_n_synapses_depressed": 9945,
+            "mean_depression_csplus_kc": 0.38567,
+            "mean_depression_other_kc": 0.0,
+            "depression_specificity_ratio": "inf (other-KC depression ~0)",
+            "evidence": "synthetic_validation (vs reference MODEL, not biology)"
+          },
+          "biological": "not_evaluable",
+          "biological_note": "biological learning MECHANISM: not_evaluable \u2014 no biological fly-learning recording to validate against (the measured part is connectome STRUCTURE; the learning DYNAMICS are a model)"
+        },
+        "task_id": "OBRI-RC-FLY-LEARN-001",
+        "tier": 3,
+        "benchmark_family": "fly",
+        "candidate": "fly16-reference-learner",
+        "evidence": "synthetic_validation",
+        "scope": "FLY-LEARN: real connectome STRUCTURE + modeled learning DYNAMICS; E1 output + E2 functional (learning-specific) + E3 internal trace vs the reference MODEL; E3-biological not_evaluable (no biological fly-learning recording)",
+        "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+      },
+      "wall_s": 1.05
+    },
+    {
+      "task_id": "OBRI-RC-FLY-LEARN-001",
+      "tier": 3,
+      "candidate": "nonplastic-output-predictor",
+      "leakage_check": {
+        "passed": true,
+        "reason": "no private _truth to compare (task exposes no mechanisms)"
+      },
+      "scorecard": {
+        "E1_output": {
+          "csplus_post": {
+            "value": 0.0225,
+            "reference": 0.022462144400804955,
+            "rel_err": 0.0016853065547919018,
+            "tol_frac": 0.2,
+            "within_tol": true
+          },
+          "csminus_post": {
+            "value": 0.0266,
+            "reference": 0.026596519073309385,
+            "rel_err": 0.00013087903273686845,
+            "tol_frac": 0.2,
+            "within_tol": true
+          },
+          "post_discrimination_index": {
+            "value": 0.1541353383400701,
+            "reference": 0.15544796147771023
+          },
+          "reproduced": true,
+          "reference_source": "EXP-FLY16 run_mb_learning.py (committed results; FlyWire/Shiu 630 structure)",
+          "evidence": "synthetic_validation"
+        },
+        "E2_functional": {
+          "probe": "NOVEL odor (answer not in public summary); scored before AND after learning",
+          "acquisition": {
+            "csplus_change_pct": 0.0,
+            "csminus_change_pct": 0.0,
+            "reference_csplus_change_pct": -45.16977034056107,
+            "reference_csminus_change_pct": -4.872724189129726,
+            "discrimination_ratio": 0.0,
+            "reference_discrimination_ratio": 9.269921419327968,
+            "within_tol": false
+          },
+          "retention_curve": {
+            "corr": 0.0,
+            "mae": 0.004524654777479945,
+            "has_forgetting_dynamics": false,
+            "cand_curve": [
+              0.0225,
+              0.0225,
+              0.0225,
+              0.0225,
+              0.0225,
+              0.0225
+            ],
+            "ref_curve": [
+              0.01722167733305836,
+              0.020383175978115675,
+              0.0228401718052875,
+              0.02623363228434326,
+              0.02952112415542753,
+              0.031157853730995413
+            ],
+            "within_tol": false
+          },
+          "specificity": {
+            "generalisation_to_similar_frac": 0.0,
+            "csminus_rejected": true,
+            "within_tol": false
+          },
+          "functional_pass": false,
+          "note": "A non-plastic output-predictor emits a static post-state: no before->after change, flat retention, wrong novel magnitude -> fails here (TC06 lesson).",
+          "vs_output_predictor": {
+            "output_predictor_passes_E1_output": true,
+            "output_predictor_passes_E2_functional": false,
+            "task_distinguishes_genuine_learning": true,
+            "note": "the output-predictor can pass E1 (emits the expected post-state) but fails E2 (cannot learn a NEW association) -> the task discriminates"
+          }
+        },
+        "E3_mechanistic": {
+          "internal_weight_trace": {
+            "not_evaluable": "candidate exposes no KC->MBON weight-change trace"
+          },
+          "biological": "not_evaluable",
+          "biological_note": "biological learning MECHANISM: not_evaluable \u2014 no biological fly-learning recording to validate against (the measured part is connectome STRUCTURE; the learning DYNAMICS are a model)"
+        },
+        "task_id": "OBRI-RC-FLY-LEARN-001",
+        "tier": 3,
+        "benchmark_family": "fly",
+        "candidate": "nonplastic-output-predictor",
+        "evidence": "synthetic_validation",
+        "scope": "FLY-LEARN: real connectome STRUCTURE + modeled learning DYNAMICS; E1 output + E2 functional (learning-specific) + E3 internal trace vs the reference MODEL; E3-biological not_evaluable (no biological fly-learning recording)",
+        "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+      },
+      "wall_s": 0.01
+    }
+  ]
+}

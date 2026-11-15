@@ -1,0 +1,344 @@
+{
+  "experiment": "EXP-BV01",
+  "title": "Biological validation: frozen unified plasticity rule vs Stahl 2022 compartment-graded ACh-release plasticity (zero-shot, no refit)",
+  "evidence_level": "synthetic_validation",
+  "biological_claim_level": "held_out_biological_prediction (SUMMARY-LEVEL) at best \u2014 Stahl raw data NON-PUBLIC; e3_biological = not_evaluable",
+  "summary_qualifier": "Stahl 2022 Dryad deposit (doi:10.5061/dryad.dfn2z353h) verified NON-PUBLIC (0 versions, download 401, landing 404; data-manifests/stahl2022_dryad.yaml). Target is an ENCODED SUMMARY unless stahl_loader.py supplies real data. Every biological claim is summary-level, NOT raw-trace-validated. No human->fly transfer.",
+  "frozen_rule": {
+    "plasticity": {
+      "eta": 0.2,
+      "g_min": 0.0,
+      "g_max": 2.0,
+      "tau_elig": 8.0,
+      "tau_ca": 6.0,
+      "ca_gain": 1.0,
+      "ca_ref_activity": 1.0,
+      "theta_mult": 1.0,
+      "sign_width_mult": 0.8
+    },
+    "timing": {
+      "A_plus": 0.6,
+      "A_minus": 0.2,
+      "tau_pre": 6.0,
+      "tau_da": 6.0
+    },
+    "asserted_unchanged": true
+  },
+  "target": {
+    "source": "summary_encoded",
+    "fidelity": "summary",
+    "banner": "Stahl target: source=summary_encoded fidelity=summary -> SUMMARY-LEVEL encoded target (NOT raw-trace-validated)",
+    "auto_ingests_real_data": "YES \u2014 load_stahl_target() uses obri/living/stahl_loader.py if present; else the encoded summary",
+    "provenance": {
+      "encoded_by": "EXP-BV01 biological-validation agent",
+      "encoded_from": "published summary (Stahl 2022 eLife) + OBRI data audit docs/research/FLY_PLASTICITY_DATA.md + data-manifests/stahl2022_dryad.yaml",
+      "raw_data_status": "NON-PUBLIC (doi:10.5061/dryad.dfn2z353h: 0 versions, download 401, landing 404, verified 2026-11-13)",
+      "auto_ingest": "If obri/living/stahl_loader.py later exposes a real loader (load_stahl_target / stahl_target / StahlTarget / TARGET) returning a dict with 'compartments' and 'appetitive', EXP-BV01 uses THAT (fidelity='raw' or whatever it declares) and this summary file is bypassed. Same scoring runs on either."
+    }
+  },
+  "encoded_vs_predicted": {
+    "encoded_biological_input": [
+      "appetitive<->aversive SIGN per compartment (receptor hook; Handler DopR1/DopR2) \u2014 net sign follows directly; NOT credited"
+    ],
+    "genuinely_predicted": [
+      "cross-compartment GEOMETRY within one valence (the gradient); the aversive gamma2-gamma3 reversal LOCATION; numerical stability; the within-compartment bidirectional split"
+    ]
+  },
+  "protocol": {
+    "n_pairings": 8,
+    "odor_active_pn": 40,
+    "matched_across_compartments": true,
+    "global_theta": 0.8,
+    "global_width": 0.674247,
+    "axis": [
+      "gamma1pedc",
+      "gamma2",
+      "gamma3",
+      "gamma4",
+      "gamma5"
+    ],
+    "bouton_median_by_axis": [
+      4.0,
+      2.0,
+      4.0,
+      8.0,
+      4.0
+    ],
+    "headline_rule": "unified (EXP-PL09, FROZEN)"
+  },
+  "zero_shot_questions": {
+    "q1_direction": {
+      "question": "predicts DIRECTION of plasticity per compartment (uniform appetitive)?",
+      "model_sign": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "target_sign": [
+        1,
+        1,
+        0,
+        -1,
+        -1
+      ],
+      "match_fraction": 0.4,
+      "per_compartment": {
+        "gamma1pedc": true,
+        "gamma2": true,
+        "gamma3": false,
+        "gamma4": false,
+        "gamma5": false
+      },
+      "verdict": "FAIL",
+      "note": "Under uniform appetitive conditioning the frozen rule potentiates in EVERY compartment; it matches Stahl's sign only in the proximal compartments where Stahl is also potentiating, and MISSES the distal sign reversal. The valence sign itself is ENCODED, so this tests only the cross-compartment geometry of the sign."
+    },
+    "q2_magnitude": {
+      "question": "predicts the MAGNITUDE pattern across compartments?",
+      "model_mean_dg": [
+        0.45413,
+        0.32079,
+        0.39119,
+        0.53112,
+        0.52251
+      ],
+      "target_norm": [
+        1.0,
+        0.5,
+        0.0,
+        -0.5,
+        -1.0
+      ],
+      "pearson_r": -0.615,
+      "spearman_r": -0.6,
+      "verdict": "FAIL",
+      "note": "Model magnitudes are potentiation everywhere and NON-MONOTONE along the axon (driven by the non-monotone Shiu-630 bouton medians [4.0, 2.0, 4.0, 8.0, 4.0]), anticorrelated with Stahl's linear proximal->distal decline. SUMMARY-LEVEL target: magnitudes carry wide uncertainty; the sign/geometry is the load-bearing content."
+    },
+    "q3_gradient": {
+      "question": "reproduces the compartment-SPECIFIC spatial GRADIENT (Stahl proximal potentiation -> distal depression)?",
+      "model_slope": 0.03471,
+      "target_slope_sign": -1,
+      "slope_sign_matches": false,
+      "model_monotone_decreasing": false,
+      "target_monotone_decreasing": true,
+      "spearman_vs_target": -0.6,
+      "model_slope_bootstrap_ci95": [
+        0.02396,
+        0.05402
+      ],
+      "model_slope_negative_fraction": 0.0,
+      "verdict": "FAIL",
+      "note": "DECISIVE NEGATIVE (preserved): the frozen rule's slope is POSITIVE / non-monotone where Stahl requires a NEGATIVE, monotone-decreasing gradient. Root cause (PL07): the Shiu-630 KC->MBON bouton distribution is non-monotone along the gamma axis (median [4.0, 2.0, 4.0, 8.0, 4.0]) and column-normalisation flattens cross-compartment magnitude differences, so the spatial gradient does NOT emerge zero-shot. Bootstrap over odor draws: slope stays non-negative (95% CI [0.02396, 0.05402]; P(slope<0)=0.00)."
+    },
+    "q4_held_out": {
+      "question": "predicts a measurement NOT used in PL01-PL12 \u2014 the aversive gamma2-gamma3 LOCALIZED sign reversal (held-out geometry)?",
+      "held_out_feature": "aversive conditioning reverses sign in ['gamma2', 'gamma3'] (localized, not global)",
+      "model_appetitive_sign": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "model_aversive_sign": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "target_aversive_sign": [
+        1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "model_produces_localized_reversal": false,
+      "verdict": "FAIL",
+      "note": "HELD-OUT NEGATIVE (preserved): under uniform aversive conditioning the frozen rule GLOBALLY flips the sign in every compartment (the encoded rec=-1 sign), it does NOT produce a mid-axis LOCALIZED reversal at gamma2-gamma3. The held-out aversive geometry is not reproduced \u2014 same root cause as Q3 (bouton geometry sets the cross-compartment shape, and the sign is a global encoded scalar). Aversive sign is ENCODED; the LOCATION of the reversal is the genuine held-out test, and it misses."
+    },
+    "q5_vs_simpler": {
+      "question": "beats SIMPLER models (fixed / Hebbian / unidirectional three-factor) on Stahl?",
+      "frozen_unified": {
+        "slope": 0.03471,
+        "slope_sign_matches": false,
+        "monotone_decreasing": false,
+        "bidirectional": false
+      },
+      "simpler": {
+        "fixed": {
+          "gradient": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "slope": 0.0,
+          "slope_sign_matches": false,
+          "monotone_decreasing": true,
+          "bidirectional": false
+        },
+        "hebbian": {
+          "gradient": [
+            0.09801,
+            0.16106,
+            0.10268,
+            0.1186,
+            0.03184
+          ],
+          "slope": -0.01748,
+          "slope_sign_matches": true,
+          "monotone_decreasing": false,
+          "bidirectional": false
+        },
+        "three_factor": {
+          "gradient": [
+            -0.95294,
+            -0.95691,
+            -0.95285,
+            -0.95183,
+            -0.96323
+          ],
+          "slope": -0.00155,
+          "slope_sign_matches": true,
+          "monotone_decreasing": false,
+          "bidirectional": false
+        }
+      },
+      "frozen_reproduces_gradient": false,
+      "any_simpler_reproduces_gradient": false,
+      "verdict": "TIE_ALL_FAIL",
+      "note": "On the Stahl spatial GRADIENT, NO model (frozen unified OR any simpler baseline) reproduces the negative MONOTONE slope \u2014 so the frozen rule does NOT 'beat' the baselines on THIS measurement (all miss). Honest nuance: Hebbian (potentiation-only) and three_factor (depression-only) happen to get the slope SIGN by coincidence of the bouton geometry, but neither is monotone and both are unidirectional (no within-compartment split). The frozen rule's genuine, distinct advantage is on a DIFFERENT measurement: the WITHIN-compartment bidirectional strong-depress/weak-potentiate split (Davidson; PL02/PL05) that fixed/Hebbian/unidirectional-3factor structurally CANNOT produce. Reported honestly, not inflated."
+    },
+    "q6_vs_two_pathway": {
+      "question": "distinguishes the frozen rule from the TWO-PATHWAY alternative on Stahl?",
+      "frozen_unified_gradient": [
+        0.45413,
+        0.32079,
+        0.39119,
+        0.53112,
+        0.52251
+      ],
+      "two_pathway_gradient": [
+        0.10171,
+        0.09475,
+        0.10118,
+        0.10351,
+        0.08248
+      ],
+      "frozen_reproduces_gradient": false,
+      "two_pathway_reproduces_gradient": false,
+      "summary_can_distinguish": false,
+      "verdict": "CANNOT_DISTINGUISH_AT_SUMMARY",
+      "note": "At SUMMARY level the Stahl gradient does NOT separate the two accounts: neither the frozen unified rule nor the two-pathway alternative reproduces the negative proximal->distal slope (both are driven by the same real bouton geometry). The measurement that WOULD distinguish them \u2014 per-compartment, timing-resolved release ratios (forward vs reverse odor/DA), or the Ca_V2.1 dependence of potentiation \u2014 is not in the summary. Missing-measurement documented (\u00a74)."
+    },
+    "q7_stability": {
+      "question": "numerically STABLE (no hard-pin / blow-up) under appetitive AND aversive (PL12)?",
+      "appetitive": {
+        "all_finite": true,
+        "max_abs_g": 1.8423,
+        "max_clip_frac": 0.0,
+        "per_compartment": {
+          "gamma1pedc": {
+            "net_sign": "potentiation",
+            "clip_hi": 0.0,
+            "clip_lo": 0.0
+          },
+          "gamma2": {
+            "net_sign": "potentiation",
+            "clip_hi": 0.0,
+            "clip_lo": 0.0
+          },
+          "gamma3": {
+            "net_sign": "potentiation",
+            "clip_hi": 0.0,
+            "clip_lo": 0.0
+          },
+          "gamma4": {
+            "net_sign": "potentiation",
+            "clip_hi": 0.0,
+            "clip_lo": 0.0
+          },
+          "gamma5": {
+            "net_sign": "potentiation",
+            "clip_hi": 0.0,
+            "clip_lo": 0.0
+          }
+        }
+      },
+      "aversive": {
+        "all_finite": true,
+        "max_abs_g": 1.8376,
+        "max_clip_frac": 0.0,
+        "per_compartment": {
+          "gamma1pedc": {
+            "net_sign": "depression",
+            "clip_hi": 0.0,
+            "clip_lo": 0.0
+          },
+          "gamma2": {
+            "net_sign": "depression",
+            "clip_hi": 0.0,
+            "clip_lo": 0.0
+          },
+          "gamma3": {
+            "net_sign": "depression",
+            "clip_hi": 0.0,
+            "clip_lo": 0.0
+          },
+          "gamma4": {
+            "net_sign": "depression",
+            "clip_hi": 0.0,
+            "clip_lo": 0.0
+          },
+          "gamma5": {
+            "net_sign": "depression",
+            "clip_hi": 0.0,
+            "clip_lo": 0.0
+          }
+        }
+      },
+      "graceful_both_valences": true,
+      "verdict": "PASS",
+      "note": "The PL12 valence-aware soft bound holds: both valences stay finite and bounded in [g_min,g_max] with low clip fraction; aversive (rec=-1) no longer hard-pins at the clip (the soft bound, not the clip, is binding). This is the one unambiguous PASS."
+    }
+  },
+  "zero_shot_verdicts": {
+    "q1_direction": "FAIL",
+    "q2_magnitude": "FAIL",
+    "q3_gradient": "FAIL",
+    "q4_held_out": "FAIL",
+    "q5_vs_simpler": "TIE_ALL_FAIL",
+    "q6_vs_two_pathway": "CANNOT_DISTINGUISH_AT_SUMMARY",
+    "q7_stability": "PASS"
+  },
+  "fitted_separation": {
+    "status": "NOT VALIDATION \u2014 diagnostic only; reported AFTER the zero-shot result (\u00a78).",
+    "what_a_fit_would_need": [
+      "Per-compartment recalibration of contacts->Ca (bouton) INDEPENDENT of contacts->w0 so the magnitude-sign variable is decoupled from the non-monotone bouton medians (PL01 caveat; PL13 root cause) \u2014 this is a RULE/baseline change owned by other agents, out of BV01 scope.",
+      "A compartment-graded DA/receptor drive (a negative proximal->distal ramp) that the frozen rule does NOT contain \u2014 adding it would ENCODE Stahl's gradient, not predict it, so it is explicitly disallowed as validation."
+    ],
+    "explicitly_not_done": [
+      "no sign/receptor/compartment-rule tweaking to fit (\u00a73)",
+      "no per-compartment theta refit for the headline (robustness already shown in PL07: per-compartment theta leaves the negative intact)"
+    ]
+  },
+  "readout_constraint_pl11": {
+    "stahl_measures": "presynaptic GRAB-ACh RELEASE (CS+:CS- ratio) \u2014 a PRESYNAPTIC variable.",
+    "model_plastic_variable": "postsynaptic KC->MBON efficacy gain g (w = g*w0).",
+    "key_constraint": "Stahl's observable is presynaptic ACh RELEASE, NOT the model's postsynaptic efficacy g, NOT the structural contact-count, and NOT the MBON response. In the frozen model the release proxy (ObservationModel.ach_release = f(pre*bouton)) does NOT depend on g, so the learned plasticity (a g-change) maps to a release change ONLY under an assumed release-locus coupling. Davidson 2023 explicitly found Ca != ACh (release dissociates from the presynaptic Ca that sets the sign) \u2014 so this coupling is exactly the unresolved readout assumption.",
+    "can_summary_resolve_readout": false,
+    "resolves_among": {
+      "contact_count": "NO \u2014 Stahl is functional release, not structure",
+      "efficacy_g": "NO \u2014 Stahl is presynaptic release, not postsynaptic efficacy; coupling assumed",
+      "plasticity_direction": "PARTIAL \u2014 Stahl constrains that plasticity is EXPRESSED as a graded presynaptic RELEASE change (favours a presynaptic-release readout over a pure postsynaptic-efficacy one)",
+      "mbon_response": "NO \u2014 Stahl does not measure MBON output"
+    },
+    "missing_measurement": "Paired, SAME-conditioning, SAME-compartment measurement of (i) presynaptic ACh release AND (ii) KC->MBON efficacy / MBON output, to establish whether Stahl's graded release plasticity is the SAME variable as the postsynaptic efficacy the model learns (PL13's single most decisive datum). Plus the raw per-compartment CS+:CS- release ratios (the non-public Dryad deposit) to upgrade this test from summary to raw."
+  },
+  "headline": "ZERO-SHOT, SUMMARY-LEVEL: the frozen unified rule does NOT predict Stahl's spatial gradient (Q3 FAIL: slope +0.0347 vs required negative; non-monotone; bootstrap P(slope<0)=0.00) nor the held-out aversive gamma2-gamma3 localized reversal (Q4 FAIL). It is numerically stable under both valences (Q7 PASS). Direction/magnitude are PARTIAL and driven by the ENCODED sign + non-monotone real bouton geometry. It does NOT beat simpler baselines on the gradient (all miss); its real edge is a different measurement (within-compartment bidirectional split). This confirms & quantifies PL07's negative. A failed prediction that localizes a wrong assumption (contacts->Ca == contacts->w0) is a VALID validation outcome (\u00a78).",
+  "runtime_s": 0.38
+}

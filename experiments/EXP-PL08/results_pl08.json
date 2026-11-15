@@ -1,0 +1,1169 @@
+{
+  "experiment": "EXP-PL08",
+  "title": "Does the plasticity rule reproduce Handler 2019 timing-dependent SIGN?",
+  "evidence_class": "synthetic_validation",
+  "biological_evidence": "e3_biological = not_evaluable (no raw Handler trace; summary/plot-only per audit 12b151c)",
+  "summary_qualifier": "summary-level, not raw-trace-validated (Handler 2019 plot-only, on-request; only the qualitative sign-vs-delay SHAPE is targeted)",
+  "no_per_point_fitting": true,
+  "delay_convention": "onset-to-onset; delay>0 = odor BEFORE DA (forward odor->DA); delay<0 = DA BEFORE odor (reverse DA->odor)",
+  "delays": [
+    -12,
+    -11,
+    -10,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "mechanisms": {
+    "magnitude_dependent[brief_odor]": {
+      "role": "v2.1 candidate: sign set by LOCAL Ca-proxy magnitude vs theta + receptor hook; NO timing->sign term. theta=6.000 width=4.800",
+      "da_gated": true,
+      "odor_amp": 1.0,
+      "odor_dur": 1,
+      "curve": [
+        {
+          "delay": -12,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -11,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -10,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -9,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -8,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -7,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -6,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -5,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -4,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -3,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -2,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -1,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": 0,
+          "dg": 0.15570907,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": 1,
+          "dg": 0.13857482,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 1.0,
+            "elig_at_da": 1.0,
+            "local_sign_at_da": 0.778545
+          }
+        },
+        {
+          "delay": 2,
+          "dg": 0.12286801,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.833333,
+            "elig_at_da": 0.875,
+            "local_sign_at_da": 0.791856
+          }
+        },
+        {
+          "delay": 3,
+          "dg": 0.10863807,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.694444,
+            "elig_at_da": 0.765625,
+            "local_sign_at_da": 0.802403
+          }
+        },
+        {
+          "delay": 4,
+          "dg": 0.09585225,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.578704,
+            "elig_at_da": 0.669922,
+            "local_sign_at_da": 0.810826
+          }
+        },
+        {
+          "delay": 5,
+          "dg": 0.08443245,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.482253,
+            "elig_at_da": 0.586182,
+            "local_sign_at_da": 0.817599
+          }
+        },
+        {
+          "delay": 6,
+          "dg": 0.07427778,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.401878,
+            "elig_at_da": 0.512909,
+            "local_sign_at_da": 0.823075
+          }
+        },
+        {
+          "delay": 7,
+          "dg": 0.06527817,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.334898,
+            "elig_at_da": 0.448795,
+            "local_sign_at_da": 0.827524
+          }
+        },
+        {
+          "delay": 8,
+          "dg": 0.05732264,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.279082,
+            "elig_at_da": 0.392696,
+            "local_sign_at_da": 0.831154
+          }
+        },
+        {
+          "delay": 9,
+          "dg": 0.05030405,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.232568,
+            "elig_at_da": 0.343609,
+            "local_sign_at_da": 0.834126
+          }
+        },
+        {
+          "delay": 10,
+          "dg": 0.04412172,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.193807,
+            "elig_at_da": 0.300658,
+            "local_sign_at_da": 0.836567
+          }
+        },
+        {
+          "delay": 11,
+          "dg": 0.03868277,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.161506,
+            "elig_at_da": 0.263076,
+            "local_sign_at_da": 0.838575
+          }
+        },
+        {
+          "delay": 12,
+          "dg": 0.03390256,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.134588,
+            "elig_at_da": 0.230191,
+            "local_sign_at_da": 0.840232
+          }
+        }
+      ],
+      "summary": {
+        "forward_signs": [
+          "+"
+        ],
+        "reverse_signs": [],
+        "forward_has_plasticity": true,
+        "reverse_has_plasticity": false,
+        "n_sign_changes_across_delay": 0,
+        "sign_change_locations": [],
+        "handler_reversal_across_zero": false,
+        "sign_flips_with_delay": false
+      }
+    },
+    "magnitude_dependent[strong_sustained_odor]": {
+      "role": "v2.1 candidate: sign set by LOCAL Ca-proxy magnitude vs theta + receptor hook; NO timing->sign term. theta=6.000 width=4.800",
+      "da_gated": true,
+      "odor_amp": 2.0,
+      "odor_dur": 14,
+      "curve": [
+        {
+          "delay": -12,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -11,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -10,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -9,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -8,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -7,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -6,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -5,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -4,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -3,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -2,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": -1,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": 0,
+          "dg": 0.27290472,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0,
+            "local_sign_at_da": 0.848284
+          }
+        },
+        {
+          "delay": 1,
+          "dg": 0.33834332,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 2.0,
+            "elig_at_da": 2.0,
+            "local_sign_at_da": 0.682262
+          }
+        },
+        {
+          "delay": 2,
+          "dg": 0.20518591,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 3.666667,
+            "elig_at_da": 3.75,
+            "local_sign_at_da": 0.451124
+          }
+        },
+        {
+          "delay": 3,
+          "dg": -0.05871347,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 5.055556,
+            "elig_at_da": 5.28125,
+            "local_sign_at_da": 0.194259
+          }
+        },
+        {
+          "delay": 4,
+          "dg": -0.37486724,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 6.212963,
+            "elig_at_da": 6.621094,
+            "local_sign_at_da": -0.044338
+          }
+        },
+        {
+          "delay": 5,
+          "dg": -0.68933122,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 7.177469,
+            "elig_at_da": 7.793457,
+            "local_sign_at_da": -0.240501
+          }
+        },
+        {
+          "delay": 6,
+          "dg": -0.97603767,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 7.981224,
+            "elig_at_da": 8.819275,
+            "local_sign_at_da": -0.390809
+          }
+        },
+        {
+          "delay": 7,
+          "dg": -1.0,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 8.65102,
+            "elig_at_da": 9.716866,
+            "local_sign_at_da": -0.502239
+          }
+        },
+        {
+          "delay": 8,
+          "dg": -1.0,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 9.209184,
+            "elig_at_da": 10.502257,
+            "local_sign_at_da": -0.584045
+          }
+        },
+        {
+          "delay": 9,
+          "dg": -1.0,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 9.67432,
+            "elig_at_da": 11.189475,
+            "local_sign_at_da": -0.644295
+          }
+        },
+        {
+          "delay": 10,
+          "dg": -1.0,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 10.061933,
+            "elig_at_da": 11.790791,
+            "local_sign_at_da": -0.689098
+          }
+        },
+        {
+          "delay": 11,
+          "dg": -1.0,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 10.384944,
+            "elig_at_da": 12.316942,
+            "local_sign_at_da": -0.722822
+          }
+        },
+        {
+          "delay": 12,
+          "dg": -1.0,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 10.65412,
+            "elig_at_da": 12.777324,
+            "local_sign_at_da": -0.748532
+          }
+        }
+      ],
+      "summary": {
+        "forward_signs": [
+          "+",
+          "-"
+        ],
+        "reverse_signs": [],
+        "forward_has_plasticity": true,
+        "reverse_has_plasticity": false,
+        "n_sign_changes_across_delay": 1,
+        "sign_change_locations": [
+          {
+            "between_delays": [
+              2,
+              3
+            ]
+          }
+        ],
+        "handler_reversal_across_zero": false,
+        "sign_flips_with_delay": true
+      }
+    },
+    "stdp": {
+      "role": "module STDP variant: pre-before-post -> LTP, post-before-pre -> LTD. DA mapped to the instructive POST channel (STATED representational choice: STDP's native post is MBON activity). A_plus=0.20 A_minus=0.22 tau_plus=6.0 tau_minus=6.0",
+      "da_gated": false,
+      "post_channel": "DA pulse (representational mapping)",
+      "curve": [
+        {
+          "delay": -12,
+          "dg": -0.00493489,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0
+          }
+        },
+        {
+          "delay": -11,
+          "dg": -0.00592187,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0
+          }
+        },
+        {
+          "delay": -10,
+          "dg": -0.00710625,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0
+          }
+        },
+        {
+          "delay": -9,
+          "dg": -0.00852749,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0
+          }
+        },
+        {
+          "delay": -8,
+          "dg": -0.01023299,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0
+          }
+        },
+        {
+          "delay": -7,
+          "dg": -0.01227959,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0
+          }
+        },
+        {
+          "delay": -6,
+          "dg": -0.01473551,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0
+          }
+        },
+        {
+          "delay": -5,
+          "dg": -0.01768261,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0
+          }
+        },
+        {
+          "delay": -4,
+          "dg": -0.02121914,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0
+          }
+        },
+        {
+          "delay": -3,
+          "dg": -0.02546296,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0
+          }
+        },
+        {
+          "delay": -2,
+          "dg": -0.03055556,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0
+          }
+        },
+        {
+          "delay": -1,
+          "dg": -0.03666667,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0
+          }
+        },
+        {
+          "delay": 0,
+          "dg": -0.004,
+          "sign": "-",
+          "probe": {
+            "ca_at_da": 0.0,
+            "elig_at_da": 0.0
+          }
+        },
+        {
+          "delay": 1,
+          "dg": 0.03333333,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 1.0,
+            "elig_at_da": 1.0
+          }
+        },
+        {
+          "delay": 2,
+          "dg": 0.02777778,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.833333,
+            "elig_at_da": 0.875
+          }
+        },
+        {
+          "delay": 3,
+          "dg": 0.02314815,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.694444,
+            "elig_at_da": 0.765625
+          }
+        },
+        {
+          "delay": 4,
+          "dg": 0.01929012,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.578704,
+            "elig_at_da": 0.669922
+          }
+        },
+        {
+          "delay": 5,
+          "dg": 0.0160751,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.482253,
+            "elig_at_da": 0.586182
+          }
+        },
+        {
+          "delay": 6,
+          "dg": 0.01339592,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.401878,
+            "elig_at_da": 0.512909
+          }
+        },
+        {
+          "delay": 7,
+          "dg": 0.01116327,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.334898,
+            "elig_at_da": 0.448795
+          }
+        },
+        {
+          "delay": 8,
+          "dg": 0.00930272,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.279082,
+            "elig_at_da": 0.392696
+          }
+        },
+        {
+          "delay": 9,
+          "dg": 0.00775227,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.232568,
+            "elig_at_da": 0.343609
+          }
+        },
+        {
+          "delay": 10,
+          "dg": 0.00646022,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.193807,
+            "elig_at_da": 0.300658
+          }
+        },
+        {
+          "delay": 11,
+          "dg": 0.00538352,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.161506,
+            "elig_at_da": 0.263076
+          }
+        },
+        {
+          "delay": 12,
+          "dg": 0.00448627,
+          "sign": "+",
+          "probe": {
+            "ca_at_da": 0.134588,
+            "elig_at_da": 0.230191
+          }
+        }
+      ],
+      "summary": {
+        "forward_signs": [
+          "+"
+        ],
+        "reverse_signs": [
+          "-"
+        ],
+        "forward_has_plasticity": true,
+        "reverse_has_plasticity": true,
+        "n_sign_changes_across_delay": 1,
+        "sign_change_locations": [
+          {
+            "between_delays": [
+              0,
+              1
+            ]
+          }
+        ],
+        "handler_reversal_across_zero": true,
+        "sign_flips_with_delay": true
+      }
+    },
+    "two_pathway": {
+      "role": "DopR1->depression (three_factor rec=+1) + DopR2->potentiation (three_factor rec=-1), summed; the two receptors given DIFFERENT eligibility time constants (distinct temporal sensitivities). Sign-vs-delay SHAPE is emergent from the differential decay, NOT written per point.",
+      "da_gated": true,
+      "params": {
+        "tau_dep": 12.0,
+        "tau_pot": 4.0,
+        "eta_dep": 0.2,
+        "eta_pot": 0.25
+      },
+      "curve": [
+        {
+          "delay": -12,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "dg_dep": 0.0,
+            "dg_pot": 0.0,
+            "elig_dep_at_da": 0.0,
+            "elig_pot_at_da": 0.0
+          }
+        },
+        {
+          "delay": -11,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "dg_dep": 0.0,
+            "dg_pot": 0.0,
+            "elig_dep_at_da": 0.0,
+            "elig_pot_at_da": 0.0
+          }
+        },
+        {
+          "delay": -10,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "dg_dep": 0.0,
+            "dg_pot": 0.0,
+            "elig_dep_at_da": 0.0,
+            "elig_pot_at_da": 0.0
+          }
+        },
+        {
+          "delay": -9,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "dg_dep": 0.0,
+            "dg_pot": 0.0,
+            "elig_dep_at_da": 0.0,
+            "elig_pot_at_da": 0.0
+          }
+        },
+        {
+          "delay": -8,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "dg_dep": 0.0,
+            "dg_pot": 0.0,
+            "elig_dep_at_da": 0.0,
+            "elig_pot_at_da": 0.0
+          }
+        },
+        {
+          "delay": -7,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "dg_dep": 0.0,
+            "dg_pot": 0.0,
+            "elig_dep_at_da": 0.0,
+            "elig_pot_at_da": 0.0
+          }
+        },
+        {
+          "delay": -6,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "dg_dep": 0.0,
+            "dg_pot": 0.0,
+            "elig_dep_at_da": 0.0,
+            "elig_pot_at_da": 0.0
+          }
+        },
+        {
+          "delay": -5,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "dg_dep": 0.0,
+            "dg_pot": 0.0,
+            "elig_dep_at_da": 0.0,
+            "elig_pot_at_da": 0.0
+          }
+        },
+        {
+          "delay": -4,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "dg_dep": 0.0,
+            "dg_pot": 0.0,
+            "elig_dep_at_da": 0.0,
+            "elig_pot_at_da": 0.0
+          }
+        },
+        {
+          "delay": -3,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "dg_dep": 0.0,
+            "dg_pot": 0.0,
+            "elig_dep_at_da": 0.0,
+            "elig_pot_at_da": 0.0
+          }
+        },
+        {
+          "delay": -2,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "dg_dep": 0.0,
+            "dg_pot": 0.0,
+            "elig_dep_at_da": 0.0,
+            "elig_pot_at_da": 0.0
+          }
+        },
+        {
+          "delay": -1,
+          "dg": 0.0,
+          "sign": "0",
+          "probe": {
+            "dg_dep": 0.0,
+            "dg_pot": 0.0,
+            "elig_dep_at_da": 0.0,
+            "elig_pot_at_da": 0.0
+          }
+        },
+        {
+          "delay": 0,
+          "dg": 0.05,
+          "sign": "+",
+          "probe": {
+            "dg_dep": -0.2,
+            "dg_pot": 0.25,
+            "elig_dep_at_da": 0.0,
+            "elig_pot_at_da": 0.0
+          }
+        },
+        {
+          "delay": 1,
+          "dg": 0.00416667,
+          "sign": "+",
+          "probe": {
+            "dg_dep": -0.183333,
+            "dg_pot": 0.1875,
+            "elig_dep_at_da": 1.0,
+            "elig_pot_at_da": 1.0
+          }
+        },
+        {
+          "delay": 2,
+          "dg": -0.02743056,
+          "sign": "-",
+          "probe": {
+            "dg_dep": -0.168056,
+            "dg_pot": 0.140625,
+            "elig_dep_at_da": 0.916667,
+            "elig_pot_at_da": 0.75
+          }
+        },
+        {
+          "delay": 3,
+          "dg": -0.04858218,
+          "sign": "-",
+          "probe": {
+            "dg_dep": -0.154051,
+            "dg_pot": 0.105469,
+            "elig_dep_at_da": 0.840278,
+            "elig_pot_at_da": 0.5625
+          }
+        },
+        {
+          "delay": 4,
+          "dg": -0.06211179,
+          "sign": "-",
+          "probe": {
+            "dg_dep": -0.141213,
+            "dg_pot": 0.079102,
+            "elig_dep_at_da": 0.770255,
+            "elig_pot_at_da": 0.421875
+          }
+        },
+        {
+          "delay": 5,
+          "dg": -0.0701194,
+          "sign": "-",
+          "probe": {
+            "dg_dep": -0.129446,
+            "dg_pot": 0.059326,
+            "elig_dep_at_da": 0.706067,
+            "elig_pot_at_da": 0.316406
+          }
+        },
+        {
+          "delay": 6,
+          "dg": -0.07416381,
+          "sign": "-",
+          "probe": {
+            "dg_dep": -0.118658,
+            "dg_pot": 0.044495,
+            "elig_dep_at_da": 0.647228,
+            "elig_pot_at_da": 0.237305
+          }
+        },
+        {
+          "delay": 7,
+          "dg": -0.07539926,
+          "sign": "-",
+          "probe": {
+            "dg_dep": -0.10877,
+            "dg_pot": 0.033371,
+            "elig_dep_at_da": 0.593292,
+            "elig_pot_at_da": 0.177979
+          }
+        },
+        {
+          "delay": 8,
+          "dg": -0.07467782,
+          "sign": "-",
+          "probe": {
+            "dg_dep": -0.099706,
+            "dg_pot": 0.025028,
+            "elig_dep_at_da": 0.543851,
+            "elig_pot_at_da": 0.133484
+          }
+        },
+        {
+          "delay": 9,
+          "dg": -0.07262604,
+          "sign": "-",
+          "probe": {
+            "dg_dep": -0.091397,
+            "dg_pot": 0.018771,
+            "elig_dep_at_da": 0.49853,
+            "elig_pot_at_da": 0.100113
+          }
+        },
+        {
+          "delay": 10,
+          "dg": -0.0697024,
+          "sign": "-",
+          "probe": {
+            "dg_dep": -0.083781,
+            "dg_pot": 0.014078,
+            "elig_dep_at_da": 0.456986,
+            "elig_pot_at_da": 0.075085
+          }
+        },
+        {
+          "delay": 11,
+          "dg": -0.06624026,
+          "sign": "-",
+          "probe": {
+            "dg_dep": -0.076799,
+            "dg_pot": 0.010559,
+            "elig_dep_at_da": 0.418904,
+            "elig_pot_at_da": 0.056314
+          }
+        },
+        {
+          "delay": 12,
+          "dg": -0.06248004,
+          "sign": "-",
+          "probe": {
+            "dg_dep": -0.070399,
+            "dg_pot": 0.007919,
+            "elig_dep_at_da": 0.383995,
+            "elig_pot_at_da": 0.042235
+          }
+        }
+      ],
+      "summary": {
+        "forward_signs": [
+          "+",
+          "-"
+        ],
+        "reverse_signs": [],
+        "forward_has_plasticity": true,
+        "reverse_has_plasticity": false,
+        "n_sign_changes_across_delay": 1,
+        "sign_change_locations": [
+          {
+            "between_delays": [
+              1,
+              2
+            ]
+          }
+        ],
+        "handler_reversal_across_zero": false,
+        "sign_flips_with_delay": true
+      }
+    }
+  },
+  "encoded_vs_predicted": {
+    "magnitude_dependent": {
+      "timing_dependent_sign": "NO (gap)",
+      "why": "sign is set by the local Ca-proxy magnitude vs theta (+ receptor hook), not by timing. Any sign change across POSITIVE delay (strong-odor regime) is a Ca-magnitude-crossing-theta artifact of Ca decay, not a timing mechanism; and the DA-gated eligibility machinery gives ZERO on the reverse (DA->odor) side -> it CANNOT produce Handler's forward/reverse reversal across zero.",
+      "encoded_or_predicted": "neither predicts nor can encode Handler's reversal; sign is magnitude-encoded, orthogonal to timing -> GAP"
+    },
+    "stdp": {
+      "timing_dependent_sign": "YES (emergent from the STDP kernel)",
+      "why": "pre-before-post (odor->DA) -> potentiation, post-before-pre (DA->odor) -> depression: a sign flip at delay~0 and OPPOSING signs forward vs reverse -- Handler's qualitative shape. The flip is an intrinsic property of the STDP kernel, NOT fit to Handler points.",
+      "encoded_or_predicted": "SHAPE (flip + reversal) is PREDICTED by the STDP form; the specific direction-of-sign mapping (which side potentiates) is a representational CHOICE (A_plus/A_minus + DA->post mapping), not a per-point fit. NOT the v2.1 DA-gated biological candidate."
+    },
+    "two_pathway": {
+      "timing_dependent_sign": "PARTIAL (emergent sign flip in the forward window; no across-zero reversal with the current eligibility machinery)",
+      "why": "differential eligibility decay of the two receptor pathways makes potentiation dominate at short odor->DA delay and depression at long delay -> an EMERGENT biphasic sign flip vs delay (matching Handler's two-receptor account). But both pathways are DA-gated via the same odor-driven eligibility trace, which is ~0 for DA-before-odor -> reverse side ~0 -> it reproduces the sign-FLIP but not the full forward/reverse REVERSAL.",
+      "encoded_or_predicted": "the sign-vs-delay SHAPE (forward-window flip) is PREDICTED from differential kinetics; only the biological fact of two receptors with distinct tau is put in (not the delay of the flip). Across-zero reversal is a GAP (ties to PL05: eligibility enforces the odor->DA vs DA->odor asymmetry)."
+    }
+  },
+  "necessity": {
+    "is_a_timing->sign_mechanism_NECESSARY": true,
+    "reason": "the v2.1 magnitude/receptor rule's sign is magnitude-encoded and timing-independent (fails to flip sign with timing and gives zero on the reverse side) -> reproducing Handler's timing->sign REQUIRES an added STDP-like (pre/post) timing kernel or a differential-two-pathway timing mechanism. Ties to PL05: the sign there is receptor/magnitude-carried, not timing.",
+    "which_reproduces_reversal_across_zero": "only STDP (needs BOTH a pre trace AND a post trace); two_pathway (one odor-driven eligibility trace) gives the forward-window flip only; magnitude_dependent gives neither."
+  },
+  "runtime_s": 0.352
+}

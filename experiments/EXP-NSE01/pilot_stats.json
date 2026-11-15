@@ -1,0 +1,135 @@
+{
+  "experiment": "EXP-NSE01",
+  "framing": "graph construction + topology stats ONLY; scaling is exploratory; emergence/capability NOT claimed; a scaled graph is not a larger animal",
+  "release": "630",
+  "source_sha256": "94db8c650533bc36ffa3223f2e62325d5648b8d6bd31c3a4e1c804628c7557b3",
+  "seed": 20260101,
+  "inter_copy_frac": 0.001,
+  "table": [
+    {
+      "config": "real_1x",
+      "n_nodes": 127400,
+      "n_edges": 14687178,
+      "mean_degree": 115.284,
+      "frac_excitatory": 0.599198,
+      "frac_inhibitory": 0.400802,
+      "mean_contacts": 3.5945,
+      "edge_list_gib": 0.1778,
+      "estimate_total_gib": 0.2877,
+      "generation_seconds": 3.554,
+      "self_loops": 0
+    },
+    {
+      "config": "replicate_2x",
+      "n_nodes": 254800,
+      "n_edges": 29403730,
+      "mean_degree": 115.3993,
+      "frac_excitatory": 0.599197,
+      "frac_inhibitory": 0.400803,
+      "mean_contacts": 3.5945,
+      "edge_list_gib": 0.356,
+      "estimate_total_gib": 0.576,
+      "generation_seconds": 0.327,
+      "self_loops": 0
+    },
+    {
+      "config": "replicate_5x",
+      "n_nodes": 637000,
+      "n_edges": 73509325,
+      "mean_degree": 115.3993,
+      "frac_excitatory": 0.599199,
+      "frac_inhibitory": 0.400801,
+      "mean_contacts": 3.5945,
+      "edge_list_gib": 0.89,
+      "estimate_total_gib": 1.4401,
+      "generation_seconds": 0.797,
+      "self_loops": 0
+    },
+    {
+      "config": "proportional_2x",
+      "n_nodes": 254800,
+      "n_edges": 29317761,
+      "mean_degree": 115.0619,
+      "frac_excitatory": 0.599222,
+      "frac_inhibitory": 0.400778,
+      "mean_contacts": 3.5942,
+      "edge_list_gib": 0.355,
+      "estimate_total_gib": 0.5754,
+      "generation_seconds": 14.208,
+      "self_loops": 0
+    },
+    {
+      "config": "proportional_5x",
+      "n_nodes": 637000,
+      "n_edges": 73376558,
+      "mean_degree": 115.1908,
+      "frac_excitatory": 0.599199,
+      "frac_inhibitory": 0.400801,
+      "mean_contacts": 3.5952,
+      "edge_list_gib": 0.8884,
+      "estimate_total_gib": 1.4386,
+      "generation_seconds": 46.505,
+      "self_loops": 0
+    }
+  ],
+  "invariants": {
+    "replicate_2x": {
+      "node_count": true,
+      "intra_edge_count": true,
+      "degree_preserved_each_copy": true,
+      "ei_fraction_base": 0.5991982939132351,
+      "ei_fraction_rep": 0.5991972106940174,
+      "ei_preserved": true,
+      "all_passed": true
+    },
+    "replicate_5x": {
+      "node_count": true,
+      "intra_edge_count": true,
+      "degree_preserved_each_copy": true,
+      "ei_fraction_base": 0.5991982939132351,
+      "ei_fraction_rep": 0.5991991084124361,
+      "ei_preserved": true,
+      "all_passed": true
+    },
+    "proportional_2x": {
+      "node_count": true,
+      "base_mean_degree": 115.28397174254317,
+      "expanded_mean_degree": 115.06185635792778,
+      "mean_degree_rel_error": 0.0019266805372686981,
+      "mean_degree_preserved": true,
+      "ei_fraction_base": 0.5991982939132351,
+      "ei_fraction_expanded": 0.5992222598444676,
+      "ei_abs_error": 2.3965931232550197e-05,
+      "ei_preserved": true,
+      "all_passed": true
+    },
+    "proportional_5x": {
+      "node_count": true,
+      "base_mean_degree": 115.28397174254317,
+      "expanded_mean_degree": 115.19082888540031,
+      "mean_degree_rel_error": 0.0008079428192400918,
+      "mean_degree_preserved": true,
+      "ei_fraction_base": 0.5991982939132351,
+      "ei_fraction_expanded": 0.5991988885605672,
+      "ei_abs_error": 5.946473321527534e-07,
+      "ei_preserved": true,
+      "all_passed": true
+    }
+  },
+  "estimate_10x_replicate": {
+    "n_nodes": 1274000,
+    "n_edges": 147018650,
+    "edge_list_bytes": 1911242450,
+    "csr_bytes": 1181245204,
+    "total_bytes": 3092487654,
+    "total_gib": 2.880103563889861
+  },
+  "estimate_10x_proportional": {
+    "n_nodes": 1274000,
+    "n_edges": 146871780,
+    "edge_list_bytes": 1909333140,
+    "csr_bytes": 1180070244,
+    "total_bytes": 3089403384,
+    "total_gib": 2.877231113612652
+  }
+}

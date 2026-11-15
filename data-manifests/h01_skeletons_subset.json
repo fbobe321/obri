@@ -1,0 +1,38 @@
+{
+  "experiment": "EXP-HUM04",
+  "dataset": "H01 human temporal cortex (Harvard/Google), bounded skeleton subset",
+  "source_bucket": "gs://h01-release/h01-scripts-supplementary-files/prune_a_batch_of_skeletons_ig_parallel/20200916c3_skeletons_6class_plus_myelin/",
+  "gcs_json_api": "https://storage.googleapis.com/storage/v1/b/h01-release/o?prefix=h01-scripts-supplementary-files/prune_a_batch_of_skeletons_ig_parallel/20200916c3_skeletons_6class_plus_myelin/",
+  "acquired_utc": "2026-11-12T23:31:15Z",
+  "content": "per-segment SWC skeletons; node type col = 6-class cell label (%1000) + myelin(>=1000)",
+  "license": "H01 public release (CC-BY-4.0); raw EM not downloaded (1.4 PB).",
+  "honesty": "DIFFERENT specimen from OBRI functional data -> population priors only; morphology + node cell-class ONLY, NOT connectivity (synapse graph = BigQuery).",
+  "n_zips": 3,
+  "total_download_bytes": 41830683,
+  "objects": [
+    {
+      "object": "h01-scripts-supplementary-files/prune_a_batch_of_skeletons_ig_parallel/20200916c3_skeletons_6class_plus_myelin/1038.zip",
+      "gcs_uri": "gs://h01-release/h01-scripts-supplementary-files/prune_a_batch_of_skeletons_ig_parallel/20200916c3_skeletons_6class_plus_myelin/1038.zip",
+      "local_path": "data/raw/h01_skeletons/1038.zip",
+      "size_bytes": 522546,
+      "sha256": "ceca7a483a55920c16d0b7b6a4135a61822983da6d29848ee9812d306e34c449",
+      "sha256_head64k": "16bd0aca3b9edff1223f1ecd36969f3c9369119fed8ec606c33dfe1fb79b80e9"
+    },
+    {
+      "object": "h01-scripts-supplementary-files/prune_a_batch_of_skeletons_ig_parallel/20200916c3_skeletons_6class_plus_myelin/1037.zip",
+      "gcs_uri": "gs://h01-release/h01-scripts-supplementary-files/prune_a_batch_of_skeletons_ig_parallel/20200916c3_skeletons_6class_plus_myelin/1037.zip",
+      "local_path": "data/raw/h01_skeletons/1037.zip",
+      "size_bytes": 20352918,
+      "sha256": "4bf2cb8c8c28046ee66980d50881f3b970edbd6d99df9f92f96ac7f0ecab6f2f",
+      "sha256_head64k": "03845890c709a1c04c093f5d501667a1a3abcbdf0f3b8bda3c44aefa43447d2f"
+    },
+    {
+      "object": "h01-scripts-supplementary-files/prune_a_batch_of_skeletons_ig_parallel/20200916c3_skeletons_6class_plus_myelin/1051.zip",
+      "gcs_uri": "gs://h01-release/h01-scripts-supplementary-files/prune_a_batch_of_skeletons_ig_parallel/20200916c3_skeletons_6class_plus_myelin/1051.zip",
+      "local_path": "data/raw/h01_skeletons/1051.zip",
+      "size_bytes": 20955219,
+      "sha256": "e597323319ab7357d5d88ce50078b6d34c978b4c550d95fb82b60b24be3311e8",
+      "sha256_head64k": "58266c74c18537e08fb47c119b184046ce57cd125b37a3d7af6eed0154abad52"
+    }
+  ]
+}

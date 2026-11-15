@@ -1,0 +1,468 @@
+{
+  "experiment": "EXP-PL17",
+  "title": "In-silico recovery / power / false-positive validation of the two preregistered mechanism-discrimination statistics (PL10 E1 receptor-KO; PL16 partial-correlation) on LABELED synthetic ground truth",
+  "evidence_level": "synthetic_validation (method validation)",
+  "claim_guard": "The STATISTICS are under test, not re-tuned. Synthetic generators are LABELED. Both truths fed (honest FPR). No external data; no human->fly transfer; e3_biological = not_evaluable.",
+  "reused_read_only": [
+    "experiments/EXP-PL10/run_pl10.py",
+    "experiments/EXP-PL16/run_pl16.py",
+    "obri/circuits/plastic_synapse.py (PlasticityParams)"
+  ],
+  "timing_axis_PL10_E1": {
+    "statistic": "PL10 E1 -- receptor-KO lobe abolition (does a single KO abolish exactly one lobe?)",
+    "decision_readings": {
+      "lenient": "call two-pathway if ANY single KO looks monophasic",
+      "strict": "call two-pathway ONLY if the two KOs abolish COMPLEMENTARY lobes (one forward-only, one reverse-only) -- the actual E1 structural signature"
+    },
+    "detection_rule": "per lobe: two-sided one-sample t-test (df=N-1) at alpha=0.05 on N flies' per-lobe window-mean; lobe 'alive' iff reject 0. NOT tuned.",
+    "noise_model": "per-fly Gaussian noise sigma on each lobe's window-mean magnitude; N flies per condition; windows fwd=delays[1..6], rev=delays[-6..-1].",
+    "ground_truth_lobe_means": {
+      "STDP_single_kernel": {
+        "WT": {
+          "fwd": 0.06651,
+          "rev": -0.02217
+        },
+        "KO_A": {
+          "fwd": 0.0,
+          "rev": 0.0
+        },
+        "KO_B": {
+          "fwd": 0.06651,
+          "rev": -0.02217
+        }
+      },
+      "two_pathway": {
+        "WT": {
+          "fwd": 0.03794,
+          "rev": -0.01356
+        },
+        "KO_A": {
+          "fwd": 0.03794,
+          "rev": 0.0
+        },
+        "KO_B": {
+          "fwd": 0.0,
+          "rev": -0.01356
+        }
+      }
+    },
+    "detection_floor": {
+      "weak_surviving_lobe_DopR2KO_reverse": 0.01356,
+      "strong_surviving_lobe_DopR1KO_forward": 0.03794,
+      "note": "power is limited by the WEAK reverse survivor (DopR2-KO): detecting its ~0.014 window-mean against sigma is the binding constraint."
+    },
+    "grid_N_sigma": {
+      "N=4,sigma=0.005": {
+        "power_lenient": 0.9932,
+        "fpr_lenient": 0.1003,
+        "power_strict": 0.8438,
+        "fpr_strict": 0.0
+      },
+      "N=4,sigma=0.01": {
+        "power_lenient": 0.9742,
+        "fpr_lenient": 0.2457,
+        "power_strict": 0.403,
+        "fpr_strict": 0.007
+      },
+      "N=4,sigma=0.02": {
+        "power_lenient": 0.7482,
+        "fpr_lenient": 0.6817,
+        "power_strict": 0.1032,
+        "fpr_strict": 0.0278
+      },
+      "N=4,sigma=0.03": {
+        "power_lenient": 0.5092,
+        "fpr_lenient": 0.7408,
+        "power_strict": 0.039,
+        "fpr_strict": 0.0348
+      },
+      "N=4,sigma=0.05": {
+        "power_lenient": 0.3202,
+        "fpr_lenient": 0.4988,
+        "power_strict": 0.0115,
+        "fpr_strict": 0.0177
+      },
+      "N=4,sigma=0.08": {
+        "power_lenient": 0.2293,
+        "fpr_lenient": 0.337,
+        "power_strict": 0.0112,
+        "fpr_strict": 0.0085
+      },
+      "N=6,sigma=0.005": {
+        "power_lenient": 0.9978,
+        "fpr_lenient": 0.089,
+        "power_strict": 0.8992,
+        "fpr_strict": 0.0
+      },
+      "N=6,sigma=0.01": {
+        "power_lenient": 0.988,
+        "fpr_lenient": 0.111,
+        "power_strict": 0.6955,
+        "fpr_strict": 0.0008
+      },
+      "N=6,sigma=0.02": {
+        "power_lenient": 0.9385,
+        "fpr_lenient": 0.4575,
+        "power_strict": 0.2407,
+        "fpr_strict": 0.0187
+      },
+      "N=6,sigma=0.03": {
+        "power_lenient": 0.7285,
+        "fpr_lenient": 0.721,
+        "power_strict": 0.0862,
+        "fpr_strict": 0.0333
+      },
+      "N=6,sigma=0.05": {
+        "power_lenient": 0.4373,
+        "fpr_lenient": 0.7035,
+        "power_strict": 0.0267,
+        "fpr_strict": 0.037
+      },
+      "N=6,sigma=0.08": {
+        "power_lenient": 0.291,
+        "fpr_lenient": 0.4445,
+        "power_strict": 0.0095,
+        "fpr_strict": 0.0168
+      },
+      "N=8,sigma=0.005": {
+        "power_lenient": 0.9978,
+        "fpr_lenient": 0.098,
+        "power_strict": 0.9055,
+        "fpr_strict": 0.0
+      },
+      "N=8,sigma=0.01": {
+        "power_lenient": 0.9932,
+        "fpr_lenient": 0.0963,
+        "power_strict": 0.8313,
+        "fpr_strict": 0.0
+      },
+      "N=8,sigma=0.02": {
+        "power_lenient": 0.9673,
+        "fpr_lenient": 0.3225,
+        "power_strict": 0.3495,
+        "fpr_strict": 0.0127
+      },
+      "N=8,sigma=0.03": {
+        "power_lenient": 0.8708,
+        "fpr_lenient": 0.6025,
+        "power_strict": 0.159,
+        "fpr_strict": 0.0225
+      },
+      "N=8,sigma=0.05": {
+        "power_lenient": 0.5423,
+        "fpr_lenient": 0.771,
+        "power_strict": 0.044,
+        "fpr_strict": 0.036
+      },
+      "N=8,sigma=0.08": {
+        "power_lenient": 0.3277,
+        "fpr_lenient": 0.5603,
+        "power_strict": 0.0143,
+        "fpr_strict": 0.0225
+      },
+      "N=12,sigma=0.005": {
+        "power_lenient": 0.9958,
+        "fpr_lenient": 0.0953,
+        "power_strict": 0.9,
+        "fpr_strict": 0.0
+      },
+      "N=12,sigma=0.01": {
+        "power_lenient": 0.9978,
+        "fpr_lenient": 0.0922,
+        "power_strict": 0.895,
+        "fpr_strict": 0.0
+      },
+      "N=12,sigma=0.02": {
+        "power_lenient": 0.9772,
+        "fpr_lenient": 0.1635,
+        "power_strict": 0.518,
+        "fpr_strict": 0.0018
+      },
+      "N=12,sigma=0.03": {
+        "power_lenient": 0.9495,
+        "fpr_lenient": 0.4088,
+        "power_strict": 0.2562,
+        "fpr_strict": 0.0152
+      },
+      "N=12,sigma=0.05": {
+        "power_lenient": 0.7167,
+        "fpr_lenient": 0.7445,
+        "power_strict": 0.0793,
+        "fpr_strict": 0.0352
+      },
+      "N=12,sigma=0.08": {
+        "power_lenient": 0.4268,
+        "fpr_lenient": 0.7027,
+        "power_strict": 0.0255,
+        "fpr_strict": 0.0305
+      },
+      "N=20,sigma=0.005": {
+        "power_lenient": 0.998,
+        "fpr_lenient": 0.093,
+        "power_strict": 0.9153,
+        "fpr_strict": 0.0
+      },
+      "N=20,sigma=0.01": {
+        "power_lenient": 0.9975,
+        "fpr_lenient": 0.0953,
+        "power_strict": 0.9085,
+        "fpr_strict": 0.0
+      },
+      "N=20,sigma=0.02": {
+        "power_lenient": 0.9875,
+        "fpr_lenient": 0.087,
+        "power_strict": 0.734,
+        "fpr_strict": 0.0
+      },
+      "N=20,sigma=0.03": {
+        "power_lenient": 0.9702,
+        "fpr_lenient": 0.204,
+        "power_strict": 0.4218,
+        "fpr_strict": 0.0073
+      },
+      "N=20,sigma=0.05": {
+        "power_lenient": 0.895,
+        "fpr_lenient": 0.5753,
+        "power_strict": 0.172,
+        "fpr_strict": 0.0232
+      },
+      "N=20,sigma=0.08": {
+        "power_lenient": 0.601,
+        "fpr_lenient": 0.7695,
+        "power_strict": 0.051,
+        "fpr_strict": 0.0315
+      },
+      "N=40,sigma=0.005": {
+        "power_lenient": 0.998,
+        "fpr_lenient": 0.1003,
+        "power_strict": 0.898,
+        "fpr_strict": 0.0
+      },
+      "N=40,sigma=0.01": {
+        "power_lenient": 0.9965,
+        "fpr_lenient": 0.0985,
+        "power_strict": 0.9058,
+        "fpr_strict": 0.0
+      },
+      "N=40,sigma=0.02": {
+        "power_lenient": 0.9965,
+        "fpr_lenient": 0.1005,
+        "power_strict": 0.8865,
+        "fpr_strict": 0.0
+      },
+      "N=40,sigma=0.03": {
+        "power_lenient": 0.9908,
+        "fpr_lenient": 0.1017,
+        "power_strict": 0.7195,
+        "fpr_strict": 0.0003
+      },
+      "N=40,sigma=0.05": {
+        "power_lenient": 0.9732,
+        "fpr_lenient": 0.2958,
+        "power_strict": 0.3538,
+        "fpr_strict": 0.0127
+      },
+      "N=40,sigma=0.08": {
+        "power_lenient": 0.8387,
+        "fpr_lenient": 0.6292,
+        "power_strict": 0.137,
+        "fpr_strict": 0.0293
+      }
+    },
+    "biologically_plausible_operating_points": {
+      "handler_like_N8_sigma0.02": {
+        "power_lenient": 0.969,
+        "fpr_lenient": 0.297,
+        "power_strict": 0.3352,
+        "fpr_strict": 0.0085
+      },
+      "handler_generous_N12_sigma0.01": {
+        "power_lenient": 0.9975,
+        "fpr_lenient": 0.0907,
+        "power_strict": 0.898,
+        "fpr_strict": 0.0
+      }
+    },
+    "B_draws_per_cell": 4000
+  },
+  "weight_sign_axis_PL16_partialcorr": {
+    "statistic": "PL16 primary -- partial Spearman rho(sign, axis | weight)",
+    "decision_rule": "reject conflation (favor decoupling) iff |rho_hat| > tau; tau = 0.975 quantile of |rho| under the conflate null at N (preregistered). Nominal two-sided FPR = 0.05 by construction when calibration matches.",
+    "generators": "LABELED: conflate = b=u*exp(eps) (alpha=0); decouple = b=u*exp(alpha*(a-3)+field+eps). PL16 generate_population + partial_spearman, read-only.",
+    "pool": {
+      "n_boutons": 3500,
+      "axis_medians": [
+        4,
+        2,
+        4,
+        8,
+        4
+      ],
+      "note": "anatomy-faithful synthetic pool; reproduces PL16 full-pool separation."
+    },
+    "reference": {
+      "alpha_decouple": 0.25,
+      "sigma_axial": 1.0,
+      "n_davidson": 263,
+      "tau_at_263_cleanweight": 0.1438,
+      "conflate_null_sd_at_263": 0.0634
+    },
+    "confusion_vs_N": {
+      "N=100": {
+        "fpr": 0.0235,
+        "power": 1.0,
+        "conflate_rho_mean": -0.0022,
+        "conflate_rho_sd": 0.1062,
+        "decouple_rho_mean": -0.7201,
+        "tau": 0.2352
+      },
+      "N=150": {
+        "fpr": 0.021,
+        "power": 1.0,
+        "conflate_rho_mean": 0.0017,
+        "conflate_rho_sd": 0.0861,
+        "decouple_rho_mean": -0.7258,
+        "tau": 0.198
+      },
+      "N=200": {
+        "fpr": 0.0205,
+        "power": 1.0,
+        "conflate_rho_mean": -0.0019,
+        "conflate_rho_sd": 0.0735,
+        "decouple_rho_mean": -0.7288,
+        "tau": 0.1688
+      },
+      "N=263": {
+        "fpr": 0.04,
+        "power": 1.0,
+        "conflate_rho_mean": -0.0116,
+        "conflate_rho_sd": 0.0659,
+        "decouple_rho_mean": -0.7349,
+        "tau": 0.1378
+      },
+      "N=350": {
+        "fpr": 0.0275,
+        "power": 1.0,
+        "conflate_rho_mean": -0.0109,
+        "conflate_rho_sd": 0.0566,
+        "decouple_rho_mean": -0.7371,
+        "tau": 0.1249
+      },
+      "N=500": {
+        "fpr": 0.02,
+        "power": 1.0,
+        "conflate_rho_mean": -0.0135,
+        "conflate_rho_sd": 0.0471,
+        "decouple_rho_mean": -0.7383,
+        "tau": 0.1114
+      }
+    },
+    "confusion_vs_axial_scatter_at_263": {
+      "sigma_axial=0.0": {
+        "fpr": 0.031,
+        "power": 1.0,
+        "conflate_rho_mean": -0.014,
+        "conflate_rho_sd": 0.0631,
+        "decouple_rho_mean": -0.8583,
+        "tau": 0.1441
+      },
+      "sigma_axial=1.0": {
+        "fpr": 0.016,
+        "power": 1.0,
+        "conflate_rho_mean": -0.0109,
+        "conflate_rho_sd": 0.0626,
+        "decouple_rho_mean": -0.7347,
+        "tau": 0.1492
+      },
+      "sigma_axial=2.0": {
+        "fpr": 0.029,
+        "power": 1.0,
+        "conflate_rho_mean": -0.0118,
+        "conflate_rho_sd": 0.0643,
+        "decouple_rho_mean": -0.5467,
+        "tau": 0.1453
+      },
+      "sigma_axial=4.0": {
+        "fpr": 0.025,
+        "power": 0.9965,
+        "conflate_rho_mean": -0.0128,
+        "conflate_rho_sd": 0.0644,
+        "decouple_rho_mean": -0.3176,
+        "tau": 0.1481
+      },
+      "sigma_axial=8.0": {
+        "fpr": 0.034,
+        "power": 0.661,
+        "conflate_rho_mean": -0.0103,
+        "conflate_rho_sd": 0.0647,
+        "decouple_rho_mean": -0.1655,
+        "tau": 0.1406
+      },
+      "sigma_axial=16.0": {
+        "fpr": 0.0265,
+        "power": 0.1675,
+        "conflate_rho_mean": -0.0113,
+        "conflate_rho_sd": 0.0635,
+        "decouple_rho_mean": -0.0828,
+        "tau": 0.1432
+      },
+      "sigma_axial=32.0": {
+        "fpr": 0.0285,
+        "power": 0.065,
+        "conflate_rho_mean": -0.0102,
+        "conflate_rho_sd": 0.0644,
+        "decouple_rho_mean": -0.041,
+        "tau": 0.1417
+      }
+    },
+    "BLIND_SPOT_weight_measured_with_error_at_263": {
+      "description": "conflate truth + control weight measured with multiplicative error sigma_w, scored against the CLEAN-weight tau. FPR inflation here = the partial-corr test is confounded when the weight proxy is noisy and axis-correlated.",
+      "cells": {
+        "sigma_w=0.0": {
+          "fpr": 0.034,
+          "power": 1.0,
+          "conflate_rho_mean": -0.0104,
+          "conflate_rho_sd": 0.0668,
+          "decouple_rho_mean": -0.7355
+        },
+        "sigma_w=0.1": {
+          "fpr": 0.0335,
+          "power": 1.0,
+          "conflate_rho_mean": -0.0247,
+          "conflate_rho_sd": 0.0634,
+          "decouple_rho_mean": -0.7323
+        },
+        "sigma_w=0.2": {
+          "fpr": 0.0865,
+          "power": 1.0,
+          "conflate_rho_mean": -0.0528,
+          "conflate_rho_sd": 0.0645,
+          "decouple_rho_mean": -0.7059
+        },
+        "sigma_w=0.4": {
+          "fpr": 0.3065,
+          "power": 1.0,
+          "conflate_rho_mean": -0.1126,
+          "conflate_rho_sd": 0.0631,
+          "decouple_rho_mean": -0.6476
+        },
+        "sigma_w=0.8": {
+          "fpr": 0.721,
+          "power": 1.0,
+          "conflate_rho_mean": -0.1786,
+          "conflate_rho_sd": 0.0595,
+          "decouple_rho_mean": -0.5994
+        }
+      }
+    },
+    "reference_cell_confusion": {
+      "fpr": 0.031,
+      "power": 1.0,
+      "conflate_rho_mean": -0.0108,
+      "conflate_rho_sd": 0.0644,
+      "decouple_rho_mean": -0.7348
+    },
+    "B_draws_per_label_per_cell": 2000
+  },
+  "runtime_s": 28.16
+}

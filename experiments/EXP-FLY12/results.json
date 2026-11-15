@@ -1,0 +1,177 @@
+{
+  "experiment": "EXP-FLY12",
+  "goal": "Does anatomically-correct SENSORY-ENTRY drive provide independently measurable predictive value over command-output drive + nulls + a drive-blind baseline? Direct test of FLY11's drive-mis-specification hypothesis.",
+  "evidence": "analysis / held-out ANATOMICAL prediction (SEZ membership held out from the model). NOT held-out biological ACTIVITY prediction: no streamable sensory-evoked whole-brain calcium with usable stimulus timing (EXP-FLY08c).",
+  "pre_committed_spec": "experiments/EXP-FLY12/drive_metric_spec.json",
+  "provenance_connectome": {
+    "source": "github.com/flyconnectome/flywire_annotations",
+    "file": "supplemental_files/Supplemental_file1_neuron_annotations.tsv",
+    "url": "https://raw.githubusercontent.com/flyconnectome/flywire_annotations/main/supplemental_files/Supplemental_file1_neuron_annotations.tsv",
+    "flywire_release": "783",
+    "sha256": "b214970b55d2fbe0853bba536fdcb9e28730f4eb7ab06f600491df795da683cd",
+    "citation": "Schlegel et al., Nature 2024 (FlyWire annotations); Dorkenwald et al., Nature 2024 (FlyWire connectome); CC-BY 4.0",
+    "local_raw": "data/raw/flywire/ (gitignored)",
+    "manifest": "data-manifests/flywire_annotations.yaml",
+    "registration_grade": "R2",
+    "registration_grade_note": "R2 = coarse regional correspondence by anatomical soma position (canonical ML/DV/AP axes). Different individuals + unsegmented voxel recording => never R3/R4; cross-individual axis orientation carries a flip ambiguity (documented, tested as sensitivity, never fit).",
+    "n_annotated_neurons": 139248,
+    "available": true
+  },
+  "held_out_ground_truth": {
+    "name": "SEZ neuron membership (Shiu sez_neurons.pickle)",
+    "n_sez_cell_types": 106,
+    "n_sez_in_model": 369,
+    "population_base_rate": 0.0029,
+    "held_out_sense": "model uses only edges + driven-neuron identity; never SEZ labels"
+  },
+  "propagation_model": {
+    "form": "rectified-linear connectivity propagation, a_{k+1}=relu(M@a_k) max-normalized, act=sum beta^k a_k",
+    "beta": 0.5,
+    "K": 3
+  },
+  "metric": "SEZ log2-enrichment = log2(activation-weighted SEZ fraction / base rate)",
+  "validation_surrogate_vs_LIF": {
+    "LIF_sugar_SEZ_log2enrich": 5.301,
+    "LIF_sugar_n_active": 394,
+    "surrogate_sugar_SEZ_log2enrich": 5.535,
+    "agree": true,
+    "note": "surrogate reproduces the committed LIF's SEZ localization -> credible stand-in for the scrambled-graph nulls the full LIF cannot afford."
+  },
+  "arms_taste_condition_target_SEZ": {
+    "a_sensory_entry_gustatory": {
+      "drive": "cell_class==gustatory",
+      "n_drive": 391,
+      "SEZ_log2enrich": 5.292,
+      "act_mean_DV": 0.73
+    },
+    "a_sensory_entry_sugar21": {
+      "drive": "21 published sugar GRNs",
+      "n_drive": 21,
+      "SEZ_log2enrich": 5.535,
+      "act_mean_DV": 0.852
+    },
+    "a_sensory_entry_sugar_LIF_anchored": {
+      "drive": "committed Brian2 LIF sugarR activation",
+      "n_active": 394,
+      "SEZ_log2enrich": 5.301
+    },
+    "b_command_output_DN": {
+      "drive": "super_class==descending (command OUTPUT)",
+      "n_drive": 1086,
+      "SEZ_log2enrich": 3.849,
+      "act_mean_DV": 0.65
+    },
+    "b_command_output_DN_LIF_anchored": {
+      "drive": "committed locomotor_DN_only LIF activation",
+      "n_active": 10852,
+      "SEZ_log2enrich": 2.124
+    },
+    "b_downstream_of_GRN_injection": {
+      "drive": "direct postsynaptic partners of sugar GRNs (SS6.1 convenience config)",
+      "n_drive": 286,
+      "SEZ_log2enrich": 4.447,
+      "act_mean_DV": 0.634,
+      "note": "labelled NEGATIVE demo of injecting downstream for convenient numbers"
+    },
+    "c_scrambled_connectivity_null": {
+      "n_draws": 150,
+      "mean": 0.575,
+      "ci95": [
+        0.207,
+        1.005
+      ],
+      "note": "gustatory drive, postsynaptic indices permuted (topology destroyed)"
+    },
+    "d_degree_preserving_null": {
+      "n_draws": 2000,
+      "mean": 1.342,
+      "ci95": [
+        -0.08,
+        2.696
+      ],
+      "note": "SEZ labels permuted within weighted-degree deciles; gustatory activation scored"
+    },
+    "e_statistical_baseline_degree": {
+      "predictor": "activation proportional to weighted in-degree (drive-blind)",
+      "SEZ_log2enrich": 1.374
+    }
+  },
+  "cross_condition_specificity": {
+    "design": "SAME model + metric, DIFFERENT sensory entry; each channel should hit ITS OWN anatomical target. Gustatory target=SEZ; olfactory target=antennal lobe (NOT SEZ).",
+    "gustatory_SEZ_log2enrich_boot_mean": 5.276,
+    "gustatory_boot_ci95": [
+      5.086,
+      5.419
+    ],
+    "olfactory_SEZ_log2enrich_boot_mean": -0.621,
+    "olfactory_boot_ci95": [
+      -0.661,
+      -0.583
+    ],
+    "mechanosensory_SEZ_log2enrich": 3.889,
+    "dissociation_gust_minus_olf": 5.897,
+    "cis_disjoint": true,
+    "note": "gustatory>>olfactory with disjoint CIs => SEZ routing is stimulus-channel-specific, not a hub artifact (both share the same propagation model + baseline)."
+  },
+  "sensitivity_sweep_beta_K": {
+    "beta0.3_K2": {
+      "gust": 5.49,
+      "olf": -1.05,
+      "dn": 4.27
+    },
+    "beta0.3_K3": {
+      "gust": 5.44,
+      "olf": -0.87,
+      "dn": 4.17
+    },
+    "beta0.3_K4": {
+      "gust": 5.39,
+      "olf": -0.84,
+      "dn": 4.14
+    },
+    "beta0.5_K2": {
+      "gust": 5.37,
+      "olf": -0.84,
+      "dn": 4.07
+    },
+    "beta0.5_K3": {
+      "gust": 5.29,
+      "olf": -0.62,
+      "dn": 3.85
+    },
+    "beta0.5_K4": {
+      "gust": 5.14,
+      "olf": -0.58,
+      "dn": 3.72
+    },
+    "beta0.7_K2": {
+      "gust": 5.27,
+      "olf": -0.74,
+      "dn": 3.9
+    },
+    "beta0.7_K3": {
+      "gust": 5.18,
+      "olf": -0.49,
+      "dn": 3.55
+    },
+    "beta0.7_K4": {
+      "gust": 4.96,
+      "olf": -0.46,
+      "dn": 3.3
+    }
+  },
+  "decision": {
+    "sensory_entry_beats_scrambled_null": true,
+    "sensory_entry_beats_degree_baseline": true,
+    "cross_condition_dissociation_significant": true,
+    "command_output_DN_SEZ_log2enrich": 3.849,
+    "verdict": "POSITIVE (held-out ANATOMICAL): anatomically-correct sensory-entry drive yields target-specific, stimulus-channel-specific predictive value beyond nulls and a drive-blind baseline. Supports FLY11's drive-mis-specification hypothesis at the anatomical level. NOT a held-out ACTIVITY prediction."
+  },
+  "honest_limitations": [
+    "Held-out ANATOMICAL target (SEZ membership), NOT a held-out biological ACTIVITY recording. No streamable fly sensory-evoked whole-brain calcium with usable stimulus timing exists (EXP-FLY08c); a taste/odor evoked-activity prediction is not runnable on public data.",
+    "Command-output (DN) is NOT null for SEZ (many descending/SEZ somata overlap + SEZ is mildly hub-dense: degree baseline=+1.37). The DISCRIMINATING evidence is therefore the gustatory margin over baseline AND the gustatory-vs-olfactory cross-condition dissociation (shared baseline), not the raw enrichment alone.",
+    "Propagation surrogate (validated against the committed LIF) is a linear feedforward stand-in, not the full nonlinear LIF; used so thousands of scrambled-graph nulls are affordable.",
+    "R2-era caveats: connectome is a single individual; this is connectome-INTERNAL anatomy (no cross-individual recording). Nothing fit; beta/K swept as sensitivity, never selected."
+  ],
+  "elapsed_s": 246.9
+}

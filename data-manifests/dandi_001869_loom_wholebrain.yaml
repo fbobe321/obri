@@ -1,0 +1,56 @@
+# Provenance manifest — DANDI 001869 (candidate condition-matched whole-brain fly calcium)
+# Used by EXP-FLY08c (OBRI PRD v2.0). Streamed only (HTTP range requests); NOTHING downloaded.
+dataset:
+  id: "DANDI:001869"
+  version: "draft"
+  name: "Unique neural activity states predict action selection in response to visual threat"
+  lab: "Clandinin Lab, Stanford University"
+  device: "Bruker two-photon"
+  license: "CC-BY-4.0"
+  access: "dandi:OpenAccess"
+  keywords: ["brain", "locomotion", "whole brain", "loom"]
+  api_base: "https://api.dandiarchive.org/api/dandisets/001869/versions/draft"
+  web: "https://dandiarchive.org/dandiset/001869/draft"
+
+imaging:
+  functional_series: "acquisition/FunctionalSeries_GCaMP_0/data"
+  functional_shape_XYZT: [256, 128, 49, 3384]   # NOTE axis order (X, Y, Z, T) — DIFFERS from 000727 (T,X,Y,Z)
+  grid_spacing_um: [2.61120130469683, 2.6111461512023, 5.0]
+  fov_um_approx: [668.5, 334.2, 245.0]           # shape * grid_spacing; matches the 000727 whole-brain platform
+  imaging_rate_hz: 1.0                            # slower than 000727 (1.88 Hz)
+  indicator: "GCaMP6f"
+  location: "brain"                               # whole brain, pan-neuronal (nsyb-GCaMP6f platform)
+  anatomical_series: "acquisition/AnatomicalSeries_GCaMP_0/data"   # (1024,512,241,100) hi-res anatomy + TdTomato
+
+# CRITICAL LIMITATION (why this is NOT a usable condition-matched test — see FLY_CONDITION_MATCHED.md):
+stimulus_timing:
+  present_in_public_nwb: false
+  stimulus_presentation: "stimulus/presentation -> EMPTY"
+  stimulus_templates: "stimulus/templates -> EMPTY"
+  intervals: "EMPTY (no trials/epochs table)"
+  analysis: "EMPTY"
+  note: >
+    The dandiset is a VISUAL-THREAT (loom) study, but the public NWB files contain NO labeled
+    loom stimulus onset times. Behavior (walking velocity/heading/position via FicTrac) is present
+    for some sessions. A raw 4-channel VoltageRecording_0 (18,000,000 x 4 float64 DAQ trace) is
+    present for SOME sessions (e.g. sub-fly-226) and LIKELY contains the visual-stimulus signal on
+    one channel, but the channels are UNLABELED (no electrodes/description table), so loom onset
+    times cannot be recovered as reliable ground truth. => stimulus-locked (loom-evoked) epochs
+    cannot be isolated from the public release. For OBRI purposes this is, like DANDI 000727,
+    effectively a spontaneous/walking whole-brain recording.
+
+assets:   # path  size_bytes  asset_id  (streamed via s3; use fly_nwb.s3_url)
+  - {path: "sub-fly-226/sub-fly-226_ses-20240403-0.nwb", size: 145126620320, id: "9a58bf7a-65ee-43e0-9ad7-2cc17a22f48e", has_voltage_recording: true,  has_behavior: false}
+  - {path: "sub-fly-227/sub-fly-227_ses-20240403-1.nwb", size: 145126620320, id: "6cbd30ae-5388-44c0-9b88-c6a1d173be0f"}
+  - {path: "sub-fly-228/sub-fly-228_ses-20240403-2.nwb", size: 144569344584, id: "5332eccc-9ea0-42c1-adb1-52baceba69e4", has_behavior: true}   # primary observed fly for EXP-FLY08c
+  - {path: "sub-fly-234/sub-fly-234_ses-20240508-1.nwb", size: 145126620320, id: "805ca036-5366-4c9e-b269-e7c2ad98dace"}
+  - {path: "sub-fly-239/sub-fly-239_ses-20240515-2.nwb", size: 145126620320, id: "b172f060-4abf-465e-bb31-2c4f7feab174"}
+  - {path: "sub-fly-240/sub-fly-240_ses-20240529-0.nwb", size: 145126620320, id: "b313cf51-ecfd-4654-b1a4-5e2dfedda8a3"}
+  - {path: "sub-fly-241/sub-fly-241_ses-20240529-1.nwb", size: 145126620320, id: "d4ac422e-314b-4857-8f4c-8187b3c34e3b"}
+  - {path: "sub-fly-242/sub-fly-242_ses-20240529-2.nwb", size: 145126620320, id: "2b16a1bb-b4d4-4ea2-af8e-12494147548b"}
+  - {path: "sub-fly-249/sub-fly-249_ses-20240710-0.nwb", size: 145126620320, id: "606b6737-68fd-4d1e-916b-26b7e91b8727"}
+  - {path: "sub-fly-250/sub-fly-250_ses-20240710-1.nwb", size: 145126620320, id: "6a4e0125-0a47-42bb-b5be-dd3576f3c4d8"}
+
+citation: >
+  Clandinin Lab (Stanford). "Unique neural activity states predict action selection in response to
+  visual threat." DANDI:001869 (draft). CC-BY-4.0. Whole-brain two-photon GCaMP6f.

@@ -1,0 +1,150 @@
+description: "Natural Scenes Dataset (NSD) \u2014 7T human fMRI. Data Access Agreement\
+  \ COMPLETED by owner (2026-11-05). Bounded subset downloaded: subj01, 8 sessions\
+  \ func1pt8mm betas (fithrf_GLMdenoise_RR) + nsdgeneral ROI + expdesign. Used for\
+  \ EXP-D01 (repeated-recording signal recovery). Full subject ~65 GB NOT mirrored."
+artifacts:
+- name: nsd_expdesign
+  kind: dataset
+  source: s3://natural-scenes-dataset/nsddata/experiments/nsd/nsd_expdesign.mat
+  version: ''
+  size_bytes: 261803
+  sha256: 4cf4901ecf736c525ce534c4466030ec8d13c2fc0c8b31ddf86f17c55faadf89
+  local_path: data/raw/nsd/nsd_expdesign.mat
+  disposition: downloaded
+  transformations: []
+  notes: trial->image (masterordering), shared1000, subjectim
+  recorded_at: ''
+- name: nsd_subj01_nsdgeneral_roi
+  kind: dataset
+  source: s3://natural-scenes-dataset/nsddata/ppdata/subj01/func1pt8mm/roi/nsdgeneral.nii.gz
+  version: ''
+  size_bytes: 65118
+  sha256: c16620878feeaf829aa8f0923de141d91970651bbbf54404972f72019c036306
+  local_path: data/raw/nsd/subj01/nsdgeneral.nii.gz
+  disposition: downloaded
+  transformations: []
+  notes: visual ROI mask, func1pt8mm space
+  recorded_at: ''
+- name: nsd_subj01_betas_session01
+  kind: dataset
+  source: s3://natural-scenes-dataset/nsddata_betas/ppdata/subj01/func1pt8mm/betas_fithrf_GLMdenoise_RR/betas_session01.nii.gz
+  version: ''
+  size_bytes: 489526755
+  sha256: ''
+  local_path: data/raw/nsd/subj01/betas_func1pt8mm/betas_session01.nii.gz
+  disposition: downloaded
+  transformations: []
+  notes: single-trial betas (int16, /300 = %signal); 750 trials
+  recorded_at: ''
+- name: nsd_subj01_betas_session02
+  kind: dataset
+  source: s3://natural-scenes-dataset/nsddata_betas/ppdata/subj01/func1pt8mm/betas_fithrf_GLMdenoise_RR/betas_session02.nii.gz
+  version: ''
+  size_bytes: 486552515
+  sha256: ''
+  local_path: data/raw/nsd/subj01/betas_func1pt8mm/betas_session02.nii.gz
+  disposition: downloaded
+  transformations: []
+  notes: single-trial betas (int16, /300 = %signal); 750 trials
+  recorded_at: ''
+- name: nsd_subj01_betas_session03
+  kind: dataset
+  source: s3://natural-scenes-dataset/nsddata_betas/ppdata/subj01/func1pt8mm/betas_fithrf_GLMdenoise_RR/betas_session03.nii.gz
+  version: ''
+  size_bytes: 487090365
+  sha256: ''
+  local_path: data/raw/nsd/subj01/betas_func1pt8mm/betas_session03.nii.gz
+  disposition: downloaded
+  transformations: []
+  notes: single-trial betas (int16, /300 = %signal); 750 trials
+  recorded_at: ''
+- name: nsd_subj01_betas_session04
+  kind: dataset
+  source: s3://natural-scenes-dataset/nsddata_betas/ppdata/subj01/func1pt8mm/betas_fithrf_GLMdenoise_RR/betas_session04.nii.gz
+  version: ''
+  size_bytes: 486142835
+  sha256: ''
+  local_path: data/raw/nsd/subj01/betas_func1pt8mm/betas_session04.nii.gz
+  disposition: downloaded
+  transformations: []
+  notes: single-trial betas (int16, /300 = %signal); 750 trials
+  recorded_at: ''
+- name: nsd_subj01_betas_session05
+  kind: dataset
+  source: s3://natural-scenes-dataset/nsddata_betas/ppdata/subj01/func1pt8mm/betas_fithrf_GLMdenoise_RR/betas_session05.nii.gz
+  version: ''
+  size_bytes: 490609560
+  sha256: ''
+  local_path: data/raw/nsd/subj01/betas_func1pt8mm/betas_session05.nii.gz
+  disposition: downloaded
+  transformations: []
+  notes: single-trial betas (int16, /300 = %signal); 750 trials
+  recorded_at: ''
+- name: nsd_subj01_betas_session06
+  kind: dataset
+  source: s3://natural-scenes-dataset/nsddata_betas/ppdata/subj01/func1pt8mm/betas_fithrf_GLMdenoise_RR/betas_session06.nii.gz
+  version: ''
+  size_bytes: 490475077
+  sha256: ''
+  local_path: data/raw/nsd/subj01/betas_func1pt8mm/betas_session06.nii.gz
+  disposition: downloaded
+  transformations: []
+  notes: single-trial betas (int16, /300 = %signal); 750 trials
+  recorded_at: ''
+- name: nsd_subj01_betas_session07
+  kind: dataset
+  source: s3://natural-scenes-dataset/nsddata_betas/ppdata/subj01/func1pt8mm/betas_fithrf_GLMdenoise_RR/betas_session07.nii.gz
+  version: ''
+  size_bytes: 488137870
+  sha256: ''
+  local_path: data/raw/nsd/subj01/betas_func1pt8mm/betas_session07.nii.gz
+  disposition: downloaded
+  transformations: []
+  notes: single-trial betas (int16, /300 = %signal); 750 trials
+  recorded_at: ''
+- name: nsd_subj01_betas_session08
+  kind: dataset
+  source: s3://natural-scenes-dataset/nsddata_betas/ppdata/subj01/func1pt8mm/betas_fithrf_GLMdenoise_RR/betas_session08.nii.gz
+  version: ''
+  size_bytes: 491164451
+  sha256: ''
+  local_path: data/raw/nsd/subj01/betas_func1pt8mm/betas_session08.nii.gz
+  disposition: downloaded
+  transformations: []
+  notes: single-trial betas (int16, /300 = %signal); 750 trials
+  recorded_at: ''
+- name: nsd_full_subject_betas
+  kind: dataset
+  source: s3://natural-scenes-dataset/nsddata_betas/ppdata/subj01/func1pt8mm/
+  version: ''
+  size_bytes: 64900000000
+  sha256: ''
+  local_path: ''
+  disposition: available (not downloaded)
+  transformations: []
+  notes: remaining 32 sessions; download on demand for more repeats / EXP-D02
+  recorded_at: ''
+
+- name: nsd_stimuli_images
+  kind: dataset
+  source: s3://natural-scenes-dataset/nsddata_stimuli/stimuli/nsd/nsd_stimuli.hdf5
+  version: ''
+  size_bytes: 39556877048
+  sha256: ''
+  local_path: data/raw/nsd/nsd_stimuli.hdf5
+  disposition: downloaded
+  transformations: []
+  notes: "imgBrick (73000,425,425,3) uint8; all NSD images. Downloaded 2026-11-10 (owner-authorized) for image-conditioned Track-B encoding (EXP-TB02). map trial->masterordering(1..10000)->subjectim[subj]->imgBrick row."
+  recorded_at: '2026-11-10'
+
+- name: nsd_subj02_subset
+  kind: dataset
+  source: s3://natural-scenes-dataset/nsddata_betas/ppdata/subj02/func1pt8mm/betas_fithrf_GLMdenoise_RR/ + roi/nsdgeneral.nii.gz
+  version: ''
+  size_bytes: 3400000000
+  sha256: ''
+  local_path: data/raw/nsd/subj02/
+  disposition: downloaded
+  transformations: []
+  notes: "subj02, 8 sessions betas + nsdgeneral ROI (bounded subset, parallels subj01). Downloaded 2026-11-10 (owner-authorised) for EXP-TB05 personalised/person-specific analysis. data/raw total 55GB < 100GB budget."
+  recorded_at: '2026-11-10'

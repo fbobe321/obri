@@ -1,0 +1,28 @@
+description: 'Track B human neuron reference data. Specimen 508279351 (H16.06.004.01.04.01),
+  MTG, spiny. All values MEASURED from one biological cell (Allen Cell Types Database).
+  Validation split: fit=[''resting_potential_mV'', ''input_resistance_Mohm'', ''membrane_tau_ms'']
+  held_out=[''rheobase_pA'', ''f_i_slope_Hz_per_pA'', ''adaptation_index''].'
+artifacts:
+- name: allen_508279351_morphology_swc
+  kind: dataset
+  source: https://api.brain-map.org/api/v2/well_known_file_download/538906747
+  version: '538906747'
+  size_bytes: 471275
+  sha256: 706251623b0d9e6101b67ad49a5d41711a9cace88efd0c6239496632bfe43084
+  local_path: cell_data/allen/508279351/reconstruction.swc
+  disposition: downloaded
+  transformations: []
+  notes: human neuron morphology; 10529 points; apical=True
+  recorded_at: ''
+- name: allen_508279351_ephys_features
+  kind: dataset
+  source: Allen ApiCellTypesSpecimenDetail specimen 508279351
+  version: ''
+  size_bytes: 2013
+  sha256: ec7eb38adfb08a92b236cea2ea35dbd5edfeb1c9c930c42c4a0669b0d87b2205
+  local_path: cell_data/allen/508279351/ephys_features.json
+  disposition: downloaded
+  transformations: []
+  notes: summary biological ephys features (MEASURED); per-sweep NWB deferred to G-N1.2
+    for true held-out-sweep validation
+  recorded_at: ''

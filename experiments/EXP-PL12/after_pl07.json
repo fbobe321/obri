@@ -1,0 +1,495 @@
+{
+  "experiment": "EXP-PL07",
+  "evidence_level": "synthetic_validation",
+  "summary_qualifier": "Stahl 2022 / Handler 2019 / Davidson 2023 are PLOT-ONLY / on-request (audit 12b151c); geometry/sign match is summary-level, NOT raw-trace-validated; e3_biological = not_evaluable",
+  "encoded_vs_predicted": {
+    "real_connectome": [
+      "which MBON=which compartment",
+      "KC->MBON & DAN->MBON wiring",
+      "DAN identity PAM(appetitive) vs PPL1(aversive) from cell_type"
+    ],
+    "encoded_biological_input": [
+      "receptor/compartment SIGN per valence (appetitive +1 / aversive -1); Handler DopR1/DopR2; NOT credited \u2014 net sign follows directly from it"
+    ],
+    "predicted_testable": [
+      "one global param set + sign hook across ALL compartments (no per-compartment refit)?",
+      "compartment-graded geometry matches Stahl qualitatively without refit?"
+    ]
+  },
+  "compartments": {
+    "gamma1pedc": {
+      "compartment": "gamma1pedc",
+      "mbon_cell_type": "MBON11",
+      "hemibrain_name": "MBON-\u03b31pedc>\u03b1/\u03b2",
+      "axis_pos": 1,
+      "literature_valence": "aversive",
+      "connectome_dan_identity": {
+        "PAM_contacts": 6,
+        "PPL_contacts": 894,
+        "n_dan_above_floor": 3,
+        "dan_floor": 5,
+        "top_dans": {
+          "PPL101": 894,
+          "PAM11": 6
+        },
+        "determined_valence": "aversive",
+        "agrees_with_literature": true
+      },
+      "counts": {
+        "KC": 4032,
+        "MBON": 2,
+        "edges_KC_MBON": 4214
+      },
+      "bouton_stats": {
+        "median_nonzero": 4.0,
+        "mean_nonzero": 4.29,
+        "max": 30
+      },
+      "note": "PL01-PL06 baseline; Hige 2015; Yamada 2024 KC\u2192MBON-\u03b31pedc LTD"
+    },
+    "gamma2": {
+      "compartment": "gamma2",
+      "mbon_cell_type": "MBON12",
+      "hemibrain_name": "MBON-\u03b32\u03b1'1",
+      "axis_pos": 2,
+      "literature_valence": "aversive",
+      "connectome_dan_identity": {
+        "PAM_contacts": 0,
+        "PPL_contacts": 332,
+        "n_dan_above_floor": 2,
+        "dan_floor": 5,
+        "top_dans": {
+          "PPL103": 332
+        },
+        "determined_valence": "aversive",
+        "agrees_with_literature": true
+      },
+      "counts": {
+        "KC": 2478,
+        "MBON": 3,
+        "edges_KC_MBON": 3275
+      },
+      "bouton_stats": {
+        "median_nonzero": 2.0,
+        "mean_nonzero": 2.82,
+        "max": 13
+      },
+      "note": "PPL1-\u03b32\u03b1'1; Aso 2014"
+    },
+    "gamma3": {
+      "compartment": "gamma3",
+      "mbon_cell_type": "MBON09",
+      "hemibrain_name": "MBON-\u03b33 / \u03b33\u03b2'1",
+      "axis_pos": 3,
+      "literature_valence": "appetitive",
+      "connectome_dan_identity": {
+        "PAM_contacts": 413,
+        "PPL_contacts": 0,
+        "n_dan_above_floor": 43,
+        "dan_floor": 5,
+        "top_dans": {
+          "PAM12": 212,
+          "PAM14": 119,
+          "PAM13": 77,
+          "PAM08": 5
+        },
+        "determined_valence": "appetitive",
+        "agrees_with_literature": true
+      },
+      "counts": {
+        "KC": 1705,
+        "MBON": 2,
+        "edges_KC_MBON": 3290
+      },
+      "bouton_stats": {
+        "median_nonzero": 4.0,
+        "mean_nonzero": 4.58,
+        "max": 23
+      },
+      "note": "PAM-\u03b33; transition compartment"
+    },
+    "gamma4": {
+      "compartment": "gamma4",
+      "mbon_cell_type": "MBON05",
+      "hemibrain_name": "MBON-\u03b34>\u03b31\u03b32",
+      "axis_pos": 4,
+      "literature_valence": "appetitive",
+      "connectome_dan_identity": {
+        "PAM_contacts": 1296,
+        "PPL_contacts": 11,
+        "n_dan_above_floor": 63,
+        "dan_floor": 5,
+        "top_dans": {
+          "PAM08": 809,
+          "PAM07": 428,
+          "PAM12": 33,
+          "PAM13": 13,
+          "PAM05": 13
+        },
+        "determined_valence": "appetitive",
+        "agrees_with_literature": true
+      },
+      "counts": {
+        "KC": 2572,
+        "MBON": 2,
+        "edges_KC_MBON": 2572
+      },
+      "bouton_stats": {
+        "median_nonzero": 8.0,
+        "mean_nonzero": 7.82,
+        "max": 96
+      },
+      "note": "PAM-\u03b34; Aso 2014"
+    },
+    "gamma5": {
+      "compartment": "gamma5",
+      "mbon_cell_type": "MBON01",
+      "hemibrain_name": "MBON-\u03b35\u03b2'2a",
+      "axis_pos": 5,
+      "literature_valence": "appetitive",
+      "connectome_dan_identity": {
+        "PAM_contacts": 143,
+        "PPL_contacts": 0,
+        "n_dan_above_floor": 16,
+        "dan_floor": 5,
+        "top_dans": {
+          "PAM01": 106,
+          "PAM02": 37
+        },
+        "determined_valence": "appetitive",
+        "agrees_with_literature": true
+      },
+      "counts": {
+        "KC": 1416,
+        "MBON": 1,
+        "edges_KC_MBON": 1416
+      },
+      "bouton_stats": {
+        "median_nonzero": 4.0,
+        "mean_nonzero": 4.3,
+        "max": 33
+      },
+      "note": "Davidson 2023 \u03b35 (PAM-innervated); glutamatergic approach-MBON"
+    }
+  },
+  "protocol": {
+    "n_pairings": 8,
+    "odor_active_pn": 40,
+    "matched_across_compartments": true,
+    "global_theta": 0.8,
+    "global_width": 0.674247
+  },
+  "global_rule_run": {
+    "gamma1pedc": {
+      "mean_dg": -0.797598,
+      "net_sign": "depression",
+      "n_up": 4,
+      "n_down": 201,
+      "n_reachable": 205,
+      "frac_potentiate": 0.02,
+      "frac_depress": 0.98,
+      "bidirectional": true,
+      "mean_dg_up": 0.44047,
+      "mean_dg_down": -0.822236,
+      "encoded_receptor_sign": -1.0,
+      "theta": 0.8,
+      "sign_width": 0.674247,
+      "eta": 0.2,
+      "n_active_kc": 199
+    },
+    "gamma2": {
+      "mean_dg": -0.578172,
+      "net_sign": "depression",
+      "n_up": 36,
+      "n_down": 215,
+      "n_reachable": 251,
+      "frac_potentiate": 0.143,
+      "frac_depress": 0.857,
+      "bidirectional": true,
+      "mean_dg_up": 0.740598,
+      "mean_dg_down": -0.798989,
+      "encoded_receptor_sign": -1.0,
+      "theta": 0.8,
+      "sign_width": 0.674247,
+      "eta": 0.2,
+      "n_active_kc": 159
+    },
+    "gamma3": {
+      "mean_dg": 0.698463,
+      "net_sign": "potentiation",
+      "n_up": 240,
+      "n_down": 18,
+      "n_reachable": 258,
+      "frac_potentiate": 0.93,
+      "frac_depress": 0.07,
+      "bidirectional": true,
+      "mean_dg_up": 0.803423,
+      "mean_dg_down": -0.701012,
+      "encoded_receptor_sign": 1.0,
+      "theta": 0.8,
+      "sign_width": 0.674247,
+      "eta": 0.2,
+      "n_active_kc": 132
+    },
+    "gamma4": {
+      "mean_dg": 0.887309,
+      "net_sign": "potentiation",
+      "n_up": 155,
+      "n_down": 0,
+      "n_reachable": 155,
+      "frac_potentiate": 1.0,
+      "frac_depress": 0.0,
+      "bidirectional": false,
+      "mean_dg_up": 0.887309,
+      "mean_dg_down": 0.0,
+      "encoded_receptor_sign": 1.0,
+      "theta": 0.8,
+      "sign_width": 0.674247,
+      "eta": 0.2,
+      "n_active_kc": 155
+    },
+    "gamma5": {
+      "mean_dg": 0.870346,
+      "net_sign": "potentiation",
+      "n_up": 28,
+      "n_down": 0,
+      "n_reachable": 28,
+      "frac_potentiate": 1.0,
+      "frac_depress": 0.0,
+      "bidirectional": false,
+      "mean_dg_up": 0.870346,
+      "mean_dg_down": 0.0,
+      "encoded_receptor_sign": 1.0,
+      "theta": 0.8,
+      "sign_width": 0.674247,
+      "eta": 0.2,
+      "n_active_kc": 28
+    }
+  },
+  "per_compartment_theta_run": {
+    "gamma1pedc": {
+      "mean_dg": -0.807478,
+      "net_sign": "depression",
+      "n_up": 4,
+      "n_down": 201,
+      "n_reachable": 205,
+      "frac_potentiate": 0.02,
+      "frac_depress": 0.98,
+      "bidirectional": true,
+      "mean_dg_up": 0.46131,
+      "mean_dg_down": -0.832727,
+      "encoded_receptor_sign": -1.0,
+      "theta": 0.8,
+      "sign_width": 0.64,
+      "eta": 0.2,
+      "n_active_kc": 199
+    },
+    "gamma2": {
+      "mean_dg": -0.571873,
+      "net_sign": "depression",
+      "n_up": 27,
+      "n_down": 224,
+      "n_reachable": 251,
+      "frac_potentiate": 0.108,
+      "frac_depress": 0.892,
+      "bidirectional": true,
+      "mean_dg_up": 0.672465,
+      "mean_dg_down": -0.72186,
+      "encoded_receptor_sign": -1.0,
+      "theta": 0.923077,
+      "sign_width": 1.107692,
+      "eta": 0.2,
+      "n_active_kc": 159
+    },
+    "gamma3": {
+      "mean_dg": 0.830487,
+      "net_sign": "potentiation",
+      "n_up": 249,
+      "n_down": 9,
+      "n_reachable": 258,
+      "frac_potentiate": 0.965,
+      "frac_depress": 0.035,
+      "bidirectional": true,
+      "mean_dg_up": 0.886217,
+      "mean_dg_down": -0.711393,
+      "encoded_receptor_sign": 1.0,
+      "theta": 1.043478,
+      "sign_width": 0.626087,
+      "eta": 0.2,
+      "n_active_kc": 132
+    },
+    "gamma4": {
+      "mean_dg": 0.910801,
+      "net_sign": "potentiation",
+      "n_up": 154,
+      "n_down": 1,
+      "n_reachable": 155,
+      "frac_potentiate": 0.994,
+      "frac_depress": 0.006,
+      "bidirectional": true,
+      "mean_dg_up": 0.921813,
+      "mean_dg_down": -0.78494,
+      "encoded_receptor_sign": 1.0,
+      "theta": 0.5,
+      "sign_width": 0.25,
+      "eta": 0.2,
+      "n_active_kc": 155
+    },
+    "gamma5": {
+      "mean_dg": 0.864187,
+      "net_sign": "potentiation",
+      "n_up": 28,
+      "n_down": 0,
+      "n_reachable": 28,
+      "frac_potentiate": 1.0,
+      "frac_depress": 0.0,
+      "bidirectional": false,
+      "mean_dg_up": 0.864187,
+      "mean_dg_down": 0.0,
+      "encoded_receptor_sign": 1.0,
+      "theta": 0.727273,
+      "sign_width": 0.581818,
+      "eta": 0.2,
+      "n_active_kc": 28
+    }
+  },
+  "reversal": {
+    "appetitive_mean_dg": 0.818706,
+    "aversive_mean_dg": -0.687885,
+    "opposite_sign": true,
+    "status": "ENCODED (receptor sign) \u2014 not a prediction"
+  },
+  "gradient_valence_confounded": {
+    "axis_order": [
+      "gamma1pedc",
+      "gamma2",
+      "gamma3",
+      "gamma4",
+      "gamma5"
+    ],
+    "net_dg_by_axis": [
+      -0.797598,
+      -0.578172,
+      0.698463,
+      0.887309,
+      0.870346
+    ],
+    "note": "mixes aversive(\u03b31,\u03b32)+appetitive(\u03b33-\u03b35); step is the ENCODED sign, NOT a magnitude gradient \u2014 not a Stahl test"
+  },
+  "gradient_stahl_noncircular": {
+    "conditioning": "uniform appetitive (+1) on all \u03b3; sign does not vary per compartment",
+    "axis_order": [
+      "gamma1pedc",
+      "gamma2",
+      "gamma3",
+      "gamma4",
+      "gamma5"
+    ],
+    "bouton_median_by_axis": [
+      4.0,
+      2.0,
+      4.0,
+      8.0,
+      4.0
+    ],
+    "net_dg_by_axis": [
+      0.797598,
+      0.578172,
+      0.698463,
+      0.887309,
+      0.870346
+    ],
+    "per_compartment": {
+      "gamma1pedc": {
+        "mean_dg": 0.797598,
+        "net_sign": "potentiation",
+        "n_up": 201,
+        "n_down": 4,
+        "n_reachable": 205,
+        "frac_potentiate": 0.98,
+        "frac_depress": 0.02,
+        "bidirectional": true,
+        "mean_dg_up": 0.822236,
+        "mean_dg_down": -0.44047,
+        "encoded_receptor_sign": 1.0,
+        "theta": 0.8,
+        "sign_width": 0.674247,
+        "eta": 0.2,
+        "n_active_kc": 199
+      },
+      "gamma2": {
+        "mean_dg": 0.578172,
+        "net_sign": "potentiation",
+        "n_up": 215,
+        "n_down": 36,
+        "n_reachable": 251,
+        "frac_potentiate": 0.857,
+        "frac_depress": 0.143,
+        "bidirectional": true,
+        "mean_dg_up": 0.798989,
+        "mean_dg_down": -0.740598,
+        "encoded_receptor_sign": 1.0,
+        "theta": 0.8,
+        "sign_width": 0.674247,
+        "eta": 0.2,
+        "n_active_kc": 159
+      },
+      "gamma3": {
+        "mean_dg": 0.698463,
+        "net_sign": "potentiation",
+        "n_up": 240,
+        "n_down": 18,
+        "n_reachable": 258,
+        "frac_potentiate": 0.93,
+        "frac_depress": 0.07,
+        "bidirectional": true,
+        "mean_dg_up": 0.803423,
+        "mean_dg_down": -0.701012,
+        "encoded_receptor_sign": 1.0,
+        "theta": 0.8,
+        "sign_width": 0.674247,
+        "eta": 0.2,
+        "n_active_kc": 132
+      },
+      "gamma4": {
+        "mean_dg": 0.887309,
+        "net_sign": "potentiation",
+        "n_up": 155,
+        "n_down": 0,
+        "n_reachable": 155,
+        "frac_potentiate": 1.0,
+        "frac_depress": 0.0,
+        "bidirectional": false,
+        "mean_dg_up": 0.887309,
+        "mean_dg_down": 0.0,
+        "encoded_receptor_sign": 1.0,
+        "theta": 0.8,
+        "sign_width": 0.674247,
+        "eta": 0.2,
+        "n_active_kc": 155
+      },
+      "gamma5": {
+        "mean_dg": 0.870346,
+        "net_sign": "potentiation",
+        "n_up": 28,
+        "n_down": 0,
+        "n_reachable": 28,
+        "frac_potentiate": 1.0,
+        "frac_depress": 0.0,
+        "bidirectional": false,
+        "mean_dg_up": 0.870346,
+        "mean_dg_down": 0.0,
+        "encoded_receptor_sign": 1.0,
+        "theta": 0.8,
+        "sign_width": 0.674247,
+        "eta": 0.2,
+        "n_active_kc": 28
+      }
+    },
+    "linear_slope": 0.045463,
+    "monotone_decreasing_prox_to_distal": false,
+    "matches_stahl": false,
+    "stahl_expectation": "appetitive: potentiation proximal(\u03b31-\u03b33) -> depression distal(\u03b35), ~linear; summary-qualified (plot-only, audit 12b151c)"
+  },
+  "runtime_s": 0.2
+}

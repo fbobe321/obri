@@ -1,0 +1,3102 @@
+{
+  "benchmark_version": {
+    "benchmark": "OBRI-RC-v0.1",
+    "evaluator": "eval-0.1.0",
+    "scoring": "score-0.1.0"
+  },
+  "experiment": "EXP-HUM02b",
+  "question": "Does the EXP-HUM02 AdEx-over-LIF held-out advantage GENERALISE across multiple independently-recorded human neurons and stimulation protocols?",
+  "dataset": "DANDI 000023 (human Patch-seq, Allen Institute)",
+  "n_cells_used": 4,
+  "cells_used": [
+    "674562997",
+    "676839274",
+    "685740095",
+    "695464588"
+  ],
+  "selection": "validated EXP-HUM02 pick_cell filter: >=4 suprathreshold + >=2 subthreshold sweeps, max spike count >=5, measured passive 10<=Rin<=2000 MOhm and 3<=tau<=150 ms",
+  "skipped": [
+    {
+      "file": "sub-695464588_ses-695546514_icephys.nwb",
+      "reason": "no usable human cell in /tmp/hum02b_cell_1sirp2xp"
+    },
+    {
+      "file": "sub-717026464_ses-717087410_icephys.nwb",
+      "reason": "no usable human cell in /tmp/hum02b_cell_y7onquxz"
+    },
+    {
+      "file": "sub-767377358_ses-767433000_icephys.nwb",
+      "reason": "no usable human cell in /tmp/hum02b_cell_aj6u8pli"
+    },
+    {
+      "file": "sub-770227957_ses-770516164_icephys.nwb",
+      "reason": "no usable human cell in /tmp/hum02b_cell_n1p0oa_n"
+    },
+    {
+      "file": "sub-774230643_ses-774398998_icephys.nwb",
+      "reason": "no usable human cell in /tmp/hum02b_cell_k6p_htoy"
+    }
+  ],
+  "scope": "Held-out biological PREDICTION (electrical). E3 mechanistic is not_evaluable for every cell/candidate (biological; true biophysics unknown). NOT mechanistic reconstruction.",
+  "leak_flagged_cells": [
+    "695464588"
+  ],
+  "leak_note": "Flagged cells have a STIMULUS-CURRENT-only overlap between a held-out sweep and a training sweep (a repeated rheobase-adjacent amplitude recorded twice: once suprathreshold -> held-out, once subthreshold -> training). Held-out VOLTAGE never leaks, and an input-only overlap is symmetric across candidates, so the AdEx-vs-LIF contrast is unaffected. A leak-clean sensitivity aggregate is reported alongside the full one.",
+  "per_cell": [
+    {
+      "cell": "674562997",
+      "species": "Homo Sapiens",
+      "step_dur_s": 2.0,
+      "passive": {
+        "rin_Mohm": 132.656,
+        "tau_ms": 83.995,
+        "vrest_mV": -82.484
+      },
+      "n_train_sweeps": 8,
+      "n_e1_sweeps": 1,
+      "n_e2_sweeps": 1,
+      "train_amps_pA": [
+        80,
+        160
+      ],
+      "e1_amps_pA": [
+        120
+      ],
+      "e2_amps_pA": [
+        240
+      ],
+      "train_max_amp_pA": 160,
+      "leakage_check": {
+        "passed": true,
+        "reason": "held-out sweeps are disjoint from training data"
+      },
+      "hh_meta": {
+        "fit_ok": false,
+        "fit_note": "train model spikes=0 vs bio=20; gnabar=0.600 gkbar=0.080"
+      },
+      "candidates": {
+        "resting-null": {
+          "E1": {
+            "corr": 0.0,
+            "nrmse": 1.071681670846444,
+            "sub_rmse_mV": 9.194389140462787,
+            "spike_count_mae": 10.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              120
+            ]
+          },
+          "E2": {
+            "corr": 0.0,
+            "nrmse": 1.047748519424387,
+            "sub_rmse_mV": 10.862321764552064,
+            "spike_count_mae": 23.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              240
+            ]
+          },
+          "E3": "not_evaluable",
+          "wall_s": 0.0,
+          "raw_E1": {
+            "corr": 0.0,
+            "nrmse": 1.071681670846444,
+            "sub_rmse_mV": 9.194389140462787,
+            "gamma": 0.0,
+            "spike_count_mae": 10.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              120
+            ],
+            "condition": "interpolation: held-out sweeps within trained amplitude range",
+            "per_sweep": [
+              {
+                "amp_pA": 120,
+                "nbio": 10,
+                "nmodel": 0,
+                "corr": 0.0,
+                "nrmse": 1.071681670846444,
+                "sub_rmse_mV": 9.194389140462787,
+                "gamma": 0.0,
+                "spike_count_err": 10
+              }
+            ],
+            "vs_null": {
+              "null_corr": 0.0,
+              "null_nrmse": 1.071681670846444,
+              "null_spike_count_mae": 10.0
+            }
+          },
+          "raw_E2": {
+            "corr": 0.0,
+            "nrmse": 1.047748519424387,
+            "sub_rmse_mV": 10.862321764552064,
+            "gamma": 0.0,
+            "spike_count_mae": 23.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              240
+            ],
+            "condition": "extrapolation: held-out drive ABOVE every training amplitude",
+            "per_sweep": [
+              {
+                "amp_pA": 240,
+                "nbio": 23,
+                "nmodel": 0,
+                "corr": 0.0,
+                "nrmse": 1.047748519424387,
+                "sub_rmse_mV": 10.862321764552064,
+                "gamma": 0.0,
+                "spike_count_err": 23
+              }
+            ],
+            "train_max_amp_pA": 160
+          }
+        },
+        "LIF": {
+          "E1": {
+            "corr": 0.92863793765681,
+            "nrmse": 0.5097475620677346,
+            "sub_rmse_mV": 3.6787423763214977,
+            "spike_count_mae": 10.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              120
+            ]
+          },
+          "E2": {
+            "corr": 0.767132094044913,
+            "nrmse": 0.7482253134656928,
+            "sub_rmse_mV": 7.331241195209695,
+            "spike_count_mae": 12.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              240
+            ]
+          },
+          "E3": "not_evaluable",
+          "wall_s": 0.25,
+          "raw_E1": {
+            "corr": 0.92863793765681,
+            "nrmse": 0.5097475620677346,
+            "sub_rmse_mV": 3.6787423763214977,
+            "gamma": 0.0,
+            "spike_count_mae": 10.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              120
+            ],
+            "condition": "interpolation: held-out sweeps within trained amplitude range",
+            "per_sweep": [
+              {
+                "amp_pA": 120,
+                "nbio": 10,
+                "nmodel": 0,
+                "corr": 0.92863793765681,
+                "nrmse": 0.5097475620677346,
+                "sub_rmse_mV": 3.6787423763214977,
+                "gamma": 0.0,
+                "spike_count_err": 10
+              }
+            ],
+            "vs_null": {
+              "null_corr": 0.0,
+              "null_nrmse": 1.071681670846444,
+              "null_spike_count_mae": 10.0
+            }
+          },
+          "raw_E2": {
+            "corr": 0.767132094044913,
+            "nrmse": 0.7482253134656928,
+            "sub_rmse_mV": 7.331241195209695,
+            "gamma": -0.0013520864092004057,
+            "spike_count_mae": 12.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              240
+            ],
+            "condition": "extrapolation: held-out drive ABOVE every training amplitude",
+            "per_sweep": [
+              {
+                "amp_pA": 240,
+                "nbio": 23,
+                "nmodel": 11,
+                "corr": 0.767132094044913,
+                "nrmse": 0.7482253134656928,
+                "sub_rmse_mV": 7.331241195209695,
+                "gamma": -0.0013520864092004057,
+                "spike_count_err": 12
+              }
+            ],
+            "train_max_amp_pA": 160
+          }
+        },
+        "AdEx": {
+          "E1": {
+            "corr": 0.9346684736042484,
+            "nrmse": 0.5493197184480646,
+            "sub_rmse_mV": 4.087528355645601,
+            "spike_count_mae": 10.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              120
+            ]
+          },
+          "E2": {
+            "corr": 0.8141721614821212,
+            "nrmse": 0.663520393611863,
+            "sub_rmse_mV": 6.323485671029944,
+            "spike_count_mae": 17.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              240
+            ]
+          },
+          "E3": "not_evaluable",
+          "wall_s": 3.84,
+          "raw_E1": {
+            "corr": 0.9346684736042484,
+            "nrmse": 0.5493197184480646,
+            "sub_rmse_mV": 4.087528355645601,
+            "gamma": 0.0,
+            "spike_count_mae": 10.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              120
+            ],
+            "condition": "interpolation: held-out sweeps within trained amplitude range",
+            "per_sweep": [
+              {
+                "amp_pA": 120,
+                "nbio": 10,
+                "nmodel": 0,
+                "corr": 0.9346684736042484,
+                "nrmse": 0.5493197184480646,
+                "sub_rmse_mV": 4.087528355645601,
+                "gamma": 0.0,
+                "spike_count_err": 10
+              }
+            ],
+            "vs_null": {
+              "null_corr": 0.0,
+              "null_nrmse": 1.071681670846444,
+              "null_spike_count_mae": 10.0
+            }
+          },
+          "raw_E2": {
+            "corr": 0.8141721614821212,
+            "nrmse": 0.663520393611863,
+            "sub_rmse_mV": 6.323485671029944,
+            "gamma": 0.10195833519204175,
+            "spike_count_mae": 17.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              240
+            ],
+            "condition": "extrapolation: held-out drive ABOVE every training amplitude",
+            "per_sweep": [
+              {
+                "amp_pA": 240,
+                "nbio": 23,
+                "nmodel": 6,
+                "corr": 0.8141721614821212,
+                "nrmse": 0.663520393611863,
+                "sub_rmse_mV": 6.323485671029944,
+                "gamma": 0.10195833519204175,
+                "spike_count_err": 17
+              }
+            ],
+            "train_max_amp_pA": 160
+          }
+        },
+        "HH": {
+          "E1": {
+            "corr": 0.8322282576345198,
+            "nrmse": 0.9948676609837271,
+            "sub_rmse_mV": 8.748985077862603,
+            "spike_count_mae": 10.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              120
+            ]
+          },
+          "E2": {
+            "corr": 0.8884763622949927,
+            "nrmse": 0.9472818276246189,
+            "sub_rmse_mV": 10.26821151518367,
+            "spike_count_mae": 23.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              240
+            ]
+          },
+          "E3": "not_evaluable",
+          "wall_s": 2.4,
+          "raw_E1": {
+            "corr": 0.8322282576345198,
+            "nrmse": 0.9948676609837271,
+            "sub_rmse_mV": 8.748985077862603,
+            "gamma": 0.0,
+            "spike_count_mae": 10.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              120
+            ],
+            "condition": "interpolation: held-out sweeps within trained amplitude range",
+            "per_sweep": [
+              {
+                "amp_pA": 120,
+                "nbio": 10,
+                "nmodel": 0,
+                "corr": 0.8322282576345198,
+                "nrmse": 0.9948676609837271,
+                "sub_rmse_mV": 8.748985077862603,
+                "gamma": 0.0,
+                "spike_count_err": 10
+              }
+            ],
+            "vs_null": {
+              "null_corr": 0.0,
+              "null_nrmse": 1.071681670846444,
+              "null_spike_count_mae": 10.0
+            }
+          },
+          "raw_E2": {
+            "corr": 0.8884763622949927,
+            "nrmse": 0.9472818276246189,
+            "sub_rmse_mV": 10.26821151518367,
+            "gamma": 0.0,
+            "spike_count_mae": 23.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              240
+            ],
+            "condition": "extrapolation: held-out drive ABOVE every training amplitude",
+            "per_sweep": [
+              {
+                "amp_pA": 240,
+                "nbio": 23,
+                "nmodel": 0,
+                "corr": 0.8884763622949927,
+                "nrmse": 0.9472818276246189,
+                "sub_rmse_mV": 10.26821151518367,
+                "gamma": 0.0,
+                "spike_count_err": 23
+              }
+            ],
+            "train_max_amp_pA": 160
+          }
+        }
+      }
+    },
+    {
+      "cell": "676839274",
+      "species": "Homo Sapiens",
+      "step_dur_s": 2.0,
+      "passive": {
+        "rin_Mohm": 102.344,
+        "tau_ms": 15.0,
+        "vrest_mV": -75.453
+      },
+      "n_train_sweeps": 11,
+      "n_e1_sweeps": 3,
+      "n_e2_sweeps": 2,
+      "train_amps_pA": [
+        130,
+        130,
+        210,
+        210
+      ],
+      "e1_amps_pA": [
+        140,
+        170,
+        170
+      ],
+      "e2_amps_pA": [
+        290,
+        290
+      ],
+      "train_max_amp_pA": 210,
+      "leakage_check": {
+        "passed": true,
+        "reason": "held-out sweeps are disjoint from training data"
+      },
+      "hh_meta": {
+        "fit_ok": true,
+        "fit_note": "train model spikes=74 vs bio=33; gnabar=0.600 gkbar=0.080"
+      },
+      "candidates": {
+        "resting-null": {
+          "E1": {
+            "corr": -6.005392074510177e-15,
+            "nrmse": 1.096817714640499,
+            "sub_rmse_mV": 11.741280321744249,
+            "spike_count_mae": 7.666666666666667,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              140,
+              170,
+              170
+            ]
+          },
+          "E2": {
+            "corr": 4.0390199972938354e-15,
+            "nrmse": 1.0952931275986368,
+            "sub_rmse_mV": 13.124188753319563,
+            "spike_count_mae": 23.5,
+            "n_heldout": 2,
+            "held_out_amps_pA": [
+              290,
+              290
+            ]
+          },
+          "E3": "not_evaluable",
+          "wall_s": 0.05,
+          "raw_E1": {
+            "corr": -6.005392074510177e-15,
+            "nrmse": 1.096817714640499,
+            "sub_rmse_mV": 11.741280321744249,
+            "gamma": 0.0,
+            "spike_count_mae": 7.666666666666667,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              140,
+              170,
+              170
+            ],
+            "condition": "interpolation: held-out sweeps within trained amplitude range",
+            "per_sweep": [
+              {
+                "amp_pA": 140,
+                "nbio": 5,
+                "nmodel": 0,
+                "corr": -6.005392074510177e-15,
+                "nrmse": 1.072551943935644,
+                "sub_rmse_mV": 11.087160884480811,
+                "gamma": 0.0,
+                "spike_count_err": 5
+              },
+              {
+                "amp_pA": 170,
+                "nbio": 9,
+                "nmodel": 0,
+                "corr": -6.741911300538208e-15,
+                "nrmse": 1.0987961009871654,
+                "sub_rmse_mV": 11.848565362272996,
+                "gamma": 0.0,
+                "spike_count_err": 9
+              },
+              {
+                "amp_pA": 170,
+                "nbio": 9,
+                "nmodel": 0,
+                "corr": -2.0877052992837692e-16,
+                "nrmse": 1.096817714640499,
+                "sub_rmse_mV": 11.741280321744249,
+                "gamma": 0.0,
+                "spike_count_err": 9
+              }
+            ],
+            "vs_null": {
+              "null_corr": -6.005392074510177e-15,
+              "null_nrmse": 1.096817714640499,
+              "null_spike_count_mae": 7.666666666666667
+            }
+          },
+          "raw_E2": {
+            "corr": 4.0390199972938354e-15,
+            "nrmse": 1.0952931275986368,
+            "sub_rmse_mV": 13.124188753319563,
+            "gamma": 0.0,
+            "spike_count_mae": 23.5,
+            "n_heldout": 2,
+            "held_out_amps_pA": [
+              290,
+              290
+            ],
+            "condition": "extrapolation: held-out drive ABOVE every training amplitude",
+            "per_sweep": [
+              {
+                "amp_pA": 290,
+                "nbio": 24,
+                "nmodel": 0,
+                "corr": 4.213600283625916e-15,
+                "nrmse": 1.090282963295289,
+                "sub_rmse_mV": 13.019071059931063,
+                "gamma": 0.0,
+                "spike_count_err": 24
+              },
+              {
+                "amp_pA": 290,
+                "nbio": 23,
+                "nmodel": 0,
+                "corr": 3.864439710961756e-15,
+                "nrmse": 1.1003032919019848,
+                "sub_rmse_mV": 13.229306446708064,
+                "gamma": 0.0,
+                "spike_count_err": 23
+              }
+            ],
+            "train_max_amp_pA": 210
+          }
+        },
+        "LIF": {
+          "E1": {
+            "corr": 0.9669446897997903,
+            "nrmse": 0.5302581217726152,
+            "sub_rmse_mV": 5.045366610955976,
+            "spike_count_mae": 7.666666666666667,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              140,
+              170,
+              170
+            ]
+          },
+          "E2": {
+            "corr": 0.6835628686916209,
+            "nrmse": 0.8553003765006664,
+            "sub_rmse_mV": 9.74663278192773,
+            "spike_count_mae": 26.5,
+            "n_heldout": 2,
+            "held_out_amps_pA": [
+              290,
+              290
+            ]
+          },
+          "E3": "not_evaluable",
+          "wall_s": 0.59,
+          "raw_E1": {
+            "corr": 0.9669446897997903,
+            "nrmse": 0.5302581217726152,
+            "sub_rmse_mV": 5.045366610955976,
+            "gamma": 0.0,
+            "spike_count_mae": 7.666666666666667,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              140,
+              170,
+              170
+            ],
+            "condition": "interpolation: held-out sweeps within trained amplitude range",
+            "per_sweep": [
+              {
+                "amp_pA": 140,
+                "nbio": 5,
+                "nmodel": 0,
+                "corr": 0.9725133900481033,
+                "nrmse": 0.5649079701413943,
+                "sub_rmse_mV": 5.461655367578319,
+                "gamma": 0.0,
+                "spike_count_err": 5
+              },
+              {
+                "amp_pA": 170,
+                "nbio": 9,
+                "nmodel": 0,
+                "corr": 0.9669446897997903,
+                "nrmse": 0.5302581217726152,
+                "sub_rmse_mV": 5.045366610955976,
+                "gamma": 0.0,
+                "spike_count_err": 9
+              },
+              {
+                "amp_pA": 170,
+                "nbio": 9,
+                "nmodel": 0,
+                "corr": 0.9669129102391875,
+                "nrmse": 0.525061800655962,
+                "sub_rmse_mV": 4.932742068296967,
+                "gamma": 0.0,
+                "spike_count_err": 9
+              }
+            ],
+            "vs_null": {
+              "null_corr": -6.005392074510177e-15,
+              "null_nrmse": 1.096817714640499,
+              "null_spike_count_mae": 7.666666666666667
+            }
+          },
+          "raw_E2": {
+            "corr": 0.6835628686916209,
+            "nrmse": 0.8553003765006664,
+            "sub_rmse_mV": 9.74663278192773,
+            "gamma": 0.13031983580899156,
+            "spike_count_mae": 26.5,
+            "n_heldout": 2,
+            "held_out_amps_pA": [
+              290,
+              290
+            ],
+            "condition": "extrapolation: held-out drive ABOVE every training amplitude",
+            "per_sweep": [
+              {
+                "amp_pA": 290,
+                "nbio": 24,
+                "nmodel": 50,
+                "corr": 0.6793821046170461,
+                "nrmse": 0.8526864281109375,
+                "sub_rmse_mV": 9.612732532485563,
+                "gamma": 0.10949547770870575,
+                "spike_count_err": 26
+              },
+              {
+                "amp_pA": 290,
+                "nbio": 23,
+                "nmodel": 50,
+                "corr": 0.6877436327661955,
+                "nrmse": 0.8579143248903951,
+                "sub_rmse_mV": 9.880533031369895,
+                "gamma": 0.15114419390927736,
+                "spike_count_err": 27
+              }
+            ],
+            "train_max_amp_pA": 210
+          }
+        },
+        "AdEx": {
+          "E1": {
+            "corr": 0.9666006584176563,
+            "nrmse": 0.567600336349202,
+            "sub_rmse_mV": 5.5215848108800145,
+            "spike_count_mae": 7.666666666666667,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              140,
+              170,
+              170
+            ]
+          },
+          "E2": {
+            "corr": 0.8341153485977844,
+            "nrmse": 0.7190407463307167,
+            "sub_rmse_mV": 7.886871856230297,
+            "spike_count_mae": 3.5,
+            "n_heldout": 2,
+            "held_out_amps_pA": [
+              290,
+              290
+            ]
+          },
+          "E3": "not_evaluable",
+          "wall_s": 7.99,
+          "raw_E1": {
+            "corr": 0.9666006584176563,
+            "nrmse": 0.567600336349202,
+            "sub_rmse_mV": 5.5215848108800145,
+            "gamma": 0.0,
+            "spike_count_mae": 7.666666666666667,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              140,
+              170,
+              170
+            ],
+            "condition": "interpolation: held-out sweeps within trained amplitude range",
+            "per_sweep": [
+              {
+                "amp_pA": 140,
+                "nbio": 5,
+                "nmodel": 0,
+                "corr": 0.9716011668463813,
+                "nrmse": 0.6042681403273459,
+                "sub_rmse_mV": 5.910640103785547,
+                "gamma": 0.0,
+                "spike_count_err": 5
+              },
+              {
+                "amp_pA": 170,
+                "nbio": 9,
+                "nmodel": 0,
+                "corr": 0.9662192627616137,
+                "nrmse": 0.567600336349202,
+                "sub_rmse_mV": 5.5215848108800145,
+                "gamma": 0.0,
+                "spike_count_err": 9
+              },
+              {
+                "amp_pA": 170,
+                "nbio": 9,
+                "nmodel": 0,
+                "corr": 0.9666006584176563,
+                "nrmse": 0.5621579947125316,
+                "sub_rmse_mV": 5.4043124045794455,
+                "gamma": 0.0,
+                "spike_count_err": 9
+              }
+            ],
+            "vs_null": {
+              "null_corr": -6.005392074510177e-15,
+              "null_nrmse": 1.096817714640499,
+              "null_spike_count_mae": 7.666666666666667
+            }
+          },
+          "raw_E2": {
+            "corr": 0.8341153485977844,
+            "nrmse": 0.7190407463307167,
+            "sub_rmse_mV": 7.886871856230297,
+            "gamma": 0.056871052108422346,
+            "spike_count_mae": 3.5,
+            "n_heldout": 2,
+            "held_out_amps_pA": [
+              290,
+              290
+            ],
+            "condition": "extrapolation: held-out drive ABOVE every training amplitude",
+            "per_sweep": [
+              {
+                "amp_pA": 290,
+                "nbio": 24,
+                "nmodel": 20,
+                "corr": 0.8297616755289104,
+                "nrmse": 0.7174269677811459,
+                "sub_rmse_mV": 7.8265731015043585,
+                "gamma": 0.05428750097709685,
+                "spike_count_err": 4
+              },
+              {
+                "amp_pA": 290,
+                "nbio": 23,
+                "nmodel": 20,
+                "corr": 0.8384690216666584,
+                "nrmse": 0.7206545248802876,
+                "sub_rmse_mV": 7.947170610956234,
+                "gamma": 0.05945460323974785,
+                "spike_count_err": 3
+              }
+            ],
+            "train_max_amp_pA": 210
+          }
+        },
+        "HH": {
+          "E1": {
+            "corr": 0.32232084757412843,
+            "nrmse": 1.1806451542134255,
+            "sub_rmse_mV": 12.877683775818678,
+            "spike_count_mae": 22.666666666666668,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              140,
+              170,
+              170
+            ]
+          },
+          "E2": {
+            "corr": 0.3529852800831441,
+            "nrmse": 1.115028660021352,
+            "sub_rmse_mV": 13.797628064299673,
+            "spike_count_mae": 17.5,
+            "n_heldout": 2,
+            "held_out_amps_pA": [
+              290,
+              290
+            ]
+          },
+          "E3": "not_evaluable",
+          "wall_s": 5.04,
+          "raw_E1": {
+            "corr": 0.32232084757412843,
+            "nrmse": 1.1806451542134255,
+            "sub_rmse_mV": 12.877683775818678,
+            "gamma": 0.04740627129720721,
+            "spike_count_mae": 22.666666666666668,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              140,
+              170,
+              170
+            ],
+            "condition": "interpolation: held-out sweeps within trained amplitude range",
+            "per_sweep": [
+              {
+                "amp_pA": 140,
+                "nbio": 5,
+                "nmodel": 27,
+                "corr": 0.34414895594471784,
+                "nrmse": 1.1397974314666866,
+                "sub_rmse_mV": 11.934066820523526,
+                "gamma": 0.17241872870468636,
+                "spike_count_err": 22
+              },
+              {
+                "amp_pA": 170,
+                "nbio": 9,
+                "nmodel": 32,
+                "corr": 0.3216693647363389,
+                "nrmse": 1.1806451542134255,
+                "sub_rmse_mV": 12.950173048348129,
+                "gamma": 0.04740627129720721,
+                "spike_count_err": 23
+              },
+              {
+                "amp_pA": 170,
+                "nbio": 9,
+                "nmodel": 32,
+                "corr": 0.32232084757412843,
+                "nrmse": 1.18243153392875,
+                "sub_rmse_mV": 12.877683775818678,
+                "gamma": 0.04740627129720721,
+                "spike_count_err": 23
+              }
+            ],
+            "vs_null": {
+              "null_corr": -6.005392074510177e-15,
+              "null_nrmse": 1.096817714640499,
+              "null_spike_count_mae": 7.666666666666667
+            }
+          },
+          "raw_E2": {
+            "corr": 0.3529852800831441,
+            "nrmse": 1.115028660021352,
+            "sub_rmse_mV": 13.797628064299673,
+            "gamma": 0.11726850099651837,
+            "spike_count_mae": 17.5,
+            "n_heldout": 2,
+            "held_out_amps_pA": [
+              290,
+              290
+            ],
+            "condition": "extrapolation: held-out drive ABOVE every training amplitude",
+            "per_sweep": [
+              {
+                "amp_pA": 290,
+                "nbio": 24,
+                "nmodel": 41,
+                "corr": 0.35960345025733464,
+                "nrmse": 1.106566858112123,
+                "sub_rmse_mV": 13.697702027027605,
+                "gamma": 0.15076341427948237,
+                "spike_count_err": 17
+              },
+              {
+                "amp_pA": 290,
+                "nbio": 23,
+                "nmodel": 41,
+                "corr": 0.34636710990895364,
+                "nrmse": 1.1234904619305806,
+                "sub_rmse_mV": 13.89755410157174,
+                "gamma": 0.08377358771355436,
+                "spike_count_err": 18
+              }
+            ],
+            "train_max_amp_pA": 210
+          }
+        }
+      }
+    },
+    {
+      "cell": "685740095",
+      "species": "Homo Sapiens",
+      "step_dur_s": 2.0,
+      "passive": {
+        "rin_Mohm": 134.453,
+        "tau_ms": 15.0,
+        "vrest_mV": -83.5
+      },
+      "n_train_sweeps": 16,
+      "n_e1_sweeps": 3,
+      "n_e2_sweeps": 1,
+      "train_amps_pA": [
+        390,
+        480
+      ],
+      "e1_amps_pA": [
+        400,
+        400,
+        440
+      ],
+      "e2_amps_pA": [
+        560
+      ],
+      "train_max_amp_pA": 480,
+      "leakage_check": {
+        "passed": true,
+        "reason": "held-out sweeps are disjoint from training data"
+      },
+      "hh_meta": {
+        "fit_ok": true,
+        "fit_note": "train model spikes=98 vs bio=8; gnabar=0.600 gkbar=0.080"
+      },
+      "candidates": {
+        "resting-null": {
+          "E1": {
+            "corr": 0.0,
+            "nrmse": 1.0881873899197734,
+            "sub_rmse_mV": 13.034121450612798,
+            "spike_count_mae": 1.6666666666666667,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              400,
+              400,
+              440
+            ]
+          },
+          "E2": {
+            "corr": 0.0,
+            "nrmse": 1.0873960450786566,
+            "sub_rmse_mV": 14.6167276309459,
+            "spike_count_mae": 11.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              560
+            ]
+          },
+          "E3": "not_evaluable",
+          "wall_s": 0.01,
+          "raw_E1": {
+            "corr": 0.0,
+            "nrmse": 1.0881873899197734,
+            "sub_rmse_mV": 13.034121450612798,
+            "gamma": 0.0,
+            "spike_count_mae": 1.6666666666666667,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              400,
+              400,
+              440
+            ],
+            "condition": "interpolation: held-out sweeps within trained amplitude range",
+            "per_sweep": [
+              {
+                "amp_pA": 400,
+                "nbio": 1,
+                "nmodel": 0,
+                "corr": 0.0,
+                "nrmse": 1.0824606399800951,
+                "sub_rmse_mV": 13.013298422343038,
+                "gamma": 0.0,
+                "spike_count_err": 1
+              },
+              {
+                "amp_pA": 400,
+                "nbio": 1,
+                "nmodel": 0,
+                "corr": 0.0,
+                "nrmse": 1.0881873899197734,
+                "sub_rmse_mV": 13.034121450612798,
+                "gamma": 0.0,
+                "spike_count_err": 1
+              },
+              {
+                "amp_pA": 440,
+                "nbio": 3,
+                "nmodel": 0,
+                "corr": 0.0,
+                "nrmse": 1.0926712081524166,
+                "sub_rmse_mV": 14.059824038994613,
+                "gamma": 0.0,
+                "spike_count_err": 3
+              }
+            ],
+            "vs_null": {
+              "null_corr": 0.0,
+              "null_nrmse": 1.0881873899197734,
+              "null_spike_count_mae": 1.6666666666666667
+            }
+          },
+          "raw_E2": {
+            "corr": 0.0,
+            "nrmse": 1.0873960450786566,
+            "sub_rmse_mV": 14.6167276309459,
+            "gamma": 0.0,
+            "spike_count_mae": 11.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              560
+            ],
+            "condition": "extrapolation: held-out drive ABOVE every training amplitude",
+            "per_sweep": [
+              {
+                "amp_pA": 560,
+                "nbio": 11,
+                "nmodel": 0,
+                "corr": 0.0,
+                "nrmse": 1.0873960450786566,
+                "sub_rmse_mV": 14.6167276309459,
+                "gamma": 0.0,
+                "spike_count_err": 11
+              }
+            ],
+            "train_max_amp_pA": 480
+          }
+        },
+        "LIF": {
+          "E1": {
+            "corr": 0.5306093496860439,
+            "nrmse": 0.906277416741607,
+            "sub_rmse_mV": 10.825674075510953,
+            "spike_count_mae": 100.0,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              400,
+              400,
+              440
+            ]
+          },
+          "E2": {
+            "corr": 0.4561737513164449,
+            "nrmse": 0.9539516704895605,
+            "sub_rmse_mV": 12.774938345433895,
+            "spike_count_mae": 117.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              560
+            ]
+          },
+          "E3": "not_evaluable",
+          "wall_s": 0.5,
+          "raw_E1": {
+            "corr": 0.5306093496860439,
+            "nrmse": 0.906277416741607,
+            "sub_rmse_mV": 10.825674075510953,
+            "gamma": 0.02,
+            "spike_count_mae": 100.0,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              400,
+              400,
+              440
+            ],
+            "condition": "interpolation: held-out sweeps within trained amplitude range",
+            "per_sweep": [
+              {
+                "amp_pA": 400,
+                "nbio": 1,
+                "nmodel": 99,
+                "corr": 0.5310500984556038,
+                "nrmse": 0.9013157184933527,
+                "sub_rmse_mV": 10.812854703139509,
+                "gamma": -0.012933779701151303,
+                "spike_count_err": 98
+              },
+              {
+                "amp_pA": 400,
+                "nbio": 1,
+                "nmodel": 99,
+                "corr": 0.5306093496860439,
+                "nrmse": 0.906277416741607,
+                "sub_rmse_mV": 10.825674075510953,
+                "gamma": 0.02,
+                "spike_count_err": 98
+              },
+              {
+                "amp_pA": 440,
+                "nbio": 3,
+                "nmodel": 107,
+                "corr": 0.5094458897241576,
+                "nrmse": 0.9268028048390277,
+                "sub_rmse_mV": 11.893272133937685,
+                "gamma": 0.05454545454545454,
+                "spike_count_err": 104
+              }
+            ],
+            "vs_null": {
+              "null_corr": 0.0,
+              "null_nrmse": 1.0881873899197734,
+              "null_spike_count_mae": 1.6666666666666667
+            }
+          },
+          "raw_E2": {
+            "corr": 0.4561737513164449,
+            "nrmse": 0.9539516704895605,
+            "sub_rmse_mV": 12.774938345433895,
+            "gamma": 0.15827338129496404,
+            "spike_count_mae": 117.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              560
+            ],
+            "condition": "extrapolation: held-out drive ABOVE every training amplitude",
+            "per_sweep": [
+              {
+                "amp_pA": 560,
+                "nbio": 11,
+                "nmodel": 128,
+                "corr": 0.4561737513164449,
+                "nrmse": 0.9539516704895605,
+                "sub_rmse_mV": 12.774938345433895,
+                "gamma": 0.15827338129496404,
+                "spike_count_err": 117
+              }
+            ],
+            "train_max_amp_pA": 480
+          }
+        },
+        "AdEx": {
+          "E1": {
+            "corr": 0.7786364000491259,
+            "nrmse": 0.7023044672948112,
+            "sub_rmse_mV": 8.398505930200596,
+            "spike_count_mae": 45.333333333333336,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              400,
+              400,
+              440
+            ]
+          },
+          "E2": {
+            "corr": 0.7066827833609423,
+            "nrmse": 0.7829999074691937,
+            "sub_rmse_mV": 10.306249773659305,
+            "spike_count_mae": 58.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              560
+            ]
+          },
+          "E3": "not_evaluable",
+          "wall_s": 4.4,
+          "raw_E1": {
+            "corr": 0.7786364000491259,
+            "nrmse": 0.7023044672948112,
+            "sub_rmse_mV": 8.398505930200596,
+            "gamma": -0.009474108052202335,
+            "spike_count_mae": 45.333333333333336,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              400,
+              400,
+              440
+            ],
+            "condition": "interpolation: held-out sweeps within trained amplitude range",
+            "per_sweep": [
+              {
+                "amp_pA": 400,
+                "nbio": 1,
+                "nmodel": 45,
+                "corr": 0.7786364000491259,
+                "nrmse": 0.6987753923701351,
+                "sub_rmse_mV": 8.344807226982516,
+                "gamma": -0.009474108052202335,
+                "spike_count_err": 44
+              },
+              {
+                "amp_pA": 400,
+                "nbio": 1,
+                "nmodel": 45,
+                "corr": 0.7795699428749594,
+                "nrmse": 0.7023044672948112,
+                "sub_rmse_mV": 8.398505930200596,
+                "gamma": -0.009474108052202335,
+                "spike_count_err": 44
+              },
+              {
+                "amp_pA": 440,
+                "nbio": 3,
+                "nmodel": 51,
+                "corr": 0.7578917611583486,
+                "nrmse": 0.7406205957642342,
+                "sub_rmse_mV": 9.411208911566359,
+                "gamma": 0.0181940778611394,
+                "spike_count_err": 48
+              }
+            ],
+            "vs_null": {
+              "null_corr": 0.0,
+              "null_nrmse": 1.0881873899197734,
+              "null_spike_count_mae": 1.6666666666666667
+            }
+          },
+          "raw_E2": {
+            "corr": 0.7066827833609423,
+            "nrmse": 0.7829999074691937,
+            "sub_rmse_mV": 10.306249773659305,
+            "gamma": 0.1029235177730777,
+            "spike_count_mae": 58.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              560
+            ],
+            "condition": "extrapolation: held-out drive ABOVE every training amplitude",
+            "per_sweep": [
+              {
+                "amp_pA": 560,
+                "nbio": 11,
+                "nmodel": 69,
+                "corr": 0.7066827833609423,
+                "nrmse": 0.7829999074691937,
+                "sub_rmse_mV": 10.306249773659305,
+                "gamma": 0.1029235177730777,
+                "spike_count_err": 58
+              }
+            ],
+            "train_max_amp_pA": 480
+          }
+        },
+        "HH": {
+          "E1": {
+            "corr": 0.5412738117213165,
+            "nrmse": 1.1028354066398836,
+            "sub_rmse_mV": 13.275781714242852,
+            "spike_count_mae": 46.666666666666664,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              400,
+              400,
+              440
+            ]
+          },
+          "E2": {
+            "corr": 0.547785796913459,
+            "nrmse": 1.001033437407319,
+            "sub_rmse_mV": 13.605481087440587,
+            "spike_count_mae": 42.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              560
+            ]
+          },
+          "E3": "not_evaluable",
+          "wall_s": 2.88,
+          "raw_E1": {
+            "corr": 0.5412738117213165,
+            "nrmse": 1.1028354066398836,
+            "sub_rmse_mV": 13.275781714242852,
+            "gamma": -0.009575092789880321,
+            "spike_count_mae": 46.666666666666664,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              400,
+              400,
+              440
+            ],
+            "condition": "interpolation: held-out sweeps within trained amplitude range",
+            "per_sweep": [
+              {
+                "amp_pA": 400,
+                "nbio": 1,
+                "nmodel": 48,
+                "corr": 0.5412738117213165,
+                "nrmse": 1.1028354066398836,
+                "sub_rmse_mV": 13.258811284740252,
+                "gamma": 0.04081632653061224,
+                "spike_count_err": 47
+              },
+              {
+                "amp_pA": 400,
+                "nbio": 1,
+                "nmodel": 48,
+                "corr": 0.5415237450817911,
+                "nrmse": 1.105971848930797,
+                "sub_rmse_mV": 13.275781714242852,
+                "gamma": -0.009575092789880321,
+                "spike_count_err": 47
+              },
+              {
+                "amp_pA": 440,
+                "nbio": 3,
+                "nmodel": 49,
+                "corr": 0.5375517441258064,
+                "nrmse": 1.0519961991072189,
+                "sub_rmse_mV": 13.60734151805114,
+                "gamma": -0.028013606608924334,
+                "spike_count_err": 46
+              }
+            ],
+            "vs_null": {
+              "null_corr": 0.0,
+              "null_nrmse": 1.0881873899197734,
+              "null_spike_count_mae": 1.6666666666666667
+            }
+          },
+          "raw_E2": {
+            "corr": 0.547785796913459,
+            "nrmse": 1.001033437407319,
+            "sub_rmse_mV": 13.605481087440587,
+            "gamma": 0.14555369127516776,
+            "spike_count_mae": 42.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              560
+            ],
+            "condition": "extrapolation: held-out drive ABOVE every training amplitude",
+            "per_sweep": [
+              {
+                "amp_pA": 560,
+                "nbio": 11,
+                "nmodel": 53,
+                "corr": 0.547785796913459,
+                "nrmse": 1.001033437407319,
+                "sub_rmse_mV": 13.605481087440587,
+                "gamma": 0.14555369127516776,
+                "spike_count_err": 42
+              }
+            ],
+            "train_max_amp_pA": 480
+          }
+        }
+      }
+    },
+    {
+      "cell": "695464588",
+      "species": "Homo Sapiens",
+      "step_dur_s": 2.0,
+      "passive": {
+        "rin_Mohm": 54.688,
+        "tau_ms": 15.0,
+        "vrest_mV": -71.5
+      },
+      "n_train_sweeps": 13,
+      "n_e1_sweeps": 3,
+      "n_e2_sweeps": 1,
+      "train_amps_pA": [
+        260,
+        350
+      ],
+      "e1_amps_pA": [
+        270,
+        310,
+        330
+      ],
+      "e2_amps_pA": [
+        430
+      ],
+      "train_max_amp_pA": 350,
+      "leakage_check": {
+        "passed": false,
+        "reason": "held-out sweep (amp=270pA) 'i' appears in training data"
+      },
+      "hh_meta": {
+        "fit_ok": true,
+        "fit_note": "train model spikes=70 vs bio=6; gnabar=0.600 gkbar=0.080"
+      },
+      "candidates": {
+        "resting-null": {
+          "E1": {
+            "corr": 0.0,
+            "nrmse": 1.0600349979621506,
+            "sub_rmse_mV": 8.568152522950346,
+            "spike_count_mae": 1.6666666666666667,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              270,
+              310,
+              330
+            ]
+          },
+          "E2": {
+            "corr": 0.0,
+            "nrmse": 1.091272928230479,
+            "sub_rmse_mV": 10.406966441520199,
+            "spike_count_mae": 10.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              430
+            ]
+          },
+          "E3": "not_evaluable",
+          "wall_s": 0.01,
+          "raw_E1": {
+            "corr": 0.0,
+            "nrmse": 1.0600349979621506,
+            "sub_rmse_mV": 8.568152522950346,
+            "gamma": 0.0,
+            "spike_count_mae": 1.6666666666666667,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              270,
+              310,
+              330
+            ],
+            "condition": "interpolation: held-out sweeps within trained amplitude range",
+            "per_sweep": [
+              {
+                "amp_pA": 270,
+                "nbio": 2,
+                "nmodel": 0,
+                "corr": 0.0,
+                "nrmse": 1.0343669475518564,
+                "sub_rmse_mV": 7.044867292685806,
+                "gamma": 0.0,
+                "spike_count_err": 2
+              },
+              {
+                "amp_pA": 310,
+                "nbio": 2,
+                "nmodel": 0,
+                "corr": 0.0,
+                "nrmse": 1.0600349979621506,
+                "sub_rmse_mV": 8.568152522950346,
+                "gamma": 0.0,
+                "spike_count_err": 2
+              },
+              {
+                "amp_pA": 330,
+                "nbio": 1,
+                "nmodel": 0,
+                "corr": 0.0,
+                "nrmse": 1.10728137670897,
+                "sub_rmse_mV": 9.155085565801429,
+                "gamma": 0.0,
+                "spike_count_err": 1
+              }
+            ],
+            "vs_null": {
+              "null_corr": 0.0,
+              "null_nrmse": 1.0600349979621506,
+              "null_spike_count_mae": 1.6666666666666667
+            }
+          },
+          "raw_E2": {
+            "corr": 0.0,
+            "nrmse": 1.091272928230479,
+            "sub_rmse_mV": 10.406966441520199,
+            "gamma": 0.0,
+            "spike_count_mae": 10.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              430
+            ],
+            "condition": "extrapolation: held-out drive ABOVE every training amplitude",
+            "per_sweep": [
+              {
+                "amp_pA": 430,
+                "nbio": 10,
+                "nmodel": 0,
+                "corr": 0.0,
+                "nrmse": 1.091272928230479,
+                "sub_rmse_mV": 10.406966441520199,
+                "gamma": 0.0,
+                "spike_count_err": 10
+              }
+            ],
+            "train_max_amp_pA": 350
+          }
+        },
+        "LIF": {
+          "E1": {
+            "corr": 0.9726593299074777,
+            "nrmse": 0.32737983434075557,
+            "sub_rmse_mV": 1.9733608786445336,
+            "spike_count_mae": 1.6666666666666667,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              270,
+              310,
+              330
+            ]
+          },
+          "E2": {
+            "corr": 0.7505784668305896,
+            "nrmse": 0.7466818314210836,
+            "sub_rmse_mV": 6.401388559064649,
+            "spike_count_mae": 21.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              430
+            ]
+          },
+          "E3": "not_evaluable",
+          "wall_s": 0.31,
+          "raw_E1": {
+            "corr": 0.9726593299074777,
+            "nrmse": 0.32737983434075557,
+            "sub_rmse_mV": 1.9733608786445336,
+            "gamma": 0.0,
+            "spike_count_mae": 1.6666666666666667,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              270,
+              310,
+              330
+            ],
+            "condition": "interpolation: held-out sweeps within trained amplitude range",
+            "per_sweep": [
+              {
+                "amp_pA": 270,
+                "nbio": 2,
+                "nmodel": 0,
+                "corr": 0.9494310287287566,
+                "nrmse": 0.37818094427904175,
+                "sub_rmse_mV": 1.8581587445984549,
+                "gamma": 0.0,
+                "spike_count_err": 2
+              },
+              {
+                "amp_pA": 310,
+                "nbio": 2,
+                "nmodel": 0,
+                "corr": 0.9726593299074777,
+                "nrmse": 0.32737983434075557,
+                "sub_rmse_mV": 1.9733608786445336,
+                "gamma": 0.0,
+                "spike_count_err": 2
+              },
+              {
+                "amp_pA": 330,
+                "nbio": 1,
+                "nmodel": 0,
+                "corr": 0.9805892199304592,
+                "nrmse": 0.29785914433322674,
+                "sub_rmse_mV": 2.1369662109119267,
+                "gamma": 0.0,
+                "spike_count_err": 1
+              }
+            ],
+            "vs_null": {
+              "null_corr": 0.0,
+              "null_nrmse": 1.0600349979621506,
+              "null_spike_count_mae": 1.6666666666666667
+            }
+          },
+          "raw_E2": {
+            "corr": 0.7505784668305896,
+            "nrmse": 0.7466818314210836,
+            "sub_rmse_mV": 6.401388559064649,
+            "gamma": 0.0978236870715218,
+            "spike_count_mae": 21.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              430
+            ],
+            "condition": "extrapolation: held-out drive ABOVE every training amplitude",
+            "per_sweep": [
+              {
+                "amp_pA": 430,
+                "nbio": 10,
+                "nmodel": 31,
+                "corr": 0.7505784668305896,
+                "nrmse": 0.7466818314210836,
+                "sub_rmse_mV": 6.401388559064649,
+                "gamma": 0.0978236870715218,
+                "spike_count_err": 21
+              }
+            ],
+            "train_max_amp_pA": 350
+          }
+        },
+        "AdEx": {
+          "E1": {
+            "corr": 0.9733449985267023,
+            "nrmse": 0.34099674659388646,
+            "sub_rmse_mV": 2.1309417391227243,
+            "spike_count_mae": 1.6666666666666667,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              270,
+              310,
+              330
+            ]
+          },
+          "E2": {
+            "corr": 0.8408430111998781,
+            "nrmse": 0.6197806663585438,
+            "sub_rmse_mV": 4.767892744959016,
+            "spike_count_mae": 5.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              430
+            ]
+          },
+          "E3": "not_evaluable",
+          "wall_s": 4.59,
+          "raw_E1": {
+            "corr": 0.9733449985267023,
+            "nrmse": 0.34099674659388646,
+            "sub_rmse_mV": 2.1309417391227243,
+            "gamma": 0.0,
+            "spike_count_mae": 1.6666666666666667,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              270,
+              310,
+              330
+            ],
+            "condition": "interpolation: held-out sweeps within trained amplitude range",
+            "per_sweep": [
+              {
+                "amp_pA": 270,
+                "nbio": 2,
+                "nmodel": 0,
+                "corr": 0.9507155754045579,
+                "nrmse": 0.38917826843643283,
+                "sub_rmse_mV": 1.9580863656932765,
+                "gamma": 0.0,
+                "spike_count_err": 2
+              },
+              {
+                "amp_pA": 310,
+                "nbio": 2,
+                "nmodel": 0,
+                "corr": 0.9733449985267023,
+                "nrmse": 0.34099674659388646,
+                "sub_rmse_mV": 2.1309417391227243,
+                "gamma": 0.0,
+                "spike_count_err": 2
+              },
+              {
+                "amp_pA": 330,
+                "nbio": 1,
+                "nmodel": 0,
+                "corr": 0.9820033431022821,
+                "nrmse": 0.3023515364565626,
+                "sub_rmse_mV": 2.185953291085442,
+                "gamma": 0.0,
+                "spike_count_err": 1
+              }
+            ],
+            "vs_null": {
+              "null_corr": 0.0,
+              "null_nrmse": 1.0600349979621506,
+              "null_spike_count_mae": 1.6666666666666667
+            }
+          },
+          "raw_E2": {
+            "corr": 0.8408430111998781,
+            "nrmse": 0.6197806663585438,
+            "sub_rmse_mV": 4.767892744959016,
+            "gamma": 0.11940803382663846,
+            "spike_count_mae": 5.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              430
+            ],
+            "condition": "extrapolation: held-out drive ABOVE every training amplitude",
+            "per_sweep": [
+              {
+                "amp_pA": 430,
+                "nbio": 10,
+                "nmodel": 15,
+                "corr": 0.8408430111998781,
+                "nrmse": 0.6197806663585438,
+                "sub_rmse_mV": 4.767892744959016,
+                "gamma": 0.11940803382663846,
+                "spike_count_err": 5
+              }
+            ],
+            "train_max_amp_pA": 350
+          }
+        },
+        "HH": {
+          "E1": {
+            "corr": 0.2953680608453691,
+            "nrmse": 1.5418585200039001,
+            "sub_rmse_mV": 12.460468058984192,
+            "spike_count_mae": 33.666666666666664,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              270,
+              310,
+              330
+            ]
+          },
+          "E2": {
+            "corr": 0.2918220304899876,
+            "nrmse": 1.3504989249560135,
+            "sub_rmse_mV": 13.447528805872288,
+            "spike_count_mae": 30.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              430
+            ]
+          },
+          "E3": "not_evaluable",
+          "wall_s": 3.09,
+          "raw_E1": {
+            "corr": 0.2953680608453691,
+            "nrmse": 1.5418585200039001,
+            "sub_rmse_mV": 12.460468058984192,
+            "gamma": -0.009104905584025949,
+            "spike_count_mae": 33.666666666666664,
+            "n_heldout": 3,
+            "held_out_amps_pA": [
+              270,
+              310,
+              330
+            ],
+            "condition": "interpolation: held-out sweeps within trained amplitude range",
+            "per_sweep": [
+              {
+                "amp_pA": 270,
+                "nbio": 2,
+                "nmodel": 34,
+                "corr": 0.27633974250208254,
+                "nrmse": 1.659160919870091,
+                "sub_rmse_mV": 11.718598359778708,
+                "gamma": -0.01730246878240237,
+                "spike_count_err": 32
+              },
+              {
+                "amp_pA": 310,
+                "nbio": 2,
+                "nmodel": 36,
+                "corr": 0.29684176421703007,
+                "nrmse": 1.5094359126710113,
+                "sub_rmse_mV": 12.460468058984192,
+                "gamma": 0.04388697600699568,
+                "spike_count_err": 34
+              },
+              {
+                "amp_pA": 330,
+                "nbio": 1,
+                "nmodel": 36,
+                "corr": 0.2953680608453691,
+                "nrmse": 1.5418585200039001,
+                "sub_rmse_mV": 12.861033721898925,
+                "gamma": -0.009104905584025949,
+                "spike_count_err": 35
+              }
+            ],
+            "vs_null": {
+              "null_corr": 0.0,
+              "null_nrmse": 1.0600349979621506,
+              "null_spike_count_mae": 1.6666666666666667
+            }
+          },
+          "raw_E2": {
+            "corr": 0.2918220304899876,
+            "nrmse": 1.3504989249560135,
+            "sub_rmse_mV": 13.447528805872288,
+            "gamma": 0.01947990543735224,
+            "spike_count_mae": 30.0,
+            "n_heldout": 1,
+            "held_out_amps_pA": [
+              430
+            ],
+            "condition": "extrapolation: held-out drive ABOVE every training amplitude",
+            "per_sweep": [
+              {
+                "amp_pA": 430,
+                "nbio": 10,
+                "nmodel": 40,
+                "corr": 0.2918220304899876,
+                "nrmse": 1.3504989249560135,
+                "sub_rmse_mV": 13.447528805872288,
+                "gamma": 0.01947990543735224,
+                "spike_count_err": 30
+              }
+            ],
+            "train_max_amp_pA": 350
+          }
+        }
+      }
+    }
+  ],
+  "aggregate_adex_vs_lif": {
+    "E1": {
+      "nrmse": {
+        "adex_mean": {
+          "n": 4,
+          "mean": 0.540055317171491,
+          "std": 0.12922234563790885,
+          "ci95": [
+            0.39764764403271535,
+            0.6640582800831245
+          ]
+        },
+        "lif_mean": {
+          "n": 4,
+          "mean": 0.5684157337306781,
+          "std": 0.21044404206243342,
+          "ci95": [
+            0.3780994061987205,
+            0.8071449530731389
+          ]
+        },
+        "hh_mean": {
+          "n": 4,
+          "mean": 1.205051685460234,
+          "std": 0.2053411882476616,
+          "ci95": [
+            1.0413120342911517,
+            1.432102741662896
+          ]
+        },
+        "adex_advantage_over_lif": {
+          "n": 4,
+          "mean": 0.02836041655918703,
+          "std": 0.10189888130613269,
+          "ci95": [
+            -0.03845718547845839,
+            0.14364415844095013
+          ]
+        },
+        "tally": {
+          "adex_win": 1,
+          "tie": 1,
+          "lif_win": 2,
+          "n": 4
+        },
+        "per_cell": [
+          {
+            "cell": "674562997",
+            "adex": 0.5493197184480646,
+            "lif": 0.5097475620677346,
+            "hh": 0.9948676609837271,
+            "winner": "LIF",
+            "adex_advantage": -0.03957215638032996
+          },
+          {
+            "cell": "676839274",
+            "adex": 0.567600336349202,
+            "lif": 0.5302581217726152,
+            "hh": 1.1806451542134255,
+            "winner": "LIF",
+            "adex_advantage": -0.03734221457658682
+          },
+          {
+            "cell": "685740095",
+            "adex": 0.7023044672948112,
+            "lif": 0.906277416741607,
+            "hh": 1.1028354066398836,
+            "winner": "AdEx",
+            "adex_advantage": 0.20397294944679578
+          },
+          {
+            "cell": "695464588",
+            "adex": 0.34099674659388646,
+            "lif": 0.32737983434075557,
+            "hh": 1.5418585200039001,
+            "winner": "tie",
+            "adex_advantage": -0.013616912253130886
+          }
+        ]
+      },
+      "sub_rmse_mV": {
+        "adex_mean": {
+          "n": 4,
+          "mean": 5.034640208962234,
+          "std": 2.2847972176049085,
+          "ci95": [
+            2.9786025070620465,
+            7.3207615365618475
+          ]
+        },
+        "lif_mean": {
+          "n": 4,
+          "mean": 5.380785985358241,
+          "std": 3.3266654015671984,
+          "ci95": [
+            2.741362311722394,
+            9.03894115071359
+          ]
+        },
+        "hh_mean": {
+          "n": 4,
+          "mean": 11.840729656727081,
+          "std": 1.8081488103203345,
+          "ci95": [
+            9.781159752351622,
+            13.076732745030764
+          ]
+        },
+        "adex_advantage_over_lif": {
+          "n": 4,
+          "mean": 0.3461457763960063,
+          "std": 1.2073316745992015,
+          "ci95": [
+            -0.4425020896240708,
+            1.7181796141517425
+          ]
+        },
+        "tally": {
+          "adex_win": 1,
+          "tie": 1,
+          "lif_win": 2,
+          "n": 4
+        },
+        "per_cell": [
+          {
+            "cell": "674562997",
+            "adex": 4.087528355645601,
+            "lif": 3.6787423763214977,
+            "hh": 8.748985077862603,
+            "winner": "LIF",
+            "adex_advantage": -0.4087859793241031
+          },
+          {
+            "cell": "676839274",
+            "adex": 5.5215848108800145,
+            "lif": 5.045366610955976,
+            "hh": 12.877683775818678,
+            "winner": "LIF",
+            "adex_advantage": -0.47621819992403847
+          },
+          {
+            "cell": "685740095",
+            "adex": 8.398505930200596,
+            "lif": 10.825674075510953,
+            "hh": 13.275781714242852,
+            "winner": "AdEx",
+            "adex_advantage": 2.4271681453103575
+          },
+          {
+            "cell": "695464588",
+            "adex": 2.1309417391227243,
+            "lif": 1.9733608786445336,
+            "hh": 12.460468058984192,
+            "winner": "tie",
+            "adex_advantage": -0.15758086047819075
+          }
+        ]
+      },
+      "spike_count_mae": {
+        "adex_mean": {
+          "n": 4,
+          "mean": 16.166666666666668,
+          "std": 17.111562043120305,
+          "ci95": [
+            3.7499999999999996,
+            35.91666666666667
+          ]
+        },
+        "lif_mean": {
+          "n": 4,
+          "mean": 29.833333333333336,
+          "std": 40.62463675051275,
+          "ci95": [
+            3.7499999999999996,
+            76.91666666666667
+          ]
+        },
+        "hh_mean": {
+          "n": 4,
+          "mean": 28.25,
+          "std": 13.534677683639163,
+          "ci95": [
+            15.916666666666666,
+            40.666666666666664
+          ]
+        },
+        "adex_advantage_over_lif": {
+          "n": 4,
+          "mean": 13.666666666666666,
+          "std": 23.671361036774655,
+          "ci95": [
+            0.0,
+            41.0
+          ]
+        },
+        "tally": {
+          "adex_win": 1,
+          "tie": 3,
+          "lif_win": 0,
+          "n": 4
+        },
+        "per_cell": [
+          {
+            "cell": "674562997",
+            "adex": 10.0,
+            "lif": 10.0,
+            "hh": 10.0,
+            "winner": "tie",
+            "adex_advantage": 0.0
+          },
+          {
+            "cell": "676839274",
+            "adex": 7.666666666666667,
+            "lif": 7.666666666666667,
+            "hh": 22.666666666666668,
+            "winner": "tie",
+            "adex_advantage": 0.0
+          },
+          {
+            "cell": "685740095",
+            "adex": 45.333333333333336,
+            "lif": 100.0,
+            "hh": 46.666666666666664,
+            "winner": "AdEx",
+            "adex_advantage": 54.666666666666664
+          },
+          {
+            "cell": "695464588",
+            "adex": 1.6666666666666667,
+            "lif": 1.6666666666666667,
+            "hh": 33.666666666666664,
+            "winner": "tie",
+            "adex_advantage": 0.0
+          }
+        ]
+      },
+      "corr": {
+        "adex_mean": {
+          "n": 4,
+          "mean": 0.9133126326494332,
+          "std": 0.07911582997952518,
+          "ci95": [
+            0.8256274646412585,
+            0.9699728284721794
+          ]
+        },
+        "lif_mean": {
+          "n": 4,
+          "mean": 0.8497128267625305,
+          "std": 0.18501037441096074,
+          "ci95": [
+            0.6396931847144804,
+            0.9698020098536341
+          ]
+        },
+        "hh_mean": {
+          "n": 4,
+          "mean": 0.49779774444383346,
+          "std": 0.2153507921483559,
+          "ci95": [
+            0.30884445420974876,
+            0.7047514051194219
+          ]
+        },
+        "adex_advantage_over_lif": {
+          "n": 4,
+          "mean": 0.06359980588690275,
+          "std": 0.10650661052167679,
+          "ci95": [
+            0.00017081861854528757,
+            0.18619170492711767
+          ]
+        },
+        "tally": {
+          "adex_win": 1,
+          "tie": 3,
+          "lif_win": 0,
+          "n": 4
+        },
+        "per_cell": [
+          {
+            "cell": "674562997",
+            "adex": 0.9346684736042484,
+            "lif": 0.92863793765681,
+            "hh": 0.8322282576345198,
+            "winner": "tie",
+            "adex_advantage": 0.006030535947438409
+          },
+          {
+            "cell": "676839274",
+            "adex": 0.9666006584176563,
+            "lif": 0.9669446897997903,
+            "hh": 0.32232084757412843,
+            "winner": "tie",
+            "adex_advantage": -0.0003440313821340135
+          },
+          {
+            "cell": "685740095",
+            "adex": 0.7786364000491259,
+            "lif": 0.5306093496860439,
+            "hh": 0.5412738117213165,
+            "winner": "AdEx",
+            "adex_advantage": 0.24802705036308204
+          },
+          {
+            "cell": "695464588",
+            "adex": 0.9733449985267023,
+            "lif": 0.9726593299074777,
+            "hh": 0.2953680608453691,
+            "winner": "tie",
+            "adex_advantage": 0.0006856686192245887
+          }
+        ]
+      }
+    },
+    "E2": {
+      "nrmse": {
+        "adex_mean": {
+          "n": 4,
+          "mean": 0.6963354284425793,
+          "std": 0.061163145549506075,
+          "ci95": [
+            0.6416505299852033,
+            0.753130029004861
+          ]
+        },
+        "lif_mean": {
+          "n": 4,
+          "mean": 0.8260397979692509,
+          "std": 0.08598024401113841,
+          "ci95": [
+            0.7474535724433882,
+            0.9046260234951136
+          ]
+        },
+        "hh_mean": {
+          "n": 4,
+          "mean": 1.1034607125023257,
+          "std": 0.15495554732498973,
+          "ci95": [
+            0.9741576325159689,
+            1.26313255306884
+          ]
+        },
+        "adex_advantage_over_lif": {
+          "n": 4,
+          "mean": 0.12970436952667153,
+          "std": 0.03072916911605078,
+          "ci95": [
+            0.09759359743285975,
+            0.1599391135309101
+          ]
+        },
+        "tally": {
+          "adex_win": 4,
+          "tie": 0,
+          "lif_win": 0,
+          "n": 4
+        },
+        "per_cell": [
+          {
+            "cell": "674562997",
+            "adex": 0.663520393611863,
+            "lif": 0.7482253134656928,
+            "hh": 0.9472818276246189,
+            "winner": "AdEx",
+            "adex_advantage": 0.08470491985382977
+          },
+          {
+            "cell": "676839274",
+            "adex": 0.7190407463307167,
+            "lif": 0.8553003765006664,
+            "hh": 1.115028660021352,
+            "winner": "AdEx",
+            "adex_advantage": 0.13625963016994969
+          },
+          {
+            "cell": "685740095",
+            "adex": 0.7829999074691937,
+            "lif": 0.9539516704895605,
+            "hh": 1.001033437407319,
+            "winner": "AdEx",
+            "adex_advantage": 0.17095176302036685
+          },
+          {
+            "cell": "695464588",
+            "adex": 0.6197806663585438,
+            "lif": 0.7466818314210836,
+            "hh": 1.3504989249560135,
+            "winner": "AdEx",
+            "adex_advantage": 0.1269011650625398
+          }
+        ]
+      },
+      "sub_rmse_mV": {
+        "adex_mean": {
+          "n": 4,
+          "mean": 7.321125011469641,
+          "std": 2.0460522108769896,
+          "ci95": [
+            5.54568920799448,
+            9.310558748001965
+          ]
+        },
+        "lif_mean": {
+          "n": 4,
+          "mean": 9.063550220408992,
+          "std": 2.466221952214839,
+          "ci95": [
+            6.866314877137172,
+            11.414014057877846
+          ]
+        },
+        "hh_mean": {
+          "n": 4,
+          "mean": 12.779712368199055,
+          "std": 1.455305953328146,
+          "ci95": [
+            11.102528908247901,
+            13.710103249692827
+          ]
+        },
+        "adex_advantage_over_lif": {
+          "n": 4,
+          "mean": 1.7424252089393517,
+          "std": 0.5226928594756902,
+          "ci95": [
+            1.2207568745591713,
+            2.259890382357351
+          ]
+        },
+        "tally": {
+          "adex_win": 4,
+          "tie": 0,
+          "lif_win": 0,
+          "n": 4
+        },
+        "per_cell": [
+          {
+            "cell": "674562997",
+            "adex": 6.323485671029944,
+            "lif": 7.331241195209695,
+            "hh": 10.26821151518367,
+            "winner": "AdEx",
+            "adex_advantage": 1.0077555241797507
+          },
+          {
+            "cell": "676839274",
+            "adex": 7.886871856230297,
+            "lif": 9.74663278192773,
+            "hh": 13.797628064299673,
+            "winner": "AdEx",
+            "adex_advantage": 1.859760925697433
+          },
+          {
+            "cell": "685740095",
+            "adex": 10.306249773659305,
+            "lif": 12.774938345433895,
+            "hh": 13.605481087440587,
+            "winner": "AdEx",
+            "adex_advantage": 2.4686885717745906
+          },
+          {
+            "cell": "695464588",
+            "adex": 4.767892744959016,
+            "lif": 6.401388559064649,
+            "hh": 13.447528805872288,
+            "winner": "AdEx",
+            "adex_advantage": 1.6334958141056326
+          }
+        ]
+      },
+      "spike_count_mae": {
+        "adex_mean": {
+          "n": 4,
+          "mean": 20.875,
+          "std": 22.063473774544207,
+          "ci95": [
+            4.25,
+            44.75
+          ]
+        },
+        "lif_mean": {
+          "n": 4,
+          "mean": 44.125,
+          "std": 42.39158967295282,
+          "ci95": [
+            15.625,
+            93.0
+          ]
+        },
+        "hh_mean": {
+          "n": 4,
+          "mean": 28.125,
+          "std": 9.15406330543983,
+          "ci95": [
+            20.25,
+            37.25
+          ]
+        },
+        "adex_advantage_over_lif": {
+          "n": 4,
+          "mean": 23.25,
+          "std": 23.069189409253198,
+          "ci95": [
+            2.0,
+            48.25
+          ]
+        },
+        "tally": {
+          "adex_win": 3,
+          "tie": 0,
+          "lif_win": 1,
+          "n": 4
+        },
+        "per_cell": [
+          {
+            "cell": "674562997",
+            "adex": 17.0,
+            "lif": 12.0,
+            "hh": 23.0,
+            "winner": "LIF",
+            "adex_advantage": -5.0
+          },
+          {
+            "cell": "676839274",
+            "adex": 3.5,
+            "lif": 26.5,
+            "hh": 17.5,
+            "winner": "AdEx",
+            "adex_advantage": 23.0
+          },
+          {
+            "cell": "685740095",
+            "adex": 58.0,
+            "lif": 117.0,
+            "hh": 42.0,
+            "winner": "AdEx",
+            "adex_advantage": 59.0
+          },
+          {
+            "cell": "695464588",
+            "adex": 5.0,
+            "lif": 21.0,
+            "hh": 30.0,
+            "winner": "AdEx",
+            "adex_advantage": 16.0
+          }
+        ]
+      },
+      "corr": {
+        "adex_mean": {
+          "n": 4,
+          "mean": 0.7989533261601816,
+          "std": 0.054167747672508114,
+          "ci95": [
+            0.7385409246701528,
+            0.8374791798988312
+          ]
+        },
+        "lif_mean": {
+          "n": 4,
+          "mean": 0.6643617952208921,
+          "std": 0.12420345368690572,
+          "ci95": [
+            0.529774930194981,
+            0.7588552804377513
+          ]
+        },
+        "hh_mean": {
+          "n": 4,
+          "mean": 0.5202673674453958,
+          "std": 0.23265086319283304,
+          "ci95": [
+            0.3224036552865659,
+            0.7546035917420306
+          ]
+        },
+        "adex_advantage_over_lif": {
+          "n": 4,
+          "mean": 0.1345915309392894,
+          "std": 0.07635731702681207,
+          "ci95": [
+            0.06865230590324839,
+            0.21044791012569516
+          ]
+        },
+        "tally": {
+          "adex_win": 4,
+          "tie": 0,
+          "lif_win": 0,
+          "n": 4
+        },
+        "per_cell": [
+          {
+            "cell": "674562997",
+            "adex": 0.8141721614821212,
+            "lif": 0.767132094044913,
+            "hh": 0.8884763622949927,
+            "winner": "AdEx",
+            "adex_advantage": 0.04704006743720823
+          },
+          {
+            "cell": "676839274",
+            "adex": 0.8341153485977844,
+            "lif": 0.6835628686916209,
+            "hh": 0.3529852800831441,
+            "winner": "AdEx",
+            "adex_advantage": 0.1505524799061635
+          },
+          {
+            "cell": "685740095",
+            "adex": 0.7066827833609423,
+            "lif": 0.4561737513164449,
+            "hh": 0.547785796913459,
+            "winner": "AdEx",
+            "adex_advantage": 0.25050903204449737
+          },
+          {
+            "cell": "695464588",
+            "adex": 0.8408430111998781,
+            "lif": 0.7505784668305896,
+            "hh": 0.2918220304899876,
+            "winner": "AdEx",
+            "adex_advantage": 0.09026454436928855
+          }
+        ]
+      }
+    }
+  },
+  "verdict": {
+    "E1_nrmse": {
+      "verdict": "LIF wins on most cells",
+      "tally": {
+        "adex_win": 1,
+        "tie": 1,
+        "lif_win": 2,
+        "n": 4
+      },
+      "mean_adex_advantage": 0.02836041655918703,
+      "ci95": [
+        -0.03845718547845839,
+        0.14364415844095013
+      ],
+      "ci_excludes_zero": false
+    },
+    "E1_spike_count_mae": {
+      "verdict": "AdEx wins or ties (never loses)",
+      "tally": {
+        "adex_win": 1,
+        "tie": 3,
+        "lif_win": 0,
+        "n": 4
+      },
+      "mean_adex_advantage": 13.666666666666666,
+      "ci95": [
+        0.0,
+        41.0
+      ],
+      "ci_excludes_zero": false
+    },
+    "E2_nrmse": {
+      "verdict": "AdEx wins on ALL cells",
+      "tally": {
+        "adex_win": 4,
+        "tie": 0,
+        "lif_win": 0,
+        "n": 4
+      },
+      "mean_adex_advantage": 0.12970436952667153,
+      "ci95": [
+        0.09759359743285975,
+        0.1599391135309101
+      ],
+      "ci_excludes_zero": true
+    },
+    "E2_spike_count_mae": {
+      "verdict": "AdEx wins on most cells (mixed)",
+      "tally": {
+        "adex_win": 3,
+        "tie": 0,
+        "lif_win": 1,
+        "n": 4
+      },
+      "mean_adex_advantage": 23.25,
+      "ci95": [
+        2.0,
+        48.25
+      ],
+      "ci_excludes_zero": true
+    }
+  },
+  "n_cells_leak_clean": 3,
+  "cells_leak_clean": [
+    "674562997",
+    "676839274",
+    "685740095"
+  ],
+  "aggregate_adex_vs_lif_leak_clean": {
+    "E1": {
+      "nrmse": {
+        "adex_mean": {
+          "n": 3,
+          "mean": 0.6064081740306926,
+          "std": 0.06821837261842895,
+          "ci95": [
+            0.5493197184480646,
+            0.7023044672948112
+          ]
+        },
+        "lif_mean": {
+          "n": 3,
+          "mean": 0.648761033527319,
+          "std": 0.18228400274055484,
+          "ci95": [
+            0.5097475620677346,
+            0.9062774167416071
+          ]
+        },
+        "hh_mean": {
+          "n": 3,
+          "mean": 1.0927827406123454,
+          "std": 0.07617572368488346,
+          "ci95": [
+            0.9948676609837271,
+            1.1806451542134255
+          ]
+        },
+        "adex_advantage_over_lif": {
+          "n": 3,
+          "mean": 0.04235285949662634,
+          "std": 0.11428628750273781,
+          "ci95": [
+            -0.03957215638032996,
+            0.20397294944679578
+          ]
+        },
+        "tally": {
+          "adex_win": 1,
+          "tie": 0,
+          "lif_win": 2,
+          "n": 3
+        },
+        "per_cell": [
+          {
+            "cell": "674562997",
+            "adex": 0.5493197184480646,
+            "lif": 0.5097475620677346,
+            "hh": 0.9948676609837271,
+            "winner": "LIF",
+            "adex_advantage": -0.03957215638032996
+          },
+          {
+            "cell": "676839274",
+            "adex": 0.567600336349202,
+            "lif": 0.5302581217726152,
+            "hh": 1.1806451542134255,
+            "winner": "LIF",
+            "adex_advantage": -0.03734221457658682
+          },
+          {
+            "cell": "685740095",
+            "adex": 0.7023044672948112,
+            "lif": 0.906277416741607,
+            "hh": 1.1028354066398836,
+            "winner": "AdEx",
+            "adex_advantage": 0.20397294944679578
+          }
+        ]
+      },
+      "sub_rmse_mV": {
+        "adex_mean": {
+          "n": 3,
+          "mean": 6.002539698908737,
+          "std": 1.7925066462578891,
+          "ci95": [
+            4.087528355645601,
+            8.398505930200596
+          ]
+        },
+        "lif_mean": {
+          "n": 3,
+          "mean": 6.51659435426281,
+          "std": 3.0976379692411395,
+          "ci95": [
+            3.6787423763214977,
+            10.825674075510953
+          ]
+        },
+        "hh_mean": {
+          "n": 3,
+          "mean": 11.634150189308045,
+          "std": 2.046583133317723,
+          "ci95": [
+            8.748985077862603,
+            13.275781714242852
+          ]
+        },
+        "adex_advantage_over_lif": {
+          "n": 3,
+          "mean": 0.514054655354072,
+          "std": 1.3530556024995914,
+          "ci95": [
+            -0.47621819992403847,
+            2.4271681453103575
+          ]
+        },
+        "tally": {
+          "adex_win": 1,
+          "tie": 0,
+          "lif_win": 2,
+          "n": 3
+        },
+        "per_cell": [
+          {
+            "cell": "674562997",
+            "adex": 4.087528355645601,
+            "lif": 3.6787423763214977,
+            "hh": 8.748985077862603,
+            "winner": "LIF",
+            "adex_advantage": -0.4087859793241031
+          },
+          {
+            "cell": "676839274",
+            "adex": 5.5215848108800145,
+            "lif": 5.045366610955976,
+            "hh": 12.877683775818678,
+            "winner": "LIF",
+            "adex_advantage": -0.47621819992403847
+          },
+          {
+            "cell": "685740095",
+            "adex": 8.398505930200596,
+            "lif": 10.825674075510953,
+            "hh": 13.275781714242852,
+            "winner": "AdEx",
+            "adex_advantage": 2.4271681453103575
+          }
+        ]
+      },
+      "spike_count_mae": {
+        "adex_mean": {
+          "n": 3,
+          "mean": 21.0,
+          "std": 17.23261335267994,
+          "ci95": [
+            7.666666666666667,
+            45.333333333333336
+          ]
+        },
+        "lif_mean": {
+          "n": 3,
+          "mean": 39.22222222222222,
+          "std": 42.98693456400301,
+          "ci95": [
+            7.666666666666667,
+            100.0
+          ]
+        },
+        "hh_mean": {
+          "n": 3,
+          "mean": 26.444444444444446,
+          "std": 15.205587017383111,
+          "ci95": [
+            10.0,
+            46.666666666666664
+          ]
+        },
+        "adex_advantage_over_lif": {
+          "n": 3,
+          "mean": 18.22222222222222,
+          "std": 25.770113803243063,
+          "ci95": [
+            0.0,
+            54.666666666666664
+          ]
+        },
+        "tally": {
+          "adex_win": 1,
+          "tie": 2,
+          "lif_win": 0,
+          "n": 3
+        },
+        "per_cell": [
+          {
+            "cell": "674562997",
+            "adex": 10.0,
+            "lif": 10.0,
+            "hh": 10.0,
+            "winner": "tie",
+            "adex_advantage": 0.0
+          },
+          {
+            "cell": "676839274",
+            "adex": 7.666666666666667,
+            "lif": 7.666666666666667,
+            "hh": 22.666666666666668,
+            "winner": "tie",
+            "adex_advantage": 0.0
+          },
+          {
+            "cell": "685740095",
+            "adex": 45.333333333333336,
+            "lif": 100.0,
+            "hh": 46.666666666666664,
+            "winner": "AdEx",
+            "adex_advantage": 54.666666666666664
+          }
+        ]
+      },
+      "corr": {
+        "adex_mean": {
+          "n": 3,
+          "mean": 0.8933018440236768,
+          "std": 0.08212201953252275,
+          "ci95": [
+            0.7786364000491259,
+            0.9666006584176564
+          ]
+        },
+        "lif_mean": {
+          "n": 3,
+          "mean": 0.8087306590475482,
+          "std": 0.1972822831302971,
+          "ci95": [
+            0.5306093496860439,
+            0.9669446897997903
+          ]
+        },
+        "hh_mean": {
+          "n": 3,
+          "mean": 0.5652743056433216,
+          "std": 0.20885945751469526,
+          "ci95": [
+            0.32232084757412843,
+            0.8322282576345198
+          ]
+        },
+        "adex_advantage_over_lif": {
+          "n": 3,
+          "mean": 0.08457118497612881,
+          "std": 0.1156100449044348,
+          "ci95": [
+            -0.0003440313821340135,
+            0.24802705036308204
+          ]
+        },
+        "tally": {
+          "adex_win": 1,
+          "tie": 2,
+          "lif_win": 0,
+          "n": 3
+        },
+        "per_cell": [
+          {
+            "cell": "674562997",
+            "adex": 0.9346684736042484,
+            "lif": 0.92863793765681,
+            "hh": 0.8322282576345198,
+            "winner": "tie",
+            "adex_advantage": 0.006030535947438409
+          },
+          {
+            "cell": "676839274",
+            "adex": 0.9666006584176563,
+            "lif": 0.9669446897997903,
+            "hh": 0.32232084757412843,
+            "winner": "tie",
+            "adex_advantage": -0.0003440313821340135
+          },
+          {
+            "cell": "685740095",
+            "adex": 0.7786364000491259,
+            "lif": 0.5306093496860439,
+            "hh": 0.5412738117213165,
+            "winner": "AdEx",
+            "adex_advantage": 0.24802705036308204
+          }
+        ]
+      }
+    },
+    "E2": {
+      "nrmse": {
+        "adex_mean": {
+          "n": 3,
+          "mean": 0.7218536824705911,
+          "std": 0.048817845201601415,
+          "ci95": [
+            0.663520393611863,
+            0.7829999074691937
+          ]
+        },
+        "lif_mean": {
+          "n": 3,
+          "mean": 0.8524924534853066,
+          "std": 0.08401089936162298,
+          "ci95": [
+            0.7482253134656928,
+            0.9539516704895604
+          ]
+        },
+        "hh_mean": {
+          "n": 3,
+          "mean": 1.02111464168443,
+          "std": 0.06993897825342081,
+          "ci95": [
+            0.9472818276246189,
+            1.115028660021352
+          ]
+        },
+        "adex_advantage_over_lif": {
+          "n": 3,
+          "mean": 0.13063877101471544,
+          "std": 0.03543374128596025,
+          "ci95": [
+            0.08470491985382977,
+            0.17095176302036685
+          ]
+        },
+        "tally": {
+          "adex_win": 3,
+          "tie": 0,
+          "lif_win": 0,
+          "n": 3
+        },
+        "per_cell": [
+          {
+            "cell": "674562997",
+            "adex": 0.663520393611863,
+            "lif": 0.7482253134656928,
+            "hh": 0.9472818276246189,
+            "winner": "AdEx",
+            "adex_advantage": 0.08470491985382977
+          },
+          {
+            "cell": "676839274",
+            "adex": 0.7190407463307167,
+            "lif": 0.8553003765006664,
+            "hh": 1.115028660021352,
+            "winner": "AdEx",
+            "adex_advantage": 0.13625963016994969
+          },
+          {
+            "cell": "685740095",
+            "adex": 0.7829999074691937,
+            "lif": 0.9539516704895605,
+            "hh": 1.001033437407319,
+            "winner": "AdEx",
+            "adex_advantage": 0.17095176302036685
+          }
+        ]
+      },
+      "sub_rmse_mV": {
+        "adex_mean": {
+          "n": 3,
+          "mean": 8.172202433639848,
+          "std": 1.6384266086913821,
+          "ci95": [
+            6.323485671029945,
+            10.306249773659305
+          ]
+        },
+        "lif_mean": {
+          "n": 3,
+          "mean": 9.950937440857107,
+          "std": 2.227070566324734,
+          "ci95": [
+            7.331241195209695,
+            12.774938345433895
+          ]
+        },
+        "hh_mean": {
+          "n": 3,
+          "mean": 12.557106888974644,
+          "std": 1.6203932936791012,
+          "ci95": [
+            10.26821151518367,
+            13.797628064299673
+          ]
+        },
+        "adex_advantage_over_lif": {
+          "n": 3,
+          "mean": 1.778735007217258,
+          "std": 0.5991690034193767,
+          "ci95": [
+            1.0077555241797507,
+            2.4686885717745906
+          ]
+        },
+        "tally": {
+          "adex_win": 3,
+          "tie": 0,
+          "lif_win": 0,
+          "n": 3
+        },
+        "per_cell": [
+          {
+            "cell": "674562997",
+            "adex": 6.323485671029944,
+            "lif": 7.331241195209695,
+            "hh": 10.26821151518367,
+            "winner": "AdEx",
+            "adex_advantage": 1.0077555241797507
+          },
+          {
+            "cell": "676839274",
+            "adex": 7.886871856230297,
+            "lif": 9.74663278192773,
+            "hh": 13.797628064299673,
+            "winner": "AdEx",
+            "adex_advantage": 1.859760925697433
+          },
+          {
+            "cell": "685740095",
+            "adex": 10.306249773659305,
+            "lif": 12.774938345433895,
+            "hh": 13.605481087440587,
+            "winner": "AdEx",
+            "adex_advantage": 2.4686885717745906
+          }
+        ]
+      },
+      "spike_count_mae": {
+        "adex_mean": {
+          "n": 3,
+          "mean": 26.166666666666668,
+          "std": 23.174459121100444,
+          "ci95": [
+            3.5,
+            58.0
+          ]
+        },
+        "lif_mean": {
+          "n": 3,
+          "mean": 51.833333333333336,
+          "std": 46.45846412537643,
+          "ci95": [
+            12.0,
+            117.0
+          ]
+        },
+        "hh_mean": {
+          "n": 3,
+          "mean": 27.5,
+          "std": 10.496030995889193,
+          "ci95": [
+            17.5,
+            42.0
+          ]
+        },
+        "adex_advantage_over_lif": {
+          "n": 3,
+          "mean": 25.666666666666668,
+          "std": 26.195843605851334,
+          "ci95": [
+            -5.0,
+            59.0
+          ]
+        },
+        "tally": {
+          "adex_win": 2,
+          "tie": 0,
+          "lif_win": 1,
+          "n": 3
+        },
+        "per_cell": [
+          {
+            "cell": "674562997",
+            "adex": 17.0,
+            "lif": 12.0,
+            "hh": 23.0,
+            "winner": "LIF",
+            "adex_advantage": -5.0
+          },
+          {
+            "cell": "676839274",
+            "adex": 3.5,
+            "lif": 26.5,
+            "hh": 17.5,
+            "winner": "AdEx",
+            "adex_advantage": 23.0
+          },
+          {
+            "cell": "685740095",
+            "adex": 58.0,
+            "lif": 117.0,
+            "hh": 42.0,
+            "winner": "AdEx",
+            "adex_advantage": 59.0
+          }
+        ]
+      },
+      "corr": {
+        "adex_mean": {
+          "n": 3,
+          "mean": 0.784990097813616,
+          "std": 0.05596700992951131,
+          "ci95": [
+            0.7066827833609423,
+            0.8341153485977845
+          ]
+        },
+        "lif_mean": {
+          "n": 3,
+          "mean": 0.6356229046843263,
+          "std": 0.13139622734278278,
+          "ci95": [
+            0.45617375131644494,
+            0.767132094044913
+          ]
+        },
+        "hh_mean": {
+          "n": 3,
+          "mean": 0.5964158130971986,
+          "std": 0.22130120294540842,
+          "ci95": [
+            0.3529852800831441,
+            0.8884763622949926
+          ]
+        },
+        "adex_advantage_over_lif": {
+          "n": 3,
+          "mean": 0.1493671931292897,
+          "std": 0.08307008514159653,
+          "ci95": [
+            0.04704006743720823,
+            0.25050903204449737
+          ]
+        },
+        "tally": {
+          "adex_win": 3,
+          "tie": 0,
+          "lif_win": 0,
+          "n": 3
+        },
+        "per_cell": [
+          {
+            "cell": "674562997",
+            "adex": 0.8141721614821212,
+            "lif": 0.767132094044913,
+            "hh": 0.8884763622949927,
+            "winner": "AdEx",
+            "adex_advantage": 0.04704006743720823
+          },
+          {
+            "cell": "676839274",
+            "adex": 0.8341153485977844,
+            "lif": 0.6835628686916209,
+            "hh": 0.3529852800831441,
+            "winner": "AdEx",
+            "adex_advantage": 0.1505524799061635
+          },
+          {
+            "cell": "685740095",
+            "adex": 0.7066827833609423,
+            "lif": 0.4561737513164449,
+            "hh": 0.547785796913459,
+            "winner": "AdEx",
+            "adex_advantage": 0.25050903204449737
+          }
+        ]
+      }
+    }
+  },
+  "verdict_leak_clean": {
+    "E1_nrmse": {
+      "verdict": "LIF wins on most cells",
+      "tally": {
+        "adex_win": 1,
+        "tie": 0,
+        "lif_win": 2,
+        "n": 3
+      },
+      "mean_adex_advantage": 0.04235285949662634,
+      "ci95": [
+        -0.03957215638032996,
+        0.20397294944679578
+      ],
+      "ci_excludes_zero": false
+    },
+    "E1_spike_count_mae": {
+      "verdict": "AdEx wins or ties (never loses)",
+      "tally": {
+        "adex_win": 1,
+        "tie": 2,
+        "lif_win": 0,
+        "n": 3
+      },
+      "mean_adex_advantage": 18.22222222222222,
+      "ci95": [
+        0.0,
+        54.666666666666664
+      ],
+      "ci_excludes_zero": false
+    },
+    "E2_nrmse": {
+      "verdict": "AdEx wins on ALL cells",
+      "tally": {
+        "adex_win": 3,
+        "tie": 0,
+        "lif_win": 0,
+        "n": 3
+      },
+      "mean_adex_advantage": 0.13063877101471544,
+      "ci95": [
+        0.08470491985382977,
+        0.17095176302036685
+      ],
+      "ci_excludes_zero": true
+    },
+    "E2_spike_count_mae": {
+      "verdict": "AdEx wins on most cells (mixed)",
+      "tally": {
+        "adex_win": 2,
+        "tie": 0,
+        "lif_win": 1,
+        "n": 3
+      },
+      "mean_adex_advantage": 25.666666666666668,
+      "ci95": [
+        -5.0,
+        59.0
+      ],
+      "ci_excludes_zero": false
+    }
+  }
+}

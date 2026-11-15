@@ -1,0 +1,136 @@
+description: >-
+  Inventory of public datasets that WOULD validate chemical-synapse mechanisms
+  (transmitter release, receptor currents, intracellular Ca, short-term and
+  long-term plasticity, pharmacology) that are NOT observable from DANDI 000023
+  human Patch-seq current-clamp recordings. Supports future EXP-N03 (chemical
+  synapse), EXP-N05 (transmitter/receptor ablation), EXP-N06 (plasticity).
+  Nothing here has been downloaded; all entries are inventory only. See
+  docs/CHEMICAL_SYNAPSE_DATASETS.md. Human native-tissue chemical-synapse data
+  are scarce: only categories 1 (paired EPSP/IPSP) and 4 (short-term plasticity)
+  have a native-human source (Allen human MTG); categories 2, 3, 5, 6 are
+  rodent / non-human-primate / hiPSC-model only and are logged INFERRED for human.
+artifacts:
+- name: allen_synaptic_physiology
+  kind: dataset
+  source: https://brain-map.org/connectivity/synaptic-physiology (s3://allen-synphys, us-west-2)
+  version: aisynphys current-release SQLite (e.g. synphys_r1.0_2019-08-29_small.sqlite)
+  size_bytes: null
+  sha256: ''
+  local_path: ''
+  disposition: inventory only (not downloaded)
+  transformations: []
+  notes: >-
+    STRONGEST candidate and the ONLY native-human source. Mouse V1 + human MTG
+    multipatch. Measures connectivity, synaptic strength, kinetics, short-term
+    plasticity -> categories 1 and 4 (partial 2 via kinetics). Human ~330 chemical
+    connections; mouse ~1800 chem + ~180 electrical from ~23k probed pairs. Full
+    DB ~175 GB; small/medium subsets exist. No formal DUA (Allen Terms of Use +
+    citation policy). Access via aisynphys Python package.
+- name: dandi_000223_paired_spine_calcium
+  kind: dataset
+  source: https://dandiarchive.org/dandiset/000223
+  version: draft
+  size_bytes: 84273722669
+  sha256: ''
+  local_path: ''
+  disposition: inventory only (not downloaded)
+  transformations: []
+  notes: >-
+    Rat (Rattus norvegicus). Paired spine two-photon Ca imaging + large-scale
+    extracellular spiking; infers monosynaptic connections. Categories 1 and 3.
+    CC-BY-4.0, NWB. Rodent -> downgrades human certainty (INFERRED).
+- name: dandi_000336_dendritic_coupling
+  kind: dataset
+  source: https://dandiarchive.org/dandiset/000336
+  version: draft
+  size_bytes: 42229353097330
+  sha256: ''
+  local_path: ''
+  disposition: inventory only (not downloaded)
+  transformations: []
+  notes: >-
+    Mouse. Allen OpenScope Dendritic Coupling; two-photon dendritic Ca imaging in
+    vivo. Category 3. ~42 TB -> remote/ROI streaming only, never bulk-download.
+    CC-BY-4.0. Rodent (INFERRED for human).
+- name: dandi_000399_alloptical_btsp
+  kind: dataset
+  source: https://dandiarchive.org/dandiset/000399
+  version: draft
+  size_bytes: 86582248
+  sha256: ''
+  local_path: ''
+  disposition: inventory only (not downloaded)
+  transformations: []
+  notes: >-
+    Mouse. All-optical physiology resolving a synaptic basis for behavioral-
+    timescale plasticity (in-vivo plasticity + Ca). Categories 3 and 5.
+    CC-BY-4.0, NWB. Small processed size. Rodent (INFERRED for human).
+- name: dandi_001510_sum_patch_imaging
+  kind: dataset
+  source: https://dandiarchive.org/dandiset/001510
+  version: draft
+  size_bytes: 24162195794
+  sha256: ''
+  local_path: ''
+  disposition: inventory only (not downloaded)
+  transformations: []
+  notes: >-
+    Mouse supramammillary (SuM) neurons. Whole-cell voltage-clamp + current-clamp
+    + one-photon imaging. Closest public source of isolated-current voltage-clamp
+    traces -> categories 2 and (partial) 6. CC-BY-4.0, NWB. Rodent, subcortical
+    (INFERRED for human cortex).
+- name: dandi_001036_tonic_gaba_snr
+  kind: dataset
+  source: https://dandiarchive.org/dandiset/001036
+  version: draft
+  size_bytes: null
+  sha256: ''
+  local_path: ''
+  disposition: inventory only (not downloaded)
+  transformations: []
+  notes: >-
+    UNCERTAIN. Title "Tonic GABA Synaptic Transmission in SNr" implies GABA
+    pharmacology (tonic current, likely antagonist wash) -> categories 2 and 6.
+    Draft metadata empty (0 bytes, no species/technique) - species unverified,
+    likely rodent. VERIFY before use. CC-BY-4.0.
+- name: human_thalamocortical_assembloids_cellrep2024
+  kind: paper
+  source: https://www.cell.com/cell-reports/pdf/S2211-1247(24)00832-5.pdf
+  version: Cell Reports 2024 (biorxiv 2024.02.01.578421)
+  size_bytes: null
+  sha256: ''
+  local_path: ''
+  disposition: inventory only (not downloaded)
+  transformations: []
+  notes: >-
+    Human hiPSC-derived thalamocortical assembloids (MODEL system, NOT native
+    human cortex). LTP/LTD + STDP induction (HFS; ~92.9% cells potentiated/
+    depressed) via whole-cell patch + two-photon. Categories 1, 4, 5. Human
+    genotype but organoid -> INFERRED for in-vivo human; verify supplementary
+    data terms. Best available "human" long-term plasticity source.
+- name: zenodo_3827171_inhibitory_ltp
+  kind: dataset
+  source: https://zenodo.org/records/3827171
+  version: v1
+  size_bytes: null
+  sha256: ''
+  local_path: ''
+  disposition: inventory only (not downloaded)
+  transformations: []
+  notes: >-
+    Rodent. Example published-paper plasticity supplement: LTP of inhibition at
+    PV-interneuron output synapses (patch-clamp). Category 5. Open access.
+    Rodent (INFERRED for human).
+- name: zenodo_6352774_chindemi_ca_plasticity_model
+  kind: derived
+  source: https://zenodo.org/records/6352774
+  version: Chindemi et al. 2022
+  size_bytes: null
+  sha256: ''
+  local_path: ''
+  disposition: inventory only (not downloaded)
+  transformations: []
+  notes: >-
+    REFERENCE SIMULATION ONLY - NOT a biological recording. Blue Brain calcium-
+    based LTP/LTD plasticity model. Usable as an L4 prior (validated_against =
+    reference_simulation); must NEVER be counted as biological_recording.

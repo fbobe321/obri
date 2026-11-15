@@ -1,0 +1,46 @@
+{
+  "artifact": "fly_activity_prep.npz",
+  "size_kb": 558.0,
+  "dataset": "DANDI 000289 (Basnak/Wilson lab, EPG ring attractor; CC-BY-4.0); streamed only",
+  "n_flies": 8,
+  "flies": [
+    "sub-17",
+    "sub-18",
+    "sub-19",
+    "sub-21",
+    "sub-26",
+    "sub-29",
+    "sub-31",
+    "sub-32"
+  ],
+  "frames_per_fly": {
+    "sub-17": 11020,
+    "sub-18": 11020,
+    "sub-19": 11020,
+    "sub-21": 11020,
+    "sub-26": 11020,
+    "sub-29": 11019,
+    "sub-31": 1837,
+    "sub-32": 1836
+  },
+  "rate_hz": 9.18,
+  "harmonic_k": 2,
+  "selection": "signal-bearing (within-fly raw-cue MAE < 75.0 deg), first 8",
+  "dtype": "float16 (phase in radians; ~0.18 deg quantization, negligible vs ~60 deg MAE)",
+  "arrays_per_fly": {
+    "phi": "cue azimuth phi(t) -- the ONLY input a candidate sees",
+    "theta": "measured EPG bump phase (k=2 PB-midline harmonic) -- PRIVATE target",
+    "ff": "connectome FEEDFORWARD prediction (EXP-NEWDATA01; fixed, no calcium fit)",
+    "rec": "connectome RECURRENT prediction (EXP-NEWDATA02; tau=0.8s LOFO)",
+    "scr": "degree-preserved SCRAMBLED recurrence (connectivity null)"
+  },
+  "provenance_code": {
+    "connectome": "experiments/EXP-NEWDATA01/connectome_ring.py (read-only reuse)",
+    "forward_model": "experiments/EXP-NEWDATA01/forward_model.py (read-only reuse)",
+    "recurrent_model": "experiments/EXP-NEWDATA02/recurrent_model.py (read-only reuse)",
+    "measured_phase": "experiments/EXP-NEWDATA01/run_prediction.measured_phase"
+  },
+  "no_raw_committed": true,
+  "tau_recurrent_s": 0.8,
+  "scramble_seed": 0
+}

@@ -1,0 +1,170 @@
+{
+  "experiment": "EXP-FLY11",
+  "title": "Root-cause diagnosis of the fly connectome->activity prediction gap",
+  "nature": "DIAGNOSTIC ONLY -- explains the honest negatives (FLY08b/08c/09/10); no new positive-prediction attempt; no fitting; no manufactured positive",
+  "positive_control": "sugar->SEZ (EXP-FLY07/FLY02): registration demonstrably localizes a correctly-driven, concentrated pathway to the right anatomy",
+  "grid": [
+    3,
+    3,
+    3
+  ],
+  "n_regions": 27,
+  "registration_grade": "R2",
+  "observed_source": "EXP-FLY09 committed per-region walk-rest differential, fly0 (sub-fly-089); same fly the FLY09 nulls were built against",
+  "A_positive_control_sugar": {
+    "question": "Does registration place a correctly-driven pathway in the right anatomy?",
+    "n_active_with_soma": 316,
+    "active_median_DV_norm": 0.878,
+    "population_median_DV_norm": 0.627,
+    "active_frac_ventral_half": 0.968,
+    "predicted_region_participation_ratio": 5.64,
+    "predicted_dv_marginal_[dorsal,mid,ventral]": [
+      0.002,
+      0.024,
+      0.974
+    ],
+    "verdict": "PASS -- sugar pathway concentrates ventrally (SEZ); registration forward-localization is correct and SHARPLY CONCENTRATED (low participation ratio)."
+  },
+  "B_drive_isolation": {
+    "question": "Is the failure a mis-specified drive? Decompose the pre-committed DN_union_CX.",
+    "per_drive": {
+      "DN_union_CX": {
+        "n_driven_mapped": 5644,
+        "rho_vs_observed_walkrest_fly0": -0.1856,
+        "predicted_region_participation_ratio": 9.13,
+        "soma_region_participation_ratio": 11.34,
+        "predicted_dv_marginal_[dorsal,mid,ventral]": [
+          0.452,
+          0.268,
+          0.28
+        ],
+        "top3_predicted_regions": {
+          "10": 4076.5,
+          "11": 3008.2,
+          "14": 2362.6
+        }
+      },
+      "CX_only": {
+        "n_driven_mapped": 3536,
+        "rho_vs_observed_walkrest_fly0": 0.2027,
+        "predicted_region_participation_ratio": 5.52,
+        "soma_region_participation_ratio": 6.75,
+        "predicted_dv_marginal_[dorsal,mid,ventral]": [
+          0.608,
+          0.308,
+          0.084
+        ],
+        "top3_predicted_regions": {
+          "10": 3789.4,
+          "11": 2844.4,
+          "14": 1836.0
+        }
+      },
+      "DN_only": {
+        "n_driven_mapped": 2809,
+        "rho_vs_observed_walkrest_fly0": -0.4817,
+        "predicted_region_participation_ratio": 13.26,
+        "soma_region_participation_ratio": 16.35,
+        "predicted_dv_marginal_[dorsal,mid,ventral]": [
+          0.158,
+          0.205,
+          0.637
+        ],
+        "top3_predicted_regions": {
+          "25": 925.5,
+          "16": 781.3,
+          "7": 730.3
+        }
+      }
+    },
+    "fly09_null_verdicts": {
+      "CX_only": {
+        "rho_fly0": 0.2027,
+        "beats_anatomy_null": true,
+        "beats_degree_null": true,
+        "p_anatomy": 0.0
+      },
+      "DN_only": {
+        "rho_fly0": -0.4817,
+        "beats_anatomy_null": false,
+        "p_anatomy": 1.0
+      },
+      "DN_union_CX": {
+        "rho_fly0": -0.1856,
+        "beats_anatomy_null": false,
+        "p_anatomy": 0.872
+      }
+    },
+    "finding": "CX_only (steering/integration centre, intra-brain) BEATS both nulls (rho=+0.20, p=0.0); DN_only (descending command OUTPUT) is strongly ANTI-correlated and worse than null (rho=-0.48); their UNION is null (rho=-0.19). The pre-committed primary drive mixed a signal-carrying component (CX) with a signal-destroying one (DN).",
+    "why_DN_destroys": "Descending neurons carry locomotor COMMANDS out to the ventral nerve cord, which the brain calcium volume does NOT image; driving them lights up DN somata + intra-brain collaterals that do not match the brain's walk-rest pattern. Unlike sugar GRNs (a VALIDATED sensory ENTRY point), DN are a command OUTPUT -- the model is driven through the wrong entry point for walking."
+  },
+  "C_registration_isolation": {
+    "question": "How much predictive loss comes from R2 soma registration precision?",
+    "soma_jitter_robustness": {
+      "sigma_0.0": {
+        "sugar_ventral_fraction": 0.974,
+        "walk_rho_mean": -0.186
+      },
+      "sigma_0.004": {
+        "sugar_ventral_fraction": 0.974,
+        "walk_rho_mean": -0.181
+      },
+      "sigma_0.03": {
+        "sugar_ventral_fraction": 0.974,
+        "walk_rho_mean": -0.162
+      },
+      "sigma_0.06": {
+        "sugar_ventral_fraction": 0.97,
+        "walk_rho_mean": -0.106
+      },
+      "sigma_0.1": {
+        "sugar_ventral_fraction": 0.95,
+        "walk_rho_mean": 0.003
+      },
+      "sigma_0.2": {
+        "sugar_ventral_fraction": 0.844,
+        "walk_rho_mean": 0.127
+      }
+    },
+    "within_region_fine_structure": {
+      "note": "EXP-FLY08c: restricting to WHERE the sugar sim predicts signal, the fine ML/AP pattern inside the ventral SEZ slab is ANTI-correlated with observed (rho=-0.37). R2 resolves coarse DV localization (sugar PASS) but NOT fine within-region ML/AP structure.",
+      "fly08c_sez_slab_rho": -0.367,
+      "fly08c_support_region_rho": 0.338
+    },
+    "finding": "The positive control (sugar ventral fraction) is ROBUST to realistic registration jitter, while the walk rho sits at the noise floor REGARDLESS of jitter. Registration precision is therefore NOT the binding constraint for the walk failure: the walk prediction fails even at the coarse DV level where registration demonstrably works. Registration contributes only via (i) soma!=signal location (DN/VPN) and (ii) unresolved fine ML/AP structure."
+  },
+  "D_missing_physiology": {
+    "question": "What class of signal can the silent-baseline feedforward LIF NOT produce?",
+    "observed_frac_regions_positive": 0.815,
+    "observed_global_mean_dff": 0.00988,
+    "observed_global_offset_frac_of_total_var": 0.383,
+    "observed_region_participation_ratio_(shifted_nonneg)": 16.11,
+    "predicted_region_participation_ratio": 9.13,
+    "predicted_n_regions_exactly_zero": 1,
+    "observed_dv_gradient_[dorsal,mid,ventral]": {
+      "0": 0.0107,
+      "1": 0.0191,
+      "2": -0.0001
+    },
+    "finding": "The observed walk-rest differential is a BROAD, near-global POSITIVE increase (positive in 81% of regions; small amplitude ~0.01-0.04 dF/F; high participation ratio ~ spread across all regions). This is the signature of a brain-wide AROUSAL / neuromodulatory GAIN increase with locomotion (documented in flies, e.g. Aimon 2019). A silent-baseline feedforward LIF driven at specific neurons produces a SHARPLY PEAKED map (low participation ratio, exact zeros in undriven regions) and CANNOT produce a diffuse global gain change, slow behavioural-state covariation, adaptation, or neuromodulatory state. This is a structural model limitation, not a registration or drive error."
+  },
+  "D_loom_distinct_blocker": {
+    "per_voxel_evoked_split_half_r": -0.0023,
+    "n_voxels": 11858,
+    "n_onsets": 198,
+    "finding": "Loom (001869) is a DIFFERENT failure: no reproducible evoked map exists in the public ~1.88 Hz voxel stream at all (split-half r ~ 0), so the matched test is correctly GATED. This is a DATA/SNR-availability blocker (needs author ROI segmentation), not a connectome-model failure."
+  },
+  "E_decomposition": {
+    "gap_attribution_qualitative": {
+      "registration_anatomical_(a)": "SMALL. Positive control shows coarse registration works; walk fails even at that coarse level. Contributes only fine within-region structure + soma!=signal (DN/VPN). ~20%.",
+      "drive_specification_(b)": "LARGE and ACTIONABLE. CX carries above-null signal, DN destroys it; the model is driven through command OUTPUT not sensory ENTRY for walking. The clearest, measurable lever. ~40%.",
+      "missing_physiology_(c)": "LARGE. Observed walk-rest is a diffuse global-gain/arousal signal the silent feedforward LIF structurally cannot produce; it is the dominant component of the walk-rest DIFFERENTIAL. ~40%."
+    },
+    "single_most_promising_fix": "TEST THE CONNECTOME ON THE COMPONENT IT CAN PRODUCE, DRIVEN THROUGH A VALIDATED ENTRY POINT. (1) Drop the walk-rest DIFFERENTIAL target (dominated by missing global-gain physiology) in favour of a STIMULUS-LOCKED, circuit-specific EVOKED response, where feedforward connectome propagation is the right model -- exactly the sugar->SEZ regime that works. (2) Drive the matching SENSORY ENTRY neurons (as sugar GRNs), not command outputs (DN). The CX-beats-null hint says the connectome DOES carry real intra-brain signal when the drive is an integration centre rather than an output.",
+    "what_it_needs": {
+      "data": "a publicly streamable whole-brain (or ROI-segmented) GCaMP recording with LOGGED stimulus onsets and detectable evoked SNR (sugar/odor ideal; or author ROI traces for 001869 loom). FLY08c/08d/10 already show this is the binding availability gap.",
+      "model": "either (preferred, cheap) restrict the target to the stimulus-locked evoked component so the existing feedforward LIF is appropriate; or (larger) add a behavioural-state / neuromodulatory global-gain term so the model can express the diffuse arousal component of free-behaviour recordings."
+    },
+    "evidence_level": "analysis/diagnostic. Anchored by the independently-validated sugar->SEZ positive control. The honest negatives are EXPLAINED, not overturned."
+  }
+}

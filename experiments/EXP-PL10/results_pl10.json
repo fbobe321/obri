@@ -1,0 +1,546 @@
+{
+  "experiment": "EXP-PL10",
+  "title": "Discriminating STDP-style timing kernel vs differential two-pathway (DopR1/DopR2) -- where do they DIVERGE and what measurement separates them?",
+  "evidence_class": "synthetic_validation (simulated divergence)",
+  "biological_evidence": "e3_biological = not_evaluable; every biological anchor is summary-qualified (Handler plot-only, audit 12b151c)",
+  "claim_guard": "NO claim that either mechanism is biologically correct; this DESIGNS the experiments that would decide. No human->fly transfer.",
+  "delay_convention": "onset-to-onset; delay>0 = odor BEFORE DA (forward); delay<0 = DA BEFORE odor (reverse)",
+  "shared_equation": "Delta_g = eta[ gate_F A+ x_pre sat(da;km_F)(g_max-g) - gate_R A- pre y_da(km_R)(g-g_min) ]; STDP: gate_F=gate_R=rec, one tau pair, one km. Two-pathway: gate_F=DopR2, gate_R=DopR1 independent, distinct tau + km.",
+  "delays": [
+    -20,
+    -19,
+    -18,
+    -17,
+    -16,
+    -15,
+    -14,
+    -13,
+    -12,
+    -11,
+    -10,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "experiments": {
+    "E0_degeneracy": {
+      "description": "both receptors intact, equal kinetics -> identical Delta_g equation",
+      "max_abs_curve_difference": 0.0,
+      "degenerate_at_summary": true,
+      "stdp_summary": {
+        "forward_peak": 0.1,
+        "reverse_peak": -0.03333333,
+        "forward_sign": "+",
+        "reverse_sign": "-",
+        "across_zero_reversal": true,
+        "fwd_rev_abs_ratio": 3.0,
+        "monophasic": false,
+        "zero_crossing": -0.7059
+      },
+      "twopath_summary": {
+        "forward_peak": 0.1,
+        "reverse_peak": -0.03333333,
+        "forward_sign": "+",
+        "reverse_sign": "-",
+        "across_zero_reversal": true,
+        "fwd_rev_abs_ratio": 3.0,
+        "monophasic": false,
+        "zero_crossing": -0.7059
+      },
+      "note": "Both show the across-zero reversal (forward +, reverse -). This is the regime PL09 flagged as non-separable. Divergence requires a MANIPULATION."
+    },
+    "E1_receptor_knockout": {
+      "description": "DopR1-only / DopR2-only knockout vs intact",
+      "stdp": {
+        "intact (rec=1)": {
+          "forward_peak": 0.1,
+          "reverse_peak": -0.03333333,
+          "forward_sign": "+",
+          "reverse_sign": "-",
+          "across_zero_reversal": true,
+          "fwd_rev_abs_ratio": 3.0,
+          "monophasic": false,
+          "zero_crossing": -0.7059
+        },
+        "rec=0 (receptor removed)": {
+          "forward_peak": 0.0,
+          "reverse_peak": 0.0,
+          "forward_sign": "0",
+          "reverse_sign": "0",
+          "across_zero_reversal": false,
+          "fwd_rev_abs_ratio": 0.0,
+          "monophasic": true,
+          "zero_crossing": null
+        },
+        "rec=-1 (receptor sign-flipped)": {
+          "forward_peak": -0.1,
+          "reverse_peak": 0.03333333,
+          "forward_sign": "-",
+          "reverse_sign": "+",
+          "across_zero_reversal": true,
+          "fwd_rev_abs_ratio": 3.0,
+          "monophasic": false,
+          "zero_crossing": -0.7059
+        },
+        "can_abolish_one_lobe_only": false,
+        "prediction": "receptor manipulation scales/flips the WHOLE antisymmetric curve; BOTH lobes retained (or both gone); zero-crossing location invariant."
+      },
+      "twopath": {
+        "intact (both)": {
+          "forward_peak": 0.06923077,
+          "reverse_peak": -0.01666667,
+          "forward_sign": "+",
+          "reverse_sign": "-",
+          "across_zero_reversal": true,
+          "fwd_rev_abs_ratio": 4.1538,
+          "monophasic": false,
+          "zero_crossing": -0.8164
+        },
+        "DopR1 KO (reverse/depression gone)": {
+          "forward_peak": 0.06923077,
+          "reverse_peak": 0.0,
+          "forward_sign": "+",
+          "reverse_sign": "0",
+          "across_zero_reversal": false,
+          "fwd_rev_abs_ratio": null,
+          "monophasic": true,
+          "zero_crossing": null
+        },
+        "DopR2 KO (forward/potentiation gone)": {
+          "forward_peak": 0.0,
+          "reverse_peak": -0.01666667,
+          "forward_sign": "0",
+          "reverse_sign": "-",
+          "across_zero_reversal": false,
+          "fwd_rev_abs_ratio": 0.0,
+          "monophasic": true,
+          "zero_crossing": null
+        },
+        "can_abolish_one_lobe_only": true,
+        "prediction": "DopR1 KO removes the DEPRESSION lobe -> monophasic potentiation (no zero-crossing); DopR2 KO removes the POTENTIATION lobe -> monophasic depression. The surviving lobe keeps its sign."
+      },
+      "divergence": {
+        "measurable": "sign-vs-delay timing curve recorded in a DopR1(dumb/dDA1) mutant and a DopR2(Dop2R RNAi) mutant, each vs wild-type",
+        "stdp_predicts": "both mutants -> curve shape preserved (scaled)/flipped; reversal intact OR both lobes gone together -- never one lobe alone",
+        "twopath_predicts": "DopR1 KO -> monophasic POTENTIATION (depression lobe gone, reversal LOST); DopR2 KO -> monophasic DEPRESSION (reversal LOST)",
+        "robust": true,
+        "why_robust": "structural: 1 vs 2 independently-removable sign channels. No STDP single-kernel parameterization can null one lobe while keeping the other; follows from the kernel being ONE antisymmetric object.",
+        "lobe_survival": {
+          "stdp_rec0 (receptor removed)": {
+            "forward_peak": 0.0,
+            "reverse_peak": 0.0,
+            "forward_alive": false,
+            "reverse_alive": false
+          },
+          "twopath_DopR1_KO": {
+            "forward_peak": 0.06923077,
+            "reverse_peak": 0.0,
+            "forward_alive": true,
+            "reverse_alive": false
+          },
+          "twopath_DopR2_KO": {
+            "forward_peak": 0.0,
+            "reverse_peak": -0.01666667,
+            "forward_alive": false,
+            "reverse_alive": true
+          }
+        },
+        "one_lobe_survives_single_KO": {
+          "stdp": "NO (both lobes gated by the same receptor -> vanish together)",
+          "twopath_DopR1_KO": "forward lobe survives, reverse vanishes",
+          "twopath_DopR2_KO": "reverse lobe survives, forward vanishes"
+        }
+      }
+    },
+    "E2_partial_block": {
+      "description": "graded block dose-response; track fwd:rev amplitude ratio + crossing",
+      "stdp": [
+        {
+          "dose": 1.0,
+          "fwd_rev_ratio": 3.0,
+          "zero_crossing": -0.7059
+        },
+        {
+          "dose": 0.75,
+          "fwd_rev_ratio": 3.0,
+          "zero_crossing": -0.7059
+        },
+        {
+          "dose": 0.5,
+          "fwd_rev_ratio": 3.0,
+          "zero_crossing": -0.7059
+        },
+        {
+          "dose": 0.25,
+          "fwd_rev_ratio": 3.0,
+          "zero_crossing": -0.7059
+        },
+        {
+          "dose": 0.0,
+          "fwd_rev_ratio": 0.0,
+          "zero_crossing": null
+        }
+      ],
+      "twopath_titrate_DopR1": [
+        {
+          "dose_DopR1": 1.0,
+          "fwd_rev_ratio": 4.1538,
+          "zero_crossing": -0.8164
+        },
+        {
+          "dose_DopR1": 0.75,
+          "fwd_rev_ratio": 5.5385,
+          "zero_crossing": -0.8629
+        },
+        {
+          "dose_DopR1": 0.5,
+          "fwd_rev_ratio": 8.3077,
+          "zero_crossing": -0.909
+        },
+        {
+          "dose_DopR1": 0.25,
+          "fwd_rev_ratio": 16.6154,
+          "zero_crossing": -0.9547
+        },
+        {
+          "dose_DopR1": 0.0,
+          "fwd_rev_ratio": null,
+          "zero_crossing": null
+        }
+      ],
+      "divergence": {
+        "measurable": "forward:reverse peak-amplitude ratio AND zero-crossing delay vs receptor-antagonist dose (or allelic series / graded RNAi)",
+        "stdp_predicts": "ratio INVARIANT across nonzero dose (whole curve scales); crossing FIXED",
+        "twopath_predicts": "ratio rises (reverse lobe shrinks) and crossing MIGRATES as DopR1 is titrated down",
+        "stdp_ratio_spread_nonzero_dose": 0.0,
+        "twopath_ratio_spread_nonzero_dose": 12.4616,
+        "robust": true,
+        "why_robust": "direction is structural (STDP cannot change the lobe ratio by scaling a single receptor); magnitude of the crossing shift is parameter-dependent (depends on tau separation)."
+      }
+    },
+    "E3_da_amplitude": {
+      "description": "zero-crossing delay vs DA pulse amplitude",
+      "stdp_shared_affinity": [
+        {
+          "da_amp": 0.25,
+          "zero_crossing": -0.7059,
+          "fwd_rev_ratio": 3.0
+        },
+        {
+          "da_amp": 0.5,
+          "zero_crossing": -0.7059,
+          "fwd_rev_ratio": 3.0
+        },
+        {
+          "da_amp": 1.0,
+          "zero_crossing": -0.7059,
+          "fwd_rev_ratio": 3.0
+        },
+        {
+          "da_amp": 2.0,
+          "zero_crossing": -0.7059,
+          "fwd_rev_ratio": 3.0
+        },
+        {
+          "da_amp": 4.0,
+          "zero_crossing": -0.7059,
+          "fwd_rev_ratio": 3.0
+        }
+      ],
+      "twopath_distinct_affinity": [
+        {
+          "da_amp": 0.25,
+          "zero_crossing": -0.8829,
+          "fwd_rev_ratio": 6.4711
+        },
+        {
+          "da_amp": 0.5,
+          "zero_crossing": -0.8543,
+          "fwd_rev_ratio": 5.2159
+        },
+        {
+          "da_amp": 1.0,
+          "zero_crossing": -0.8164,
+          "fwd_rev_ratio": 4.1538
+        },
+        {
+          "da_amp": 2.0,
+          "zero_crossing": -0.7759,
+          "fwd_rev_ratio": 3.415
+        },
+        {
+          "da_amp": 4.0,
+          "zero_crossing": -0.7414,
+          "fwd_rev_ratio": 2.9683
+        }
+      ],
+      "divergence": {
+        "measurable": "zero-crossing delay of the timing curve as DA drive (optogenetic DAN intensity / duration) is varied",
+        "stdp_predicts": "crossing ~invariant (single DA affinity scales both lobes together)",
+        "twopath_predicts": "crossing shifts with DA amplitude (distinct DopR1/DopR2 affinities saturate at different DA -> balance point moves)",
+        "stdp_crossing_shift": 0.0,
+        "twopath_crossing_shift": 0.1415,
+        "robust": "direction robust IF the two receptors have distinct DA affinity (a biological premise); magnitude parameter-dependent. If DopR1/DopR2 affinities were equal this divergence collapses -> parameter-dependent."
+      }
+    },
+    "E4_paired_pulse": {
+      "description": "fwd:rev amplitude ratio vs number of repeated pairings (small eta to isolate trace accumulation from g-saturation)",
+      "stdp": [
+        {
+          "n_pairs": 1,
+          "fwd_rev_ratio": 3.0,
+          "zero_crossing": -0.7059
+        },
+        {
+          "n_pairs": 3,
+          "fwd_rev_ratio": 3.0624,
+          "zero_crossing": -0.7096
+        },
+        {
+          "n_pairs": 6,
+          "fwd_rev_ratio": 2.5062,
+          "zero_crossing": -0.7073
+        },
+        {
+          "n_pairs": 10,
+          "fwd_rev_ratio": 2.2911,
+          "zero_crossing": -0.7028
+        }
+      ],
+      "twopath": [
+        {
+          "n_pairs": 1,
+          "fwd_rev_ratio": 4.1538,
+          "zero_crossing": -0.8164
+        },
+        {
+          "n_pairs": 3,
+          "fwd_rev_ratio": 3.7529,
+          "zero_crossing": -0.8006
+        },
+        {
+          "n_pairs": 6,
+          "fwd_rev_ratio": 3.6198,
+          "zero_crossing": -0.7939
+        },
+        {
+          "n_pairs": 10,
+          "fwd_rev_ratio": 3.5422,
+          "zero_crossing": -0.7891
+        }
+      ],
+      "divergence": {
+        "measurable": "forward:reverse peak-amplitude ratio as a function of the number of odor-DA training trials (fixed ITI)",
+        "idealized_prediction": "STDP (one tau) ratio stable; two-pathway (distinct tau) ratio drifts -- the clean linear-limit expectation",
+        "stdp_ratio_drift": 0.7713,
+        "twopath_ratio_drift": 0.6116,
+        "RELIABLE_DISCRIMINATOR": false,
+        "honest_finding": "NOT a reliable discriminator as implemented: the fwd:rev ratio drifts in BOTH models at comparable magnitude. The differential-tau signal is confounded by g-saturation (A+>A- -> forward lobe saturates faster) and residual-trace carryover, which move the ratio in the STDP single kernel too. Demoted to the bottom tier with E5.",
+        "robust": false
+      }
+    },
+    "E5_lobe_asymmetry": {
+      "description": "lobe-width asymmetry alone does NOT separate the models",
+      "twopath_distinct_tau_summary": {
+        "forward_peak": 0.06923077,
+        "reverse_peak": -0.01666667,
+        "forward_sign": "+",
+        "reverse_sign": "-",
+        "across_zero_reversal": true,
+        "fwd_rev_abs_ratio": 4.1538,
+        "monophasic": false,
+        "zero_crossing": -0.8164
+      },
+      "stdp_mimic_tau_F4_tau_R12_summary": {
+        "forward_peak": 0.09,
+        "reverse_peak": -0.03666667,
+        "forward_sign": "+",
+        "reverse_sign": "-",
+        "across_zero_reversal": true,
+        "fwd_rev_abs_ratio": 2.4545,
+        "monophasic": false,
+        "zero_crossing": -0.6857
+      },
+      "max_abs_curve_difference_when_tau_matched": 0.020769230769230873,
+      "divergence": {
+        "measurable": "forward-lobe width vs reverse-lobe width of the fine timing curve",
+        "verdict": "NON-discriminating alone (STDP mimics with tau_F != tau_R). Becomes discriminating ONLY combined with E1: measure lobe widths in DopR1 vs DopR2 knockouts -- two-pathway predicts each receptor's removal abolishes the lobe of ITS characteristic width.",
+        "robust": false,
+        "why": "parameter-dependent; both models span the same lobe-width space."
+      }
+    },
+    "E6_partial_coincidence": {
+      "description": "net sign at a FIXED coincident delay vs DA intensity",
+      "fixed_delay": 0,
+      "stdp": [
+        {
+          "da_amp": 2.0,
+          "dg": 0.064,
+          "sign": "+"
+        },
+        {
+          "da_amp": 1.0,
+          "dg": 0.05333333,
+          "sign": "+"
+        },
+        {
+          "da_amp": 0.5,
+          "dg": 0.04,
+          "sign": "+"
+        },
+        {
+          "da_amp": 0.25,
+          "dg": 0.02666667,
+          "sign": "+"
+        },
+        {
+          "da_amp": 0.1,
+          "dg": 0.01333333,
+          "sign": "+"
+        }
+      ],
+      "twopath": [
+        {
+          "da_amp": 2.0,
+          "dg": 0.00990476,
+          "sign": "+"
+        },
+        {
+          "da_amp": 1.0,
+          "dg": -0.00636364,
+          "sign": "-"
+        },
+        {
+          "da_amp": 0.5,
+          "dg": -0.01619048,
+          "sign": "-"
+        },
+        {
+          "da_amp": 0.25,
+          "dg": -0.01934066,
+          "sign": "-"
+        },
+        {
+          "da_amp": 0.1,
+          "dg": -0.01612903,
+          "sign": "-"
+        }
+      ],
+      "divergence": {
+        "measurable": "sign of plasticity at a fixed (near-coincident) odor-DA delay as DA (DAN opto) intensity is lowered toward threshold",
+        "stdp_predicts": "sign fixed by the delay; invariant to DA intensity (one affinity)",
+        "twopath_predicts": "sign can FLIP as DA intensity falls (distinct receptor affinities re-weight the two pathways)",
+        "stdp_sign_set": [
+          "+"
+        ],
+        "twopath_sign_set": [
+          "+",
+          "-"
+        ],
+        "twopath_sign_flips_with_intensity": true,
+        "robust": "requires distinct DopR1/DopR2 DA affinity (biological premise); parameter-dependent in magnitude, robust in direction given that premise."
+      }
+    }
+  },
+  "anchors": {
+    "pl09_unified_rule": {
+      "forward_peak": 0.07918561,
+      "reverse_peak": -0.02595151,
+      "forward_sign": "+",
+      "reverse_sign": "-",
+      "across_zero_reversal": true,
+      "fwd_rev_abs_ratio": 3.0513,
+      "monophasic": false,
+      "zero_crossing": -0.7059
+    },
+    "pl08_two_pathway": {
+      "forward_peak": -0.07539926,
+      "reverse_peak": 0.0,
+      "forward_sign": "-",
+      "reverse_sign": "0",
+      "across_zero_reversal": false,
+      "fwd_rev_abs_ratio": null,
+      "monophasic": true,
+      "zero_crossing": 1.1319
+    },
+    "note": "PL09 unified rule -> across-zero reversal (as our STDP arm). PL08 two_pathway -> forward-window flip, reverse SILENT (its pathways share ONE odor-driven eligibility). EXP-PL10's two-pathway arm instead gives each receptor its own forward/reverse term so BOTH mechanisms reproduce the full reversal at baseline -- the fair, summary-degenerate setup."
+  },
+  "ranked_discriminating_experiments": [
+    {
+      "rank": 1,
+      "id": "E1",
+      "name": "DA-receptor knockout timing curve",
+      "robust": true,
+      "feasibility": "high (dumb/dDA1 & Dop2R mutants, RNAi exist)",
+      "separates": "STRUCTURAL -- single KO abolishes exactly one lobe in two-pathway, impossible for the STDP single kernel"
+    },
+    {
+      "rank": 2,
+      "id": "E2",
+      "name": "graded receptor block dose-response",
+      "robust": true,
+      "feasibility": "high (allelic series / antagonist titration)",
+      "separates": "fwd:rev ratio invariant (STDP) vs monotone shift (two-pathway)"
+    },
+    {
+      "rank": 3,
+      "id": "E3",
+      "name": "DA-amplitude dependence of the crossing",
+      "robust": "conditional (needs distinct DopR1/DopR2 affinity)",
+      "feasibility": "high (optogenetic DAN intensity)",
+      "separates": "crossing invariant (STDP) vs shifts with DA amplitude (two-pathway)"
+    },
+    {
+      "rank": 4,
+      "id": "E6",
+      "name": "sub-threshold DA sign at fixed (coincident) delay",
+      "robust": "conditional (needs distinct affinity)",
+      "feasibility": "medium (threshold titration noisy)",
+      "separates": "sign fixed by delay (STDP) vs sign flips with DA intensity (two-pathway)"
+    },
+    {
+      "rank": 5,
+      "id": "E4",
+      "name": "trial-number drift of fwd:rev ratio",
+      "robust": false,
+      "feasibility": "high but CONFOUNDED",
+      "separates": "NOT reliable -- ratio drifts in BOTH models (g-saturation confound)"
+    },
+    {
+      "rank": 6,
+      "id": "E5",
+      "name": "lobe-width asymmetry (ALONE)",
+      "robust": false,
+      "feasibility": "n/a -- not discriminating without E1",
+      "separates": "NONE alone (STDP mimics with tau_F != tau_R); informative only with E1"
+    }
+  ],
+  "runtime_s": 0.748
+}

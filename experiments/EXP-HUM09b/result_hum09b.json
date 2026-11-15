@@ -1,0 +1,1107 @@
+{
+  "experiment": "EXP-HUM09b",
+  "n_cells": 20,
+  "corrects": "EXP-HUM09 (quarantined; fitting bug -> identity-by-construction)",
+  "fit_method": "Nelder-Mead (derivative-free) on continuous loss = spike-count err + 0.3*subthreshold_RMSE + 2*(1-gamma); 5 kHz; stimulus-window crop",
+  "fits_vary": true,
+  "fit_variation": {
+    "adex_param_names": [
+      "vth-EL",
+      "vr-EL",
+      "DeltaT",
+      "a",
+      "b",
+      "tauw"
+    ],
+    "adex_cross_cell_spread": [
+      40.2889,
+      7.3441,
+      1.3607,
+      1.6578,
+      54.1924,
+      87.4435
+    ],
+    "adex_cross_cell_std": [
+      9.7501,
+      2.2563,
+      0.3235,
+      0.3361,
+      9.4713,
+      16.2934
+    ],
+    "lif_cross_cell_spread": [
+      36.4319,
+      15.0,
+      1.4537
+    ]
+  },
+  "cells": [
+    {
+      "id": "541516760",
+      "cls": 0,
+      "ap_halfwidth_ms": 0.8,
+      "max_rate_hz": 1.38,
+      "adex_rel": [
+        27.738,
+        -0.066,
+        2.01,
+        1.022,
+        41.574,
+        108.362
+      ],
+      "lif_rel": [
+        30.875,
+        -9.575,
+        3.133
+      ]
+    },
+    {
+      "id": "567704703",
+      "cls": 1,
+      "ap_halfwidth_ms": 0.8,
+      "max_rate_hz": 0.85,
+      "adex_rel": [
+        42.289,
+        3.735,
+        0.782,
+        2.511,
+        77.47,
+        37.099
+      ],
+      "lif_rel": [
+        20.0,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "id": "569800644",
+      "cls": 0,
+      "ap_halfwidth_ms": 0.8,
+      "max_rate_hz": 6.45,
+      "adex_rel": [
+        21.241,
+        2.453,
+        2.133,
+        0.994,
+        39.757,
+        99.463
+      ],
+      "lif_rel": [
+        28.223,
+        -6.43,
+        3.149
+      ]
+    },
+    {
+      "id": "571364629",
+      "cls": 1,
+      "ap_halfwidth_ms": 1.0,
+      "max_rate_hz": 9.68,
+      "adex_rel": [
+        5.703,
+        5.0,
+        1.969,
+        0.853,
+        36.605,
+        116.988
+      ],
+      "lif_rel": [
+        11.911,
+        5.0,
+        2.81
+      ]
+    },
+    {
+      "id": "571458187",
+      "cls": 1,
+      "ap_halfwidth_ms": 1.0,
+      "max_rate_hz": 11.06,
+      "adex_rel": [
+        17.983,
+        0.0,
+        2.0,
+        1.0,
+        40.0,
+        100.0
+      ],
+      "lif_rel": [
+        11.188,
+        4.934,
+        2.873
+      ]
+    },
+    {
+      "id": "576060516",
+      "cls": 0,
+      "ap_halfwidth_ms": 0.6,
+      "max_rate_hz": 0.46,
+      "adex_rel": [
+        23.854,
+        -0.589,
+        2.143,
+        0.929,
+        40.403,
+        107.721
+      ],
+      "lif_rel": [
+        25.531,
+        -3.766,
+        3.15
+      ]
+    },
+    {
+      "id": "591270122",
+      "cls": 0,
+      "ap_halfwidth_ms": 0.8,
+      "max_rate_hz": 1.38,
+      "adex_rel": [
+        24.024,
+        0.387,
+        2.0,
+        0.999,
+        41.317,
+        107.866
+      ],
+      "lif_rel": [
+        26.169,
+        -4.084,
+        3.15
+      ]
+    },
+    {
+      "id": "592433014",
+      "cls": 1,
+      "ap_halfwidth_ms": 1.4,
+      "max_rate_hz": 6.91,
+      "adex_rel": [
+        23.609,
+        2.557,
+        2.042,
+        1.013,
+        41.526,
+        110.533
+      ],
+      "lif_rel": [
+        41.504,
+        4.607,
+        4.258
+      ]
+    },
+    {
+      "id": "595536280",
+      "cls": 0,
+      "ap_halfwidth_ms": 0.6,
+      "max_rate_hz": 2.3,
+      "adex_rel": [
+        24.508,
+        2.164,
+        2.032,
+        0.998,
+        42.052,
+        106.896
+      ],
+      "lif_rel": [
+        25.469,
+        -3.734,
+        3.15
+      ]
+    },
+    {
+      "id": "595954915",
+      "cls": 1,
+      "ap_halfwidth_ms": 0.8,
+      "max_rate_hz": 6.91,
+      "adex_rel": [
+        19.876,
+        0.029,
+        2.061,
+        0.96,
+        39.581,
+        103.182
+      ],
+      "lif_rel": [
+        27.274,
+        -3.065,
+        3.328
+      ]
+    },
+    {
+      "id": "596832620",
+      "cls": 1,
+      "ap_halfwidth_ms": 1.4,
+      "max_rate_hz": 12.44,
+      "adex_rel": [
+        17.146,
+        -2.344,
+        2.001,
+        0.992,
+        37.908,
+        97.239
+      ],
+      "lif_rel": [
+        39.289,
+        -10.0,
+        3.61
+      ]
+    },
+    {
+      "id": "601901227",
+      "cls": 1,
+      "ap_halfwidth_ms": 1.0,
+      "max_rate_hz": 9.68,
+      "adex_rel": [
+        19.809,
+        0.055,
+        2.01,
+        1.004,
+        40.117,
+        102.39
+      ],
+      "lif_rel": [
+        26.54,
+        -9.102,
+        3.161
+      ]
+    },
+    {
+      "id": "611526465",
+      "cls": 0,
+      "ap_halfwidth_ms": 0.5,
+      "max_rate_hz": 6.45,
+      "adex_rel": [
+        23.83,
+        -1.772,
+        2.041,
+        0.974,
+        41.884,
+        105.24
+      ],
+      "lif_rel": [
+        31.113,
+        -9.329,
+        3.181
+      ]
+    },
+    {
+      "id": "642843699",
+      "cls": 1,
+      "ap_halfwidth_ms": 0.8,
+      "max_rate_hz": 6.45,
+      "adex_rel": [
+        19.546,
+        0.461,
+        2.061,
+        1.001,
+        39.594,
+        99.827
+      ],
+      "lif_rel": [
+        27.995,
+        -7.082,
+        3.213
+      ]
+    },
+    {
+      "id": "648220984",
+      "cls": 1,
+      "ap_halfwidth_ms": 1.6,
+      "max_rate_hz": 8.76,
+      "adex_rel": [
+        8.648,
+        -0.569,
+        1.805,
+        1.034,
+        33.519,
+        105.756
+      ],
+      "lif_rel": [
+        20.0,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "id": "651940947",
+      "cls": 0,
+      "ap_halfwidth_ms": 0.6,
+      "max_rate_hz": 0.46,
+      "adex_rel": [
+        17.467,
+        4.108,
+        2.131,
+        0.93,
+        39.728,
+        104.053
+      ],
+      "lif_rel": [
+        20.0,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "id": "653027578",
+      "cls": 1,
+      "ap_halfwidth_ms": 0.8,
+      "max_rate_hz": 5.99,
+      "adex_rel": [
+        39.971,
+        0.203,
+        2.139,
+        0.978,
+        44.868,
+        124.542
+      ],
+      "lif_rel": [
+        44.74,
+        -8.508,
+        3.609
+      ]
+    },
+    {
+      "id": "653718968",
+      "cls": 1,
+      "ap_halfwidth_ms": 0.8,
+      "max_rate_hz": 6.91,
+      "adex_rel": [
+        18.096,
+        -0.72,
+        2.06,
+        0.979,
+        38.498,
+        101.205
+      ],
+      "lif_rel": [
+        24.528,
+        -5.82,
+        3.124
+      ]
+    },
+    {
+      "id": "660473566",
+      "cls": 1,
+      "ap_halfwidth_ms": 1.0,
+      "max_rate_hz": 32.26,
+      "adex_rel": [
+        2.0,
+        5.0,
+        1.257,
+        1.189,
+        23.278,
+        92.742
+      ],
+      "lif_rel": [
+        8.308,
+        5.0,
+        3.375
+      ]
+    },
+    {
+      "id": "665691251",
+      "cls": 1,
+      "ap_halfwidth_ms": 1.0,
+      "max_rate_hz": 11.52,
+      "adex_rel": [
+        6.361,
+        5.0,
+        2.076,
+        1.105,
+        35.229,
+        98.731
+      ],
+      "lif_rel": [
+        10.906,
+        4.986,
+        2.805
+      ]
+    }
+  ],
+  "class_scheme": {
+    "K": 2,
+    "frac_inhib_like": 0.33,
+    "n_inhib_like": 7,
+    "n_excit_like": 13,
+    "basis": "AP half-width (functional E/I proxy); K & proportions from H01"
+  },
+  "models": {
+    "AdEx": {
+      "pooled_median": {
+        "sub_rmse_mV": 7.9757,
+        "corr": 0.8669,
+        "spike_count_mae": 4.0
+      },
+      "class_median": {
+        "sub_rmse_mV": 7.9649,
+        "corr": 0.8603,
+        "spike_count_mae": 3.5
+      },
+      "class_effect_mean": {
+        "sub_rmse_mV": -0.0493,
+        "spike_count_mae": 0.5375,
+        "corr": -0.0056
+      },
+      "class_effect_sd": {
+        "sub_rmse_mV": 0.8394,
+        "spike_count_mae": 1.7019,
+        "corr": 0.0252
+      },
+      "class_effect_boot95ci": {
+        "sub_rmse_mV": [
+          -0.3888,
+          0.3103
+        ],
+        "spike_count_mae": [
+          -0.2375,
+          1.225
+        ],
+        "corr": [
+          -0.0163,
+          0.0051
+        ]
+      },
+      "effect_sign_note": "positive sub_rmse_mV/spike_count_mae effect = class BETTER (lower error); positive corr effect = class BETTER (higher corr)",
+      "shuffled_null": {
+        "metric": "sub_rmse_mV improvement (pooled - class)",
+        "observed_class_effect": -0.0493,
+        "null_mean": -0.1241,
+        "null_sd": 0.1175,
+        "null_95pct": 0.0542,
+        "p_perm_true_ge_null": 0.199,
+        "n_perm": 200
+      },
+      "power": {
+        "metric": "sub_rmse_mV class effect",
+        "per_cell_effect_sd_mV": 0.8394,
+        "min_detectable_effect_80pct_mV": 0.5255,
+        "observed_effect_mV": -0.0493,
+        "note": "MDE = minimum per-cell mean effect resolvable at 80% power, two-sided a=0.05, paired (~2.8*SD/sqrt(n)). If |observed| < MDE the study cannot resolve an effect of the observed size -> UNDERPOWERED."
+      },
+      "per_cell": [
+        {
+          "id": "541516760",
+          "cls": 0,
+          "pooled": {
+            "sub_rmse_mV": 9.127693059229243,
+            "corr": 0.9182063403228375,
+            "spike_count_mae": 8.0
+          },
+          "class": {
+            "sub_rmse_mV": 7.792054206984659,
+            "corr": 0.9454607129933954,
+            "spike_count_mae": 5.25
+          }
+        },
+        {
+          "id": "567704703",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 0.45894312266400783,
+            "corr": 0.6742863674442734,
+            "spike_count_mae": 1.0
+          },
+          "class": {
+            "sub_rmse_mV": 0.4590167847074976,
+            "corr": 0.6739225482221955,
+            "spike_count_mae": 1.0
+          }
+        },
+        {
+          "id": "569800644",
+          "cls": 0,
+          "pooled": {
+            "sub_rmse_mV": 11.9803324517319,
+            "corr": 0.9389760333243307,
+            "spike_count_mae": 3.0
+          },
+          "class": {
+            "sub_rmse_mV": 11.925542180959612,
+            "corr": 0.9626873307142133,
+            "spike_count_mae": 3.5
+          }
+        },
+        {
+          "id": "571364629",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 7.828931392693759,
+            "corr": 0.8535593287078849,
+            "spike_count_mae": 10.25
+          },
+          "class": {
+            "sub_rmse_mV": 8.588363203849731,
+            "corr": 0.8207834035873214,
+            "spike_count_mae": 10.0
+          }
+        },
+        {
+          "id": "571458187",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 4.046607397208931,
+            "corr": 0.7020926846624065,
+            "spike_count_mae": 11.0
+          },
+          "class": {
+            "sub_rmse_mV": 4.0730535658402935,
+            "corr": 0.6825957437103466,
+            "spike_count_mae": 10.75
+          }
+        },
+        {
+          "id": "576060516",
+          "cls": 0,
+          "pooled": {
+            "sub_rmse_mV": 8.494402073464085,
+            "corr": 0.963025650864039,
+            "spike_count_mae": 4.0
+          },
+          "class": {
+            "sub_rmse_mV": 8.137788360751209,
+            "corr": 0.9765110971792277,
+            "spike_count_mae": 1.5
+          }
+        },
+        {
+          "id": "591270122",
+          "cls": 0,
+          "pooled": {
+            "sub_rmse_mV": 8.348330445135883,
+            "corr": 0.9733187123816853,
+            "spike_count_mae": 3.25
+          },
+          "class": {
+            "sub_rmse_mV": 8.355542607656025,
+            "corr": 0.9734616728394956,
+            "spike_count_mae": 1.75
+          }
+        },
+        {
+          "id": "592433014",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 8.122502596166962,
+            "corr": 0.809530167491473,
+            "spike_count_mae": 4.0
+          },
+          "class": {
+            "sub_rmse_mV": 8.440606683975092,
+            "corr": 0.8053763673669088,
+            "spike_count_mae": 5.25
+          }
+        },
+        {
+          "id": "595536280",
+          "cls": 0,
+          "pooled": {
+            "sub_rmse_mV": 6.4535538611698176,
+            "corr": 0.9580256085096206,
+            "spike_count_mae": 4.0
+          },
+          "class": {
+            "sub_rmse_mV": 5.406535739563438,
+            "corr": 0.9841338863000336,
+            "spike_count_mae": 1.5
+          }
+        },
+        {
+          "id": "595954915",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 2.5980810318156924,
+            "corr": 0.9328932040807312,
+            "spike_count_mae": 2.0
+          },
+          "class": {
+            "sub_rmse_mV": 3.7980463027537654,
+            "corr": 0.8951024253665862,
+            "spike_count_mae": 2.0
+          }
+        },
+        {
+          "id": "596832620",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 6.281573262691358,
+            "corr": 0.5788529250830692,
+            "spike_count_mae": 4.75
+          },
+          "class": {
+            "sub_rmse_mV": 5.963012067996047,
+            "corr": 0.5471415860150455,
+            "spike_count_mae": 3.5
+          }
+        },
+        {
+          "id": "601901227",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 8.486027089578444,
+            "corr": 0.8884042231028537,
+            "spike_count_mae": 3.75
+          },
+          "class": {
+            "sub_rmse_mV": 9.068121883366466,
+            "corr": 0.8737977423472687,
+            "spike_count_mae": 3.5
+          }
+        },
+        {
+          "id": "611526465",
+          "cls": 0,
+          "pooled": {
+            "sub_rmse_mV": 10.783436792434124,
+            "corr": 0.8622126220054297,
+            "spike_count_mae": 6.0
+          },
+          "class": {
+            "sub_rmse_mV": 8.745990038366369,
+            "corr": 0.9144997460113085,
+            "spike_count_mae": 2.5
+          }
+        },
+        {
+          "id": "642843699",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 8.335183374081485,
+            "corr": 0.8623221896528735,
+            "spike_count_mae": 3.0
+          },
+          "class": {
+            "sub_rmse_mV": 8.812768529786391,
+            "corr": 0.8295333210147624,
+            "spike_count_mae": 2.75
+          }
+        },
+        {
+          "id": "648220984",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 3.3298624273285418,
+            "corr": 0.8269598886032687,
+            "spike_count_mae": 7.75
+          },
+          "class": {
+            "sub_rmse_mV": 3.376775605916091,
+            "corr": 0.826733820388292,
+            "spike_count_mae": 7.75
+          }
+        },
+        {
+          "id": "651940947",
+          "cls": 0,
+          "pooled": {
+            "sub_rmse_mV": 4.9135901847597925,
+            "corr": 0.9780800305147036,
+            "spike_count_mae": 1.0
+          },
+          "class": {
+            "sub_rmse_mV": 4.908524078841941,
+            "corr": 0.9779983006253761,
+            "spike_count_mae": 1.0
+          }
+        },
+        {
+          "id": "653027578",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 8.441727022718894,
+            "corr": 0.7920834956611276,
+            "spike_count_mae": 10.25
+          },
+          "class": {
+            "sub_rmse_mV": 10.02200574336176,
+            "corr": 0.751162583064718,
+            "spike_count_mae": 14.75
+          }
+        },
+        {
+          "id": "653718968",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 6.781671568965314,
+            "corr": 0.9137764766012526,
+            "spike_count_mae": 2.75
+          },
+          "class": {
+            "sub_rmse_mV": 7.41747448663839,
+            "corr": 0.8953098759524928,
+            "spike_count_mae": 1.25
+          }
+        },
+        {
+          "id": "660473566",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 5.788552256287077,
+            "corr": 0.5653656125493771,
+            "spike_count_mae": 31.75
+          },
+          "class": {
+            "sub_rmse_mV": 5.5655433548068505,
+            "corr": 0.5677852114958751,
+            "spike_count_mae": 31.5
+          }
+        },
+        {
+          "id": "665691251",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 11.118207574478287,
+            "corr": 0.8714889645894242,
+            "spike_count_mae": 10.0
+          },
+          "class": {
+            "sub_rmse_mV": 11.848366542479763,
+            "corr": 0.8468333456218966,
+            "spike_count_mae": 9.75
+          }
+        }
+      ]
+    },
+    "LIF": {
+      "pooled_median": {
+        "sub_rmse_mV": 5.9041,
+        "corr": 0.8927,
+        "spike_count_mae": 8.25
+      },
+      "class_median": {
+        "sub_rmse_mV": 6.5162,
+        "corr": 0.8518,
+        "spike_count_mae": 7.25
+      },
+      "class_effect_mean": {
+        "sub_rmse_mV": -0.263,
+        "spike_count_mae": 0.075,
+        "corr": -0.0081
+      },
+      "class_effect_sd": {
+        "sub_rmse_mV": 0.9344,
+        "spike_count_mae": 1.6997,
+        "corr": 0.0294
+      },
+      "class_effect_boot95ci": {
+        "sub_rmse_mV": [
+          -0.7179,
+          0.0701
+        ],
+        "spike_count_mae": [
+          -0.6878,
+          0.7503
+        ],
+        "corr": [
+          -0.0228,
+          0.0026
+        ]
+      },
+      "effect_sign_note": "positive sub_rmse_mV/spike_count_mae effect = class BETTER (lower error); positive corr effect = class BETTER (higher corr)",
+      "shuffled_null": {
+        "metric": "sub_rmse_mV improvement (pooled - class)",
+        "observed_class_effect": -0.263,
+        "null_mean": -0.1926,
+        "null_sd": 0.1784,
+        "null_95pct": 0.051,
+        "p_perm_true_ge_null": 0.6617,
+        "n_perm": 200
+      },
+      "power": {
+        "metric": "sub_rmse_mV class effect",
+        "per_cell_effect_sd_mV": 0.9344,
+        "min_detectable_effect_80pct_mV": 0.585,
+        "observed_effect_mV": -0.263,
+        "note": "MDE = minimum per-cell mean effect resolvable at 80% power, two-sided a=0.05, paired (~2.8*SD/sqrt(n)). If |observed| < MDE the study cannot resolve an effect of the observed size -> UNDERPOWERED."
+      },
+      "per_cell": [
+        {
+          "id": "541516760",
+          "cls": 0,
+          "pooled": {
+            "sub_rmse_mV": 5.679262123981703,
+            "corr": 0.9819992346600563,
+            "spike_count_mae": 6.75
+          },
+          "class": {
+            "sub_rmse_mV": 5.679262123981703,
+            "corr": 0.9819992346600563,
+            "spike_count_mae": 5.5
+          }
+        },
+        {
+          "id": "567704703",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 0.4656271497799883,
+            "corr": 0.6725410509967178,
+            "spike_count_mae": 1.0
+          },
+          "class": {
+            "sub_rmse_mV": 0.4656271497799883,
+            "corr": 0.6725410509967178,
+            "spike_count_mae": 1.0
+          }
+        },
+        {
+          "id": "569800644",
+          "cls": 0,
+          "pooled": {
+            "sub_rmse_mV": 11.230767097540138,
+            "corr": 0.9672466602209528,
+            "spike_count_mae": 6.25
+          },
+          "class": {
+            "sub_rmse_mV": 11.230767097540138,
+            "corr": 0.9672466602209528,
+            "spike_count_mae": 4.75
+          }
+        },
+        {
+          "id": "571364629",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 7.224608914597601,
+            "corr": 0.8373938568969623,
+            "spike_count_mae": 10.25
+          },
+          "class": {
+            "sub_rmse_mV": 7.224608914597601,
+            "corr": 0.8373938568969623,
+            "spike_count_mae": 10.25
+          }
+        },
+        {
+          "id": "571458187",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 4.614170274696365,
+            "corr": 0.6821202373615963,
+            "spike_count_mae": 11.0
+          },
+          "class": {
+            "sub_rmse_mV": 4.699836629351945,
+            "corr": 0.6821202373615963,
+            "spike_count_mae": 11.0
+          }
+        },
+        {
+          "id": "576060516",
+          "cls": 0,
+          "pooled": {
+            "sub_rmse_mV": 7.316806518199641,
+            "corr": 0.9895193394487375,
+            "spike_count_mae": 1.0
+          },
+          "class": {
+            "sub_rmse_mV": 7.316806518199641,
+            "corr": 0.9895193394487375,
+            "spike_count_mae": 1.0
+          }
+        },
+        {
+          "id": "591270122",
+          "cls": 0,
+          "pooled": {
+            "sub_rmse_mV": 7.155812836931662,
+            "corr": 0.9800248293706504,
+            "spike_count_mae": 1.75
+          },
+          "class": {
+            "sub_rmse_mV": 7.155812836931662,
+            "corr": 0.9800248293706504,
+            "spike_count_mae": 1.75
+          }
+        },
+        {
+          "id": "592433014",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 9.04758931235169,
+            "corr": 0.7136916848954202,
+            "spike_count_mae": 17.75
+          },
+          "class": {
+            "sub_rmse_mV": 9.3138267302977,
+            "corr": 0.7137421263914181,
+            "spike_count_mae": 20.75
+          }
+        },
+        {
+          "id": "595536280",
+          "cls": 0,
+          "pooled": {
+            "sub_rmse_mV": 4.828150871751152,
+            "corr": 0.9827209352910008,
+            "spike_count_mae": 2.25
+          },
+          "class": {
+            "sub_rmse_mV": 4.316504053138758,
+            "corr": 0.9827209352910008,
+            "spike_count_mae": 2.0
+          }
+        },
+        {
+          "id": "595954915",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 2.1691147532438126,
+            "corr": 0.9320480557418911,
+            "spike_count_mae": 4.25
+          },
+          "class": {
+            "sub_rmse_mV": 2.1691147532438126,
+            "corr": 0.9320480557418911,
+            "spike_count_mae": 5.25
+          }
+        },
+        {
+          "id": "596832620",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 5.506857090965735,
+            "corr": 0.5288022692304484,
+            "spike_count_mae": 17.5
+          },
+          "class": {
+            "sub_rmse_mV": 5.169705586416835,
+            "corr": 0.525356586149303,
+            "spike_count_mae": 20.75
+          }
+        },
+        {
+          "id": "601901227",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 5.154106054871868,
+            "corr": 0.9357009926189735,
+            "spike_count_mae": 10.25
+          },
+          "class": {
+            "sub_rmse_mV": 8.518878896204033,
+            "corr": 0.8438568508612132,
+            "spike_count_mae": 9.0
+          }
+        },
+        {
+          "id": "611526465",
+          "cls": 0,
+          "pooled": {
+            "sub_rmse_mV": 10.08680690201283,
+            "corr": 0.8422774400834392,
+            "spike_count_mae": 9.75
+          },
+          "class": {
+            "sub_rmse_mV": 9.390769335948228,
+            "corr": 0.870661492140765,
+            "spike_count_mae": 7.0
+          }
+        },
+        {
+          "id": "642843699",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 6.128905332744091,
+            "corr": 0.9255782712849701,
+            "spike_count_mae": 8.75
+          },
+          "class": {
+            "sub_rmse_mV": 8.125623790334986,
+            "corr": 0.8394976522882895,
+            "spike_count_mae": 7.5
+          }
+        },
+        {
+          "id": "648220984",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 2.6966082531916893,
+            "corr": 0.828337895391591,
+            "spike_count_mae": 7.75
+          },
+          "class": {
+            "sub_rmse_mV": 2.6966082531916893,
+            "corr": 0.828337895391591,
+            "spike_count_mae": 7.75
+          }
+        },
+        {
+          "id": "651940947",
+          "cls": 0,
+          "pooled": {
+            "sub_rmse_mV": 4.629106016670002,
+            "corr": 0.976867004379677,
+            "spike_count_mae": 1.0
+          },
+          "class": {
+            "sub_rmse_mV": 4.629106016670002,
+            "corr": 0.976867004379677,
+            "spike_count_mae": 1.0
+          }
+        },
+        {
+          "id": "653027578",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 7.830311884239087,
+            "corr": 0.8091237985839431,
+            "spike_count_mae": 18.5
+          },
+          "class": {
+            "sub_rmse_mV": 8.292087082585917,
+            "corr": 0.7821312423724407,
+            "spike_count_mae": 21.75
+          }
+        },
+        {
+          "id": "653718968",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 4.219480038319278,
+            "corr": 0.9484739958337652,
+            "spike_count_mae": 7.0
+          },
+          "class": {
+            "sub_rmse_mV": 5.3449444767638825,
+            "corr": 0.9484739958337652,
+            "spike_count_mae": 4.0
+          }
+        },
+        {
+          "id": "660473566",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 6.3726866837288405,
+            "corr": 0.5318613094176378,
+            "spike_count_mae": 31.0
+          },
+          "class": {
+            "sub_rmse_mV": 5.876582917609461,
+            "corr": 0.5492908980970315,
+            "spike_count_mae": 30.5
+          }
+        },
+        {
+          "id": "665691251",
+          "cls": 1,
+          "pooled": {
+            "sub_rmse_mV": 10.72060223361092,
+            "corr": 0.8597447099259492,
+            "spike_count_mae": 10.25
+          },
+          "class": {
+            "sub_rmse_mV": 10.72060223361092,
+            "corr": 0.8597447099259492,
+            "spike_count_mae": 10.0
+          }
+        }
+      ]
+    }
+  },
+  "verdict": "UNDERPOWERED: with n=20 cells the study cannot resolve a class effect of the observed size (|-0.049| mV < min detectable 0.525 mV @80%). This is NOT a 'no effect' claim; the data are too few to tell. Fits DO vary (bug fixed), so the test is now valid in form but power-limited.",
+  "caveats": [
+    "FIT FIXED: per-cell params now VARY (acceptance gate passed) -> class vs pooled is a real comparison, not the HUM09 identity-by-construction.",
+    "H01 (structure) and DANDI 000023 (function) are DIFFERENT specimens -> population-level class structure (K, proportions) only; NO same-cell structure<->function.",
+    "Per-cell class label is a FUNCTIONAL E/I proxy (AP half-width), NOT an H01 structural label; H01 contributes K and the ~2/3:1/3 excitatory:interneuron proportions.",
+    "Leave-one-cell-out CV: a cell's own fit never predicts it; only its measured passive + a prior from other cells. Shuffled-class null + bootstrap CIs reported.",
+    "n=20 cells (7/13 class split). Power reported explicitly (min detectable effect). Human params only (no fly transfer)."
+  ]
+}

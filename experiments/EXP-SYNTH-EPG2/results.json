@@ -1,0 +1,227 @@
+{
+  "meta": {
+    "in_silico": true,
+    "NOT_a_biological_claim": true,
+    "evidence": "synthetic_validation / in-silico routing-fidelity",
+    "question": "Is SYNTH-EPG's compressed ER->EPG channel (anchor resultant 0.635, cue->bump range ~100deg) a REAL connectome limit or an EXTRACTION ARTIFACT, and does a faithful extraction express a full-circle compass and flip the capability verdict?",
+    "reuse": "generator+baselines+metric = EXP-SYNTH-EPG.run_ladder (unchanged); faithful compass gf.faithful_warp (connectome-independent, unchanged); ONLY the ER->EPG extraction changes",
+    "extraction_change": "standard FlyWire synapse-reliability threshold on ER->EPG edges before the circular-mean anchor read-out; EPG ring phase + recurrent Chat reused frozen",
+    "thresholds": [
+      0,
+      3,
+      5,
+      8,
+      10
+    ],
+    "n_synthetic_flies": 8,
+    "a_warp": 0.5,
+    "noise_frac": 0.1,
+    "biology_justification": "edges <5 synapses are at the FlyWire proofreading false-positive floor (Dorkenwald 2024; Schlegel 2024; CX: Hulse 2021 weight-thresholded). Threshold chosen a priori by connectome reliability, NOT by the metric: compass coverage + channel floor (metric-free, connectome-intrinsic) improve monotonically with it; verdict reported at all thresholds."
+  },
+  "attribution": {
+    "thr_0": {
+      "anchor_resultant": 0.635,
+      "anchor_range_deg": 329.3,
+      "per_ER_sharpness_median": 0.157,
+      "n_ER_anchored": 264,
+      "epg_phase_resultant": 0.061,
+      "channel_floor_deg": 59.8,
+      "output_resultant": 0.83,
+      "output_range_deg": 101.2
+    },
+    "thr_3": {
+      "anchor_resultant": 0.508,
+      "anchor_range_deg": 351.6,
+      "per_ER_sharpness_median": 0.189,
+      "n_ER_anchored": 241,
+      "epg_phase_resultant": 0.061,
+      "channel_floor_deg": 39.32,
+      "output_resultant": 0.537,
+      "output_range_deg": 357.2
+    },
+    "thr_5": {
+      "anchor_resultant": 0.406,
+      "anchor_range_deg": 357.6,
+      "per_ER_sharpness_median": 0.246,
+      "n_ER_anchored": 219,
+      "epg_phase_resultant": 0.061,
+      "channel_floor_deg": 28.82,
+      "output_resultant": 0.39,
+      "output_range_deg": 357.0
+    },
+    "thr_8": {
+      "anchor_resultant": 0.341,
+      "anchor_range_deg": 350.2,
+      "per_ER_sharpness_median": 0.373,
+      "n_ER_anchored": 150,
+      "epg_phase_resultant": 0.061,
+      "channel_floor_deg": 21.38,
+      "output_resultant": 0.293,
+      "output_range_deg": 357.8
+    },
+    "thr_10": {
+      "anchor_resultant": 0.287,
+      "anchor_range_deg": 348.8,
+      "per_ER_sharpness_median": 0.565,
+      "n_ER_anchored": 113,
+      "epg_phase_resultant": 0.061,
+      "channel_floor_deg": 15.56,
+      "output_resultant": 0.214,
+      "output_range_deg": 357.6
+    }
+  },
+  "attribution_summary": {
+    "epg_ring_embedding_full_circle": true,
+    "epg_phase_resultant": 0.061,
+    "frozen_anchor_resultant": 0.635,
+    "frozen_cue_to_bump_range_deg": 101.2,
+    "frozen_channel_floor_deg": 59.8,
+    "faithful_anchor_resultant_thr10": 0.287,
+    "faithful_cue_to_bump_range_deg_thr10": 357.6,
+    "faithful_channel_floor_deg_thr10": 15.56,
+    "attribution": "COMPRESSION IS SUBSTANTIALLY AN EXTRACTION ARTIFACT. The EPG ring embedding already spans the full circle (phase resultant ~0.06); the recurrence is not the problem. The frozen anchor is a synapse-weighted circular MEAN over ALL edges including 1-4 synapse noise (per-ER projection diffuse, median sharpness ~0.16, ~37/51 EPG targeted); the mean of a near-uniform projection collapses toward the global centroid -> anchors clustered (res 0.635), cue->bump range ~100deg. A standard FlyWire reliability threshold sharpens each ER to a localized arc, spreads the anchors, and restores a FULL 360deg cue->bump map; the channel distortion floor drops from ~60deg to ~16deg. A residual ~15deg distortion is a genuine wiring property."
+  },
+  "faithful_world_L0": {
+    "thr_0": {
+      "anchor_resultant": 0.635,
+      "connectome_recurrent": 76.2,
+      "connectome_feedforward": 74.63,
+      "raw_cue": 63.83,
+      "lowpass_cue": 19.24,
+      "raw_minus_connectome": -12.37,
+      "raw_minus_connectome_ci95": [
+        -17.61,
+        -6.55
+      ],
+      "lowpass_minus_connectome": -56.96,
+      "lowpass_minus_connectome_ci95": [
+        -65.86,
+        -48.03
+      ],
+      "connectome_beats_raw_and_lowpass": false
+    },
+    "thr_3": {
+      "anchor_resultant": 0.508,
+      "connectome_recurrent": 74.31,
+      "connectome_feedforward": 72.19,
+      "raw_cue": 63.83,
+      "lowpass_cue": 19.24,
+      "raw_minus_connectome": -10.48,
+      "raw_minus_connectome_ci95": [
+        -14.79,
+        -5.83
+      ],
+      "lowpass_minus_connectome": -55.07,
+      "lowpass_minus_connectome_ci95": [
+        -62.74,
+        -47.48
+      ],
+      "connectome_beats_raw_and_lowpass": false
+    },
+    "thr_5": {
+      "anchor_resultant": 0.406,
+      "connectome_recurrent": 74.98,
+      "connectome_feedforward": 66.69,
+      "raw_cue": 63.83,
+      "lowpass_cue": 19.24,
+      "raw_minus_connectome": -11.15,
+      "raw_minus_connectome_ci95": [
+        -15.51,
+        -6.86
+      ],
+      "lowpass_minus_connectome": -55.74,
+      "lowpass_minus_connectome_ci95": [
+        -60.19,
+        -49.86
+      ],
+      "connectome_beats_raw_and_lowpass": false
+    },
+    "thr_8": {
+      "anchor_resultant": 0.341,
+      "connectome_recurrent": 65.68,
+      "connectome_feedforward": 64.8,
+      "raw_cue": 63.83,
+      "lowpass_cue": 19.24,
+      "raw_minus_connectome": -1.84,
+      "raw_minus_connectome_ci95": [
+        -4.7,
+        1.1
+      ],
+      "lowpass_minus_connectome": -46.44,
+      "lowpass_minus_connectome_ci95": [
+        -52.32,
+        -39.71
+      ],
+      "connectome_beats_raw_and_lowpass": false
+    },
+    "thr_10": {
+      "anchor_resultant": 0.287,
+      "connectome_recurrent": 62.04,
+      "connectome_feedforward": 64.29,
+      "raw_cue": 63.83,
+      "lowpass_cue": 19.24,
+      "raw_minus_connectome": 1.79,
+      "raw_minus_connectome_ci95": [
+        -0.61,
+        4.05
+      ],
+      "lowpass_minus_connectome": -42.8,
+      "lowpass_minus_connectome_ci95": [
+        -48.03,
+        -36.95
+      ],
+      "connectome_beats_raw_and_lowpass": false
+    }
+  },
+  "connectome_world_L0_under_faithful_fix": {
+    "thr_0": {
+      "connectome_recurrent": 17.27,
+      "raw_cue": 79.85,
+      "lowpass_cue": 72.99,
+      "raw_minus_connectome": 62.58,
+      "lowpass_minus_connectome": 55.73,
+      "connectome_beats_raw": true,
+      "connectome_beats_lowpass": true,
+      "connectome_beats_raw_and_lowpass": true
+    },
+    "thr_5": {
+      "connectome_recurrent": 51.92,
+      "raw_cue": 59.47,
+      "lowpass_cue": 33.58,
+      "raw_minus_connectome": 7.55,
+      "lowpass_minus_connectome": -18.34,
+      "connectome_beats_raw": true,
+      "connectome_beats_lowpass": false,
+      "connectome_beats_raw_and_lowpass": false
+    },
+    "thr_10": {
+      "connectome_recurrent": 57.12,
+      "raw_cue": 61.58,
+      "lowpass_cue": 21.62,
+      "raw_minus_connectome": 4.47,
+      "lowpass_minus_connectome": -35.5,
+      "connectome_beats_raw": true,
+      "connectome_beats_lowpass": false,
+      "connectome_beats_raw_and_lowpass": false
+    }
+  },
+  "connectome_world_finding": "SYNTH-EPG's data-limited L0 WIN (connectome beats raw+lowpass by ~+60deg at thr=0) does NOT survive the faithful extraction: at thr>=5 the connectome recurrent still beats the RAW (instantaneous) cue via generic lag, but LOSES to the generic LOW-PASS (thr=10: rec 57.1 vs lp 21.6). Reason: at thr=0 the compressed channel makes the connectome-generated target NON-cue-like (~100deg), so only the connectome -- which knows the compression -- can predict it; fixing the compression makes the target a cue-like full-circle compass, so a generic low-pass of the cue catches up. The SYNTH-EPG L0 'capability' win was thus partly an ARTIFACT of the compressed channel. Faithfully extracted, the connectome drive beats the raw cue but NOT a generic low-pass -- CONVERGING with the EXP-NEWDATA02 real-data NEGATIVE.",
+  "VERDICT": {
+    "compass_range_compression_is_extraction_artifact": true,
+    "faithful_extraction_expresses_full_circle_compass": true,
+    "capability_verdict_flips_in_faithful_world": false,
+    "connectome_world_L0_win_survives_faithful_fix": false,
+    "faithful_world_connectome_recurrent_thr0_to_thr10": [
+      76.2,
+      62.04
+    ],
+    "faithful_world_lowpass_floor": 19.24,
+    "summary": "THREE-PART ANSWER. (1) The COMPASS-RANGE COMPRESSION is substantially an EXTRACTION ARTIFACT: a biology-justified FlyWire reliability threshold on the ER->EPG edges turns the frozen ~100deg / resultant-0.635 channel into a FULL 360deg compass with the channel distortion floor falling ~60deg->~16deg -- so the connectome CAN express a faithful full-circle compass; SYNTH-EPG's compressed static channel was an artifact of summing sub-threshold noise synapses in a circular-mean anchor, not a wiring limit. (2) But against the faithful compass the improved connectome drive improves markedly (recurrent MAE 76.2->62.04 deg, now ~tying the raw cue 63.83) yet STILL loses decisively to the low-pass baseline (19.24 deg): the capability verdict does NOT flip. (3) KEY: fixing the compression ALSO removes SYNTH-EPG's data-limited L0 WIN in the connectome's OWN world (thr>=5: connectome loses to low-pass there too) -- that win was partly PROPPED UP by the compressed, non-cue-like target. Unified honest conclusion: once the ER->EPG channel is faithfully extracted to a full compass, the connectome drive beats the raw (instantaneous) cue via generic lag but does NOT beat a generic LOW-PASS of the cue in either world -- CONVERGING with the EXP-NEWDATA02 real-data NEGATIVE. The routing ceiling was PART artifact (the 100deg range compression, fixable) and PART real (a residual ~15deg wiring distortion + the structural fact that no routing out-predicts a low-pass of the cue for a cue-like heading compass). Connectome-only, in-silico; preserved either way; not fit-to-win."
+  },
+  "circularity_isolation": {
+    "bias_resistant_positive": "The compass-expressivity result (full 360deg range; channel floor ~60->16deg) is measured by the connectome-intrinsic channel_distortion_floor on a uniform cue sweep -- it uses NO synthetic fly, NO baseline and NO capability metric, so it cannot be fit-to-win. The threshold is fixed by FlyWire reliability convention, not tuned to the score.",
+    "bias_resistant_negative": "The faithful compass gf.faithful_warp(phi)=phi+a*sin(phi-phi0) is a pure function of azimuth, connectome-INDEPENDENT; the improved extraction does NOT define it. So the finding that the connectome still loses to low-pass against it is not circular.",
+    "acknowledged_design_bias": "The SYNTH-EPG faithful world defines 'faithful' as a near-identity-to-cue compass, which inherently favors raw/low-pass cue baselines over ANY routing. That is a property of the reused (frozen) SYNTH-EPG design, not of this extraction; we reuse it unchanged as required. SYNTH-EPG's connectome drive could only beat low-pass when the target was made NON-cue-like by the COMPRESSED channel; the faithful extraction removes that compression, so the low-pass catches up in both worlds. There is thus NO regime (given a faithful full-circle channel) where the connectome beats a generic low-pass of the cue -- the honest, bias-resistant core result."
+  },
+  "runtime_s": 380.2
+}

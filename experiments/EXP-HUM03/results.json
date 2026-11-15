@@ -1,0 +1,465 @@
+{
+  "dandiset": "001336",
+  "version": "0.250911.2228",
+  "subject": "BO2",
+  "session": "W1Stim-111723",
+  "sampling_rate_hz": 30000.0,
+  "pulse_width_us_per_phase": 233,
+  "n_channels": 3,
+  "evoked_window_ms": [
+    5,
+    505
+  ],
+  "baseline_window_ms": [
+    -510,
+    -10
+  ],
+  "data_label": "biological_recording / held-out biological prediction",
+  "resolution": "electrode-level population/field signal (NOT single-neuron)",
+  "amplitudes": [
+    {
+      "amplitude_uA": 5,
+      "file": "sub-BO2_ses-BO2-W1Stim-111723-5uA233uS_ecephys.nwb",
+      "n_pulses_detected": 3,
+      "pulse_onsets_sample": [
+        903831,
+        1363919,
+        1815365
+      ],
+      "stim_monitor_absmax_volts": 0.004999999873689376,
+      "evoked_rms_volts": {
+        "per_pulse": [
+          0.005988820133083626,
+          1.101662331718153,
+          1.1920089853459461
+        ],
+        "mean": 0.7665533790657276,
+        "std": 0.660215469133934,
+        "sem": 0.38117557882763187,
+        "n_pulses": 3
+      },
+      "peak_volts": {
+        "per_pulse": [
+          0.025714368333333338,
+          1.132890555333328,
+          1.244699859
+        ],
+        "mean": 0.8011015942222205,
+        "std": 0.6738281254521472,
+        "sem": 0.38903484961733814,
+        "n_pulses": 3
+      },
+      "frac_active": {
+        "per_pulse": [
+          4.4444444444444447e-05,
+          0.0,
+          0.0
+        ],
+        "mean": 1.4814814814814815e-05,
+        "std": 2.566001196398337e-05,
+        "sem": 1.4814814814814818e-05,
+        "n_pulses": 3
+      },
+      "baseline_rms_volts": {
+        "per_pulse": [
+          0.004840213882382773,
+          1.2886281992561777,
+          1.4083481457396452
+        ],
+        "mean": 0.9006055196260686,
+        "std": 0.7780615840838437,
+        "sem": 0.44921406501691385,
+        "n_pulses": 3
+      }
+    },
+    {
+      "amplitude_uA": 10,
+      "file": "sub-BO2_ses-BO2-W1Stim-111723-10uA233uS_ecephys.nwb",
+      "n_pulses_detected": 3,
+      "pulse_onsets_sample": [
+        915355,
+        1355522,
+        1811902
+      ],
+      "stim_monitor_absmax_volts": 0.009999999747378752,
+      "evoked_rms_volts": {
+        "per_pulse": [
+          1.6928045485300343,
+          1.6954133052636529,
+          1.6932290653678013
+        ],
+        "mean": 1.6938156397204962,
+        "std": 0.0013998053533365428,
+        "sem": 0.0008081779975619322,
+        "n_pulses": 3
+      },
+      "peak_volts": {
+        "per_pulse": [
+          5.763277793,
+          5.781535864000001,
+          5.762555638666666
+        ],
+        "mean": 5.769123098555556,
+        "std": 0.010755832659743284,
+        "sem": 0.006209882881461354,
+        "n_pulses": 3
+      },
+      "frac_active": {
+        "per_pulse": [
+          0.919,
+          0.9283111111111112,
+          0.9146
+        ],
+        "mean": 0.9206370370370371,
+        "std": 0.007000611378357086,
+        "sem": 0.00404180486378642,
+        "n_pulses": 3
+      },
+      "baseline_rms_volts": {
+        "per_pulse": [
+          0.005157004641709008,
+          0.0048009446674427934,
+          0.005043802746252762
+        ],
+        "mean": 0.005000584018468188,
+        "std": 0.00018192187922870117,
+        "sem": 0.00010503264594417321,
+        "n_pulses": 3
+      }
+    },
+    {
+      "amplitude_uA": 20,
+      "file": "sub-BO2_ses-BO2-W1Stim-111723-20uA233uS_ecephys.nwb",
+      "n_pulses_detected": 3,
+      "pulse_onsets_sample": [
+        909383,
+        1368026,
+        1803647
+      ],
+      "stim_monitor_absmax_volts": 0.019999999494757503,
+      "evoked_rms_volts": {
+        "per_pulse": [
+          1.7220037045927266,
+          1.718675850115784,
+          1.7222956207639912
+        ],
+        "mean": 1.7209917251575007,
+        "std": 0.0020109106567413612,
+        "sem": 0.0011609998089859121,
+        "n_pulses": 3
+      },
+      "peak_volts": {
+        "per_pulse": [
+          5.879029433333333,
+          5.878138209666666,
+          5.883546660333333
+        ],
+        "mean": 5.880238101111111,
+        "std": 0.002899740160983503,
+        "sem": 0.0016741657625237944,
+        "n_pulses": 3
+      },
+      "frac_active": {
+        "per_pulse": [
+          0.9117111111111112,
+          0.8893555555555555,
+          0.9153777777777777
+        ],
+        "mean": 0.9054814814814814,
+        "std": 0.014085284034674295,
+        "sem": 0.008132142529031543,
+        "n_pulses": 3
+      },
+      "baseline_rms_volts": {
+        "per_pulse": [
+          0.005104407728658516,
+          0.006454429302142038,
+          0.005067387871964577
+        ],
+        "mean": 0.005542074967588378,
+        "std": 0.0007903388142319407,
+        "sem": 0.0004563023271478206,
+        "n_pulses": 3
+      }
+    },
+    {
+      "amplitude_uA": 30,
+      "file": "sub-BO2_ses-BO2-W1Stim-111723-30uA233uS_ecephys.nwb",
+      "n_pulses_detected": 3,
+      "pulse_onsets_sample": [
+        902529,
+        1364563,
+        1811561
+      ],
+      "stim_monitor_absmax_volts": 0.029999999242136255,
+      "evoked_rms_volts": {
+        "per_pulse": [
+          1.7263687814630198,
+          1.7260865654311315,
+          1.7314177627003502
+        ],
+        "mean": 1.7279577031981672,
+        "std": 0.0029998200431274385,
+        "sem": 0.0017319469094200614,
+        "n_pulses": 3
+      },
+      "peak_volts": {
+        "per_pulse": [
+          5.785294541,
+          5.822708887666667,
+          5.780965943999999
+        ],
+        "mean": 5.796323124222222,
+        "std": 0.022953007916322345,
+        "sem": 0.013251925299200319,
+        "n_pulses": 3
+      },
+      "frac_active": {
+        "per_pulse": [
+          0.918888888888889,
+          0.9229333333333334,
+          0.878311111111111
+        ],
+        "mean": 0.9067111111111111,
+        "std": 0.024678115461194628,
+        "sem": 0.014247916604613385,
+        "n_pulses": 3
+      },
+      "baseline_rms_volts": {
+        "per_pulse": [
+          0.00487687752724094,
+          0.004779497402925109,
+          0.006358585597252945
+        ],
+        "mean": 0.005338320175806331,
+        "std": 0.0008849163066655902,
+        "sem": 0.0005109066678636679,
+        "n_pulses": 3
+      }
+    },
+    {
+      "amplitude_uA": 40,
+      "file": "sub-BO2_ses-BO2-W1Stim-111723-40uA233uS_ecephys.nwb",
+      "n_pulses_detected": 3,
+      "pulse_onsets_sample": [
+        911317,
+        1349563,
+        1824311
+      ],
+      "stim_monitor_absmax_volts": 0.03999999898951501,
+      "evoked_rms_volts": {
+        "per_pulse": [
+          1.57856100427603,
+          1.5562272378411084,
+          1.5476937214816306
+        ],
+        "mean": 1.5608273211995896,
+        "std": 0.015939506327238912,
+        "sem": 0.00920267826878113,
+        "n_pulses": 3
+      },
+      "peak_volts": {
+        "per_pulse": [
+          4.563238883666666,
+          4.4614952243333335,
+          4.461582996
+        ],
+        "mean": 4.495439034666667,
+        "std": 0.05871640800733165,
+        "sem": 0.03389993396888082,
+        "n_pulses": 3
+      },
+      "frac_active": {
+        "per_pulse": [
+          0.9463333333333334,
+          0.8193333333333334,
+          0.9304888888888888
+        ],
+        "mean": 0.8987185185185185,
+        "std": 0.06920453254739084,
+        "sem": 0.039955255495378324,
+        "n_pulses": 3
+      },
+      "baseline_rms_volts": {
+        "per_pulse": [
+          0.004931537317199239,
+          0.01967357718110738,
+          0.00659812203091945
+        ],
+        "mean": 0.010401078843075355,
+        "std": 0.008073338542610884,
+        "sem": 0.004661144180835375,
+        "n_pulses": 3
+      }
+    },
+    {
+      "amplitude_uA": 50,
+      "file": "sub-BO2_ses-BO2-W1Stim-111723-50uA233uS_ecephys.nwb",
+      "n_pulses_detected": 3,
+      "pulse_onsets_sample": [
+        993675,
+        1348808,
+        1805218
+      ],
+      "stim_monitor_absmax_volts": 0.04999999873689376,
+      "evoked_rms_volts": {
+        "per_pulse": [
+          1.6662495954517584,
+          1.6248455733662777,
+          1.6260365028481163
+        ],
+        "mean": 1.6390438905553841,
+        "std": 0.023568355106776795,
+        "sem": 0.013607196165254274,
+        "n_pulses": 3
+      },
+      "peak_volts": {
+        "per_pulse": [
+          4.367346507333334,
+          4.163745681333334,
+          4.154096635
+        ],
+        "mean": 4.228396274555556,
+        "std": 0.12043110651129423,
+        "sem": 0.06953093176310021,
+        "n_pulses": 3
+      },
+      "frac_active": {
+        "per_pulse": [
+          0.9260666666666667,
+          0.9488222222222222,
+          0.9354666666666667
+        ],
+        "mean": 0.9367851851851853,
+        "std": 0.01143493312062868,
+        "sem": 0.006601961715360336,
+        "n_pulses": 3
+      },
+      "baseline_rms_volts": {
+        "per_pulse": [
+          0.008115875144470486,
+          0.006613504510333872,
+          0.008035988864024008
+        ],
+        "mean": 0.007588456172942788,
+        "std": 0.0008452771810292832,
+        "sem": 0.00048802100800710474,
+        "n_pulses": 3
+      }
+    },
+    {
+      "amplitude_uA": 60,
+      "file": "sub-BO2_ses-BO2-W1Stim-111723-60uA233uS_ecephys.nwb",
+      "n_pulses_detected": 3,
+      "pulse_onsets_sample": [
+        912694,
+        1353821,
+        1812116
+      ],
+      "stim_monitor_absmax_volts": 0.05999999848427251,
+      "evoked_rms_volts": {
+        "per_pulse": [
+          1.4988545093882457,
+          1.3967972713750207,
+          1.393236947034678
+        ],
+        "mean": 1.4296295759326483,
+        "std": 0.059976975051273175,
+        "sem": 0.03462772269103204,
+        "n_pulses": 3
+      },
+      "peak_volts": {
+        "per_pulse": [
+          3.2348452716666665,
+          2.876340293666667,
+          2.8127018356666666
+        ],
+        "mean": 2.974629133666667,
+        "std": 0.22758908627366264,
+        "sem": 0.1313986202247201,
+        "n_pulses": 3
+      },
+      "frac_active": {
+        "per_pulse": [
+          0.9327111111111112,
+          0.8117777777777778,
+          0.9272444444444444
+        ],
+        "mean": 0.8905777777777778,
+        "std": 0.06829751906995676,
+        "sem": 0.03943159102002314,
+        "n_pulses": 3
+      },
+      "baseline_rms_volts": {
+        "per_pulse": [
+          0.008438795334127471,
+          0.03188534124604111,
+          0.011385707046909388
+        ],
+        "mean": 0.01723661454235932,
+        "std": 0.012771451275798795,
+        "sem": 0.007373600832024624,
+        "n_pulses": 3
+      }
+    }
+  ],
+  "null": {
+    "n_sham_triggers": 5196,
+    "evoked_rms_volts": {
+      "mean": 0.012710528389243523,
+      "std": 0.01648250570126459,
+      "p95": 0.03423425744971874,
+      "max": 0.22927419391213075
+    },
+    "peak_volts": {
+      "mean": 0.03890665532557096,
+      "std": 0.04186868905206851,
+      "p95": 0.08745449050000002,
+      "max": 0.5052995436666667
+    },
+    "note": "sham triggers placed in the pre-stimulus quiet region, identical windows."
+  },
+  "dose_response_summary": {
+    "amplitudes_uA": [
+      5,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60
+    ],
+    "evoked_rms_mean_volts": [
+      0.7665533790657276,
+      1.6938156397204962,
+      1.7209917251575007,
+      1.7279577031981672,
+      1.5608273211995896,
+      1.6390438905553841,
+      1.4296295759326483
+    ],
+    "evoked_rms_over_null_ratio": [
+      60.308537583255394,
+      133.2608360447008,
+      135.39891281104536,
+      135.9469606834345,
+      122.7979886753145,
+      128.9516722170614,
+      112.47601454102363
+    ],
+    "pulse_response_reliability": [
+      0.6666666666666666,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "null_mean_volts": 0.012710528389243523,
+    "null_p95_volts": 0.03423425744971874,
+    "threshold_uA": 5,
+    "strictly_monotonic_increasing_suprathreshold": false,
+    "shape": "Saturating recruitment curve with a near-threshold point and a mild high-amplitude roll-off. 5 uA is AT THRESHOLD (only part of the pulses evoke a response; high pulse-to-pulse variance). From 10 uA every pulse responds and the evoked RMS SATURATES at a plateau (~1.70-1.73 V, ~110-136x null) across 10-30 uA. At 40-60 uA the evoked RMS and peak modestly DECLINE and the peak latency lengthens (~15 ms -> ~74 ms) -- i.e. NOT a further increase; the curve is non-monotonic at the high end. Saturation (not linear growth) argues for genuine population recruitment rather than purely passive/ohmic artifact scaling."
+  }
+}

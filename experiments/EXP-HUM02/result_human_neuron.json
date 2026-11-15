@@ -1,0 +1,345 @@
+{
+  "benchmark_version": {
+    "benchmark": "OBRI-RC-v0.1",
+    "evaluator": "eval-0.1.0",
+    "scoring": "score-0.1.0"
+  },
+  "task_id": "OBRI-RC-HUMAN-NEURON-ELEC-001",
+  "tier": 5,
+  "cell": "676839274",
+  "species": "Homo Sapiens",
+  "dataset": "DANDI 000023 (human Patch-seq, Allen Institute)",
+  "passive": {
+    "rin_Mohm": 102.344,
+    "tau_ms": 15.0,
+    "vrest_mV": -75.453
+  },
+  "n_train_sweeps": 11,
+  "n_heldout_sweeps": 3,
+  "n_extrap_sweeps": 2,
+  "leakage_check": {
+    "passed": true,
+    "reason": "held-out sweeps are disjoint from training data"
+  },
+  "scope": "Held-out biological prediction (electrical) on ONE real human neuron. Three levels scored separately; E3 mechanistic is not_evaluable because this neuron's true biophysical parameters are unknown (biological measurement, NOT synthetic ground truth). NOT mechanistic reconstruction.",
+  "results": [
+    {
+      "candidate": "resting-null",
+      "scorecard": {
+        "E1_output": {
+          "corr": -6.005392074510177e-15,
+          "nrmse": 1.096817714640499,
+          "sub_rmse_mV": 11.741280321744249,
+          "gamma": 0.0,
+          "spike_count_mae": 7.666666666666667,
+          "n_heldout": 3,
+          "held_out_amps_pA": [
+            140,
+            170,
+            170
+          ],
+          "condition": "interpolation: held-out sweeps within trained amplitude range",
+          "per_sweep": [
+            {
+              "amp_pA": 140,
+              "nbio": 5,
+              "nmodel": 0,
+              "corr": -6.005392074510177e-15,
+              "nrmse": 1.072551943935644,
+              "sub_rmse_mV": 11.087160884480811,
+              "gamma": 0.0,
+              "spike_count_err": 5
+            },
+            {
+              "amp_pA": 170,
+              "nbio": 9,
+              "nmodel": 0,
+              "corr": -6.741911300538208e-15,
+              "nrmse": 1.0987961009871654,
+              "sub_rmse_mV": 11.848565362272996,
+              "gamma": 0.0,
+              "spike_count_err": 9
+            },
+            {
+              "amp_pA": 170,
+              "nbio": 9,
+              "nmodel": 0,
+              "corr": -2.0877052992837692e-16,
+              "nrmse": 1.096817714640499,
+              "sub_rmse_mV": 11.741280321744249,
+              "gamma": 0.0,
+              "spike_count_err": 9
+            }
+          ],
+          "vs_null": {
+            "null_corr": -6.005392074510177e-15,
+            "null_nrmse": 1.096817714640499,
+            "null_spike_count_mae": 7.666666666666667
+          }
+        },
+        "E2_functional": {
+          "corr": 4.0390199972938354e-15,
+          "nrmse": 1.0952931275986368,
+          "sub_rmse_mV": 13.124188753319563,
+          "gamma": 0.0,
+          "spike_count_mae": 23.5,
+          "n_heldout": 2,
+          "held_out_amps_pA": [
+            290,
+            290
+          ],
+          "condition": "extrapolation: held-out drive ABOVE every training amplitude",
+          "per_sweep": [
+            {
+              "amp_pA": 290,
+              "nbio": 24,
+              "nmodel": 0,
+              "corr": 4.213600283625916e-15,
+              "nrmse": 1.090282963295289,
+              "sub_rmse_mV": 13.019071059931063,
+              "gamma": 0.0,
+              "spike_count_err": 24
+            },
+            {
+              "amp_pA": 290,
+              "nbio": 23,
+              "nmodel": 0,
+              "corr": 3.864439710961756e-15,
+              "nrmse": 1.1003032919019848,
+              "sub_rmse_mV": 13.229306446708064,
+              "gamma": 0.0,
+              "spike_count_err": 23
+            }
+          ],
+          "train_max_amp_pA": 210
+        },
+        "E3_mechanistic": {
+          "not_evaluable": "biological neuron: true biophysical parameters (channels, morphology, kinetics) are unknown \u2014 NOT synthetic ground truth, so no mechanistic credit"
+        },
+        "task_id": "OBRI-RC-HUMAN-NEURON-ELEC-001",
+        "tier": 5,
+        "candidate": "resting-null",
+        "cell": "676839274",
+        "species": "Homo Sapiens",
+        "dataset": "DANDI 000023 (human Patch-seq, Allen Institute)",
+        "n_train_sweeps": 11,
+        "n_heldout_sweeps": 3,
+        "evidence": "biological_recording",
+        "scope": "held-out biological prediction (electrical), NOT mechanistic reconstruction; E3 not_evaluable",
+        "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+      }
+    },
+    {
+      "candidate": "LIF",
+      "scorecard": {
+        "E1_output": {
+          "corr": 0.9669446897997903,
+          "nrmse": 0.5302581217726152,
+          "sub_rmse_mV": 5.045366610955976,
+          "gamma": 0.0,
+          "spike_count_mae": 7.666666666666667,
+          "n_heldout": 3,
+          "held_out_amps_pA": [
+            140,
+            170,
+            170
+          ],
+          "condition": "interpolation: held-out sweeps within trained amplitude range",
+          "per_sweep": [
+            {
+              "amp_pA": 140,
+              "nbio": 5,
+              "nmodel": 0,
+              "corr": 0.9725133900481033,
+              "nrmse": 0.5649079701413943,
+              "sub_rmse_mV": 5.461655367578319,
+              "gamma": 0.0,
+              "spike_count_err": 5
+            },
+            {
+              "amp_pA": 170,
+              "nbio": 9,
+              "nmodel": 0,
+              "corr": 0.9669446897997903,
+              "nrmse": 0.5302581217726152,
+              "sub_rmse_mV": 5.045366610955976,
+              "gamma": 0.0,
+              "spike_count_err": 9
+            },
+            {
+              "amp_pA": 170,
+              "nbio": 9,
+              "nmodel": 0,
+              "corr": 0.9669129102391875,
+              "nrmse": 0.525061800655962,
+              "sub_rmse_mV": 4.932742068296967,
+              "gamma": 0.0,
+              "spike_count_err": 9
+            }
+          ],
+          "vs_null": {
+            "null_corr": -6.005392074510177e-15,
+            "null_nrmse": 1.096817714640499,
+            "null_spike_count_mae": 7.666666666666667
+          }
+        },
+        "E2_functional": {
+          "corr": 0.6835628686916209,
+          "nrmse": 0.8553003765006664,
+          "sub_rmse_mV": 9.74663278192773,
+          "gamma": 0.13031983580899156,
+          "spike_count_mae": 26.5,
+          "n_heldout": 2,
+          "held_out_amps_pA": [
+            290,
+            290
+          ],
+          "condition": "extrapolation: held-out drive ABOVE every training amplitude",
+          "per_sweep": [
+            {
+              "amp_pA": 290,
+              "nbio": 24,
+              "nmodel": 50,
+              "corr": 0.6793821046170461,
+              "nrmse": 0.8526864281109375,
+              "sub_rmse_mV": 9.612732532485563,
+              "gamma": 0.10949547770870575,
+              "spike_count_err": 26
+            },
+            {
+              "amp_pA": 290,
+              "nbio": 23,
+              "nmodel": 50,
+              "corr": 0.6877436327661955,
+              "nrmse": 0.8579143248903951,
+              "sub_rmse_mV": 9.880533031369895,
+              "gamma": 0.15114419390927736,
+              "spike_count_err": 27
+            }
+          ],
+          "train_max_amp_pA": 210
+        },
+        "E3_mechanistic": {
+          "not_evaluable": "biological neuron: true biophysical parameters (channels, morphology, kinetics) are unknown \u2014 NOT synthetic ground truth, so no mechanistic credit"
+        },
+        "task_id": "OBRI-RC-HUMAN-NEURON-ELEC-001",
+        "tier": 5,
+        "candidate": "LIF",
+        "cell": "676839274",
+        "species": "Homo Sapiens",
+        "dataset": "DANDI 000023 (human Patch-seq, Allen Institute)",
+        "n_train_sweeps": 11,
+        "n_heldout_sweeps": 3,
+        "evidence": "biological_recording",
+        "scope": "held-out biological prediction (electrical), NOT mechanistic reconstruction; E3 not_evaluable",
+        "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+      }
+    },
+    {
+      "candidate": "AdEx",
+      "scorecard": {
+        "E1_output": {
+          "corr": 0.9666006584176563,
+          "nrmse": 0.567600336349202,
+          "sub_rmse_mV": 5.5215848108800145,
+          "gamma": 0.0,
+          "spike_count_mae": 7.666666666666667,
+          "n_heldout": 3,
+          "held_out_amps_pA": [
+            140,
+            170,
+            170
+          ],
+          "condition": "interpolation: held-out sweeps within trained amplitude range",
+          "per_sweep": [
+            {
+              "amp_pA": 140,
+              "nbio": 5,
+              "nmodel": 0,
+              "corr": 0.9716011668463813,
+              "nrmse": 0.6042681403273459,
+              "sub_rmse_mV": 5.910640103785547,
+              "gamma": 0.0,
+              "spike_count_err": 5
+            },
+            {
+              "amp_pA": 170,
+              "nbio": 9,
+              "nmodel": 0,
+              "corr": 0.9662192627616137,
+              "nrmse": 0.567600336349202,
+              "sub_rmse_mV": 5.5215848108800145,
+              "gamma": 0.0,
+              "spike_count_err": 9
+            },
+            {
+              "amp_pA": 170,
+              "nbio": 9,
+              "nmodel": 0,
+              "corr": 0.9666006584176563,
+              "nrmse": 0.5621579947125316,
+              "sub_rmse_mV": 5.4043124045794455,
+              "gamma": 0.0,
+              "spike_count_err": 9
+            }
+          ],
+          "vs_null": {
+            "null_corr": -6.005392074510177e-15,
+            "null_nrmse": 1.096817714640499,
+            "null_spike_count_mae": 7.666666666666667
+          }
+        },
+        "E2_functional": {
+          "corr": 0.8341153485977844,
+          "nrmse": 0.7190407463307167,
+          "sub_rmse_mV": 7.886871856230297,
+          "gamma": 0.056871052108422346,
+          "spike_count_mae": 3.5,
+          "n_heldout": 2,
+          "held_out_amps_pA": [
+            290,
+            290
+          ],
+          "condition": "extrapolation: held-out drive ABOVE every training amplitude",
+          "per_sweep": [
+            {
+              "amp_pA": 290,
+              "nbio": 24,
+              "nmodel": 20,
+              "corr": 0.8297616755289104,
+              "nrmse": 0.7174269677811459,
+              "sub_rmse_mV": 7.8265731015043585,
+              "gamma": 0.05428750097709685,
+              "spike_count_err": 4
+            },
+            {
+              "amp_pA": 290,
+              "nbio": 23,
+              "nmodel": 20,
+              "corr": 0.8384690216666584,
+              "nrmse": 0.7206545248802876,
+              "sub_rmse_mV": 7.947170610956234,
+              "gamma": 0.05945460323974785,
+              "spike_count_err": 3
+            }
+          ],
+          "train_max_amp_pA": 210
+        },
+        "E3_mechanistic": {
+          "not_evaluable": "biological neuron: true biophysical parameters (channels, morphology, kinetics) are unknown \u2014 NOT synthetic ground truth, so no mechanistic credit"
+        },
+        "task_id": "OBRI-RC-HUMAN-NEURON-ELEC-001",
+        "tier": 5,
+        "candidate": "AdEx",
+        "cell": "676839274",
+        "species": "Homo Sapiens",
+        "dataset": "DANDI 000023 (human Patch-seq, Allen Institute)",
+        "n_train_sweeps": 11,
+        "n_heldout_sweeps": 3,
+        "evidence": "biological_recording",
+        "scope": "held-out biological prediction (electrical), NOT mechanistic reconstruction; E3 not_evaluable",
+        "_note": "Multidimensional profile; no single composite. Mechanistic credit only where reference mechanisms are known. Synthetic != real biology."
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "experiment": "EXP-FLY12",
+  "title": "Sensory-entry vs command-output drive: a preregistered, held-out ANATOMICAL discrimination test of FLY11's drive-mis-specification hypothesis",
+  "prd": "v2.2 Program D (P0)",
+  "pre_commit_timestamp": "2026-11-14",
+  "pre_commit_note": "The drive sets, the propagation model, the held-out ground truth, and the primary metric are ALL fixed on biological/anatomical grounds and committed BEFORE any scoring. No quantity is tuned to maximize any score. The ONLY swept quantities (propagation beta, K) are reported as a documented sensitivity, never selected by the target. The held-out SEZ ground truth is NEVER used to choose a drive, a model, or a parameter.",
+
+  "hypothesis_under_test": "FLY11 attributed ~40% of the fly connectome->activity prediction gap to DRIVE MIS-SPECIFICATION: the connectome was driven through COMMAND OUTPUT (descending neurons, DN) rather than anatomically-correct SENSORY ENTRY (sensory receptor neurons). FLY12 tests directly whether anatomically-correct sensory-entry drive yields independently measurable, target-specific predictive value that command-output drive, nulls, and a drive-blind baseline do not.",
+
+  "validated_case": "sugar -> SEZ gustatory receptor-neuron (GRN) sensory entry (EXP-FLY02 reproduced the published Shiu sugarR activation; EXP-FLY07 validated it localizes to the ventral SEZ). FLY12 makes this a QUANTITATIVE, 5-arm, held-out-anatomy discrimination and adds a second sensory channel (olfactory) for a cross-condition specificity contrast.",
+
+  "held_out_ground_truth": {
+    "name": "SEZ neuron membership",
+    "source": "external/shiu/sez_neurons.pickle (Shiu et al. connectome-paper SEZ cell-type definition; 106 SEZ cell types -> 369 unique FlyWire ids, 369 in the 127,400-neuron model, population base rate 0.0029).",
+    "held_out_sense": "The propagation/dynamics model uses ONLY synaptic edges + the identity of the driven sensory-entry neurons. It never sees which neurons are 'in SEZ'. SEZ membership (an independent anatomical fact: the SEZ is the primary gustatory processing centre) is therefore held out from the model and is the prediction target.",
+    "not_a_recording": "This is a held-out ANATOMICAL target, NOT a held-out biological ACTIVITY recording. Per EXP-FLY08c, no publicly streamable fly sensory-evoked whole-brain calcium with usable stimulus timing exists, so a held-out activity prediction against a taste/odor recording is not runnable. This is stated precisely and the evidence level is qualified accordingly."
+  },
+
+  "propagation_model": {
+    "form": "Bounded rectified-linear connectivity propagation on the real signed Shiu weight matrix M[post,pre] = 'Excitatory x Connectivity'. a_0 = drive indicator; a_{k+1} = relu(M @ a_k), per-step max-normalized; activation = sum_{k=1..K} beta^k a_k.",
+    "rationale": "A cheap, faithful surrogate for feedforward excitatory propagation of a sensory-entry drive through the connectome, enabling thousands of scrambled-graph nulls that the full Brian2 LIF cannot afford. It is VALIDATED against the committed Brian2 LIF: the surrogate's sugar-GRN SEZ-enrichment must agree with the LIF sugarR activation's SEZ-enrichment. No parameter is fit.",
+    "fixed_params": {"beta": 0.5, "K": 3},
+    "sensitivity_sweep": {"beta": [0.3, 0.5, 0.7], "K": [2, 3, 4]}
+  },
+
+  "arms": {
+    "a_sensory_entry": "Drive anatomically-correct SENSORY-ENTRY neurons: gustatory receptor neurons (cell_class=='gustatory', taste entry) and the published 21 sugar GRNs (EXP-FLY02). LIF-anchored: the committed Brian2 sugarR activated set scored directly. This is the correct door for a taste-evoked prediction.",
+    "b_command_output": "Drive the DOWNSTREAM/COMMAND-OUTPUT config (FLY09-style): descending neurons (super_class=='descending'), the brain's motor-command OUTPUT to the VNC. LIF-anchored: the committed locomotor_DN_only activated set scored directly. Plus a 'downstream-of-GRN direct injection' variant (drive the GRNs' direct postsynaptic partners) = the SS6.1-forbidden convenience config.",
+    "c_scrambled_connectivity_null": "Sensory-entry drive propagated through an EDGE-TARGET-PERMUTED graph (postsynaptic indices permuted: out-degree preserved, topology destroyed). Tests whether REAL connectome topology (not just drive + degree) routes taste drive to SEZ. >=100 draws -> CI.",
+    "d_degree_preserving_null": "Permute the SEZ-membership labels WITHIN weighted-degree strata (deciles) and re-score the real sensory-entry activation (the FLY09 degree-preserving-null convention). Tests whether SEZ-enrichment exceeds what any degree-matched target set achieves. >=2000 draws -> CI.",
+    "e_statistical_baseline": "Drive-BLIND connectivity prior: activation proportional to weighted in-degree (hub neurons). Its SEZ-enrichment measures the hub-density confound in the metric; the sensory-entry margin OVER this baseline is the drive-specific signal."
+  },
+
+  "primary_metric": "SEZ log2-enrichment = log2( (activation-weighted SEZ fraction) / (population SEZ base rate 0.0029) ). Higher = activation more concentrated in the held-out SEZ target.",
+  "secondary_metric": "Activation-weighted mean normalized DV (EXP-FLY07 anatomical frame; higher = more ventral = toward SEZ). Anchors to the validated ventral-SEZ localization.",
+
+  "cross_condition_specificity": "HELD-OUT CONDITIONS axis: the SAME propagation model, SAME metric, DIFFERENT sensory entry. Gustatory entry must enrich SEZ (its anatomical target); olfactory entry (ORNs, whose target is the antennal lobe, NOT the SEZ) must NOT enrich SEZ. A gustatory>>olfactory dissociation with a shared baseline shows the SEZ routing is stimulus-channel-specific, not a hub artifact.",
+
+  "uncertainty": "Bootstrap CIs by resampling the drive-neuron set with replacement (for the point arms) and over null draws (for arms c,d).",
+
+  "decision_rule_precommitted": "Sensory-entry drive is said to provide measurable predictive value iff its SEZ log2-enrichment (i) exceeds the scrambled-connectivity null CI, (ii) exceeds the drive-blind degree baseline, and (iii) the gustatory-vs-olfactory cross-condition dissociation exceeds both arms' bootstrap CIs. A NEGATIVE (sensory-entry not separable from command-output / baseline / null) is an acceptable, reportable outcome and will be preserved.",
+
+  "evidence_level": "analysis / held-out ANATOMICAL prediction (SEZ membership held out from the model). NOT held_out_biological_activity_prediction against a recording -- no streamable sensory-evoked whole-brain calcium with usable stimulus timing exists (EXP-FLY08c). Qualified: R2-era caveats, connectome-internal.",
+
+  "strict_rules_honored": [
+    "Drive the REAL sensory-entry neurons (gustatory/olfactory receptor neurons); NO downstream-output injection for convenience (the downstream-of-GRN injection is included ONLY as a labelled negative demonstration of the SS6.1 pitfall).",
+    "Nulls: scrambled-connectivity + degree-preserving. Statistical baseline: drive-blind degree prior.",
+    "Pre-committed drive + metric (this file), fixed BEFORE scoring.",
+    "Held-out ground truth (SEZ membership), never used to tune anything.",
+    "Bootstrap CIs. R2 / different-individual / connectome-internal caveats stated.",
+    "No fitting to manufacture a positive. Negatives preserved. Frozen FLY02/07/08/09/11 baselines untouched. Stream-only (no new bulk download; connectivity + annotations already local)."
+  ]
+}

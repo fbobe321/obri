@@ -1,0 +1,7 @@
+# Project V — Track B (cellular fidelity, G-N1) environment
+# Layers on top of the base install (pip install -e ".[dev]").
+# Pinned on the host that passed the G-N1.0 environment check (NEURON 9.0.2).
+# Installs the NEURON simulator (bundles RxD for intracellular reaction-diffusion).
+neuron==9.0.2
+# Deferred until G-N1.2 (require compiling .mod mechanisms via nrnivmodl):
+#   NeuroML2 / pyNeuroML, BluePyOpt (channel-density optimization)

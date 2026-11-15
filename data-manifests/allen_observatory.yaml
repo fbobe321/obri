@@ -1,0 +1,61 @@
+description: 'Allen Brain Observatory (AWS Open Data, public bucket s3://allen-brain-observatory).
+  MOUSE visual cortex recordings - NOT human. Top-level datasets: visual-coding-neuropixels
+  (ecephys-cache + raw-data), visual-coding-2p (two-photon calcium), visual-behavior-neuropixels,
+  visual-behavior-ophys(2p-calcium). Electrical Neuropixels (ecephys, extracellular
+  spikes/LFP) and 2-photon calcium (ophys, dF/F fluorescence) are DIFFERENT measurement
+  modalities and must NOT be treated as equivalent signals. Inventory only.'
+artifacts:
+- name: allen_observatory_root
+  kind: dataset
+  source: https://registry.opendata.aws/allen-brain-observatory/
+  version: AllenSDK ecephys/ophys cache format
+  size_bytes: null
+  sha256: ''
+  local_path: ''
+  disposition: inventory only (acquire a few sessions when EXP-D07 begins)
+  transformations: []
+  notes: Public no-auth S3 (us-west-2), virtual-host listing OK. Access via AllenSDK
+    EcephysProjectCache / BrainObservatoryCache. visual-coding-neuropixels/ecephys-cache
+    has sessions.csv, probes.csv, channels.csv, units.csv manifests.
+  recorded_at: ''
+- name: allen_vcnp_ecephys_cache
+  kind: dataset
+  source: s3://allen-brain-observatory/visual-coding-neuropixels/ecephys-cache/
+  version: brain_observatory_1.1 + functional_connectivity
+  size_bytes: null
+  sha256: ''
+  local_path: ''
+  disposition: inventory only (acquire a few sessions when EXP-D07 begins)
+  transformations: []
+  notes: '58 Neuropixels sessions (session_<id>/). MOUSE. Each session dir ~16 GB
+    total: a core session NWB (units/spikes + stimulus tables) plus one LFP NWB per
+    probe.'
+  recorded_at: ''
+- name: allen_vcnp_session_715093703
+  kind: dataset
+  source: s3://allen-brain-observatory/visual-coding-neuropixels/ecephys-cache/session_715093703/session_715093703.nwb
+  version: brain_observatory_1.1
+  size_bytes: 2856232912
+  sha256: ''
+  local_path: ''
+  disposition: inventory only (acquire a few sessions when EXP-D07 begins)
+  transformations: []
+  notes: 'Candidate stimulus-aligned Neuropixels session (core NWB, 2.86 GB): spike
+    times/units + stimulus presentation tables. Companion LFP: 6 probe_*_lfp.nwb (~1.3-2.5
+    GB each, ~12.8 GB); full session dir = 15.7 GB. Other candidates: session_719161530,
+    session_721123822.'
+  recorded_at: ''
+- name: allen_vc2p_experiment_496908818
+  kind: dataset
+  source: s3://allen-brain-observatory/visual-coding-2p/ophys_experiment_data/496908818.nwb
+  version: visual-coding-2p
+  size_bytes: 348545024
+  sha256: ''
+  local_path: ''
+  disposition: inventory only (acquire a few sessions when EXP-D07 begins)
+  transformations: []
+  notes: 'Candidate two-photon CALCIUM imaging experiment (0.35 GB NWB). ~1000 experiment
+    NWBs total in ophys_experiment_data/, ~176-348 MB each. Calcium dF/F fluorescence
+    - NOT spikes. Companion prefixes: ophys_experiment_analysis/, ophys_experiment_events/,
+    ophys_movies/.'
+  recorded_at: ''

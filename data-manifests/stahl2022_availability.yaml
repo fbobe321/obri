@@ -1,0 +1,177 @@
+# ============================================================================
+# Stahl et al. 2022 (eLife 11:e76712) -- PUBLIC DATA AVAILABILITY MANIFEST
+# OBRI PRD v2.1 P0 data-acquisition (EXP-STAHL). Independent exhaustive audit.
+#
+# VERDICT: NO public raw/processed quantitative data exists for this paper on ANY
+# channel. The advertised Dryad deposit is registered-but-UNPUBLISHED (0 versions),
+# not findable at DataCite, and 404s at doi.org. Nothing was downloaded (nothing is
+# retrievable). This manifest IS the deliverable: a definitive provenance record.
+#
+# Reproduce every line below:
+#   .venv/bin/python experiments/EXP-STAHL/probe_channels.py
+#   -> writes experiments/EXP-STAHL/stahl2022_inventory.json (machine-readable, timestamped)
+# ============================================================================
+
+paper:
+  title: "Associative learning drives longitudinally graded presynaptic plasticity of neurotransmitter release along axonal compartments"
+  authors: "Stahl A, Noyes NC, Boto T, Botero V, Broyles CN, Jing M, Zeng J, King LB, Li Y, Davis RL, Tomchik SM"
+  journal: "eLife 11:e76712"
+  doi: "10.7554/eLife.76712"
+  pmid: "35285796"
+  pmcid: "PMC8956283"
+  biorxiv_preprint: "10.1101/2021.06.08.447536 (2021)"
+  year: 2022
+  corresponding_author: "Seth M. Tomchik <seth-tomchik@uiowa.edu> (Univ. of Iowa; work done partly at Scripps-FL)"
+  article_license: "CC-BY-4.0 (eLife VoR -- figures/text reusable; raw data is a SEPARATE, unpublished deposit)"
+
+advertised_deposit:
+  repository: "Dryad Digital Repository"
+  doi: "doi:10.5061/dryad.dfn2z353h"
+  claimed_by:
+    - "eLife Data availability statement (verbatim): 'Raw data have been deposited to Dryad under https://doi.org/10.5061/dryad.dfn2z353h.'"
+    - "eLife dataSets.generated[0]: 'Data from: Associative learning drives longitudinally-graded presynaptic plasticity ...'"
+
+# ---- OVERALL ----------------------------------------------------------------
+access_status: "ADVERTISED-BUT-NOT-PUBLIC"   # the single most important fact
+public_data_found: false
+anything_downloaded: false
+loader_built: false                           # obri/living/stahl_loader.py intentionally NOT created
+audited_at: "2026-11-14T02:5x UTC"            # see inventory JSON for per-probe timestamps
+auditor: "OBRI data-acquisition agent (EXP-STAHL), independent of prior stahl2022_dryad.yaml audit"
+ingestion_verdict: >
+  A biological-validation pipeline CANNOT ingest anything real from the public record for this
+  paper. PL03/plasticity work using Stahl 2022 stays SUMMARY-BLOCKED: only compartment-mean +/-
+  error values digitized from the published eLife figures (CC-BY) are usable, and only as
+  summary-level targets flagged per PRD v2.1 §3. A genuine raw/single-recording held-out test
+  requires a successful data request to the corresponding author or Dryad curator.
+
+# ---- PER-CHANNEL EVIDENCE (every channel checked; exact responses) ----------
+channels_checked:
+
+  dryad_api_dataset:
+    url: "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.dfn2z353h"
+    http: 200
+    response: '{"identifier":"doi:10.5061/dryad.dfn2z353h","id":82163,"message":"Identifier cannot be viewed. Either you lack permission to view it, or it is missing required elements."}'
+    finding: "Registered (internal id 82163) but NOT viewable."
+
+  dryad_api_versions:
+    url: ".../datasets/<doi>/versions"
+    http: 200
+    response: '{"count":0,"total":0,"_embedded":{"stash:versions":[]}}'
+    finding: "ZERO published versions -> deposit never released from curation (or withdrawn/embargoed)."
+
+  dryad_api_download:
+    url: ".../datasets/<doi>/download"
+    http: 401
+    response: '{"error":"Unauthorized, must have current bearer token"}'
+    finding: "No public download; files endpoint gated."
+
+  dryad_search:
+    urls: [".../search?q=dfn2z353h", ".../search?q=longitudinally+graded+presynaptic+plasticity"]
+    http: 200
+    response: "count:0, total:0 for both"
+    finding: "Not discoverable in Dryad's public search index."
+
+  dryad_landing_page:
+    urls: ["datadryad.org/stash/dataset/<doi>", "datadryad.org/dataset/<doi>"]
+    http: 404
+    finding: "No human-viewable landing page."
+
+  datacite:
+    url: "https://api.datacite.org/dois/10.5061/dryad.dfn2z353h"
+    http: 404
+    also: "query?query=dfn2z353h -> total:0 ; query by title -> total:0"
+    finding: "DOI is NOT registered/findable at DataCite -> it was never minted as a published, resolvable DOI. (A live Dryad DOI appears in DataCite.)"
+
+  doi_org:
+    url: "https://doi.org/10.5061/dryad.dfn2z353h"
+    http: 404
+    response: "DOI Not Found (handle not registered)."
+
+  elife_article_api:
+    url: "https://api.elifesciences.org/articles/76712"
+    http: 200
+    data_availability: "Points ONLY to the (dead) Dryad DOI."
+    per_figure_source_data: 0        # blob '\"sourceData\"' count == 0
+    supplements: 0                   # blob '\"supplements\"' count == 0
+    additional_files: ["elife-76712-transrepform1-v2.docx (Transparent reporting form only)"]
+    figures: "Fig 1-5 + figure-supplements present as IMAGES only (incl. the GRAB-ACh CS+:CS- compartment traces). No source-data spreadsheets."
+    finding: "eLife hosts NO extractable quantitative data -- only figure images + a reporting-form docx."
+
+  europepmc_datalinks:
+    url: ".../europepmc/webservices/rest/MED/35285796/datalinks?format=json"
+    http: 200
+    data_citations: "Only FUNDER DOIs (10.13039/100000002 NIH, 10.13039/501100001809 Wellcome, 10.13039/100001391 McKnight) + RRID:SCR_006457 + Altmetric/FlyBase/H1 links."
+    finding: "No deposited dataset is linked -- notably the Dryad DOI is NOT even indexed as a data citation (consistent with it never being published)."
+
+  ebi_biostudies:
+    urls: ["studies/S-EPMC8956283", "search?query=longitudinally graded presynaptic plasticity mushroom body"]
+    http: [404, 200]
+    finding: "No BioStudies record for this paper; topical search returns only unrelated PMC literature mirrors."
+
+  zenodo:
+    url: "zenodo.org/api/records?q=longitudinally graded presynaptic plasticity"
+    http: 200
+    finding: "No matching deposit (top hits are unrelated Dryad/Zenodo records)."
+
+  figshare:
+    url: "api.figshare.com/v2/articles/search (POST)"
+    http: 200
+    response: "[]"
+    finding: "No match."
+
+  osf:
+    url: "api.osf.io/v2/nodes/?filter[title]=longitudinally graded presynaptic"
+    http: 200
+    response: '{"data":[], total:0}'
+    finding: "No OSF project."
+
+  openaire:
+    url: "api.openaire.eu/search/datasets?doi=10.5061/dryad.dfn2z353h"
+    http: 200
+    response: "total:0 (also 0 by title)"
+    finding: "Not in the OpenAIRE aggregate (DataCite/Zenodo/institutional repos)."
+
+  ncbi_geo:
+    url: "eutils esearch db=gds term=35285796[PMID]"
+    http: 200
+    finding: "No GEO series (expected -- functional GRAB-ACh imaging is out of scope for GEO; checked for completeness)."
+
+  tomchik_lab_website:
+    url: "https://tomchik.lab.uiowa.edu/publications"
+    finding: "Paper listed with PubMed/eLife links only -- NO data/code/Dryad/GitHub link."
+
+  github_google_dataset_search:
+    method: "WebSearch (GitHub, Google/Datacite dataset discovery)"
+    finding: "No Tomchik-lab GitHub repo for this data. Google/Datacite/OpenAIRE discovery negative. (A web assistant parroted the paper's 'data is publicly available' claim -- NOT verified; direct probes above refute it.)"
+
+# ---- WHAT THE DEPOSIT WOULD CONTAIN IF UNLOCKED (from the paper; NOT public) -
+measured_quantities_described_in_paper:
+  sensor: "GRAB-ACh3.0 (genetically encoded fluorescent acetylcholine-release indicator), expressed in MB Kenyon-cell axons"
+  primary_measure: "learning-induced change in CS+:CS- acetylcholine release, per MB longitudinal axonal compartment"
+  compartments: ["gamma1","gamma2","gamma3","gamma4","gamma5"]   # + beta'/alpha-beta context in paper
+  key_structure:
+    appetitive: "release change grades ~linearly proximal->distal: potentiation in gamma1-gamma3 -> depression toward gamma5"
+    aversive: "valence reverses the sign in mid compartments (gamma2-gamma3)"
+    molecular: "potentiation requires CaV2.1 calcium-channel subunit cacophony"
+    readout_link: "learning-induced release changes correlate with downstream MBON output changes (action selection)"
+  approx_N: "appetitive ~27 flies; aversive ~27; molecular/perturbation ~12 (per-compartment imaging ROIs within each)"
+  data_classes_that_would_exist: ["individual per-fly GRAB-ACh dF/F time series (raw recordings)", "processed per-compartment CS+:CS- release traces", "summary compartment-mean +/- SEM tables"]
+
+# ---- WHAT OBRI ACTUALLY NEEDS AND CANNOT GET (feeds unresolved-measurements) -
+missing_measurements_for_obri:
+  needed:
+    - "Per-compartment GRAB-ACh CS+:CS- release TIME SERIES, gamma1 -> gamma5, appetitive conditioning (per-fly, N~27)."
+    - "Same, aversive conditioning (N~27), to test the valence sign-reversal."
+    - "Molecular-perturbation (cacophony/CaV2.1) per-compartment release (N~12), to test potentiation dependence."
+    - "Per-fly pairing between MB-compartment release change and downstream MBON output change (the action-selection link)."
+  availability_of_the_above: "NONE public. Only figure-level compartment means +/- SEM can be digitized (CC-BY), at summary fidelity -- NOT single recordings."
+
+retrieval_path_if_pursued:
+  - "Email corresponding author S.M. Tomchik (seth-tomchik@uiowa.edu) requesting the Dryad deposit or raw GRAB-ACh traces (letter drafted by discovery agent in docs/correspondence/)."
+  - "Contact Dryad curator re: internal id 82163 (why 0 versions -- stuck curation / withdrawn / embargo)."
+  - "If granted: raw data must land under gitignored data/raw/stahl2022/ (NEVER committed), with checksums + license recorded here, and only then build obri/living/stahl_loader.py."
+
+provenance_integrity:
+  raw_data_path_policy: "data/raw/ is gitignored (verified: .gitignore lines 46-48). No raw bytes committed -- none exist to commit."
+  this_manifest_scope: "Availability provenance only; no data payload."

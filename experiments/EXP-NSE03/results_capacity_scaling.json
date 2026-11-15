@@ -1,0 +1,1756 @@
+{
+  "experiment": "EXP-NSE03",
+  "title": "Scaling associative-memory capacity of the fly mushroom body by replication",
+  "evidence_class": "exploratory_scaling",
+  "scope": "real connectome STRUCTURE (FlyWire/Shiu 630) + biologically-motivated EXP-FLY16 learning MODEL, scaled by EXP-NSE01/02 replication. Measures storage capacity + interference under MATCHED task difficulty. Capacity is NOT intelligence/emergence/capability; no biological memory reconstructed.",
+  "hypothesis": "H-S1: does increasing circuit size increase memory capacity?",
+  "capacity_task": {
+    "definition": "store N odor->reward associations via DAN-gated KC->MBON depression into ONE shared readout compartment; discrimination D(N) = mean stored-CS+ fractional depression - mean non-stored-CS- spurious depression (interference); capacity N* = largest N with D(N) >= criterion (matched across scales)",
+    "criterion": 0.1,
+    "T_pairings_per_assoc": 5,
+    "n_probe": 50,
+    "n_seeds": 5,
+    "base_kc_active": 255,
+    "params": {
+      "eta": 0.2,
+      "kc_sparsity_fraction": 0.05,
+      "tau_recover": 60.0,
+      "n_active_pn": 40
+    }
+  },
+  "conditions_legend": {
+    "A_identical": "k EXACT copies (NSE01 replicate, inter_copy_frac=0); fixed-fraction",
+    "B_independent_frac": "k independent connectome-structured projections; fixed-fraction",
+    "C_independent_count": "k independent connectome projections; fixed-COUNT (255) code",
+    "D_ideal_count": "idealised uniform independent projection; fixed-COUNT (255) code"
+  },
+  "circuit_counts": {
+    "PN": 563,
+    "KC": 5095,
+    "MBON": 83,
+    "DAN": 298,
+    "edges_PN_KC": 19303,
+    "edges_KC_MBON": 51172,
+    "edges_DAN_MBON": 1414,
+    "edges_DAN_KC": 41283
+  },
+  "shared_readout_mbons": 18,
+  "scaling_summary": {
+    "A_identical": {
+      "nstar_by_k": {
+        "1": 45.6,
+        "2": 45.6,
+        "5": 45.6
+      },
+      "nstar_std_by_k": {
+        "1": 3.9,
+        "2": 3.8,
+        "5": 3.8
+      },
+      "capacity_gain_5x_over_1x": 1.0,
+      "overlap_by_k": {
+        "1": 17.41,
+        "2": 34.94,
+        "5": 87.35
+      },
+      "K_by_k": {
+        "1": 5095,
+        "2": 10190,
+        "5": 25475
+      }
+    },
+    "B_independent_frac": {
+      "nstar_by_k": {
+        "1": 49.8,
+        "2": 51.3,
+        "5": 51.8
+      },
+      "nstar_std_by_k": {
+        "1": 5.7,
+        "2": 6.0,
+        "5": 6.5
+      },
+      "capacity_gain_5x_over_1x": 1.04,
+      "overlap_by_k": {
+        "1": 17.94,
+        "2": 36.11,
+        "5": 90.3
+      },
+      "K_by_k": {
+        "1": 5095,
+        "2": 10190,
+        "5": 25475
+      }
+    },
+    "C_independent_count": {
+      "nstar_by_k": {
+        "1": 49.7,
+        "2": 75.1,
+        "5": 88.2
+      },
+      "nstar_std_by_k": {
+        "1": 5.7,
+        "2": 10.0,
+        "5": 14.8
+      },
+      "capacity_gain_5x_over_1x": 1.77,
+      "overlap_by_k": {
+        "1": 18.05,
+        "2": 13.84,
+        "5": 13.96
+      },
+      "K_by_k": {
+        "1": 5095,
+        "2": 10190,
+        "5": 25475
+      }
+    },
+    "D_ideal_count": {
+      "nstar_by_k": {
+        "1": 69.5,
+        "2": 136.7,
+        "5": 312.4
+      },
+      "nstar_std_by_k": {
+        "1": 0.5,
+        "2": 2.2,
+        "5": 8.3
+      },
+      "capacity_gain_5x_over_1x": 4.49,
+      "overlap_by_k": {
+        "1": 17.32,
+        "2": 7.21,
+        "5": 2.92
+      },
+      "K_by_k": {
+        "1": 5095,
+        "2": 10190,
+        "5": 25475
+      }
+    }
+  },
+  "results": [
+    {
+      "condition": "A_identical",
+      "policy": "fraction",
+      "k": 1,
+      "K": 5095,
+      "k_active_per_odor": 254,
+      "n_active_total_note": "fixed FRACTION (code grows with the pool)",
+      "nstar_mean": 45.6,
+      "nstar_std": 3.9,
+      "nstars": [
+        46.5,
+        38.9,
+        49.9,
+        44.3,
+        48.5
+      ],
+      "overlap_kc_small_N": 17.41,
+      "discrim_curve": [
+        {
+          "N": 1,
+          "discrim_mean": 0.4436,
+          "discrim_std": 0.0323,
+          "overlap_kc": 0.0
+        },
+        {
+          "N": 3,
+          "discrim_mean": 0.43,
+          "discrim_std": 0.0429,
+          "overlap_kc": 24.4
+        },
+        {
+          "N": 5,
+          "discrim_mean": 0.4003,
+          "discrim_std": 0.0332,
+          "overlap_kc": 23.32
+        },
+        {
+          "N": 8,
+          "discrim_mean": 0.3533,
+          "discrim_std": 0.0173,
+          "overlap_kc": 19.29
+        },
+        {
+          "N": 12,
+          "discrim_mean": 0.3006,
+          "discrim_std": 0.0141,
+          "overlap_kc": 17.41
+        },
+        {
+          "N": 20,
+          "discrim_mean": 0.2249,
+          "discrim_std": 0.0123,
+          "overlap_kc": 17.31
+        },
+        {
+          "N": 30,
+          "discrim_mean": 0.1611,
+          "discrim_std": 0.0219,
+          "overlap_kc": 17.66
+        },
+        {
+          "N": 50,
+          "discrim_mean": 0.0848,
+          "discrim_std": 0.012,
+          "overlap_kc": 17.6
+        },
+        {
+          "N": 75,
+          "discrim_mean": 0.044,
+          "discrim_std": 0.0084,
+          "overlap_kc": 17.76
+        },
+        {
+          "N": 100,
+          "discrim_mean": 0.0261,
+          "discrim_std": 0.0051,
+          "overlap_kc": 17.76
+        },
+        {
+          "N": 150,
+          "discrim_mean": 0.0121,
+          "discrim_std": 0.0027,
+          "overlap_kc": 17.76
+        },
+        {
+          "N": 200,
+          "discrim_mean": 0.0069,
+          "discrim_std": 0.0016,
+          "overlap_kc": 17.76
+        },
+        {
+          "N": 300,
+          "discrim_mean": 0.0031,
+          "discrim_std": 0.0008,
+          "overlap_kc": 17.76
+        },
+        {
+          "N": 400,
+          "discrim_mean": 0.0014,
+          "discrim_std": 0.0004,
+          "overlap_kc": 17.76
+        },
+        {
+          "N": 600,
+          "discrim_mean": 0.0004,
+          "discrim_std": 0.0001,
+          "overlap_kc": 17.76
+        },
+        {
+          "N": 800,
+          "discrim_mean": 0.0002,
+          "discrim_std": 0.0,
+          "overlap_kc": 17.76
+        }
+      ],
+      "forget_at_N": 50,
+      "forget_delays": [
+        0,
+        15,
+        30,
+        60,
+        120,
+        240
+      ],
+      "forget_discrim_mean": [
+        0.097,
+        0.0754,
+        0.0586,
+        0.0354,
+        0.0129,
+        0.0017
+      ],
+      "wall_s": 9.67,
+      "wall_s_per_seed": 1.934
+    },
+    {
+      "condition": "A_identical",
+      "policy": "fraction",
+      "k": 2,
+      "K": 10190,
+      "k_active_per_odor": 509,
+      "n_active_total_note": "fixed FRACTION (code grows with the pool)",
+      "nstar_mean": 45.6,
+      "nstar_std": 3.8,
+      "nstars": [
+        46.4,
+        39.0,
+        49.8,
+        44.2,
+        48.5
+      ],
+      "overlap_kc_small_N": 34.94,
+      "discrim_curve": [
+        {
+          "N": 1,
+          "discrim_mean": 0.4432,
+          "discrim_std": 0.0326,
+          "overlap_kc": 0.0
+        },
+        {
+          "N": 3,
+          "discrim_mean": 0.4298,
+          "discrim_std": 0.043,
+          "overlap_kc": 48.8
+        },
+        {
+          "N": 5,
+          "discrim_mean": 0.4001,
+          "discrim_std": 0.0333,
+          "overlap_kc": 46.68
+        },
+        {
+          "N": 8,
+          "discrim_mean": 0.3533,
+          "discrim_std": 0.0174,
+          "overlap_kc": 38.71
+        },
+        {
+          "N": 12,
+          "discrim_mean": 0.3005,
+          "discrim_std": 0.0142,
+          "overlap_kc": 34.94
+        },
+        {
+          "N": 20,
+          "discrim_mean": 0.2246,
+          "discrim_std": 0.0121,
+          "overlap_kc": 34.81
+        },
+        {
+          "N": 30,
+          "discrim_mean": 0.161,
+          "discrim_std": 0.0218,
+          "overlap_kc": 35.56
+        },
+        {
+          "N": 50,
+          "discrim_mean": 0.0846,
+          "discrim_std": 0.0119,
+          "overlap_kc": 35.44
+        },
+        {
+          "N": 75,
+          "discrim_mean": 0.0438,
+          "discrim_std": 0.0083,
+          "overlap_kc": 35.75
+        },
+        {
+          "N": 100,
+          "discrim_mean": 0.0259,
+          "discrim_std": 0.005,
+          "overlap_kc": 35.75
+        },
+        {
+          "N": 150,
+          "discrim_mean": 0.012,
+          "discrim_std": 0.0026,
+          "overlap_kc": 35.75
+        },
+        {
+          "N": 200,
+          "discrim_mean": 0.0068,
+          "discrim_std": 0.0016,
+          "overlap_kc": 35.75
+        },
+        {
+          "N": 300,
+          "discrim_mean": 0.0031,
+          "discrim_std": 0.0008,
+          "overlap_kc": 35.75
+        },
+        {
+          "N": 400,
+          "discrim_mean": 0.0013,
+          "discrim_std": 0.0003,
+          "overlap_kc": 35.75
+        },
+        {
+          "N": 600,
+          "discrim_mean": 0.0004,
+          "discrim_std": 0.0001,
+          "overlap_kc": 35.75
+        },
+        {
+          "N": 800,
+          "discrim_mean": 0.0002,
+          "discrim_std": 0.0,
+          "overlap_kc": 35.75
+        }
+      ],
+      "forget_at_N": 50,
+      "forget_delays": [
+        0,
+        15,
+        30,
+        60,
+        120,
+        240
+      ],
+      "forget_discrim_mean": [
+        0.0969,
+        0.0753,
+        0.0585,
+        0.0354,
+        0.0129,
+        0.0017
+      ],
+      "wall_s": 15.59,
+      "wall_s_per_seed": 3.119
+    },
+    {
+      "condition": "A_identical",
+      "policy": "fraction",
+      "k": 5,
+      "K": 25475,
+      "k_active_per_odor": 1273,
+      "n_active_total_note": "fixed FRACTION (code grows with the pool)",
+      "nstar_mean": 45.6,
+      "nstar_std": 3.8,
+      "nstars": [
+        46.4,
+        39.0,
+        49.8,
+        44.2,
+        48.5
+      ],
+      "overlap_kc_small_N": 87.35,
+      "discrim_curve": [
+        {
+          "N": 1,
+          "discrim_mean": 0.4432,
+          "discrim_std": 0.0326,
+          "overlap_kc": 0.0
+        },
+        {
+          "N": 3,
+          "discrim_mean": 0.4298,
+          "discrim_std": 0.043,
+          "overlap_kc": 122.0
+        },
+        {
+          "N": 5,
+          "discrim_mean": 0.4001,
+          "discrim_std": 0.0333,
+          "overlap_kc": 116.7
+        },
+        {
+          "N": 8,
+          "discrim_mean": 0.3533,
+          "discrim_std": 0.0174,
+          "overlap_kc": 96.79
+        },
+        {
+          "N": 12,
+          "discrim_mean": 0.3005,
+          "discrim_std": 0.0142,
+          "overlap_kc": 87.35
+        },
+        {
+          "N": 20,
+          "discrim_mean": 0.2246,
+          "discrim_std": 0.0121,
+          "overlap_kc": 87.01
+        },
+        {
+          "N": 30,
+          "discrim_mean": 0.161,
+          "discrim_std": 0.0218,
+          "overlap_kc": 88.91
+        },
+        {
+          "N": 50,
+          "discrim_mean": 0.0846,
+          "discrim_std": 0.0119,
+          "overlap_kc": 88.59
+        },
+        {
+          "N": 75,
+          "discrim_mean": 0.0438,
+          "discrim_std": 0.0083,
+          "overlap_kc": 89.37
+        },
+        {
+          "N": 100,
+          "discrim_mean": 0.0259,
+          "discrim_std": 0.005,
+          "overlap_kc": 89.37
+        },
+        {
+          "N": 150,
+          "discrim_mean": 0.012,
+          "discrim_std": 0.0026,
+          "overlap_kc": 89.37
+        },
+        {
+          "N": 200,
+          "discrim_mean": 0.0068,
+          "discrim_std": 0.0016,
+          "overlap_kc": 89.37
+        },
+        {
+          "N": 300,
+          "discrim_mean": 0.0031,
+          "discrim_std": 0.0008,
+          "overlap_kc": 89.37
+        },
+        {
+          "N": 400,
+          "discrim_mean": 0.0013,
+          "discrim_std": 0.0003,
+          "overlap_kc": 89.37
+        },
+        {
+          "N": 600,
+          "discrim_mean": 0.0004,
+          "discrim_std": 0.0001,
+          "overlap_kc": 89.37
+        },
+        {
+          "N": 800,
+          "discrim_mean": 0.0002,
+          "discrim_std": 0.0,
+          "overlap_kc": 89.37
+        }
+      ],
+      "forget_at_N": 50,
+      "forget_delays": [
+        0,
+        15,
+        30,
+        60,
+        120,
+        240
+      ],
+      "forget_discrim_mean": [
+        0.0969,
+        0.0753,
+        0.0585,
+        0.0354,
+        0.0129,
+        0.0017
+      ],
+      "wall_s": 31.78,
+      "wall_s_per_seed": 6.356
+    },
+    {
+      "condition": "B_independent_frac",
+      "policy": "fraction",
+      "k": 1,
+      "K": 5095,
+      "k_active_per_odor": 254,
+      "n_active_total_note": "fixed FRACTION (code grows with the pool)",
+      "nstar_mean": 49.8,
+      "nstar_std": 5.7,
+      "nstars": [
+        47.6,
+        44.6,
+        60.7,
+        46.2,
+        50.0
+      ],
+      "overlap_kc_small_N": 17.94,
+      "discrim_curve": [
+        {
+          "N": 1,
+          "discrim_mean": 0.4712,
+          "discrim_std": 0.0324,
+          "overlap_kc": 0.0
+        },
+        {
+          "N": 3,
+          "discrim_mean": 0.4423,
+          "discrim_std": 0.0393,
+          "overlap_kc": 25.0
+        },
+        {
+          "N": 5,
+          "discrim_mean": 0.4223,
+          "discrim_std": 0.0484,
+          "overlap_kc": 23.3
+        },
+        {
+          "N": 8,
+          "discrim_mean": 0.3774,
+          "discrim_std": 0.0249,
+          "overlap_kc": 19.51
+        },
+        {
+          "N": 12,
+          "discrim_mean": 0.3245,
+          "discrim_std": 0.0155,
+          "overlap_kc": 17.94
+        },
+        {
+          "N": 20,
+          "discrim_mean": 0.2374,
+          "discrim_std": 0.015,
+          "overlap_kc": 17.25
+        },
+        {
+          "N": 30,
+          "discrim_mean": 0.1738,
+          "discrim_std": 0.0217,
+          "overlap_kc": 17.61
+        },
+        {
+          "N": 50,
+          "discrim_mean": 0.0953,
+          "discrim_std": 0.0131,
+          "overlap_kc": 17.33
+        },
+        {
+          "N": 75,
+          "discrim_mean": 0.0536,
+          "discrim_std": 0.0119,
+          "overlap_kc": 17.43
+        },
+        {
+          "N": 100,
+          "discrim_mean": 0.0317,
+          "discrim_std": 0.0068,
+          "overlap_kc": 17.43
+        },
+        {
+          "N": 150,
+          "discrim_mean": 0.0149,
+          "discrim_std": 0.0032,
+          "overlap_kc": 17.43
+        },
+        {
+          "N": 200,
+          "discrim_mean": 0.0085,
+          "discrim_std": 0.002,
+          "overlap_kc": 17.43
+        },
+        {
+          "N": 300,
+          "discrim_mean": 0.0037,
+          "discrim_std": 0.0006,
+          "overlap_kc": 17.43
+        },
+        {
+          "N": 400,
+          "discrim_mean": 0.0019,
+          "discrim_std": 0.0003,
+          "overlap_kc": 17.43
+        },
+        {
+          "N": 600,
+          "discrim_mean": 0.0008,
+          "discrim_std": 0.0003,
+          "overlap_kc": 17.43
+        },
+        {
+          "N": 800,
+          "discrim_mean": 0.0004,
+          "discrim_std": 0.0003,
+          "overlap_kc": 17.43
+        }
+      ],
+      "forget_at_N": 50,
+      "forget_delays": [
+        0,
+        15,
+        30,
+        60,
+        120,
+        240
+      ],
+      "forget_discrim_mean": [
+        0.0953,
+        0.074,
+        0.0575,
+        0.0347,
+        0.0127,
+        0.0017
+      ],
+      "wall_s": 9.43,
+      "wall_s_per_seed": 1.887
+    },
+    {
+      "condition": "B_independent_frac",
+      "policy": "fraction",
+      "k": 2,
+      "K": 10190,
+      "k_active_per_odor": 509,
+      "n_active_total_note": "fixed FRACTION (code grows with the pool)",
+      "nstar_mean": 51.3,
+      "nstar_std": 6.0,
+      "nstars": [
+        47.5,
+        45.0,
+        62.4,
+        50.5,
+        50.9
+      ],
+      "overlap_kc_small_N": 36.11,
+      "discrim_curve": [
+        {
+          "N": 1,
+          "discrim_mean": 0.471,
+          "discrim_std": 0.031,
+          "overlap_kc": 0.0
+        },
+        {
+          "N": 3,
+          "discrim_mean": 0.4422,
+          "discrim_std": 0.0373,
+          "overlap_kc": 48.87
+        },
+        {
+          "N": 5,
+          "discrim_mean": 0.4208,
+          "discrim_std": 0.0481,
+          "overlap_kc": 45.66
+        },
+        {
+          "N": 8,
+          "discrim_mean": 0.375,
+          "discrim_std": 0.0239,
+          "overlap_kc": 38.97
+        },
+        {
+          "N": 12,
+          "discrim_mean": 0.3235,
+          "discrim_std": 0.0179,
+          "overlap_kc": 36.11
+        },
+        {
+          "N": 20,
+          "discrim_mean": 0.2395,
+          "discrim_std": 0.0157,
+          "overlap_kc": 34.61
+        },
+        {
+          "N": 30,
+          "discrim_mean": 0.1761,
+          "discrim_std": 0.0212,
+          "overlap_kc": 35.22
+        },
+        {
+          "N": 50,
+          "discrim_mean": 0.0988,
+          "discrim_std": 0.0131,
+          "overlap_kc": 34.63
+        },
+        {
+          "N": 75,
+          "discrim_mean": 0.0576,
+          "discrim_std": 0.0128,
+          "overlap_kc": 34.82
+        },
+        {
+          "N": 100,
+          "discrim_mean": 0.0336,
+          "discrim_std": 0.0075,
+          "overlap_kc": 34.82
+        },
+        {
+          "N": 150,
+          "discrim_mean": 0.0155,
+          "discrim_std": 0.003,
+          "overlap_kc": 34.82
+        },
+        {
+          "N": 200,
+          "discrim_mean": 0.0089,
+          "discrim_std": 0.002,
+          "overlap_kc": 34.82
+        },
+        {
+          "N": 300,
+          "discrim_mean": 0.0038,
+          "discrim_std": 0.0007,
+          "overlap_kc": 34.82
+        },
+        {
+          "N": 400,
+          "discrim_mean": 0.0018,
+          "discrim_std": 0.0004,
+          "overlap_kc": 34.82
+        },
+        {
+          "N": 600,
+          "discrim_mean": 0.0006,
+          "discrim_std": 0.0001,
+          "overlap_kc": 34.82
+        },
+        {
+          "N": 800,
+          "discrim_mean": 0.0003,
+          "discrim_std": 0.0001,
+          "overlap_kc": 34.82
+        }
+      ],
+      "forget_at_N": 50,
+      "forget_delays": [
+        0,
+        15,
+        30,
+        60,
+        120,
+        240
+      ],
+      "forget_discrim_mean": [
+        0.0988,
+        0.0768,
+        0.0597,
+        0.036,
+        0.0131,
+        0.0017
+      ],
+      "wall_s": 16.18,
+      "wall_s_per_seed": 3.237
+    },
+    {
+      "condition": "B_independent_frac",
+      "policy": "fraction",
+      "k": 5,
+      "K": 25475,
+      "k_active_per_odor": 1273,
+      "n_active_total_note": "fixed FRACTION (code grows with the pool)",
+      "nstar_mean": 51.8,
+      "nstar_std": 6.5,
+      "nstars": [
+        47.9,
+        44.6,
+        63.8,
+        52.5,
+        50.3
+      ],
+      "overlap_kc_small_N": 90.3,
+      "discrim_curve": [
+        {
+          "N": 1,
+          "discrim_mean": 0.4687,
+          "discrim_std": 0.0238,
+          "overlap_kc": 0.0
+        },
+        {
+          "N": 3,
+          "discrim_mean": 0.445,
+          "discrim_std": 0.0352,
+          "overlap_kc": 120.67
+        },
+        {
+          "N": 5,
+          "discrim_mean": 0.4234,
+          "discrim_std": 0.0419,
+          "overlap_kc": 114.44
+        },
+        {
+          "N": 8,
+          "discrim_mean": 0.3769,
+          "discrim_std": 0.023,
+          "overlap_kc": 97.71
+        },
+        {
+          "N": 12,
+          "discrim_mean": 0.3276,
+          "discrim_std": 0.0159,
+          "overlap_kc": 90.3
+        },
+        {
+          "N": 20,
+          "discrim_mean": 0.2445,
+          "discrim_std": 0.0147,
+          "overlap_kc": 86.72
+        },
+        {
+          "N": 30,
+          "discrim_mean": 0.1791,
+          "discrim_std": 0.0217,
+          "overlap_kc": 87.92
+        },
+        {
+          "N": 50,
+          "discrim_mean": 0.0998,
+          "discrim_std": 0.0145,
+          "overlap_kc": 86.77
+        },
+        {
+          "N": 75,
+          "discrim_mean": 0.0575,
+          "discrim_std": 0.0137,
+          "overlap_kc": 87.19
+        },
+        {
+          "N": 100,
+          "discrim_mean": 0.0337,
+          "discrim_std": 0.0084,
+          "overlap_kc": 87.19
+        },
+        {
+          "N": 150,
+          "discrim_mean": 0.0154,
+          "discrim_std": 0.0033,
+          "overlap_kc": 87.19
+        },
+        {
+          "N": 200,
+          "discrim_mean": 0.0091,
+          "discrim_std": 0.0025,
+          "overlap_kc": 87.19
+        },
+        {
+          "N": 300,
+          "discrim_mean": 0.0041,
+          "discrim_std": 0.0009,
+          "overlap_kc": 87.19
+        },
+        {
+          "N": 400,
+          "discrim_mean": 0.002,
+          "discrim_std": 0.0004,
+          "overlap_kc": 87.19
+        },
+        {
+          "N": 600,
+          "discrim_mean": 0.0007,
+          "discrim_std": 0.0001,
+          "overlap_kc": 87.19
+        },
+        {
+          "N": 800,
+          "discrim_mean": 0.0003,
+          "discrim_std": 0.0001,
+          "overlap_kc": 87.19
+        }
+      ],
+      "forget_at_N": 50,
+      "forget_delays": [
+        0,
+        15,
+        30,
+        60,
+        120,
+        240
+      ],
+      "forget_discrim_mean": [
+        0.0912,
+        0.0709,
+        0.0551,
+        0.0333,
+        0.0121,
+        0.0016
+      ],
+      "wall_s": 32.45,
+      "wall_s_per_seed": 6.49
+    },
+    {
+      "condition": "C_independent_count",
+      "policy": "count",
+      "k": 1,
+      "K": 5095,
+      "k_active_per_odor": 255,
+      "n_active_total_note": "fixed COUNT (same code size at every scale)",
+      "nstar_mean": 49.7,
+      "nstar_std": 5.7,
+      "nstars": [
+        47.5,
+        44.5,
+        60.6,
+        46.1,
+        49.9
+      ],
+      "overlap_kc_small_N": 18.05,
+      "discrim_curve": [
+        {
+          "N": 1,
+          "discrim_mean": 0.4711,
+          "discrim_std": 0.0323,
+          "overlap_kc": 0.0
+        },
+        {
+          "N": 3,
+          "discrim_mean": 0.4417,
+          "discrim_std": 0.0395,
+          "overlap_kc": 25.0
+        },
+        {
+          "N": 5,
+          "discrim_mean": 0.4217,
+          "discrim_std": 0.0487,
+          "overlap_kc": 23.38
+        },
+        {
+          "N": 8,
+          "discrim_mean": 0.3766,
+          "discrim_std": 0.025,
+          "overlap_kc": 19.61
+        },
+        {
+          "N": 12,
+          "discrim_mean": 0.3242,
+          "discrim_std": 0.0155,
+          "overlap_kc": 18.05
+        },
+        {
+          "N": 20,
+          "discrim_mean": 0.2368,
+          "discrim_std": 0.0152,
+          "overlap_kc": 17.38
+        },
+        {
+          "N": 30,
+          "discrim_mean": 0.1733,
+          "discrim_std": 0.0219,
+          "overlap_kc": 17.72
+        },
+        {
+          "N": 50,
+          "discrim_mean": 0.0949,
+          "discrim_std": 0.0132,
+          "overlap_kc": 17.43
+        },
+        {
+          "N": 75,
+          "discrim_mean": 0.0532,
+          "discrim_std": 0.012,
+          "overlap_kc": 17.53
+        },
+        {
+          "N": 100,
+          "discrim_mean": 0.0314,
+          "discrim_std": 0.0068,
+          "overlap_kc": 17.53
+        },
+        {
+          "N": 150,
+          "discrim_mean": 0.0148,
+          "discrim_std": 0.0032,
+          "overlap_kc": 17.53
+        },
+        {
+          "N": 200,
+          "discrim_mean": 0.0084,
+          "discrim_std": 0.002,
+          "overlap_kc": 17.53
+        },
+        {
+          "N": 300,
+          "discrim_mean": 0.0036,
+          "discrim_std": 0.0005,
+          "overlap_kc": 17.53
+        },
+        {
+          "N": 400,
+          "discrim_mean": 0.0018,
+          "discrim_std": 0.0003,
+          "overlap_kc": 17.53
+        },
+        {
+          "N": 600,
+          "discrim_mean": 0.0007,
+          "discrim_std": 0.0003,
+          "overlap_kc": 17.53
+        },
+        {
+          "N": 800,
+          "discrim_mean": 0.0003,
+          "discrim_std": 0.0003,
+          "overlap_kc": 17.53
+        }
+      ],
+      "forget_at_N": 50,
+      "forget_delays": [
+        0,
+        15,
+        30,
+        60,
+        120,
+        240
+      ],
+      "forget_discrim_mean": [
+        0.0949,
+        0.0738,
+        0.0573,
+        0.0346,
+        0.0126,
+        0.0017
+      ],
+      "wall_s": 10.52,
+      "wall_s_per_seed": 2.105
+    },
+    {
+      "condition": "C_independent_count",
+      "policy": "count",
+      "k": 2,
+      "K": 10190,
+      "k_active_per_odor": 255,
+      "n_active_total_note": "fixed COUNT (same code size at every scale)",
+      "nstar_mean": 75.1,
+      "nstar_std": 10.0,
+      "nstars": [
+        65.6,
+        65.7,
+        91.5,
+        81.1,
+        71.6
+      ],
+      "overlap_kc_small_N": 13.84,
+      "discrim_curve": [
+        {
+          "N": 1,
+          "discrim_mean": 0.5442,
+          "discrim_std": 0.0288,
+          "overlap_kc": 0.0
+        },
+        {
+          "N": 3,
+          "discrim_mean": 0.5066,
+          "discrim_std": 0.0311,
+          "overlap_kc": 17.53
+        },
+        {
+          "N": 5,
+          "discrim_mean": 0.4858,
+          "discrim_std": 0.0424,
+          "overlap_kc": 18.22
+        },
+        {
+          "N": 8,
+          "discrim_mean": 0.4365,
+          "discrim_std": 0.0218,
+          "overlap_kc": 15.51
+        },
+        {
+          "N": 12,
+          "discrim_mean": 0.3788,
+          "discrim_std": 0.0183,
+          "overlap_kc": 13.84
+        },
+        {
+          "N": 20,
+          "discrim_mean": 0.2912,
+          "discrim_std": 0.0148,
+          "overlap_kc": 13.5
+        },
+        {
+          "N": 30,
+          "discrim_mean": 0.2266,
+          "discrim_std": 0.0223,
+          "overlap_kc": 13.94
+        },
+        {
+          "N": 50,
+          "discrim_mean": 0.145,
+          "discrim_std": 0.0142,
+          "overlap_kc": 13.76
+        },
+        {
+          "N": 75,
+          "discrim_mean": 0.0982,
+          "discrim_std": 0.0169,
+          "overlap_kc": 13.82
+        },
+        {
+          "N": 100,
+          "discrim_mean": 0.0689,
+          "discrim_std": 0.0105,
+          "overlap_kc": 13.82
+        },
+        {
+          "N": 150,
+          "discrim_mean": 0.0421,
+          "discrim_std": 0.0029,
+          "overlap_kc": 13.82
+        },
+        {
+          "N": 200,
+          "discrim_mean": 0.0303,
+          "discrim_std": 0.0025,
+          "overlap_kc": 13.82
+        },
+        {
+          "N": 300,
+          "discrim_mean": 0.0192,
+          "discrim_std": 0.0013,
+          "overlap_kc": 13.82
+        },
+        {
+          "N": 400,
+          "discrim_mean": 0.0121,
+          "discrim_std": 0.0011,
+          "overlap_kc": 13.82
+        },
+        {
+          "N": 600,
+          "discrim_mean": 0.0065,
+          "discrim_std": 0.0008,
+          "overlap_kc": 13.82
+        },
+        {
+          "N": 800,
+          "discrim_mean": 0.0037,
+          "discrim_std": 0.0005,
+          "overlap_kc": 13.82
+        }
+      ],
+      "forget_at_N": 75,
+      "forget_delays": [
+        0,
+        15,
+        30,
+        60,
+        120,
+        240
+      ],
+      "forget_discrim_mean": [
+        0.0904,
+        0.0703,
+        0.0546,
+        0.033,
+        0.012,
+        0.0016
+      ],
+      "wall_s": 15.57,
+      "wall_s_per_seed": 3.113
+    },
+    {
+      "condition": "C_independent_count",
+      "policy": "count",
+      "k": 5,
+      "K": 25475,
+      "k_active_per_odor": 255,
+      "n_active_total_note": "fixed COUNT (same code size at every scale)",
+      "nstar_mean": 88.2,
+      "nstar_std": 14.8,
+      "nstars": [
+        74.8,
+        70.8,
+        109.5,
+        100.3,
+        85.6
+      ],
+      "overlap_kc_small_N": 13.96,
+      "discrim_curve": [
+        {
+          "N": 1,
+          "discrim_mean": 0.6126,
+          "discrim_std": 0.0095,
+          "overlap_kc": 0.0
+        },
+        {
+          "N": 3,
+          "discrim_mean": 0.5709,
+          "discrim_std": 0.0209,
+          "overlap_kc": 16.67
+        },
+        {
+          "N": 5,
+          "discrim_mean": 0.5467,
+          "discrim_std": 0.0356,
+          "overlap_kc": 18.48
+        },
+        {
+          "N": 8,
+          "discrim_mean": 0.49,
+          "discrim_std": 0.0227,
+          "overlap_kc": 15.68
+        },
+        {
+          "N": 12,
+          "discrim_mean": 0.4319,
+          "discrim_std": 0.0176,
+          "overlap_kc": 13.96
+        },
+        {
+          "N": 20,
+          "discrim_mean": 0.3305,
+          "discrim_std": 0.0144,
+          "overlap_kc": 13.54
+        },
+        {
+          "N": 30,
+          "discrim_mean": 0.2536,
+          "discrim_std": 0.0216,
+          "overlap_kc": 13.87
+        },
+        {
+          "N": 50,
+          "discrim_mean": 0.1643,
+          "discrim_std": 0.0182,
+          "overlap_kc": 13.69
+        },
+        {
+          "N": 75,
+          "discrim_mean": 0.1164,
+          "discrim_std": 0.0203,
+          "overlap_kc": 13.82
+        },
+        {
+          "N": 100,
+          "discrim_mean": 0.0885,
+          "discrim_std": 0.0136,
+          "overlap_kc": 13.82
+        },
+        {
+          "N": 150,
+          "discrim_mean": 0.0623,
+          "discrim_std": 0.007,
+          "overlap_kc": 13.82
+        },
+        {
+          "N": 200,
+          "discrim_mean": 0.0509,
+          "discrim_std": 0.0059,
+          "overlap_kc": 13.82
+        },
+        {
+          "N": 300,
+          "discrim_mean": 0.0364,
+          "discrim_std": 0.0036,
+          "overlap_kc": 13.82
+        },
+        {
+          "N": 400,
+          "discrim_mean": 0.027,
+          "discrim_std": 0.0032,
+          "overlap_kc": 13.82
+        },
+        {
+          "N": 600,
+          "discrim_mean": 0.0191,
+          "discrim_std": 0.0024,
+          "overlap_kc": 13.82
+        },
+        {
+          "N": 800,
+          "discrim_mean": 0.0136,
+          "discrim_std": 0.002,
+          "overlap_kc": 13.82
+        }
+      ],
+      "forget_at_N": 75,
+      "forget_delays": [
+        0,
+        15,
+        30,
+        60,
+        120,
+        240
+      ],
+      "forget_discrim_mean": [
+        0.1018,
+        0.0791,
+        0.0615,
+        0.0371,
+        0.0135,
+        0.0018
+      ],
+      "wall_s": 30.7,
+      "wall_s_per_seed": 6.14
+    },
+    {
+      "condition": "D_ideal_count",
+      "policy": "count",
+      "k": 1,
+      "K": 5095,
+      "k_active_per_odor": 255,
+      "n_active_total_note": "fixed COUNT (same code size at every scale)",
+      "nstar_mean": 69.5,
+      "nstar_std": 0.5,
+      "nstars": [
+        69.5,
+        69.3,
+        69.3,
+        70.4,
+        68.8
+      ],
+      "overlap_kc_small_N": 17.32,
+      "discrim_curve": [
+        {
+          "N": 1,
+          "discrim_mean": 0.3946,
+          "discrim_std": 0.0228,
+          "overlap_kc": 0.0
+        },
+        {
+          "N": 3,
+          "discrim_mean": 0.3826,
+          "discrim_std": 0.0131,
+          "overlap_kc": 16.93
+        },
+        {
+          "N": 5,
+          "discrim_mean": 0.3709,
+          "discrim_std": 0.0125,
+          "overlap_kc": 17.62
+        },
+        {
+          "N": 8,
+          "discrim_mean": 0.3478,
+          "discrim_std": 0.0121,
+          "overlap_kc": 17.06
+        },
+        {
+          "N": 12,
+          "discrim_mean": 0.3196,
+          "discrim_std": 0.0139,
+          "overlap_kc": 17.32
+        },
+        {
+          "N": 20,
+          "discrim_mean": 0.2613,
+          "discrim_std": 0.009,
+          "overlap_kc": 16.99
+        },
+        {
+          "N": 30,
+          "discrim_mean": 0.2105,
+          "discrim_std": 0.0034,
+          "overlap_kc": 16.95
+        },
+        {
+          "N": 50,
+          "discrim_mean": 0.1415,
+          "discrim_std": 0.0024,
+          "overlap_kc": 16.81
+        },
+        {
+          "N": 75,
+          "discrim_mean": 0.0881,
+          "discrim_std": 0.0014,
+          "overlap_kc": 16.91
+        },
+        {
+          "N": 100,
+          "discrim_mean": 0.0569,
+          "discrim_std": 0.002,
+          "overlap_kc": 16.91
+        },
+        {
+          "N": 150,
+          "discrim_mean": 0.0263,
+          "discrim_std": 0.0016,
+          "overlap_kc": 16.91
+        },
+        {
+          "N": 200,
+          "discrim_mean": 0.0136,
+          "discrim_std": 0.0008,
+          "overlap_kc": 16.91
+        },
+        {
+          "N": 300,
+          "discrim_mean": 0.0036,
+          "discrim_std": 0.0003,
+          "overlap_kc": 16.91
+        },
+        {
+          "N": 400,
+          "discrim_mean": 0.0011,
+          "discrim_std": 0.0001,
+          "overlap_kc": 16.91
+        },
+        {
+          "N": 600,
+          "discrim_mean": 0.0001,
+          "discrim_std": 0.0,
+          "overlap_kc": 16.91
+        },
+        {
+          "N": 800,
+          "discrim_mean": 0.0,
+          "discrim_std": 0.0,
+          "overlap_kc": 16.91
+        }
+      ],
+      "forget_at_N": 75,
+      "forget_delays": [
+        0,
+        15,
+        30,
+        60,
+        120,
+        240
+      ],
+      "forget_discrim_mean": [
+        0.0881,
+        0.0685,
+        0.0533,
+        0.0322,
+        0.0117,
+        0.0016
+      ],
+      "wall_s": 11.2,
+      "wall_s_per_seed": 2.24
+    },
+    {
+      "condition": "D_ideal_count",
+      "policy": "count",
+      "k": 2,
+      "K": 10190,
+      "k_active_per_odor": 255,
+      "n_active_total_note": "fixed COUNT (same code size at every scale)",
+      "nstar_mean": 136.7,
+      "nstar_std": 2.2,
+      "nstars": [
+        133.1,
+        136.9,
+        139.6,
+        138.0,
+        135.8
+      ],
+      "overlap_kc_small_N": 7.21,
+      "discrim_curve": [
+        {
+          "N": 1,
+          "discrim_mean": 0.4514,
+          "discrim_std": 0.0252,
+          "overlap_kc": 0.0
+        },
+        {
+          "N": 3,
+          "discrim_mean": 0.4455,
+          "discrim_std": 0.013,
+          "overlap_kc": 6.8
+        },
+        {
+          "N": 5,
+          "discrim_mean": 0.4362,
+          "discrim_std": 0.0182,
+          "overlap_kc": 7.02
+        },
+        {
+          "N": 8,
+          "discrim_mean": 0.4296,
+          "discrim_std": 0.0085,
+          "overlap_kc": 7.14
+        },
+        {
+          "N": 12,
+          "discrim_mean": 0.4091,
+          "discrim_std": 0.011,
+          "overlap_kc": 7.21
+        },
+        {
+          "N": 20,
+          "discrim_mean": 0.3713,
+          "discrim_std": 0.0075,
+          "overlap_kc": 7.13
+        },
+        {
+          "N": 30,
+          "discrim_mean": 0.33,
+          "discrim_std": 0.01,
+          "overlap_kc": 6.96
+        },
+        {
+          "N": 50,
+          "discrim_mean": 0.258,
+          "discrim_std": 0.0069,
+          "overlap_kc": 6.85
+        },
+        {
+          "N": 75,
+          "discrim_mean": 0.1958,
+          "discrim_std": 0.0053,
+          "overlap_kc": 6.93
+        },
+        {
+          "N": 100,
+          "discrim_mean": 0.1473,
+          "discrim_std": 0.0045,
+          "overlap_kc": 6.93
+        },
+        {
+          "N": 150,
+          "discrim_mean": 0.0829,
+          "discrim_std": 0.0023,
+          "overlap_kc": 6.93
+        },
+        {
+          "N": 200,
+          "discrim_mean": 0.0469,
+          "discrim_std": 0.0027,
+          "overlap_kc": 6.93
+        },
+        {
+          "N": 300,
+          "discrim_mean": 0.0152,
+          "discrim_std": 0.0011,
+          "overlap_kc": 6.93
+        },
+        {
+          "N": 400,
+          "discrim_mean": 0.0052,
+          "discrim_std": 0.0004,
+          "overlap_kc": 6.93
+        },
+        {
+          "N": 600,
+          "discrim_mean": 0.0007,
+          "discrim_std": 0.0001,
+          "overlap_kc": 6.93
+        },
+        {
+          "N": 800,
+          "discrim_mean": 0.0001,
+          "discrim_std": 0.0,
+          "overlap_kc": 6.93
+        }
+      ],
+      "forget_at_N": 150,
+      "forget_delays": [
+        0,
+        15,
+        30,
+        60,
+        120,
+        240
+      ],
+      "forget_discrim_mean": [
+        0.0829,
+        0.0645,
+        0.0501,
+        0.0302,
+        0.0111,
+        0.0015
+      ],
+      "wall_s": 16.66,
+      "wall_s_per_seed": 3.332
+    },
+    {
+      "condition": "D_ideal_count",
+      "policy": "count",
+      "k": 5,
+      "K": 25475,
+      "k_active_per_odor": 255,
+      "n_active_total_note": "fixed COUNT (same code size at every scale)",
+      "nstar_mean": 312.4,
+      "nstar_std": 8.3,
+      "nstars": [
+        319.4,
+        318.7,
+        314.0,
+        296.5,
+        313.2
+      ],
+      "overlap_kc_small_N": 2.92,
+      "discrim_curve": [
+        {
+          "N": 1,
+          "discrim_mean": 0.4946,
+          "discrim_std": 0.0256,
+          "overlap_kc": 0.0
+        },
+        {
+          "N": 3,
+          "discrim_mean": 0.4979,
+          "discrim_std": 0.0062,
+          "overlap_kc": 2.53
+        },
+        {
+          "N": 5,
+          "discrim_mean": 0.4926,
+          "discrim_std": 0.0111,
+          "overlap_kc": 3.04
+        },
+        {
+          "N": 8,
+          "discrim_mean": 0.4847,
+          "discrim_std": 0.0092,
+          "overlap_kc": 2.88
+        },
+        {
+          "N": 12,
+          "discrim_mean": 0.4776,
+          "discrim_std": 0.0115,
+          "overlap_kc": 2.92
+        },
+        {
+          "N": 20,
+          "discrim_mean": 0.4547,
+          "discrim_std": 0.008,
+          "overlap_kc": 2.9
+        },
+        {
+          "N": 30,
+          "discrim_mean": 0.4325,
+          "discrim_std": 0.005,
+          "overlap_kc": 2.88
+        },
+        {
+          "N": 50,
+          "discrim_mean": 0.386,
+          "discrim_std": 0.0074,
+          "overlap_kc": 2.86
+        },
+        {
+          "N": 75,
+          "discrim_mean": 0.335,
+          "discrim_std": 0.0064,
+          "overlap_kc": 2.88
+        },
+        {
+          "N": 100,
+          "discrim_mean": 0.2904,
+          "discrim_std": 0.0072,
+          "overlap_kc": 2.88
+        },
+        {
+          "N": 150,
+          "discrim_mean": 0.2219,
+          "discrim_std": 0.0035,
+          "overlap_kc": 2.88
+        },
+        {
+          "N": 200,
+          "discrim_mean": 0.1741,
+          "discrim_std": 0.0036,
+          "overlap_kc": 2.88
+        },
+        {
+          "N": 300,
+          "discrim_mean": 0.1048,
+          "discrim_std": 0.0038,
+          "overlap_kc": 2.88
+        },
+        {
+          "N": 400,
+          "discrim_mean": 0.0653,
+          "discrim_std": 0.0029,
+          "overlap_kc": 2.88
+        },
+        {
+          "N": 600,
+          "discrim_mean": 0.0276,
+          "discrim_std": 0.0021,
+          "overlap_kc": 2.88
+        },
+        {
+          "N": 800,
+          "discrim_mean": 0.0125,
+          "discrim_std": 0.0011,
+          "overlap_kc": 2.88
+        }
+      ],
+      "forget_at_N": 300,
+      "forget_delays": [
+        0,
+        15,
+        30,
+        60,
+        120,
+        240
+      ],
+      "forget_discrim_mean": [
+        0.1048,
+        0.0814,
+        0.0633,
+        0.0382,
+        0.0139,
+        0.0019
+      ],
+      "wall_s": 30.36,
+      "wall_s_per_seed": 6.072
+    }
+  ],
+  "runtime_s": 230.19,
+  "status": "completed"
+}

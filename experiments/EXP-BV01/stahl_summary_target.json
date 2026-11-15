@@ -1,0 +1,39 @@
+{
+  "_README": "ENCODED SUMMARY-LEVEL target for EXP-BV01 (Stahl et al. 2022, eLife 11:e76712). This is NOT raw data. It is a digitized/encoded representation of the PUBLISHED QUALITATIVE SUMMARY (compartment-graded ACh-release plasticity). The Stahl Dryad deposit (doi:10.5061/dryad.dfn2z353h) is verified NON-PUBLIC (0 versions, 401/404; see data-manifests/stahl2022_dryad.yaml), so no raw-trace target exists. Every claim scored against this target MUST carry the summary-level qualifier. The load-bearing content is the SIGN PATTERN / geometry, NOT exact magnitudes (those are a plausible linear encoding of the described gradient, wide uncertainty). The appetitive<->aversive SIGN itself is an ENCODED biological input in the model (receptor hook), so it is NOT a model prediction; the GEOMETRY across the axon is the genuine zero-shot test.",
+  "source": "summary_encoded",
+  "fidelity": "summary",
+  "schema_version": "bv01-stahl-target-1",
+  "paper": {
+    "citation": "Stahl, Fernandez-Chiappe, de Bivort, Tomchik, et al. 2022, 'Associative learning drives longitudinally graded presynaptic plasticity of neurotransmitter release along axonal compartments', eLife 11:e76712",
+    "pmid": "35285796",
+    "pmc": "PMC8956283",
+    "sensor": "GRAB-ACh (genetically encoded acetylcholine-release indicator)",
+    "measure": "CS+:CS- ACh-release ratio per MB gamma axonal compartment (presynaptic release, NOT postsynaptic efficacy)"
+  },
+  "compartments": ["gamma1", "gamma2", "gamma3", "gamma4", "gamma5"],
+  "axis_pos": [1, 2, 3, 4, 5],
+  "axis_note": "axis_pos orders the gamma lobe proximal (pedunculus) = 1 -> distal (tip) = 5; this is the Stahl longitudinal axon axis.",
+  "appetitive": {
+    "description": "Appetitive conditioning: potentiation proximal (gamma1-gamma3) grading LINEARLY to depression distal (gamma5). The sign crosses zero around gamma3-gamma4.",
+    "release_change_sign": [1, 1, 0, -1, -1],
+    "release_change_norm": [1.0, 0.5, 0.0, -0.5, -1.0],
+    "slope_sign": -1,
+    "monotone_decreasing_prox_to_distal": true,
+    "fidelity_note": "release_change_norm is a PLAUSIBLE LINEAR encoding of the described proximal-potentiation -> distal-depression gradient; the digitized magnitudes carry WIDE uncertainty. The SIGN PATTERN and the NEGATIVE slope are the load-bearing, defensible summary content."
+  },
+  "aversive": {
+    "description": "Aversive conditioning: reverses the sign of the plasticity in the gamma2-gamma3 region relative to appetitive (a LOCALIZED mid-axis reversal, not a global sign flip).",
+    "release_change_sign": [1, -1, -1, -1, -1],
+    "reversal_region": ["gamma2", "gamma3"],
+    "fidelity_note": "LOW geometric fidelity: the summary robustly states only that aversive conditioning reverses the sign in the gamma2-gamma3 region. The per-compartment numeric pattern is a conservative encoding of that one feature; do NOT over-interpret individual compartment magnitudes."
+  },
+  "N": {"appetitive_flies": 27, "aversive_flies": 27, "perturbation_flies": 12},
+  "molecular": "Potentiation requires Ca_V2.1 (cacophony) — a held-out mechanistic dependence not represented in the frozen rule.",
+  "uncertainty": "SUMMARY-LEVEL. Target = digitized/encoded compartment-mean pattern from the published figures/text; the Dryad raw deposit is non-public. Treat magnitudes as order-of-sign only; the geometry (slope sign, monotonicity, reversal location) is the testable content; bootstrap/uncertainty on the MODEL side only (the target has no retrievable per-fly distribution).",
+  "provenance": {
+    "encoded_by": "EXP-BV01 biological-validation agent",
+    "encoded_from": "published summary (Stahl 2022 eLife) + OBRI data audit docs/research/FLY_PLASTICITY_DATA.md + data-manifests/stahl2022_dryad.yaml",
+    "raw_data_status": "NON-PUBLIC (doi:10.5061/dryad.dfn2z353h: 0 versions, download 401, landing 404, verified 2026-11-13)",
+    "auto_ingest": "If obri/living/stahl_loader.py later exposes a real loader (load_stahl_target / stahl_target / StahlTarget / TARGET) returning a dict with 'compartments' and 'appetitive', EXP-BV01 uses THAT (fidelity='raw' or whatever it declares) and this summary file is bypassed. Same scoring runs on either."
+  }
+}

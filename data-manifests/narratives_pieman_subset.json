@@ -1,0 +1,98 @@
+{
+  "dataset": "ds002345",
+  "license": "CC0",
+  "source": "https://s3.amazonaws.com/openneuro.org/ds002345",
+  "story": "pieman",
+  "subjects": [
+    "sub-001",
+    "sub-002",
+    "sub-003"
+  ],
+  "files": [
+    {
+      "key": "participants.tsv",
+      "bytes": 25174
+    },
+    {
+      "key": "dataset_description.json",
+      "bytes": 2554
+    },
+    {
+      "key": "stimuli/pieman_audio.wav",
+      "bytes": 86400078
+    },
+    {
+      "key": "sub-001/func/sub-001_task-pieman_run-1_bold.json",
+      "bytes": 1510
+    },
+    {
+      "key": "sub-001/func/sub-001_task-pieman_run-1_bold.nii.gz",
+      "bytes": 37451725
+    },
+    {
+      "key": "sub-001/func/sub-001_task-pieman_run-1_events.tsv",
+      "bytes": 102
+    },
+    {
+      "key": "sub-001/func/sub-001_task-pieman_run-2_bold.json",
+      "bytes": 1510
+    },
+    {
+      "key": "sub-001/func/sub-001_task-pieman_run-2_bold.nii.gz",
+      "bytes": 37486199
+    },
+    {
+      "key": "sub-001/func/sub-001_task-pieman_run-2_events.tsv",
+      "bytes": 102
+    },
+    {
+      "key": "sub-002/func/sub-002_task-pieman_run-1_bold.json",
+      "bytes": 1510
+    },
+    {
+      "key": "sub-002/func/sub-002_task-pieman_run-1_bold.nii.gz",
+      "bytes": 43291321
+    },
+    {
+      "key": "sub-002/func/sub-002_task-pieman_run-1_events.tsv",
+      "bytes": 102
+    },
+    {
+      "key": "sub-002/func/sub-002_task-pieman_run-2_bold.json",
+      "bytes": 1510
+    },
+    {
+      "key": "sub-002/func/sub-002_task-pieman_run-2_bold.nii.gz",
+      "bytes": 43278446
+    },
+    {
+      "key": "sub-002/func/sub-002_task-pieman_run-2_events.tsv",
+      "bytes": 102
+    },
+    {
+      "key": "sub-003/func/sub-003_task-pieman_run-1_bold.json",
+      "bytes": 1510
+    },
+    {
+      "key": "sub-003/func/sub-003_task-pieman_run-1_bold.nii.gz",
+      "bytes": 38990534
+    },
+    {
+      "key": "sub-003/func/sub-003_task-pieman_run-1_events.tsv",
+      "bytes": 102
+    },
+    {
+      "key": "sub-003/func/sub-003_task-pieman_run-2_bold.json",
+      "bytes": 1510
+    },
+    {
+      "key": "sub-003/func/sub-003_task-pieman_run-2_bold.nii.gz",
+      "bytes": 39014661
+    },
+    {
+      "key": "sub-003/func/sub-003_task-pieman_run-2_events.tsv",
+      "bytes": 102
+    }
+  ],
+  "total_bytes": 325950364
+}

@@ -1,0 +1,58 @@
+{
+  "experiment": "EXP-HUM09",
+  "source": "H01 bounded skeleton subset (data-manifests/h01_skeletons_subset.json)",
+  "honesty": "Population-level class STRUCTURE only (K, proportions, E/I-leaning split). DIFFERENT specimen from DANDI 000023 -> NO same-cell structure<->function. Class legend is a myelination/branchiness-derived hypothesis, not H01's published legend.",
+  "n_skeletons_parsed": 121888,
+  "total_nodes": 1445805,
+  "labeled_nodes": 318773,
+  "myelinated_nodes": 49139,
+  "n_classes_6": 6,
+  "nodes_per_class": {
+    "0": 203157,
+    "1": 59722,
+    "2": 46958,
+    "3": 1543,
+    "4": 7318,
+    "5": 75
+  },
+  "nodes_per_class_pct": {
+    "0": 63.731,
+    "1": 18.735,
+    "2": 14.731,
+    "3": 0.484,
+    "4": 2.296,
+    "5": 0.024
+  },
+  "within_class_myelin_pct": {
+    "0": 16.16,
+    "1": 6.58,
+    "2": 25.61,
+    "3": 19.05,
+    "4": 0.77,
+    "5": 2.67
+  },
+  "dominant_class_skeletons": {
+    "0": 83116,
+    "1": 23049,
+    "2": 12731,
+    "3": 164,
+    "4": 2709,
+    "5": 20
+  },
+  "coarse_EI_split": {
+    "note": "K=2 structural grouping used by HUM09: axon-like (myelinated, excitatory-projection-leaning) vs dendrite/soma-like (unmyelinated, interneuron/inhibitory-leaning).",
+    "myelin_threshold_pct": 10.0,
+    "axon_like_classes": [
+      0,
+      2,
+      3
+    ],
+    "dendrite_soma_like_classes": [
+      1,
+      4,
+      5
+    ],
+    "frac_axon_like": 0.7895,
+    "frac_dendrite_soma_like": 0.2105
+  }
+}

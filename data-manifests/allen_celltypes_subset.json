@@ -1,0 +1,50 @@
+{
+  "dataset": "Allen Cell Types Database \u2014 human cells with SAME-CELL reconstructed morphology (SWC) + patch-clamp ephys",
+  "experiment": "EXP-HUM06",
+  "source": "Allen Institute for Brain Science / Allen Brain Map (api.brain-map.org RMA)",
+  "download_pattern": "http://api.brain-map.org/api/v2/well_known_file_download/<wkf_id>",
+  "license": "Allen Institute Terms of Use \u2014 free for research with attribution/citation (https://alleninstitute.org/legal/terms-use/).",
+  "citation": "Allen Institute for Brain Science (2015). Allen Cell Types Database. Available from celltypes.brain-map.org.",
+  "storage": "data/raw/allen_celltypes/ (gitignored \u2014 raw data NOT committed)",
+  "note": "Allen NWB-v1 ephys stores response/stimulus in SI base units directly; the HDF5 `conversion` attribute is a spurious export quirk and is NOT applied (see experiments/EXP-HUM06/allen_loader.py).",
+  "cells": [
+    {
+      "specimen_id": "531526539",
+      "reconstruction_id": 582653938,
+      "swc": {
+        "wkf_id": 582653940,
+        "url": "http://api.brain-map.org/api/v2/well_known_file_download/582653940",
+        "file": "531526539_recon.swc",
+        "source_name": "H16.06.007.01.07.04_582653938_m.swc",
+        "bytes": 595681,
+        "sha256": "7187b5d8eb706aeab999c5a108220274e91e485a86b39328dfb8e32636ad8f93"
+      },
+      "ephys_nwb": {
+        "wkf_id": 616981155,
+        "url": "http://api.brain-map.org/api/v2/well_known_file_download/616981155",
+        "file": "531526539_ephys.nwb",
+        "bytes": 38769184,
+        "sha256": "72cf98b9009013f79d8331d41aea9f10895f7651736936f553869355c38e5da3"
+      }
+    },
+    {
+      "specimen_id": "488386504",
+      "reconstruction_id": 623320232,
+      "swc": {
+        "wkf_id": 623320234,
+        "url": "http://api.brain-map.org/api/v2/well_known_file_download/623320234",
+        "file": "488386504_recon.swc",
+        "source_name": "H15.06.016.01.12.01_623320232_m.swc",
+        "bytes": 581086,
+        "sha256": "55a25dccf8a96a2e147182d986f8a5bc906e8b5874558edcac3f7362933905b3"
+      },
+      "ephys_nwb": {
+        "wkf_id": 618225494,
+        "url": "http://api.brain-map.org/api/v2/well_known_file_download/618225494",
+        "file": "488386504_ephys.nwb",
+        "bytes": 30115253,
+        "sha256": "f68947f5ca1899ec69075c7ce3c6ee7629366d2d7947386d5bcf734cc098fef5"
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+# Provenance manifest — DANDI 000289 (NEW: sensory-evoked fly calcium with usable stimulus timing)
+# Discovered + VERIFIED 2026-11-14 by the OBRI data-discovery agent (PRD v2.2 Program F).
+# Streamed only (HTTP range requests); NOTHING downloaded in bulk.
+# Verification script: experiments/EXP-NEWDATA01/verify_000289.py (reproducible).
+dataset:
+  id: "DANDI:000289"
+  version: "draft"
+  name: "Two-photon calcium imaging of EPG cells in Drosophila melanogaster presented with cues of varying reliability"
+  publication: "Basnak, Melanie A.; Wilson, Rachel I. et al., 'Uncertainty and learning in a biological ring attractor' (in preparation). Related: 'Bayesian inference in ring attractor networks'."
+  lab: "Wilson Lab, Harvard Medical School / HHMI"
+  license: "CC-BY-4.0"
+  access_status: "accessible-raw AND accessible-processed"   # VERIFIED by streaming (NOT from a statement)
+  embargo: "OPEN"
+  api_base: "https://api.dandiarchive.org/api/dandisets/000289/versions/draft"
+  web: "https://dandiarchive.org/dandiset/000289/draft"
+  keywords: ["navigation", "central complex", "drosophila", "uncertainty", "learning", "ring attractor"]
+
+scale:
+  n_assets: 221
+  n_subjects_flies: 66
+  multi_session_flies: 23          # longitudinal / learning (cue-reliability learning)
+  file_size_gb: {min: 0.11, median: 2.17, max: 17.04}   # per-session NWB; stream individual sessions
+  total_gb: 761                    # DO NOT bulk-download; stream per-session headers + ROI series only
+
+imaging:
+  cell_population: "EPG (compass / 'E-PG') neurons — identified central-complex cell class; present in FlyWire/hemibrain connectome"
+  region: "PB (protocerebral bridge) — EPG axonal tiling"
+  indicator: "GCaMP7f"
+  imaging_rate_hz: 9.18            # ~5x faster than DANDI 000727 (1.88 Hz) / 001869 (1.0 Hz)
+  raw_series: "acquisition/TwoPhotonSeries/data"          # e.g. (276, 12, 256, 128) int16 (T, Z, Y, X)
+  segmentation:
+    present_in_public_nwb: true
+    roi_responses: "processing/ophys/Fluorescence/RoiResponseSeries/data"   # (T, ~31) float64 — SEGMENTED
+    roi_masks: "processing/ophys/ImageSegmentation/PlaneSegmentation/image_mask"  # (~31, 256, 128)
+    note: >
+      This is the decisive contrast with 000727/001869: those are VOXEL-only (no neuron/ROI
+      segmentation), which is why FLY08d/FLY10 found no reproducible evoked signal in the public
+      voxel stream. 000289 ships author ROI segmentation of an IDENTIFIED cell population.
+
+stimulus_timing:
+  present_in_public_nwb: true      # <-- the property EXP-FLY08c/FLY12 said no public fly set had
+  stimulus: "bright visual cue (bar) rotating in open loop; cue reliability varied across trials"
+  cue_variable: "processing/behavior/Position/SpatialSeries/data"  # (T,) cue azimuth in radians, range ~[0, 2*pi]
+  cue_reference_frame: "0 means the cue is right in front of the fly"
+  co_recorded_at_imaging_rate: true   # cue azimuth sampled on the same timebase as calcium (T=276 == ROI T)
+  note: >
+    Unlike 001869 (loom; stimulus onsets NOT labeled in public NWB) and 000727 (walking; no
+    stimulus), 000289 co-records the continuous visual-cue azimuth at the imaging rate. The
+    sensory drive is therefore fully specified for a stimulus-locked held-out activity test.
+
+verified_evoked_signal:
+  test: "held-out (50/50 split) circular decode of cue azimuth from the 31-ROI EPG population"
+  result: "MAE 57 deg vs shuffled-cue null 85 deg (chance ~90 deg); ordering-independent"
+  session_checked: "sub-30 (smallest, 0.11 GB) — a short session; stronger sessions expected"
+  interpretation: >
+    A real stimulus-locked evoked signal IS present and decodable in the public segmented data.
+    Ordering-independent (does not assume a PB-glomerulus -> EPG-wedge ROI ordering).
+
+registration_grade:    # PRD §7
+  grade: "R2-R3 (cell-class / columnar), NOT R4"
+  rationale: >
+    Different individual than the FlyWire connectome (R4/same-individual impossible), BUT EPG is a
+    stereotyped identified population with a known wedge<->PB-glomerulus topography, so cell-class /
+    columnar correspondence (R2-R3) is available — better than the R1-R2 voxel grade of 000727.
+
+obri_relevance:
+  open_questions_addressed: ["FLY12 (sensory-entry stimulus-locked evoked)", "FLY11 (why connectome->activity fails)"]
+  NOT_addressed: ["BV01 / PL10 / PL13 valence / DopR (mushroom-body PLASTICITY) — different circuit; still public-data-blocked"]
+  enables: >
+    A held-out BIOLOGICAL ACTIVITY prediction for the FLY11/FLY12 sensory-entry program:
+    connectome-grounded ring-attractor forward model (ER/ring -> EPG, from FlyWire) driven by the
+    labeled visual cue, predicting the EPG population response, held out across flies. Upgrades the
+    achievable evidence level from FLY12's held-out ANATOMICAL target to a held-out ACTIVITY target.
+  scoped_experiment: "experiments/EXP-NEWDATA01/SPEC.md"
+
+acquisition_policy:
+  downloaded: "NONE (stream-only; raw would go to gitignored data/raw/ if ever needed)"
+  inspection_cost: "~3 HTTP range requests per session header (~3 MB); full ROI+cue series is small"

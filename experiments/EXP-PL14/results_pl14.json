@@ -1,0 +1,436 @@
+{
+  "experiment": "EXP-PL14",
+  "title": "Alternative structural->functional (sign-source) mappings vs the Stahl 2022 appetitive gradient \u2014 does decoupling contacts->Ca from contacts->w0 help?",
+  "prd": "v2.2 Program E (P0)",
+  "evidence_level": "synthetic_validation",
+  "claim_level": "retrospective-summary-comparison at best; e3_biological = not_evaluable; no human->fly transfer",
+  "frozen_baseline": {
+    "status": "IMMUTABLE (\u00a711.2) \u2014 reused READ-ONLY, reported UNCHANGED",
+    "params": {
+      "plasticity": {
+        "eta": 0.2,
+        "g_min": 0.0,
+        "g_max": 2.0,
+        "tau_elig": 8.0,
+        "tau_ca": 6.0,
+        "ca_gain": 1.0,
+        "ca_ref_activity": 1.0,
+        "theta_mult": 1.0,
+        "sign_width_mult": 0.8
+      },
+      "timing": {
+        "A_plus": 0.6,
+        "A_minus": 0.2,
+        "tau_pre": 6.0,
+        "tau_da": 6.0
+      },
+      "asserted_unchanged": true
+    },
+    "bv01_committed_gradient": [
+      0.45413,
+      0.32079,
+      0.39119,
+      0.53112,
+      0.52251
+    ],
+    "bv01_committed_slope": 0.03471,
+    "pl14_reproduces_committed_baseline": true,
+    "note": "PL14 does NOT edit plastic_synapse.py / unified_rule.py / baseline.py / any BV01/PL07 file; candidate (a) == the frozen baseline and reproduces its committed gradient, confirming the baseline outcome is unchanged."
+  },
+  "target": {
+    "source": "summary_encoded",
+    "fidelity": "summary",
+    "appetitive_slope_sign": -1,
+    "appetitive_norm": [
+      1.0,
+      0.5,
+      0.0,
+      -0.5,
+      -1.0
+    ],
+    "banner": "Stahl target: source=summary_encoded fidelity=summary -> SUMMARY-LEVEL encoded target (NOT raw-trace-validated)"
+  },
+  "what_is_varied": "the SIGN-SOURCE (contacts->Ca half of the conflation). w0 stays anatomical (col_normalise(contacts)) in every candidate; the unified rule's Delta_g is DA-instructed/post-independent and w0 only gates reachability, so the cross-compartment gradient is governed by the sign-source. Pure readout- weight (w0) reweightings were covered in PL13 Probe B.",
+  "preregistration": {
+    "H0_null": "no contact-derived sign-source removes the mismatch zero-shot; decoupling-only (uniform) merely flattens (slope~0), still not negative",
+    "H1_capacity": "only decoupled sign + an INDEPENDENT monotone axial structure can REPRESENT the negative monotone gradient, at an added-DOF/assumption cost that is NOT biological validation",
+    "scoring": "gradient=mean_dg along axis under uniform appetitive (+1); reduces_mismatch := slope_sign==-1 AND monotone_decreasing; representability := per-compartment Ca driver monotone-increasing prox->distal",
+    "no_fit_to_stahl": true
+  },
+  "per_mapping": {
+    "a_contact_count": {
+      "gradient": [
+        0.45413,
+        0.32079,
+        0.39119,
+        0.53112,
+        0.52251
+      ],
+      "slope": 0.03471,
+      "slope_sign": 1,
+      "monotone_decreasing": false,
+      "theta": 0.8,
+      "width": 0.67425,
+      "driver_ca_by_axis": [
+        0.8,
+        0.9231,
+        1.0435,
+        0.5,
+        0.7273
+      ],
+      "driver_monotone_increasing": false,
+      "driver_strictly_increasing": false,
+      "monotone_negative_representable": false
+    },
+    "b_cell_type": {
+      "gradient": [
+        0.54512,
+        0.05668,
+        0.52098,
+        0.57723,
+        0.5992
+      ],
+      "slope": 0.06287,
+      "slope_sign": 1,
+      "monotone_decreasing": false,
+      "theta": 1.1973,
+      "width": 0.84886,
+      "driver_ca_by_axis": [
+        1.1973,
+        2.3549,
+        1.2301,
+        0.5631,
+        0.85
+      ],
+      "driver_monotone_increasing": false,
+      "driver_strictly_increasing": false,
+      "monotone_negative_representable": false
+    },
+    "c_compartment": {
+      "gradient": [
+        0.64677,
+        0.65874,
+        0.6489,
+        0.49437,
+        0.68573
+      ],
+      "slope": -0.00864,
+      "slope_sign": -1,
+      "monotone_decreasing": false,
+      "theta": 3.0,
+      "width": 0.0,
+      "driver_ca_by_axis": [
+        3.0,
+        1.5,
+        3.0,
+        6.0,
+        3.0
+      ],
+      "driver_monotone_increasing": false,
+      "driver_strictly_increasing": false,
+      "monotone_negative_representable": false
+    },
+    "d_normalized_anat": {
+      "log1p": {
+        "gradient": [
+          0.61804,
+          0.60192,
+          0.60391,
+          0.62026,
+          0.65911
+        ],
+        "slope": 0.01005,
+        "slope_sign": 1,
+        "monotone_decreasing": false,
+        "theta": 2.81207,
+        "width": 1.06068,
+        "driver_ca_by_axis": [
+          2.8121,
+          2.4977,
+          3.0385,
+          2.8818,
+          2.7384
+        ],
+        "driver_monotone_increasing": false,
+        "driver_strictly_increasing": false,
+        "monotone_negative_representable": false
+      },
+      "sqrt": {
+        "gradient": [
+          0.60761,
+          0.55002,
+          0.5814,
+          0.62278,
+          0.65107
+        ],
+        "slope": 0.01597,
+        "slope_sign": 1,
+        "monotone_decreasing": false,
+        "theta": 2.19089,
+        "width": 0.90673,
+        "driver_ca_by_axis": [
+          2.1909,
+          2.3534,
+          2.5022,
+          1.7321,
+          2.0889
+        ],
+        "driver_monotone_increasing": false,
+        "driver_strictly_increasing": false,
+        "monotone_negative_representable": false
+      },
+      "per_target": {
+        "gradient": [
+          0.44619,
+          0.31411,
+          0.38801,
+          0.53494,
+          0.52243
+        ],
+        "slope": 0.03733,
+        "slope_sign": 1,
+        "monotone_decreasing": false,
+        "theta": 0.79243,
+        "width": 0.66387,
+        "driver_ca_by_axis": [
+          0.8,
+          1.0,
+          1.0566,
+          0.4694,
+          0.7273
+        ],
+        "driver_monotone_increasing": false,
+        "driver_strictly_increasing": false,
+        "monotone_negative_representable": false
+      }
+    },
+    "f_fewer_dof_binary": {
+      "gradient": [
+        0.64677,
+        0.65874,
+        0.6489,
+        0.64348,
+        0.68573
+      ],
+      "slope": 0.00627,
+      "slope_sign": 1,
+      "monotone_decreasing": false,
+      "theta": 6.0,
+      "width": 0.0,
+      "driver_ca_by_axis": [
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0
+      ],
+      "driver_monotone_increasing": true,
+      "driver_strictly_increasing": false,
+      "monotone_negative_representable": false
+    },
+    "e_decoupled_sign": {
+      "axial_ramp_sweep": {
+        "alpha=-0.50": {
+          "gradient": [
+            0.45719,
+            0.51384,
+            0.54294,
+            0.56317,
+            0.62428
+          ],
+          "slope": 0.03835,
+          "slope_sign": 1,
+          "monotone_decreasing": false,
+          "theta": 9.0,
+          "width": 7.2,
+          "driver_ca_by_axis": [
+            12.0,
+            9.0,
+            6.0,
+            3.0,
+            0.006
+          ],
+          "driver_monotone_increasing": false,
+          "driver_strictly_increasing": false,
+          "monotone_negative_representable": false
+        },
+        "alpha=-0.25": {
+          "gradient": [
+            0.57866,
+            0.60776,
+            0.61317,
+            0.61738,
+            0.66495
+          ],
+          "slope": 0.01822,
+          "slope_sign": 1,
+          "monotone_decreasing": false,
+          "theta": 7.5,
+          "width": 3.6,
+          "driver_ca_by_axis": [
+            9.0,
+            7.5,
+            6.0,
+            4.5,
+            3.0
+          ],
+          "driver_monotone_increasing": false,
+          "driver_strictly_increasing": false,
+          "monotone_negative_representable": false
+        },
+        "alpha=+0.00": {
+          "gradient": [
+            0.64677,
+            0.65874,
+            0.6489,
+            0.64348,
+            0.68573
+          ],
+          "slope": 0.00627,
+          "slope_sign": 1,
+          "monotone_decreasing": false,
+          "theta": 6.0,
+          "width": 0.0,
+          "driver_ca_by_axis": [
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "driver_monotone_increasing": true,
+          "driver_strictly_increasing": false,
+          "monotone_negative_representable": false
+        },
+        "alpha=+0.25": {
+          "gradient": [
+            0.5412,
+            0.51384,
+            0.45761,
+            0.38942,
+            0.24476
+          ],
+          "slope": -0.07173,
+          "slope_sign": -1,
+          "monotone_decreasing": true,
+          "theta": 4.5,
+          "width": 3.6,
+          "driver_ca_by_axis": [
+            3.0,
+            4.5,
+            6.0,
+            7.5,
+            9.0
+          ],
+          "driver_monotone_increasing": true,
+          "driver_strictly_increasing": true,
+          "monotone_negative_representable": true
+        },
+        "alpha=+0.50": {
+          "gradient": [
+            0.33136,
+            0.24682,
+            0.12926,
+            0.0152,
+            -0.16976
+          ],
+          "slope": -0.12339,
+          "slope_sign": -1,
+          "monotone_decreasing": true,
+          "theta": 3.0,
+          "width": 7.1952,
+          "driver_ca_by_axis": [
+            0.006,
+            3.0,
+            6.0,
+            9.0,
+            12.0
+          ],
+          "driver_monotone_increasing": true,
+          "driver_strictly_increasing": true,
+          "monotone_negative_representable": true
+        }
+      },
+      "monotone_negative_representable": true,
+      "note": "With the sign-source DECOUPLED from contacts and given an INDEPENDENT axial ramp, the gradient slope is a free function of alpha: alpha>0 (higher Ca distally) yields a NEGATIVE, monotone-decreasing gradient (Stahl's shape); alpha=0 (uniform) is FLAT; alpha<0 is positive. alpha is an ADDED DOF and is NOT fit to Stahl. Representing the gradient this way is a HYPOTHESIS, not biological support (\u00a77.1)."
+    }
+  },
+  "comparison": {
+    "a_contact_count": {
+      "slope": 0.03471,
+      "monotone_decreasing": false,
+      "reduces_mismatch_zero_shot": false,
+      "monotone_negative_representable": false,
+      "added_dof": 0,
+      "sign_source": "raw per-synapse EM contact count (== readout weight source)",
+      "sign_decoupled_from_w0": false,
+      "assumption": "contact count sets BOTH efficacy AND plasticity-sign (the conflation)"
+    },
+    "b_cell_type": {
+      "slope": 0.06287,
+      "monotone_decreasing": false,
+      "reduces_mismatch_zero_shot": false,
+      "monotone_negative_representable": false,
+      "added_dof": "~#KC types",
+      "sign_source": "per-KC-cell-type mean contact",
+      "sign_decoupled_from_w0": false,
+      "assumption": "release scale set by presynaptic cell type, not per-synapse contact"
+    },
+    "c_compartment": {
+      "slope": -0.00864,
+      "monotone_decreasing": false,
+      "reduces_mismatch_zero_shot": false,
+      "monotone_negative_representable": false,
+      "added_dof": "1 scalar / compartment (anatomical, not free)",
+      "sign_source": "per-compartment median contact (common scale)",
+      "sign_decoupled_from_w0": false,
+      "assumption": "release scale is a compartment-level anatomical constant"
+    },
+    "f_fewer_dof_binary": {
+      "slope": 0.00627,
+      "monotone_decreasing": false,
+      "reduces_mismatch_zero_shot": false,
+      "monotone_negative_representable": false,
+      "added_dof": -1,
+      "sign_source": "binary connectivity (contact present/absent)",
+      "sign_decoupled_from_w0": true,
+      "assumption": "no contact-magnitude information used at all (fewest assumptions)"
+    },
+    "d_normalized_anat": {
+      "slope_by_mode": {
+        "log1p": 0.01005,
+        "sqrt": 0.01597,
+        "per_target": 0.03733
+      },
+      "any_mode_reduces_mismatch": false,
+      "monotone_negative_representable": false,
+      "added_dof": 0,
+      "sign_source": "compressed transform of contacts (log1p/sqrt/per-target)",
+      "sign_decoupled_from_w0": false,
+      "assumption": "release scale is a monotone COMPRESSION of contact count"
+    },
+    "e_decoupled_sign": {
+      "reduces_mismatch_zero_shot": false,
+      "monotone_negative_representable": true,
+      "added_dof": "1 free axial-slope param (alpha), swept; NOT fit",
+      "sign_source": "INDEPENDENT axial field (not contacts)",
+      "sign_decoupled_from_w0": true,
+      "assumption": "plasticity-sign scale is an axial variable independent of contacts (e.g. a graded Ca_V2.1 / DA-receptor field) -- an ADDED hypothesis"
+    }
+  },
+  "headline_findings": {
+    "any_contact_or_connectivity_derived_sign_source_reduces_mismatch_zero_shot": false,
+    "decoupled_plus_axial_can_represent_negative_gradient": true,
+    "representing_the_gradient_is_NOT_biological_support": true,
+    "adjudicating_measurement": "Davidson-style PAIRED, same-compartment per-BOUTON measurement of (i) the presynaptic release/Ca magnitude that sets the LTD/LTP SIGN and (ii) the KC->MBON efficacy/readout weight \u2014 to test whether weight and sign-magnitude are the SAME quantity (frozen conflation) or DECOUPLED with real axial structure (candidate e). This is the single datum that adjudicates (a)-(f); it is worth requesting."
+  },
+  "honesty": {
+    "removing_mismatch_is_not_validation": "Reducing or removing the Stahl mismatch by altering/adding DOF to the structural->functional map is NOT biological validation. It shows a mapping CAN represent the gradient; it does not show the mapping is biologically correct. Each candidate remains a hypothesis requiring the per-bouton Davidson datum.",
+    "which_can_represent_negative": "(i) CAN represent a monotone-negative gradient: only mappings whose per-compartment Ca driver is monotone-increasing prox->distal \u2014 i.e. the DECOUPLED axial model (e) with alpha>0 (and the 1-DOF scalar form). Contact-derived sign-sources (a,b,c,d) inherit the NON-MONOTONE [4,2,4,8,4] anatomy, so NO theta makes them monotone; the binary/uniform models (f, and alpha=0) are FLAT (slope~0), not negative.",
+    "fewer_assumptions": "(ii) FEWER assumptions: the fewest-DOF models (f binary; e at alpha=0 uniform) are exactly the ones that CANNOT represent the negative gradient \u2014 stripping assumptions does not buy Stahl's shape. The negative gradient costs an ADDED independent axial assumption (e). There is no free lunch: representability requires the extra DOF.",
+    "biological_measurement_per_candidate": "(iii) a=b=c=d: refuted/confirmed by whether the real per-compartment release-sign scale tracks EM contacts (Davidson per-bouton Ca-vs-contact). e: confirmed/refuted by whether an INDEPENDENT axial Ca_V2.1 / DA-receptor gradient exists that is NOT the contact count (paired per-bouton release-sign vs efficacy). f: refuted by any contact-magnitude dependence of the release-sign scale.",
+    "calibration_not_validation": "the alpha sweep in (e) is a CAPACITY demonstration; no alpha is selected or fit to Stahl. Selecting alpha to match Stahl would be CALIBRATION, explicitly NOT validation.",
+    "null_aware": "H0 (no zero-shot contact-derived fix) is the expected and reported outcome; the negative is preserved."
+  },
+  "runtime_s": 0.38
+}

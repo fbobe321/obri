@@ -1,0 +1,69 @@
+EXP-HUM10 identifiability on REAL human patch-seq (DANDI 000023)
+data: data/raw/dandi_000023  (9 NWB)  fast=True
+
+  cell 674562997: fitting + profiling (sub=6 supra=4) ...
+    AdEx fit {'vth_mV': -74.723, 'vreset_mV': -77.484, 'DeltaT_mV': 2.67, 'a_nS': 1.151, 'b_pA': 13.694, 'tauw_ms': 122.953}  cost=112.53 [319.4s]
+      vth_mV     profile=identifiable max_dChi2= 284.1 CI95=[-76.54, -76.54] 
+      vreset_mV  profile=one-sided    max_dChi2= 134.7 CI95=[-77.48, -77.48] [bound:upper]
+      DeltaT_mV  profile=identifiable max_dChi2=  26.1 CI95=[1.79, 3.09] 
+      a_nS       profile=one-sided    max_dChi2=  18.6 CI95=[0.0, 2.58] 
+      b_pA       profile=one-sided    max_dChi2= 150.2 CI95=[0.0, 0.0] 
+      tauw_ms    profile=one-sided    max_dChi2=  18.7 CI95=[10.0, 10.0] 
+      surface b_pAxtauw_ms: frac95=0.02 aniso=None ridge_r=None
+      surface a_nSxb_pA: frac95=0.041 aniso=None ridge_r=None
+      surface a_nSxtauw_ms: frac95=0.082 aniso=3.19 ridge_r=-0.818
+      surface vth_mVxDeltaT_mV: frac95=0.061 aniso=333333.33 ridge_r=0.0
+      held-out LIF  {'median_count_err': 4.5, 'median_gamma': -0.017, 'median_sub_rmse_mV': 12.45}  |  AdEx {'median_count_err': 0.5, 'median_gamma': 0.115, 'median_sub_rmse_mV': 12.08}
+  cell 676839274: fitting + profiling (sub=7 supra=9) ...
+    AdEx fit {'vth_mV': -59.049, 'vreset_mV': -70.72, 'DeltaT_mV': 3.433, 'a_nS': 0.208, 'b_pA': 44.889, 'tauw_ms': 108.884}  cost=109.7 [337.1s]
+      vth_mV     profile=identifiable max_dChi2= 215.8 CI95=[-54.05, -54.05] 
+      vreset_mV  profile=one-sided    max_dChi2=  25.2 CI95=[-70.45, -70.45] [bound:upper]
+      DeltaT_mV  profile=one-sided    max_dChi2=  49.3 CI95=[4.95, 6.43] 
+      a_nS       profile=one-sided    max_dChi2=  48.6 CI95=[0.0, 0.0] 
+      b_pA       profile=identifiable max_dChi2= 159.0 CI95=[41.22, 41.22] 
+      tauw_ms    profile=identifiable max_dChi2=  61.7 CI95=[249.16, 249.16] 
+      surface b_pAxtauw_ms: frac95=0.061 aniso=9.75 ridge_r=-0.945
+      surface a_nSxb_pA: frac95=0.02 aniso=None ridge_r=None
+      surface a_nSxtauw_ms: frac95=0.041 aniso=None ridge_r=None
+      surface vth_mVxDeltaT_mV: frac95=0.02 aniso=None ridge_r=None
+      held-out LIF  {'median_count_err': 5.5, 'median_gamma': 0.0, 'median_sub_rmse_mV': 9.43}  |  AdEx {'median_count_err': 2.0, 'median_gamma': 0.008, 'median_sub_rmse_mV': 12.42}
+  cell 685740095: fitting + profiling (sub=14 supra=6) ...
+    AdEx fit {'vth_mV': -38.557, 'vreset_mV': -78.505, 'DeltaT_mV': 1.917, 'a_nS': 1.053, 'b_pA': 42.054, 'tauw_ms': 105.126}  cost=1585.58 [329.5s]
+      vth_mV     profile=one-sided    max_dChi2= 638.5 CI95=[-38.5, -38.5] [bound:upper]
+      vreset_mV  profile=identifiable max_dChi2= 105.3 CI95=[-84.5, -84.5] [bound:upper]
+      DeltaT_mV  profile=identifiable max_dChi2=  80.7 CI95=[1.6, 1.6] 
+      a_nS       profile=one-sided    max_dChi2= 874.5 CI95=[5.05, 5.05] 
+      b_pA       profile=one-sided    max_dChi2=2179.0 CI95=[162.05, 162.05] 
+      tauw_ms    profile=one-sided    max_dChi2=1719.6 CI95=[325.13, 325.13] 
+      surface b_pAxtauw_ms: frac95=0.02 aniso=None ridge_r=None
+      surface a_nSxb_pA: frac95=0.02 aniso=None ridge_r=None
+      surface a_nSxtauw_ms: frac95=0.061 aniso=1.59 ridge_r=0.0
+      surface vth_mVxDeltaT_mV: frac95=0.041 aniso=None ridge_r=None
+      held-out LIF  {'median_count_err': 33.0, 'median_gamma': 0.034, 'median_sub_rmse_mV': 17.25}  |  AdEx {'median_count_err': 13.0, 'median_gamma': -0.008, 'median_sub_rmse_mV': 9.17}
+  cell 695464588: fitting + profiling (sub=11 supra=6) ...
+    AdEx fit {'vth_mV': -48.489, 'vreset_mV': -66.659, 'DeltaT_mV': 2.479, 'a_nS': 1.195, 'b_pA': 15.122, 'tauw_ms': 128.426}  cost=28.54 [325.7s]
+      vth_mV     profile=identifiable max_dChi2= 354.1 CI95=[-48.49, -48.49] 
+      vreset_mV  profile=one-sided    max_dChi2=   6.7 CI95=[-72.58, -66.5] [bound:upper]
+      DeltaT_mV  profile=degenerate   max_dChi2=   1.7 CI95=[0.5, 5.48] 
+      a_nS       profile=one-sided    max_dChi2=   7.8 CI95=[0.0, 2.6] 
+      b_pA       profile=one-sided    max_dChi2=   8.8 CI95=[0.0, 67.56] 
+      tauw_ms    profile=one-sided    max_dChi2=   6.9 CI95=[179.21, 348.43] 
+      valley traded-off pairs: [(['vth_mV', 'DeltaT_mV'], 0.763)]
+      surface b_pAxtauw_ms: frac95=0.143 aniso=3.3 ridge_r=-0.819
+      surface a_nSxb_pA: frac95=0.082 aniso=5.03 ridge_r=-0.866
+      surface a_nSxtauw_ms: frac95=0.143 aniso=2.47 ridge_r=-0.24
+      surface vth_mVxDeltaT_mV: frac95=0.102 aniso=11.06 ridge_r=0.96
+      held-out LIF  {'median_count_err': 2.0, 'median_gamma': 0.0, 'median_sub_rmse_mV': 3.57}  |  AdEx {'median_count_err': 2.0, 'median_gamma': 0.0, 'median_sub_rmse_mV': 3.43}
+
+=== identifiability summary (across 4 cells) ===
+  vth_mV     (spike threshold                    ) identifiable (majority of cells)
+  vreset_mV  (reset                              ) PARTIALLY identified (one-sided / boundary-open in majority)
+  DeltaT_mV  (spike sharpness                    ) identifiable (majority of cells)
+  a_nS       (subthreshold adaptation (coupling) ) PARTIALLY identified (one-sided / boundary-open in majority)
+  b_pA       (spike-triggered adaptation (increment)) PARTIALLY identified (one-sided / boundary-open in majority)
+  tauw_ms    (adaptation time constant           ) PARTIALLY identified (one-sided / boundary-open in majority)
+  recurrent degenerate pairs:
+    DeltaT_mV x vth_mV             flagged in 1 cell(s), mean r=0.763
+
+wrote experiments/EXP-HUM10/result_hum10.json  [1326.7s]
+status=completed

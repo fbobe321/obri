@@ -1,0 +1,547 @@
+{
+  "n_skeletons": 142274,
+  "n_empty_or_unparsed": 0,
+  "total_nodes": 1680408,
+  "node_label_mix": {
+    "labeled_nodes": 370839,
+    "unlabeled_nodes": 1309569,
+    "myelinated_nodes": 59795,
+    "pct_labeled": 22.07,
+    "pct_myelinated": 3.56
+  },
+  "cell_class_6": {
+    "note": "class = swc_type % 1000 (0..5); '+myelin' = type>=1000 mirror. Node-level labels from H01 6-class classifier.",
+    "nodes_per_class": {
+      "0": 236164,
+      "1": 68956,
+      "2": 55159,
+      "3": 1764,
+      "4": 8707,
+      "5": 89
+    },
+    "nodes_per_class_pct": {
+      "0": 63.68,
+      "1": 18.59,
+      "2": 14.87,
+      "3": 0.48,
+      "4": 2.35,
+      "5": 0.02
+    },
+    "skeletons_with_class": {
+      "0": 101720,
+      "1": 32508,
+      "2": 17096,
+      "3": 365,
+      "4": 4536,
+      "5": 62
+    },
+    "skeletons_by_dominant_class": {
+      "0": 98325,
+      "1": 25853,
+      "2": 14865,
+      "3": 168,
+      "4": 2935,
+      "5": 21
+    }
+  },
+  "morphology_raw_units": {
+    "note": "coordinates in H01 segmentation voxel units; physical nm scale NOT applied (needs H01 volume metadata). Proportional/topological metrics are scale-invariant.",
+    "n_nodes_dist": {
+      "min": 1.0,
+      "p5": 3.0,
+      "p25": 5.0,
+      "median": 8.0,
+      "p75": 13.0,
+      "p95": 30.0,
+      "max": 15188.0,
+      "mean": 11.81
+    },
+    "cable_length_dist": {
+      "min": 0.0,
+      "p5": 16.68,
+      "p25": 33.5,
+      "median": 55.84,
+      "p75": 95.16,
+      "p95": 242.28,
+      "max": 137472.69,
+      "mean": 89.96
+    },
+    "n_branch_points_dist": {
+      "min": 0.0,
+      "p5": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 2.0,
+      "p95": 6.0,
+      "max": 1872.0,
+      "mean": 1.45
+    },
+    "n_endpoints_dist": {
+      "min": 1.0,
+      "p5": 1.0,
+      "p25": 1.0,
+      "median": 1.0,
+      "p75": 3.0,
+      "p95": 7.0,
+      "max": 1885.0,
+      "mean": 2.46
+    },
+    "bbox_diag_dist": {
+      "min": 0.0,
+      "p5": 15.6,
+      "p25": 26.5,
+      "median": 40.9,
+      "p75": 67.7,
+      "p95": 164.0,
+      "max": 7061.1,
+      "mean": 60.65
+    }
+  },
+  "neuron_scale_subset": {
+    "definition": "skeletons with >= 50 nodes (excludes tiny fragments)",
+    "n": 2216,
+    "cable_length_dist": {
+      "min": 275.55,
+      "p5": 391.38,
+      "p25": 500.4,
+      "median": 609.9,
+      "p75": 850.69,
+      "p95": 2125.23,
+      "max": 137472.69,
+      "mean": 1019.03
+    },
+    "n_branch_points_dist": {
+      "min": 0.0,
+      "p5": 0.0,
+      "p25": 2.0,
+      "median": 6.0,
+      "p75": 14.0,
+      "p95": 32.0,
+      "max": 1872.0,
+      "mean": 12.9
+    },
+    "bbox_diag_dist": {
+      "min": 66.4,
+      "p5": 103.57,
+      "p25": 227.1,
+      "median": 372.8,
+      "p75": 530.17,
+      "p95": 943.67,
+      "max": 7061.1,
+      "mean": 434.11
+    }
+  },
+  "sample_skeletons": [
+    {
+      "segment_id": "44554661751",
+      "n_nodes": 15188,
+      "cable_length_raw": 137472.69,
+      "n_branch_points": 1872,
+      "n_endpoints": 1885,
+      "bbox_diag_raw": 5840.1,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44554748390",
+      "n_nodes": 6556,
+      "cable_length_raw": 55718.62,
+      "n_branch_points": 1049,
+      "n_endpoints": 1056,
+      "bbox_diag_raw": 2956.7,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44540424377",
+      "n_nodes": 4618,
+      "cable_length_raw": 40769.81,
+      "n_branch_points": 668,
+      "n_endpoints": 674,
+      "bbox_diag_raw": 1596.2,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44526334395.1",
+      "n_nodes": 3949,
+      "cable_length_raw": 36009.84,
+      "n_branch_points": 477,
+      "n_endpoints": 481,
+      "bbox_diag_raw": 1570.7,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44526437417",
+      "n_nodes": 1758,
+      "cable_length_raw": 15275.23,
+      "n_branch_points": 259,
+      "n_endpoints": 262,
+      "bbox_diag_raw": 1216.6,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44540146439",
+      "n_nodes": 1603,
+      "cable_length_raw": 13610.33,
+      "n_branch_points": 256,
+      "n_endpoints": 258,
+      "bbox_diag_raw": 1040.0,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44554500948",
+      "n_nodes": 1545,
+      "cable_length_raw": 14226.36,
+      "n_branch_points": 142,
+      "n_endpoints": 143,
+      "bbox_diag_raw": 4296.0,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "1"
+    },
+    {
+      "segment_id": "44526670092",
+      "n_nodes": 1521,
+      "cable_length_raw": 13149.23,
+      "n_branch_points": 234,
+      "n_endpoints": 237,
+      "bbox_diag_raw": 1136.5,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44555697760",
+      "n_nodes": 1503,
+      "cable_length_raw": 13022.18,
+      "n_branch_points": 235,
+      "n_endpoints": 237,
+      "bbox_diag_raw": 958.9,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44554661751.96",
+      "n_nodes": 1345,
+      "cable_length_raw": 11722.99,
+      "n_branch_points": 188,
+      "n_endpoints": 190,
+      "bbox_diag_raw": 1619.0,
+      "n_myelinated_nodes": 3,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44526554706.1",
+      "n_nodes": 1334,
+      "cable_length_raw": 11570.48,
+      "n_branch_points": 197,
+      "n_endpoints": 198,
+      "bbox_diag_raw": 998.1,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44554661751.93",
+      "n_nodes": 1132,
+      "cable_length_raw": 9913.58,
+      "n_branch_points": 160,
+      "n_endpoints": 162,
+      "bbox_diag_raw": 1317.1,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44541082064",
+      "n_nodes": 1117,
+      "cable_length_raw": 9674.53,
+      "n_branch_points": 163,
+      "n_endpoints": 166,
+      "bbox_diag_raw": 895.0,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44554661751.33",
+      "n_nodes": 1064,
+      "cable_length_raw": 9163.46,
+      "n_branch_points": 159,
+      "n_endpoints": 160,
+      "bbox_diag_raw": 1215.3,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44554734830",
+      "n_nodes": 960,
+      "cable_length_raw": 8208.73,
+      "n_branch_points": 155,
+      "n_endpoints": 157,
+      "bbox_diag_raw": 940.1,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44540424377.8",
+      "n_nodes": 955,
+      "cable_length_raw": 8268.81,
+      "n_branch_points": 152,
+      "n_endpoints": 154,
+      "bbox_diag_raw": 744.9,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44526568951",
+      "n_nodes": 912,
+      "cable_length_raw": 7916.5,
+      "n_branch_points": 143,
+      "n_endpoints": 145,
+      "bbox_diag_raw": 604.5,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44554749183",
+      "n_nodes": 907,
+      "cable_length_raw": 7703.28,
+      "n_branch_points": 144,
+      "n_endpoints": 147,
+      "bbox_diag_raw": 740.9,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44554822635",
+      "n_nodes": 871,
+      "cable_length_raw": 8508.5,
+      "n_branch_points": 16,
+      "n_endpoints": 17,
+      "bbox_diag_raw": 7061.1,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "0"
+    },
+    {
+      "segment_id": "44540614531",
+      "n_nodes": 867,
+      "cable_length_raw": 7648.65,
+      "n_branch_points": 114,
+      "n_endpoints": 116,
+      "bbox_diag_raw": 757.7,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44554325167",
+      "n_nodes": 852,
+      "cable_length_raw": 8234.6,
+      "n_branch_points": 25,
+      "n_endpoints": 26,
+      "bbox_diag_raw": 6442.1,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "0"
+    },
+    {
+      "segment_id": "44540395990.1",
+      "n_nodes": 822,
+      "cable_length_raw": 7115.02,
+      "n_branch_points": 124,
+      "n_endpoints": 125,
+      "bbox_diag_raw": 958.0,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "43949099447",
+      "n_nodes": 807,
+      "cable_length_raw": 7089.76,
+      "n_branch_points": 119,
+      "n_endpoints": 121,
+      "bbox_diag_raw": 1377.2,
+      "n_myelinated_nodes": 101,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44554324996",
+      "n_nodes": 802,
+      "cable_length_raw": 6866.26,
+      "n_branch_points": 119,
+      "n_endpoints": 121,
+      "bbox_diag_raw": 887.4,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44540395915",
+      "n_nodes": 783,
+      "cable_length_raw": 6734.95,
+      "n_branch_points": 120,
+      "n_endpoints": 122,
+      "bbox_diag_raw": 693.7,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44554413474",
+      "n_nodes": 748,
+      "cable_length_raw": 6535.29,
+      "n_branch_points": 97,
+      "n_endpoints": 98,
+      "bbox_diag_raw": 765.7,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44554646964",
+      "n_nodes": 744,
+      "cable_length_raw": 6523.2,
+      "n_branch_points": 117,
+      "n_endpoints": 120,
+      "bbox_diag_raw": 706.0,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44526685729",
+      "n_nodes": 739,
+      "cable_length_raw": 6121.66,
+      "n_branch_points": 131,
+      "n_endpoints": 132,
+      "bbox_diag_raw": 954.6,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44540702992",
+      "n_nodes": 728,
+      "cable_length_raw": 6256.76,
+      "n_branch_points": 104,
+      "n_endpoints": 105,
+      "bbox_diag_raw": 814.7,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44555316972",
+      "n_nodes": 686,
+      "cable_length_raw": 5768.55,
+      "n_branch_points": 122,
+      "n_endpoints": 123,
+      "bbox_diag_raw": 689.8,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44540614747",
+      "n_nodes": 646,
+      "cable_length_raw": 5965.1,
+      "n_branch_points": 51,
+      "n_endpoints": 52,
+      "bbox_diag_raw": 3582.9,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "1"
+    },
+    {
+      "segment_id": "44526481675",
+      "n_nodes": 637,
+      "cable_length_raw": 5412.01,
+      "n_branch_points": 101,
+      "n_endpoints": 102,
+      "bbox_diag_raw": 870.9,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44554836159",
+      "n_nodes": 627,
+      "cable_length_raw": 5220.39,
+      "n_branch_points": 109,
+      "n_endpoints": 110,
+      "bbox_diag_raw": 717.3,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44540629808",
+      "n_nodes": 612,
+      "cable_length_raw": 5280.45,
+      "n_branch_points": 89,
+      "n_endpoints": 90,
+      "bbox_diag_raw": 720.3,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44554910085",
+      "n_nodes": 592,
+      "cable_length_raw": 4944.48,
+      "n_branch_points": 104,
+      "n_endpoints": 105,
+      "bbox_diag_raw": 632.7,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44540556368",
+      "n_nodes": 588,
+      "cable_length_raw": 5038.6,
+      "n_branch_points": 92,
+      "n_endpoints": 93,
+      "bbox_diag_raw": 584.2,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44526511064",
+      "n_nodes": 579,
+      "cable_length_raw": 5134.4,
+      "n_branch_points": 88,
+      "n_endpoints": 91,
+      "bbox_diag_raw": 685.4,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44554879934",
+      "n_nodes": 575,
+      "cable_length_raw": 5064.58,
+      "n_branch_points": 80,
+      "n_endpoints": 81,
+      "bbox_diag_raw": 753.0,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44526510447",
+      "n_nodes": 572,
+      "cable_length_raw": 5020.1,
+      "n_branch_points": 84,
+      "n_endpoints": 86,
+      "bbox_diag_raw": 612.8,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    },
+    {
+      "segment_id": "44555828146",
+      "n_nodes": 554,
+      "cable_length_raw": 4768.9,
+      "n_branch_points": 84,
+      "n_endpoints": 85,
+      "bbox_diag_raw": 658.3,
+      "n_myelinated_nodes": 0,
+      "dominant_class": "2"
+    }
+  ],
+  "_meta": {
+    "experiment": "EXP-HUM04",
+    "generated_utc": "2026-11-12T23:31:40Z",
+    "subset_zips": [
+      "1038.zip",
+      "1037.zip",
+      "1051.zip"
+    ],
+    "elapsed_sec": 29.6,
+    "source": "gs://h01-release/h01-scripts-supplementary-files/prune_a_batch_of_skeletons_ig_parallel/20200916c3_skeletons_6class_plus_myelin/"
+  }
+}

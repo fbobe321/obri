@@ -1,0 +1,13 @@
+description: G1 reproduction provenance
+artifacts:
+- name: shiu_drosophila_model
+  kind: code
+  source: https://github.com/philshiu/Drosophila_brain_model
+  version: 91bdd1e7dcf193f3e7ca5a8933497fcef63b7960
+  size_bytes: null
+  sha256: ''
+  local_path: external/Drosophila_brain_model
+  disposition: cloned (pinned by commit)
+  transformations: []
+  notes: brian2 2.10.1 (paper used 2.5.1)
+  recorded_at: ''

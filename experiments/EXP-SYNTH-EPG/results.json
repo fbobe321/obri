@@ -1,0 +1,406 @@
+{
+  "meta": {
+    "in_silico": true,
+    "evidence": "synthetic_validation / in-silico capability+sufficiency",
+    "n_synthetic_flies": 8,
+    "frames_per_fly": 4000,
+    "rate_hz": 9.18,
+    "a_warp_primary": 0.5,
+    "noise_frac": 0.1,
+    "tau_sweep": [
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      0.8
+    ],
+    "connectome": {
+      "n_epg": 51,
+      "n_er": 278,
+      "er_anchored": 264
+    },
+    "anchor_resultant": 0.635,
+    "NOT_a_biological_claim": true
+  },
+  "ladder_primary": {
+    "L0_full_knowledge": {
+      "connectome_recurrent": {
+        "mean": 17.27,
+        "ci95": [
+          14.99,
+          20.33
+        ]
+      },
+      "connectome_feedforward": {
+        "mean": 22.28,
+        "ci95": [
+          20.13,
+          25.0
+        ]
+      },
+      "raw_cue": {
+        "mean": 79.85,
+        "ci95": [
+          76.29,
+          83.18
+        ]
+      },
+      "lowpass_cue": {
+        "mean": 72.99,
+        "ci95": [
+          69.11,
+          76.82
+        ]
+      },
+      "scrambled_recurrence": {
+        "mean": 18.95,
+        "ci95": [
+          16.74,
+          21.81
+        ]
+      },
+      "drive_blind": {
+        "mean": 17.94,
+        "ci95": [
+          14.73,
+          21.72
+        ]
+      }
+    },
+    "L1_remove_ER_RFs": {
+      "connectome_recurrent": {
+        "mean": 18.84,
+        "ci95": [
+          16.57,
+          21.53
+        ]
+      },
+      "connectome_feedforward": {
+        "mean": 25.93,
+        "ci95": [
+          23.95,
+          28.14
+        ]
+      },
+      "raw_cue": {
+        "mean": 79.85,
+        "ci95": [
+          76.29,
+          83.18
+        ]
+      },
+      "lowpass_cue": {
+        "mean": 72.99,
+        "ci95": [
+          69.11,
+          76.82
+        ]
+      },
+      "scrambled_recurrence": {
+        "mean": 21.37,
+        "ci95": [
+          19.27,
+          23.83
+        ]
+      },
+      "drive_blind": {
+        "mean": 17.94,
+        "ci95": [
+          14.73,
+          21.72
+        ]
+      }
+    },
+    "L2_add_GCaMP_noise": {
+      "connectome_recurrent": {
+        "mean": 19.0,
+        "ci95": [
+          16.77,
+          21.63
+        ]
+      },
+      "connectome_feedforward": {
+        "mean": 25.99,
+        "ci95": [
+          23.97,
+          28.17
+        ]
+      },
+      "raw_cue": {
+        "mean": 79.78,
+        "ci95": [
+          76.19,
+          83.15
+        ]
+      },
+      "lowpass_cue": {
+        "mean": 72.87,
+        "ci95": [
+          68.88,
+          76.76
+        ]
+      },
+      "scrambled_recurrence": {
+        "mean": 21.49,
+        "ci95": [
+          19.4,
+          23.85
+        ]
+      },
+      "drive_blind": {
+        "mean": 18.12,
+        "ci95": [
+          14.87,
+          21.81
+        ]
+      }
+    },
+    "L3_remove_per_fly_offset": {
+      "connectome_recurrent": {
+        "mean": 57.49,
+        "ci95": [
+          28.26,
+          88.92
+        ]
+      },
+      "connectome_feedforward": {
+        "mean": 59.66,
+        "ci95": [
+          32.61,
+          88.56
+        ]
+      },
+      "raw_cue": {
+        "mean": 82.61,
+        "ci95": [
+          76.31,
+          89.99
+        ]
+      },
+      "lowpass_cue": {
+        "mean": 82.22,
+        "ci95": [
+          74.56,
+          91.04
+        ]
+      },
+      "scrambled_recurrence": {
+        "mean": 58.25,
+        "ci95": [
+          29.93,
+          88.84
+        ]
+      },
+      "drive_blind": {
+        "mean": 56.92,
+        "ci95": [
+          26.93,
+          89.47
+        ]
+      }
+    }
+  },
+  "capability_L0": {
+    "raw_cue_minus_connectome": {
+      "mean": 62.58,
+      "ci95": [
+        59.31,
+        65.83
+      ],
+      "connectome_better": true
+    },
+    "lowpass_cue_minus_connectome": {
+      "mean": 55.73,
+      "ci95": [
+        50.78,
+        60.6
+      ],
+      "connectome_better": true
+    },
+    "scrambled_recurrence_minus_connectome": {
+      "mean": 1.68,
+      "ci95": [
+        1.35,
+        2.02
+      ],
+      "connectome_better": true
+    },
+    "connectome_beats_raw_and_lowpass": true
+  },
+  "tau_selected_L0_median": 0.8,
+  "measurement_sufficiency_frontier": {
+    "ER_receptive_fields": {
+      "marginal_cost_deg": 1.57,
+      "ci95": [
+        1.07,
+        2.07
+      ],
+      "from": "L0_full_knowledge",
+      "to": "L1_remove_ER_RFs"
+    },
+    "clean_calcium_SNR": {
+      "marginal_cost_deg": 0.16,
+      "ci95": [
+        -0.0,
+        0.33
+      ],
+      "from": "L1_remove_ER_RFs",
+      "to": "L2_add_GCaMP_noise"
+    },
+    "per_fly_offset_registration": {
+      "marginal_cost_deg": 38.49,
+      "ci95": [
+        10.36,
+        68.03
+      ],
+      "from": "L2_add_GCaMP_noise",
+      "to": "L3_remove_per_fly_offset"
+    }
+  },
+  "dominant_missing_measurement": {
+    "name": "per_fly_offset_registration",
+    "marginal_cost_deg": 38.49,
+    "ci95": [
+      10.36,
+      68.03
+    ],
+    "from": "L2_add_GCaMP_noise",
+    "to": "L3_remove_per_fly_offset"
+  },
+  "sensitivity_to_ER_RF_warp": {
+    "a_warp_0.0": {
+      "connectome_recurrent_mae": 20.7,
+      "raw_cue_mae": 78.2,
+      "lowpass_cue_mae": 69.01,
+      "connectome_beats_raw_and_lowpass": true,
+      "raw_minus_connectome": 57.5,
+      "lowpass_minus_connectome": 48.31
+    },
+    "a_warp_0.3": {
+      "connectome_recurrent_mae": 18.88,
+      "raw_cue_mae": 79.06,
+      "lowpass_cue_mae": 70.55,
+      "connectome_beats_raw_and_lowpass": true,
+      "raw_minus_connectome": 60.18,
+      "lowpass_minus_connectome": 51.67
+    },
+    "a_warp_0.5": {
+      "connectome_recurrent_mae": 17.27,
+      "raw_cue_mae": 79.85,
+      "lowpass_cue_mae": 72.99,
+      "connectome_beats_raw_and_lowpass": true,
+      "raw_minus_connectome": 62.58,
+      "lowpass_minus_connectome": 55.73
+    },
+    "a_warp_0.7": {
+      "connectome_recurrent_mae": 15.6,
+      "raw_cue_mae": 80.68,
+      "lowpass_cue_mae": 74.5,
+      "connectome_beats_raw_and_lowpass": true,
+      "raw_minus_connectome": 65.07,
+      "lowpass_minus_connectome": 58.89
+    }
+  },
+  "faithful_world_L0": {
+    "mae": {
+      "connectome_recurrent": {
+        "mean": 76.2,
+        "ci95": [
+          69.82,
+          82.11
+        ]
+      },
+      "connectome_feedforward": {
+        "mean": 74.63,
+        "ci95": [
+          68.86,
+          80.37
+        ]
+      },
+      "raw_cue": {
+        "mean": 63.83,
+        "ci95": [
+          61.54,
+          65.68
+        ]
+      },
+      "lowpass_cue": {
+        "mean": 19.24,
+        "ci95": [
+          15.71,
+          23.15
+        ]
+      },
+      "scrambled_recurrence": {
+        "mean": 75.73,
+        "ci95": [
+          69.52,
+          81.69
+        ]
+      },
+      "drive_blind": {
+        "mean": 79.37,
+        "ci95": [
+          72.49,
+          85.9
+        ]
+      }
+    },
+    "capability": {
+      "raw_cue_minus_connectome": {
+        "mean": -12.37,
+        "ci95": [
+          -17.61,
+          -6.55
+        ],
+        "connectome_better": false
+      },
+      "lowpass_cue_minus_connectome": {
+        "mean": -56.96,
+        "ci95": [
+          -65.86,
+          -48.03
+        ],
+        "connectome_better": false
+      },
+      "scrambled_recurrence_minus_connectome": {
+        "mean": -0.47,
+        "ci95": [
+          -0.72,
+          -0.22
+        ],
+        "connectome_better": false
+      },
+      "connectome_beats_raw_and_lowpass": false
+    }
+  },
+  "plasticity_offset": {
+    "across_fly_offset_resultant": 0.394,
+    "across_fly_offset_deg": [
+      -80.5,
+      -179.4,
+      98.6,
+      -37.5,
+      -13.7,
+      -54.7,
+      9.0,
+      -110.9
+    ],
+    "within_fly_drift_early_deg_per_epoch": 11.722,
+    "within_fly_drift_late_deg_per_epoch": 0.317,
+    "interpretation": "per-fly cue->heading offset FORMS via anti-Hebbian ER->EPG plasticity, STABILIZES within fly (late drift ~0), and is SCATTERED across flies (low resultant) -> reproduces the across-fly ill-posedness (NEWDATA01 offset resultant ~0.155) in silico; this is what L3 removes."
+  },
+  "VERDICT": {
+    "capable_at_L0_connectome_world": true,
+    "capable_at_L0_faithful_world": false,
+    "dominant_missing_measurement": "per_fly_offset_registration",
+    "summary": "In silico with KNOWN ground truth: at L0 full-knowledge the connectome pipeline BEATS raw-cue AND low-pass when the true compass lies within the connectome channel (data-limited regime) -> the real-data failure is then DATA-limited, not a fundamental incapacity. BUT against a FAITHFUL full-circle compass the connectome drive LOSES even at L0 -> its capability is BOUNDED by the compressed ER->EPG routing (anchor resultant 0.635), a routing/extraction limit no ancillary measurement lifts. Within the data-limited regime, the dominant missing measurement is per_fly_offset_registration."
+  },
+  "runtime_s": 339.9,
+  "sizes": {
+    "n_synthetic_flies": 8,
+    "frames_per_fly": 4000,
+    "total_synthetic_frames": 32000,
+    "note": "pure-numpy sim, 1 thread, no external data"
+  }
+}

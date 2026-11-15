@@ -1,0 +1,57 @@
+{
+  "experiment": "EXP-HUM06",
+  "cells": [
+    {
+      "specimen": "531526539",
+      "verdict": {
+        "morph_sub_rmse_mV": 9.846,
+        "adex_sub_rmse_mV": 9.192,
+        "morph_better_sub_rmse": false,
+        "morph_sub_corr": 0.982,
+        "adex_sub_corr": 0.989,
+        "morph_count_err": 9.0,
+        "adex_count_err": 5.0
+      },
+      "morph_heldout": {
+        "sub_corr": 0.982,
+        "sub_rmse_mV": 9.846,
+        "nrmse": 0.759,
+        "gamma": 0.0,
+        "count_err": 9.0
+      },
+      "adex_heldout": {
+        "sub_corr": 0.989,
+        "sub_rmse_mV": 9.192,
+        "nrmse": 0.71,
+        "gamma": 0.0,
+        "count_err": 5.0
+      }
+    },
+    {
+      "specimen": "488386504",
+      "verdict": {
+        "morph_sub_rmse_mV": 10.298,
+        "adex_sub_rmse_mV": 9.136,
+        "morph_better_sub_rmse": false,
+        "morph_sub_corr": 0.994,
+        "adex_sub_corr": 0.995,
+        "morph_count_err": 3.0,
+        "adex_count_err": 3.0
+      },
+      "morph_heldout": {
+        "sub_corr": 0.994,
+        "sub_rmse_mV": 10.298,
+        "nrmse": 0.734,
+        "gamma": 0.12,
+        "count_err": 3.0
+      },
+      "adex_heldout": {
+        "sub_corr": 0.995,
+        "sub_rmse_mV": 9.136,
+        "nrmse": 0.653,
+        "gamma": 0.0,
+        "count_err": 3.0
+      }
+    }
+  ]
+}
