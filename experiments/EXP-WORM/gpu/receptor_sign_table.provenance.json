@@ -1,0 +1,155 @@
+{
+  "schema": "obri.exp-worm.receptor-sign-table/1",
+  "experiment": "EXP-WORM/ADD-MEASURED-PROPERTY candidate (b)",
+  "honesty_label": "receptor-expression-derived [INFERRED] postsynaptic synaptic sign; NOT per-edge measured. Independent modality (scRNA-seq) and datasets (CeNGEN + Fenyves NT atlas + Fenyves rule), distinct from the DANDI:001075 functional recordings.",
+  "build_timestamp_utc": "2026-11-24T06:15:07.155765+00:00",
+  "cengen_threshold": 4,
+  "cengen_threshold_note": "4 = stringent (wormneuroatlas default); highest-confidence receptor calls, fewest opposing-receptor conflicts.",
+  "rule": "Fenyves et al. 2020 NT+R: postsynaptic ionotropic receptor polarity x presynaptic NT identity. Covered = confident non-conflicting prediction; uncovered (no prediction / opposing-receptor conflict) -> B presyn default (M superset B).",
+  "nt_order": [
+    "Glu",
+    "ACh",
+    "GABA"
+  ],
+  "receptor_genes": {
+    "Glu": {
+      "excitatory": [
+        "glr-1",
+        "glr-2",
+        "glr-3",
+        "glr-4",
+        "glr-5",
+        "glr-6",
+        "glr-7",
+        "glr-8",
+        "nmr-1",
+        "nmr-2"
+      ],
+      "inhibitory": [
+        "glc-1",
+        "glc-2",
+        "glc-3",
+        "glc-4",
+        "avr-14",
+        "avr-15"
+      ]
+    },
+    "ACh": {
+      "excitatory": [
+        "acr-1",
+        "acr-2",
+        "acr-3",
+        "acr-4",
+        "acr-5",
+        "acr-6",
+        "acr-7",
+        "acr-8",
+        "acr-9",
+        "acr-10",
+        "acr-11",
+        "acr-12",
+        "acr-13",
+        "acr-14",
+        "acr-15",
+        "acr-16",
+        "acr-17",
+        "acr-18",
+        "acr-19",
+        "acr-20",
+        "acr-21",
+        "acr-23",
+        "acr-25",
+        "deg-3",
+        "des-2",
+        "lev-8",
+        "unc-29",
+        "unc-38",
+        "unc-63",
+        "eat-2"
+      ],
+      "inhibitory": [
+        "acc-1",
+        "acc-2",
+        "acc-3",
+        "lgc-47",
+        "lgc-48",
+        "lgc-49"
+      ]
+    },
+    "GABA": {
+      "excitatory": [
+        "exp-1",
+        "lgc-35"
+      ],
+      "inhibitory": [
+        "gab-1",
+        "ggr-1",
+        "ggr-2",
+        "ggr-3",
+        "lgc-36",
+        "lgc-37",
+        "lgc-38",
+        "unc-49"
+      ]
+    }
+  },
+  "sources": {
+    "connectome": {
+      "name": "Cook et al. 2019 hermaphrodite connectome",
+      "via": "cect ConnectomeToolbox Cook2019HermReader (EXP-CELEGANS01 loader)",
+      "exported_artifact": "experiments/EXP-WORM/gpu/outputs/cook_herm.npz",
+      "n_chem_edges": 3709,
+      "n_neurons": 302
+    },
+    "cengen": {
+      "name": "CeNGEN single-cell RNA-seq receptor expression",
+      "citation": "Taylor et al. 2021, Cell, doi:10.1016/j.cell.2021.06.023",
+      "accession": "GEO GSE136049 / cengen.org",
+      "version": null,
+      "description": "Taylor et al. 2021",
+      "delivered_via": "wormneuroatlas.Cengen (cengen.h5, cengen_021821_*)"
+    },
+    "nt_atlas": {
+      "name": "presynaptic neurotransmitter identity",
+      "citation": "Fenyves et al. 2020, PLoS Comput Biol, doi:10.1371/journal.pcbi.1007974 (PMID 33347479); NT assignments consistent with the Hobert-lab complete NT atlas (Wang/Hobert et al. 2024, eLife, doi:10.7554/eLife.95402)",
+      "delivered_via": "wormneuroatlas.SynapseSign (journal.pcbi.1007974.s003.xlsx, sheet '1. NT expr')"
+    },
+    "rule": {
+      "name": "Fenyves 2020 NT+R synaptic-sign rule",
+      "citation": "Fenyves et al. 2020, doi:10.1371/journal.pcbi.1007974",
+      "delivered_via": "wormneuroatlas.NeuroAtlas.get_chemical_synapse_sign + SynapseSign receptor gene table (sheet '2. Receptor gene table')"
+    }
+  },
+  "dandi_independence": {
+    "statement": "This table was built with ZERO access to the DANDI:001075 (Randi/Leifer) functional recordings or any held responses. It is a function only of CeNGEN expression, the Fenyves NT atlas, the Fenyves rule, and the anatomical Cook connectome.",
+    "functional_atlas_touched": false,
+    "guard": "h5py.File wrapper raises on any funatlas.h5 open; NeuroAtlas.load_signal_propagation_atlas monkeypatched to no-op.",
+    "held_responses_read": false
+  },
+  "counts": {
+    "n_neurons": 302,
+    "n_chem_edges": 3709,
+    "n_covered": 1199,
+    "n_fallback": 2510,
+    "coverage_frac": 0.32326772715017527,
+    "n_flips": 429,
+    "flip_fraction": 0.11566459962253976,
+    "covered_excitatory": 681,
+    "covered_inhibitory": 518,
+    "flip_nonGABA_presyn_to_inhibitory": 428,
+    "flip_GABA_presyn_to_excitatory": 1,
+    "B_presyn_default_inhibitory_edges": 135,
+    "cook_neurons_absent_from_atlas": [
+      "AWCL",
+      "AWCR",
+      "CANL",
+      "CANR"
+    ],
+    "edges_with_unmapped_pre": 0,
+    "edges_with_unmapped_post": 2
+  },
+  "outputs": {
+    "table": "receptor_sign_table.npz",
+    "provenance": "receptor_sign_table.provenance.json"
+  }
+}

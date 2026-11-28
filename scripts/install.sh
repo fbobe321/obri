@@ -10,10 +10,10 @@ cd "$ROOT"
 PYTHON="${PYTHON:-python3}"
 VENV="${VENV:-.venv}"
 
-echo "[obri] using $("$PYTHON" --version) at $(command -v "$PYTHON")"
+echo "[project-v] using $("$PYTHON" --version) at $(command -v "$PYTHON")"
 
 if [ ! -d "$VENV" ]; then
-    echo "[obri] creating virtualenv at $VENV"
+    echo "[project-v] creating virtualenv at $VENV"
     "$PYTHON" -m venv "$VENV"
 fi
 
@@ -21,10 +21,10 @@ fi
 source "$VENV/bin/activate"
 
 python -m pip install --upgrade pip >/dev/null
-echo "[obri] installing package (editable) with dev extras"
+echo "[project-v] installing package (editable) with dev extras"
 pip install -e ".[dev]"
 
-echo "[obri] running G0 check"
+echo "[project-v] running G0 check"
 python scripts/g0_check.py
 
-echo "[obri] install complete. Activate with: source $VENV/bin/activate"
+echo "[project-v] install complete. Activate with: source $VENV/bin/activate"

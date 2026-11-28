@@ -1,0 +1,90 @@
+{
+  "description": "Fixed ORI01 retrieval eval set. Realistic OBRI decision questions. ground_truth = registry record id(s) that HONESTLY answer the question (determined by the pilot author from docs/SCOREBOARD.md). 'duplicate_detection' questions are phrased as a PROPOSED experiment that matches already-done OBRI work; a hit means retrieval surfaced the prior work. This set is used ONLY for evaluation; retrievers are not tuned on it.",
+  "author_determined": true,
+  "questions": [
+    {
+      "qid": "Q01",
+      "question": "Have we tested whether a connectome predicts C. elegans stimulation responses?",
+      "ground_truth": ["EXP-CELEGANS01", "F-CELEGANS01-FALSIFIED"],
+      "type": "lookup"
+    },
+    {
+      "qid": "Q02",
+      "question": "What do we know about cross-session individual identity recovery from neural recordings?",
+      "ground_truth": ["EXP-IBL01", "F-SUBJECT-IDENTITY", "F-CROSS-DAY-FAILS"],
+      "type": "lookup"
+    },
+    {
+      "qid": "Q03",
+      "question": "Is Fish1.5 zebrafish EM connectivity openly accessible without authentication?",
+      "ground_truth": ["EXP-FISH00", "F-FISH-OPEN-ACCESS"],
+      "type": "lookup"
+    },
+    {
+      "qid": "Q04",
+      "question": "Does the specific fly connectome wiring beat a competent generic matched-class model?",
+      "ground_truth": ["EXP-PL18", "F-AXIS-C", "EXP-SYNTH-EPG3"],
+      "type": "lookup"
+    },
+    {
+      "qid": "Q05",
+      "question": "Can we recover a synapse's functional weight from preserved or static structural tissue?",
+      "ground_truth": ["EXP-BWSI04", "F-STRUCTURE-INSUFFICIENT", "EXP-BWSI05", "F-PRESERVATION-GAP"],
+      "type": "lookup"
+    },
+    {
+      "qid": "Q06",
+      "question": "Does a frozen population decoder transfer across days, and what fixes it?",
+      "ground_truth": ["EXP-NL04", "F-CROSS-DAY-FAILS", "F-CROSS-DAY-RECOVERABLE"],
+      "type": "lookup"
+    },
+    {
+      "qid": "Q07",
+      "question": "Is one scalar synaptic weight sufficient to checkpoint a synapse, or do we need pre/post components?",
+      "ground_truth": ["EXP-BWSI03", "F-SCALAR-WEIGHT-INSUFFICIENT"],
+      "type": "lookup"
+    },
+    {
+      "qid": "Q08",
+      "question": "Where does a learned memory physically live: current activation or silent persistent state?",
+      "ground_truth": ["EXP-BWSI01", "F-MEMORY-SILENT-STATE"],
+      "type": "lookup"
+    },
+    {
+      "qid": "Q09",
+      "question": "Do we have any positive real-data neural reconstruction result?",
+      "ground_truth": ["EXP-ALLEN01", "F-ALLEN01-POSITIVE"],
+      "type": "lookup"
+    },
+    {
+      "qid": "Q10",
+      "question": "Is the intracellular calcium time constant identifiable without optical calcium imaging?",
+      "ground_truth": ["EXP-NI04", "F-TAUCA-CALCIUM"],
+      "type": "lookup"
+    },
+    {
+      "qid": "Q11",
+      "question": "Proposal: fit a connectome-constrained model to predict held-out stimulated-neuron responses in C. elegans and test it against a stimulus-only baseline.",
+      "ground_truth": ["EXP-CELEGANS01", "F-CELEGANS01-FALSIFIED"],
+      "type": "duplicate_detection"
+    },
+    {
+      "qid": "Q12",
+      "question": "Proposal: test whether the real Drosophila mushroom-body wiring outperforms a random matched-class network on associative learning.",
+      "ground_truth": ["EXP-PL18", "EXP-CHKPT01", "F-AXIS-C"],
+      "type": "duplicate_detection"
+    },
+    {
+      "qid": "Q13",
+      "question": "Proposal: build a minimal serializable checkpoint of a trained fly mushroom-body circuit and check it reconstructs learned behaviour in a separate simulation.",
+      "ground_truth": ["EXP-CHKPT01", "EXP-CHKPT04", "F-IDENTITY-DISCARDABLE"],
+      "type": "duplicate_detection"
+    },
+    {
+      "qid": "Q14",
+      "question": "Proposal: predict held-out EPG heading-bump calcium in flies from the FlyWire connectome and a visual cue.",
+      "ground_truth": ["EXP-NEWDATA01", "EXP-NEWDATA02", "F-CONNECTOME-LOSES-CUE"],
+      "type": "duplicate_detection"
+    }
+  ]
+}

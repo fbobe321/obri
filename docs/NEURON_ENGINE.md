@@ -14,11 +14,11 @@ existing Project V packages (no duplication):
 
 | PRD concern | Implementation |
 |---|---|
-| Neuron models (biology) | `obri/cellular/traces.py` (passive, LIF, AdEx — numpy reference) + `obri/cellular/hh_neuron.py` (HH, **NEURON backend**) |
+| Neuron models (biology) | `projectv/cellular/traces.py` (passive, LIF, AdEx — numpy reference) + `projectv/cellular/hh_neuron.py` (HH, **NEURON backend**) |
 | Protocol / adapter | inject the *recorded* stimulus current → voltage trace + spikes; same protocol runs on numpy and NEURON backends (PRD §4.1) |
-| Data adapter | `obri/living/nwb_loader.py` (NWB icephys) |
+| Data adapter | `projectv/living/nwb_loader.py` (NWB icephys) |
 | Validation metrics | `traces.py`: spike-count error, Γ spike-coincidence (Jolivet), subthreshold-Vm RMSE |
-| Registry / scorecard | `obri.experiments` (provenance, `validated_against`) |
+| Registry / scorecard | `projectv.experiments` (provenance, `validated_against`) |
 
 Backends demonstrated: **numpy reference** (passive/LIF/AdEx) and **NEURON**
 (HH). GPU/event-driven/FPGA are deferred (PRD §7.2–7.3); no hardware authorized.

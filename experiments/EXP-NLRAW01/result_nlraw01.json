@@ -1,0 +1,253 @@
+{
+  "experiment": "EXP-NLRAW01",
+  "title": "Bounded single-channel signal characterization of the PROVISIONALLY-authenticated Neuralink Compression-Challenge recordings",
+  "date": "2026-11-19",
+  "phase": "NL-DATA01 Phase C (NL-RAW01)",
+  "evidence_class": "descriptive_signal_characterization (NOT inferential; NO neuron identification)",
+  "runtime_sec": 11.64,
+  "data_provenance": {
+    "label": "PROVISIONAL",
+    "source": "Neuralink Compression-Challenge archive (two byte-identical GitHub mirrors)",
+    "sha256": "a2288c85158f05eaf29b4d475c1128e061256511e65322090608ec90c2c2432a",
+    "sha256_matches_expected": true,
+    "committed_to_git": false,
+    "redistributed": false,
+    "terms_of_use": "Neuralink ToU: personal non-commercial use only; NO redistribution",
+    "n_files": 743,
+    "sample_rate_hz": 19531,
+    "nyquist_hz": 9765.5,
+    "channels": 1,
+    "bit_depth": 16
+  },
+  "labeling_rule": "PROVISIONALLY-authenticated single-channel Neuralink Compression-Challenge snippets; NOT independently verified against Neuralink's original; SINGLE-CHANNEL only (NO geometry / labels / cross-channel structure); broadband snippets of unknown analog-front-end provenance. Spike events are CANDIDATE threshold crossings, NOT sorted neurons. Amplitudes in ADU / int16 units \u2014 \u00b5V calibration UNKNOWN (unknown gain).",
+  "honesty": {
+    "candidate_spikes_not_sorted_neurons": "Reported spikes are CANDIDATE negative threshold crossings on the 300-3000 Hz band; they are NOT spike-sorted single units / identified neurons. No sorting, no neuron identity, no ground truth exists in this data.",
+    "single_channel_no_geometry": "Every file is independent single-channel broadband PCM. NO electrode geometry, NO channel identity, NO cross-channel timing, NO 1024-channel array structure.",
+    "units_adu_not_uv": "int16 ADU units throughout. \u00b5V calibration is UNKNOWN (unknown analog gain); literature comparison of amplitudes is QUALITATIVE only, never a \u00b5V equality claim.",
+    "descriptive_not_inferential": "All metrics are descriptive signal statistics. No biological model is fit; no neuron count, no decoding, no reconstruction is claimed."
+  },
+  "n_files_analyzed": 743,
+  "sampling": "ALL 743 files analyzed (no subsampling of files); AR(4) fit on a 40k-sample deterministic stride per file (bounded compute).",
+  "aggregate": {
+    "std_adu": {
+      "median": 1278.0478338452206,
+      "mean": 1689.7036140678242,
+      "min": 483.164878106783,
+      "max": 31173.465660639595,
+      "p10": 737.2156860807584,
+      "p90": 2258.2200990859956
+    },
+    "clip_fraction": {
+      "median": 0.0,
+      "mean": 0.0037716761878538035,
+      "min": 0.0,
+      "max": 0.7478400966670024,
+      "p10": 0.0,
+      "p90": 0.0
+    },
+    "noise_sigma_adu_spikeband": {
+      "median": 397.6473932067626,
+      "mean": 420.0499684686074,
+      "min": 5.463587897991415e-10,
+      "max": 3488.664960679488,
+      "p10": 280.2539754822714,
+      "p90": 529.1391112598606
+    },
+    "peak_snr_robust": {
+      "median": 3.6847134485624684,
+      "mean": 6265611686.710835,
+      "min": 2.9195013728661943,
+      "max": 4655349094860.405,
+      "p10": 3.3166444319232644,
+      "p90": 6.261941084367624
+    },
+    "bandpower_frac_lfp_lt300": {
+      "median": 0.7296342602121064,
+      "mean": 0.7139391829158448,
+      "min": 0.1387829975581341,
+      "max": 0.9496890707055582,
+      "p10": 0.5635555075239923,
+      "p90": 0.8419474035538348
+    },
+    "bandpower_frac_spike_300_3000": {
+      "median": 0.14515461638096114,
+      "mean": 0.1591462197738651,
+      "min": 0.0008610854935394638,
+      "max": 0.5901852258538488,
+      "p10": 0.041370554373021506,
+      "p90": 0.3033137830239433
+    },
+    "bandpower_frac_high_gt3000": {
+      "median": 0.03556369212903911,
+      "mean": 0.04695466844318435,
+      "min": 7.987902962081096e-05,
+      "max": 0.3703264239602254,
+      "p10": 0.010919602317058031,
+      "p90": 0.09654114797883387
+    },
+    "spike_over_high_power_ratio": {
+      "median": 3.6170154340528966,
+      "mean": 3.9733899695614197,
+      "min": 0.8047991325019543,
+      "max": 16.35837787583814,
+      "p10": 2.3307954941855433,
+      "p90": 5.875865453456997
+    },
+    "candidate_spike_rate_hz_k4": {
+      "median": 2.769568916619399,
+      "mean": 11.551481493932794,
+      "min": 0.0,
+      "max": 284.887259172221,
+      "p10": 0.3955140913925214,
+      "p90": 29.470720054393475
+    },
+    "candidate_spike_rate_hz_k5": {
+      "median": 0.395644687531652,
+      "mean": 6.180599099259275,
+      "min": 0.0,
+      "max": 284.0959056745204,
+      "p10": 0.0,
+      "p90": 14.99948507017615
+    },
+    "candidate_spike_mean_trough_amp_adu_k4": {
+      "median": 1892.1415917837578,
+      "mean": 2021.9609719352381,
+      "min": 0.0,
+      "max": 14431.768678842636,
+      "p10": 1213.4172803663157,
+      "p90": 2836.3834411665653
+    },
+    "entropy_bits_per_sample_raw16": {
+      "median": 6.246676053822347,
+      "mean": 6.273647953410098,
+      "min": 3.7624577578552403,
+      "max": 9.553312470293193,
+      "p10": 5.450562698284904,
+      "p90": 7.053462376725724
+    },
+    "entropy_bits_per_sample_quant8": {
+      "median": 4.317384955671021,
+      "mean": 4.351489266787153,
+      "min": 2.9355280166767135,
+      "max": 7.638555836729454,
+      "p10": 3.536796532325503,
+      "p90": 5.127096247575902
+    },
+    "ar4_1step_prediction_r2": {
+      "median": 0.905377140506242,
+      "mean": 0.880923178431964,
+      "min": 0.26659979112815513,
+      "max": 0.9999400359411525,
+      "p10": 0.7581943389576734,
+      "p90": 0.9728649862907756
+    },
+    "lag1_autocorr": {
+      "median": 0.949776935132189,
+      "mean": 0.9345848176782829,
+      "min": 0.5103316393449276,
+      "max": 0.9999674914760492,
+      "p10": 0.8663848971493976,
+      "p90": 0.9859060120795907
+    }
+  },
+  "clipping_structure": {
+    "total_clipped_samples": 277217,
+    "total_samples": 73383917,
+    "overall_clip_fraction": 0.0037776260975548636,
+    "n_files_with_any_clipping": 8,
+    "n_files_carrying_90pct_of_clipping": 5,
+    "note": "Clipping is concentrated in a minority of high-amplitude/saturated files, consistent with mixed channel gain/quality \u2014 NOT uniform across the corpus."
+  },
+  "candidate_spike_waveform_k4": {
+    "n_detections_pooled": 39357,
+    "window_pre_ms": 0.5,
+    "window_post_ms": 1.0,
+    "window_len_samples": 30,
+    "mean_waveform_adu": [
+      284.3652771053078,
+      238.8862323094445,
+      244.83107668012028,
+      306.9453602806409,
+      355.5213863968818,
+      255.23104199590327,
+      -121.54724221570244,
+      -790.71533176709,
+      -1596.8411149749575,
+      -2259.5783532505993,
+      -2515.1948011084187,
+      -2264.3878105488675,
+      -1624.4240918459373,
+      -852.2710944798622,
+      -198.36491931262486,
+      209.0265551865611,
+      386.10295032378025,
+      433.02690677404496,
+      449.8989874599632,
+      485.21278137635346,
+      534.7024598630273,
+      571.6495046892479,
+      577.6091971443618,
+      554.2520358375028,
+      516.4715248024805,
+      478.8432832670031,
+      447.1267678766543,
+      418.6582148890559,
+      388.08046678647685,
+      352.60872429772826
+    ],
+    "note": "Mean of CANDIDATE threshold-crossing snippets aligned on trough (k=4\u00b7sigma). NOT a sorted-unit template."
+  },
+  "quality_tiers": {
+    "rules": {
+      "dead_flat_if_std_lt_adu_or_sigma_lt_adu": [
+        600.0,
+        100.0
+      ],
+      "saturated_if_clip_fraction_gt": 0.02,
+      "active_cand_spikes_if_rate_k5_hz_in": [
+        1.0,
+        300.0
+      ],
+      "active_requires_spike_over_high_gt": 0.5,
+      "and_clip_fraction_le": 0.02,
+      "low_rate_structured": "non-dead, non-saturated remainder (rate_k5 < 1 Hz but band structure present)"
+    },
+    "counts": {
+      "active_cand_spikes": 292,
+      "low_rate_structured": 426,
+      "dead_flat": 23,
+      "saturated": 2
+    },
+    "n_plausible_neural_activity_conservative": 292,
+    "fraction_plausible_conservative": 0.39300134589502017,
+    "n_non_dead_carrying_spikeband_structure": 720,
+    "fraction_non_dead": 0.9690444145356663,
+    "n_dead_or_flat": 23,
+    "interpretation": "CONSERVATIVE: 292/743 (39%) files show clear supra-threshold candidate-spike activity (>=1 Hz at 5\u00b7sigma, spike>high band, no saturation). PERMISSIVE: only 23/743 files look genuinely dead/flat; the other 720 (97%) carry non-flat broadband signal with spike-band power above the high/noise band (median spike/high ~3.6x) \u2014 i.e. plausible neural-type structure, though many have a LOW candidate-event rate. 2 are clipping/saturation-dominated.",
+    "note": "DESCRIPTIVE, threshold-based tiers (not a trained classifier). 'Plausible neural activity' is an engineering signal-quality judgment, NOT a claim of identified neurons. CANDIDATE threshold crossings only."
+  },
+  "literature_comparison": {
+    "disclaimer": "QUALITATIVE only. \u00b5V calibration unknown -> amplitudes NOT compared in \u00b5V. Band definitions and rate plausibility compared against published ranges.",
+    "verified_references": [
+      {
+        "cite": "Quian Quiroga, Nadasdy, Ben-Shaul (2004)",
+        "title": "Unsupervised Spike Detection and Sorting with Wavelets and Superparamagnetic Clustering",
+        "venue": "Neural Computation",
+        "year": 2004,
+        "doi": "10.1162/089976604774201631",
+        "verified_via": "OpenAlex (2026-11-19)",
+        "used_for": "Robust MAD noise estimate sigma = median(|x|)/0.6745 and the k\u00b7sigma negative-threshold candidate-spike detector; spike band ~300-3000+ Hz."
+      },
+      {
+        "cite": "Buzsaki, Anastassiou, Koch (2012)",
+        "title": "The origin of extracellular fields and currents - EEG, ECoG, LFP and spikes",
+        "venue": "Nature Reviews Neuroscience",
+        "year": 2012,
+        "doi": "10.1038/nrn3241",
+        "verified_via": "OpenAlex (2026-11-19)",
+        "used_for": "Extracellular band structure: LFP (<~300 Hz) vs spike/unit band (~300-3000 Hz); extracellular spikes are brief (~1 ms) negative-dominant deflections; cortical single-unit rates typically ~0.1-50 Hz."
+      }
+    ],
+    "qualitative_findings": "Active-tier files show a 3-band structure (LFP / spike / high) with spike-band power above the high/noise band and brief (~1 ms) negative-going candidate events \u2014 the expected shape of extracellular unit activity. Candidate-spike rates and the ~1 ms trough-aligned mean waveform are order-of-magnitude consistent with the Buzsaki 2012 extracellular picture. Amplitudes are reported in ADU only; no \u00b5V claim is made."
+  }
+}

@@ -33,11 +33,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from obri.living.reconstruction import Passive              # noqa: E402
-from obri.synapses import chemical                          # noqa: E402
-from obri.synapses.plasticity import STDP                   # noqa: E402
-from obri.circuits import Network, IntegratedNeuron         # noqa: E402
-from obri.experiments import ExperimentRegistry, Scorecard  # noqa: E402
+from projectv.living.reconstruction import Passive              # noqa: E402
+from projectv.synapses import chemical                          # noqa: E402
+from projectv.synapses.plasticity import STDP                   # noqa: E402
+from projectv.circuits import Network, IntegratedNeuron         # noqa: E402
+from projectv.experiments import ExperimentRegistry, Scorecard  # noqa: E402
 
 DT = 0.01  # fine step: AdEx forward-Euler needs dt<=~0.01ms for stable hyperpolarization (see INTEGRATED_DIGITAL_NEURON.md)
 

@@ -34,10 +34,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from obri.living import nwb_loader, reconstruction as rec    # noqa: E402
-from obri.cellular import traces                             # noqa: E402
-from obri.embodiment.switch import NeuronSwitch, compare_to_biology  # noqa: E402
-from obri.experiments import ExperimentRegistry, Scorecard   # noqa: E402
+from projectv.living import nwb_loader, reconstruction as rec    # noqa: E402
+from projectv.cellular import traces                             # noqa: E402
+from projectv.embodiment.switch import NeuronSwitch, compare_to_biology  # noqa: E402
+from projectv.experiments import ExperimentRegistry, Scorecard   # noqa: E402
 from scipy.optimize import least_squares                         # noqa: E402
 
 CELL_FILE = "sub-676839274_ses-677060197_icephys.nwb"

@@ -17,7 +17,7 @@
 ## Honesty / scope (PRD §3, §16) — read this first
 - **Real STRUCTURE.** The circuit is the mushroom-body (MB) **PN→KC→MBON** sub-circuit
   extracted from the FlyWire/Shiu 630 connectome via
-  `obri.circuits.mushroom_body.extract_circuit` (563 PN, 5095 KC, 83 MBON; real
+  `projectv.circuits.mushroom_body.extract_circuit` (563 PN, 5095 KC, 83 MBON; real
   contact-count connectivity, excitatory feed-forward signs preserved).
 - **MODELLED dynamics.** Point-neuron membranes are a model: the project's Brian2-faithful
   **voltage-based LIF** from `EXP-FLY04b/torch_lif.py` (`dv/dt=(V₀−v+g)/τ_m`, α/exp synapse,

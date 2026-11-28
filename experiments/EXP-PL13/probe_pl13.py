@@ -51,10 +51,10 @@ from run_pl11 import (  # noqa: E402
     FullMBPlastic, kc_code_full, present, pct, COMPARTMENTS,
     _annotations, LEARN_ETA, N_TRIALS, N_ACTIVE_PN, SEEDS,
 )
-from obri.circuits.mushroom_body import (  # noqa: E402
+from projectv.circuits.mushroom_body import (  # noqa: E402
     MBModel, MBParams, extract_circuit, make_odor, similar_odor,
 )
-from obri.circuits.plastic_synapse import PlasticityParams  # noqa: E402
+from projectv.circuits.plastic_synapse import PlasticityParams  # noqa: E402
 from unified_rule import TimingParams  # noqa: E402
 
 RESULTS = os.path.join(HERE, "results_pl13.json")
@@ -446,7 +446,7 @@ def main():
         "e3_biological": "not_evaluable",
         "reuses_readonly": ["experiments/EXP-PL11/run_pl11.py (FullMBPlastic, scale circuit)",
                             "experiments/EXP-PL09/unified_rule.py",
-                            "obri/circuits/plastic_synapse.py (baseline_gain_weights)",
+                            "projectv/circuits/plastic_synapse.py (baseline_gain_weights)",
                             "experiments/EXP-PL01/baseline.py (via PL04/PL11)"],
         "seeds": SEEDS,
         "cross_seed_summary": summary,

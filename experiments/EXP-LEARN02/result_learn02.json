@@ -1,0 +1,359 @@
+{
+ "experiment": "EXP-LEARN02",
+ "title": "A better biological learning target: single-trial task-EVOKED cortical maps & movement kinematics (DANDI 001425 BraiDyn-BC) -- GATE + (if passed) learned-state checkpoint",
+ "date": "2026-11-17",
+ "prd": "v2.3 Program E / Continuation Workstream C",
+ "follows": "EXP-LEARN01 (negative: coarse day-success-rate near-unpredictable, drift-dominated latent)",
+ "evidence_class_ceiling": "held_out_biological_prediction + cross_session_biological_generalization",
+ "not_claimed": [
+  "causal_biological_validation",
+  "individual_specific_memory_state_preservation",
+  "single_neuron_or_synaptic",
+  "memory_engram",
+  "mind_upload"
+ ],
+ "scope": "mesoscale 44-region wide-field dF/F; motor-skill learning; observational (no perturbation).",
+ "seed": 1425,
+ "dandiset": "DANDI:001425",
+ "version": "0.250705.0947",
+ "license": "CC-BY-4.0",
+ "behaviour_source": "reused from EXP-LEARN01 verified gate (result_learn01.json)",
+ "model_subjects": [
+  "VG1-GC#52",
+  "VG1-GC#124",
+  "VG1-GC#51",
+  "VG1-GC#127",
+  "VG1-GC#73",
+  "VG1-GC#130",
+  "VG1-GC#117",
+  "VG1-GC#105"
+ ],
+ "chosen_days_per_subject": {
+  "VG1-GC#52": [
+   1,
+   5,
+   9,
+   13,
+   15
+  ],
+  "VG1-GC#124": [
+   1,
+   5,
+   9,
+   13,
+   15
+  ],
+  "VG1-GC#51": [
+   1,
+   5,
+   9,
+   13,
+   15
+  ],
+  "VG1-GC#127": [
+   1,
+   5,
+   9,
+   13,
+   15
+  ],
+  "VG1-GC#73": [
+   1,
+   5,
+   9,
+   13,
+   15
+  ],
+  "VG1-GC#130": [
+   1,
+   5,
+   9,
+   13,
+   15
+  ],
+  "VG1-GC#117": [
+   1,
+   5,
+   9,
+   13,
+   14
+  ],
+  "VG1-GC#105": [
+   1,
+   5,
+   9,
+   13,
+   15
+  ]
+ },
+ "n_sessions_requested": 40,
+ "cache_used": false,
+ "n_sessions_loaded": 40,
+ "roi_names": [
+  "AUDp_l",
+  "AUDs_l",
+  "MOp_l",
+  "MOs_l",
+  "OB_l",
+  "RSPagl_l",
+  "RSPd_l",
+  "SSp_bfd_l",
+  "SSp_ll_l",
+  "SSp_m_l",
+  "SSp_n_l",
+  "SSp_tr_l",
+  "SSp_ul_l",
+  "SSp_un_l",
+  "SSs_l",
+  "VISa_l",
+  "VISal_l",
+  "VISam_l",
+  "VISl_l",
+  "VISp_l",
+  "VISpm_l",
+  "VISrl_l",
+  "AUDp_r",
+  "AUDs_r",
+  "MOp_r",
+  "MOs_r",
+  "OB_r",
+  "RSPagl_r",
+  "RSPd_r",
+  "SSp_bfd_r",
+  "SSp_ll_r",
+  "SSp_m_r",
+  "SSp_n_r",
+  "SSp_tr_r",
+  "SSp_ul_r",
+  "SSp_un_r",
+  "SSs_r",
+  "VISa_r",
+  "VISal_r",
+  "VISam_r",
+  "VISl_r",
+  "VISp_r",
+  "VISpm_r",
+  "VISrl_r"
+ ],
+ "GATE_a_signal": {
+  "evoked_map_reliability": {
+   "mean_split_half_map_r": 0.9639452568401621,
+   "mean_region_shuffled_null_r": 0.011504834586056953,
+   "n_sessions": 40
+  },
+  "single_trial_kinematic_decode_heldout_trials": {
+   "peak_lever": {
+    "r2": 0.03316622541015357,
+    "r": 0.3781874774264588,
+    "shuffle_r2": -0.1128602514353021,
+    "n": 2742
+   },
+   "reaction_time": {
+    "r2": 0.04708683341708986,
+    "r": 0.38977881998879005,
+    "shuffle_r2": -0.1026450878635734,
+    "n": 2742
+   }
+  },
+  "interpretation": "evoked map must be reliable (split-half r >> region-shuffle null) AND at least one single-trial kinematic must decode held-out with R2>0 above a label-shuffle null.",
+  "PASS": true,
+  "best_kinematic": "reaction_time"
+ },
+ "GATE_b_separation": {
+  "held_out_trials_signal": true,
+  "cross_session_held_out": {
+   "reaction_time": {
+    "r2": 0.0011275644741817192,
+    "r": 0.2782898337803627,
+    "n": 619
+   },
+   "peak_lever": {
+    "r2": 0.007796897152491988,
+    "r": 0.21440581568537923,
+    "n": 619
+   }
+  },
+  "leave_subject_out": {
+   "reaction_time": {
+    "r2": -0.09654491506242824,
+    "r": 0.01733437233284702,
+    "n": 2742
+   },
+   "peak_lever": {
+    "r2": -0.11896442313831779,
+    "r": 0.03967106270771605,
+    "n": 2742
+   }
+  },
+  "best_cross_session_r2": 0.007796897152491988,
+  "interpretation": "two real splits: (i) held-out TRIALS (established in (a)) and (ii) held-out SESSIONS (train earlier days -> predict the LATEST day) + leave-SUBJECT-out. For a persistent-state experiment the target must generalize to a held-out SESSION (R2>0), not just held-out trials.",
+  "PASS": true
+ },
+ "GATE_c_learning_distinction": {
+  "amplitude_metric": {
+   "per_subject": [
+    {
+     "subject": "VG1-GC#52",
+     "learner": true,
+     "sr_gain": 0.4040473490675684,
+     "blue_amp_slope": 0.00996489902341888,
+     "uv_amp_slope": -0.028027093910184753,
+     "days": [
+      1,
+      5,
+      9,
+      13,
+      15
+     ]
+    },
+    {
+     "subject": "VG1-GC#124",
+     "learner": true,
+     "sr_gain": 0.36434723607021735,
+     "blue_amp_slope": 0.027772175687510066,
+     "uv_amp_slope": -0.02120933954987729,
+     "days": [
+      1,
+      5,
+      9,
+      13,
+      15
+     ]
+    },
+    {
+     "subject": "VG1-GC#51",
+     "learner": true,
+     "sr_gain": 0.29573736999579503,
+     "blue_amp_slope": 0.03556834454006476,
+     "uv_amp_slope": -0.05981021468596195,
+     "days": [
+      1,
+      5,
+      9,
+      13,
+      15
+     ]
+    },
+    {
+     "subject": "VG1-GC#127",
+     "learner": true,
+     "sr_gain": 0.17382011583189116,
+     "blue_amp_slope": 0.01335707092772563,
+     "uv_amp_slope": -0.02527966904093984,
+     "days": [
+      1,
+      5,
+      9,
+      13,
+      15
+     ]
+    },
+    {
+     "subject": "VG1-GC#73",
+     "learner": true,
+     "sr_gain": 0.1486843112634776,
+     "blue_amp_slope": 0.027908859105697372,
+     "uv_amp_slope": 0.01058339490999687,
+     "days": [
+      1,
+      5,
+      9,
+      13,
+      15
+     ]
+    },
+    {
+     "subject": "VG1-GC#130",
+     "learner": false,
+     "sr_gain": -0.27237064187509513,
+     "blue_amp_slope": -0.0010653958037624795,
+     "uv_amp_slope": 0.04639274964136692,
+     "days": [
+      1,
+      5,
+      9,
+      13,
+      15
+     ]
+    },
+    {
+     "subject": "VG1-GC#117",
+     "learner": false,
+     "sr_gain": -0.10623019841100012,
+     "blue_amp_slope": -0.018219089923390254,
+     "uv_amp_slope": 0.060654434507158454,
+     "days": [
+      1,
+      5,
+      9,
+      13,
+      14
+     ]
+    },
+    {
+     "subject": "VG1-GC#105",
+     "learner": false,
+     "sr_gain": -0.04410869270787787,
+     "blue_amp_slope": -0.030370286974969577,
+     "uv_amp_slope": 0.01581343338481906,
+     "days": [
+      1,
+      5,
+      9,
+      13,
+      15
+     ]
+    }
+   ],
+   "mean_blue_amp_slope_learners": 0.022914269856883343,
+   "mean_blue_amp_slope_nonlearners": -0.016551590900707437,
+   "n_learners": 5,
+   "n_nonlearners": 3,
+   "neural_amp_slope_vs_srgain_r": 0.681479009950947,
+   "blue_mean_abs_slope": 0.020528265248317377,
+   "uv_mean_abs_slope": 0.03347129120378814,
+   "blue_exceeds_uv_drift": false,
+   "note": "AMPLITUDE change is bleaching-prone; reported but NOT load-bearing for the verdict."
+  },
+  "pattern_metric_drift_robust": {
+   "blue_pattern_change_abs": 0.013630286113999055,
+   "uv_pattern_change_abs": 0.016044534807227027,
+   "blue_exceeds_uv": false,
+   "pattern_slope_vs_srgain_r": -0.3505017523343438
+  },
+  "decodability_metric_scale_invariant": {
+   "decodability_slope_vs_srgain_r": 0.22836661961646146,
+   "n_subjects": 8
+  },
+  "interpretation": "a GENUINE learning distinction must (i) track the behavioural curve / differ by learner status on a DRIFT-ROBUST metric (amplitude-normalized pattern change or scale-invariant decodability change) AND (ii) exceed the UV-isosbestic surrogate -- else it is the LEARN01 amplitude/bleaching drift confound riding the across-day axis.",
+  "PASS": false
+ },
+ "GATE_d_differs_from_learn01": {
+  "learn01_target": "coarse per-day success-RATE (1 scalar/session); all held-out absolute R2<=0 (near-unpredictable)",
+  "learn02_target": "single-trial task-EVOKED 44-region dF/F map + movement kinematics (trial-resolved, reliable)",
+  "structural_difference": true,
+  "evidence": "LEARN02 target shows evoked-map split-half r=0.964 and held-out single-trial decode R2=0.047 (>0); LEARN01 target had no held-out model beating the mean.",
+  "PASS": true
+ },
+ "GATE_e_persistence": {
+  "within_subject_across_day_map_r": 0.8810131474019517,
+  "cross_subject_map_r": 0.7561147324264932,
+  "cross_session_subject_identifiability_acc": 0.75,
+  "chance": 0.125,
+  "n_queries": 40,
+  "interpretation": "the evoked map is a SESSION-level property measured on separate days; if it is reproducible within subject across days AND identifies the subject across sessions above chance, it reflects a PERSISTENT subject-specific cortical representation (not a within-session transient).",
+  "PASS": true
+ },
+ "gate_summary": {
+  "GATE_a_signal": true,
+  "GATE_b_separation": true,
+  "GATE_c_learning_distinction": false,
+  "GATE_d_differs_from_learn01": true,
+  "GATE_e_persistence": true
+ },
+ "gate_pass": false,
+ "verdict": "GATE FAILED (GATE_c_learning_distinction) -> STOP: STEP 2 experiment NOT run. Evidence gap recorded; no learning claim manufactured.",
+ "runtime_s": 255.6,
+ "streamed_MB": 1514.6,
+ "streaming_note": "Only analysis-ready DfOverF dF/F (blue+UV, ~38 MB/session) + tiny downsampled lever/motion + trials streamed via remfile byte-range. Raw ~18 GB widefield stacks NEVER materialized. No large data committed. No PII (subject = mouse)."
+}

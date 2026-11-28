@@ -1,0 +1,1628 @@
+{
+  "queue_id": "allen_celltypes_allactive_B1_2026-11-27",
+  "created": "2026-11-27",
+  "created_by": "OBRI A1 biological-data-acquisition workstream",
+  "purpose": "Expand held Allen Cell Types single-neuron corpus to support B1 individual-neuron reconstruction benchmark (EXP-MAMM-NEURON01 / EXP-RECON-01). Cells with FULL TRIPLE: current-clamp ephys (step/ramp/noise) + reconstructed morphology (SWC) + published Allen all-active biophysical model (reproduce-ceiling).",
+  "source": "Allen Brain Map RMA API (api.brain-map.org) + AllenSDK CellTypesCache/BiophysicalApi",
+  "license": "Allen Institute Terms of Use \u2014 free for research with attribution/citation; NON-COMMERCIAL honored. Cite: Allen Cell Types Database, celltypes.brain-map.org.",
+  "gate": "A3 lightweight \u2014 PASS (GO, staged/bounded). See docs/ALLEN_CELLTYPES_ACQUISITION_2026-11-27.md",
+  "dedup_note": "Excludes 2 held HUMAN cells (531526539, 488386504) \u2014 they have ephys+SWC but NO published all-active model and are not in the all-active catalog; zero overlap. Pilot cell 333604946 SWC+fit.json already fetched+verified (sha256 recorded).",
+  "availability_universe": {
+    "all_active_full_triple": 107,
+    "species": "100% Mus musculus",
+    "perisomatic_models": 238,
+    "any_biophysical": 250,
+    "held_human_cells_ephys_morph_only": [
+      531526539,
+      488386504
+    ]
+  },
+  "target_count": 30,
+  "est_per_cell_mb": 97.5,
+  "est_total_gb": 2.86,
+  "budget_cap_gb": 3.5,
+  "download_policy": "BOUNDED, supervisor-launched. CPU + light network. Per-cell streaming via AllenSDK (no S3 bulk sync). Verify sha256 + record in catalog. NOT to be run by the acquisition scout.",
+  "storage_target": "data/raw/allen_celltypes/ (gitignored; provenance here)",
+  "cells": [
+    {
+      "specimen_id": 313862167,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "4",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497229152,
+      "swc_wkf_id": 759904806,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(313862167)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/759904806",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497229152)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 55554870,
+          "sha256": "325b03e6893c46410ca2e925e4cd0e0e24905ee8e485867899114ca145a5101d"
+        },
+        "swc": {
+          "bytes": 498619,
+          "sha256": "53f602a098bd2b23b8a6916977d4f9c84130aab57d30183d9a408ad7ad305889"
+        },
+        "json": {
+          "bytes": 5740,
+          "sha256": "d8a9cbcd0152a992cc0347b007ec06be44e92ae82d85a0c2960a6ce647114657"
+        }
+      }
+    },
+    {
+      "specimen_id": 314642645,
+      "cre_line": "Rorb-IRES2-Cre",
+      "cortical_layer": "4",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 497229138,
+      "swc_wkf_id": 491770142,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(314642645)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/491770142",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497229138)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 71364287,
+          "sha256": "8086e33bc40e85c7ec742ffca65cf079c13587734032a18727629e208d98eb5e"
+        },
+        "swc": {
+          "bytes": 79847,
+          "sha256": "0610eba77394b70fde8bf687871f25581e89bdbe8e1bc55b862a9f5e8802064f"
+        },
+        "json": {
+          "bytes": 5740,
+          "sha256": "b05f1a4f9bdf7ba7851238c28f88747a2f4d315eaa2922f3aafef3e13220f061"
+        }
+      }
+    },
+    {
+      "specimen_id": 314822529,
+      "cre_line": "Rorb-IRES2-Cre",
+      "cortical_layer": "5",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 497229124,
+      "swc_wkf_id": 495334940,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(314822529)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/495334940",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497229124)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 72256543,
+          "sha256": "93265596925bccfc1a6043d8f9533e756ba8b081367d69a16bfac2b0df67964f"
+        },
+        "swc": {
+          "bytes": 186145,
+          "sha256": "4c5f25ba8928cf0a742b375828b1b1c171cf1cacc96755099e9df5210277cb13"
+        },
+        "json": {
+          "bytes": 5737,
+          "sha256": "a8a5f14280f3a6bc1c614e972169f8068f6c8111701eb2cb42795bce9f09672e"
+        }
+      }
+    },
+    {
+      "specimen_id": 314831019,
+      "cre_line": "Scnn1a-Tg3-Cre",
+      "cortical_layer": "5",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 497229117,
+      "swc_wkf_id": 491119595,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(314831019)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/491119595",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497229117)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 19166558,
+          "sha256": "49b11c7c6f3901684f4fe211de298f8ff66493c8d781e3b4afcaed1b66b74c9a"
+        },
+        "swc": {
+          "bytes": 150241,
+          "sha256": "606d65fe0ec1fa579a5fec4575206d907baab6d84269d7da8359ff723f29361b"
+        },
+        "json": {
+          "bytes": 5739,
+          "sha256": "512e8becef949dcdf01fb3ee3efad1d7b9f1d5ae024fb3a491b2375ec4a86a4a"
+        }
+      }
+    },
+    {
+      "specimen_id": 318808427,
+      "cre_line": "Nr5a1-Cre",
+      "cortical_layer": "2/3",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 497229089,
+      "swc_wkf_id": 491119756,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(318808427)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/491119756",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497229089)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 50432181,
+          "sha256": "c3165dba999168807b61f4336ce93cd07c3bdd1cd8e1b1428d04d47070f1ce47"
+        },
+        "swc": {
+          "bytes": 66139,
+          "sha256": "d164756ef52670f151530999b7f510176886d6a478bf41d5dd67d658686c3deb"
+        },
+        "json": {
+          "bytes": 5738,
+          "sha256": "cbe718ebc0278cba628a62e0fac00d88bf47b0f909b93e41ffaf101266df00d5"
+        }
+      }
+    },
+    {
+      "specimen_id": 320207387,
+      "cre_line": "Scnn1a-Tg3-Cre",
+      "cortical_layer": "4",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 497229082,
+      "swc_wkf_id": 491392847,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(320207387)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/491392847",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497229082)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 101941434,
+          "sha256": "7ea86f72c07bc310f0b1dc728dbd784678aca250ee1401cb11f2d068918e9d7a"
+        },
+        "swc": {
+          "bytes": 142910,
+          "sha256": "776278669746cde41ab2ff3202cb667d5e96dff1f8bb688abf384662ead6d422"
+        },
+        "json": {
+          "bytes": 5733,
+          "sha256": "9913e7cf92b7afc2402350ba26ddf2791299ac87f2e16934d70644f181e570a4"
+        }
+      }
+    },
+    {
+      "specimen_id": 320654829,
+      "cre_line": "Rorb-IRES2-Cre",
+      "cortical_layer": "5",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 501349563,
+      "swc_wkf_id": 491119973,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(320654829)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/491119973",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(501349563)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 53057893,
+          "sha256": "fd164a3091fbbb3be358238088afa2e2f08981d49edffa87d55309931a9853ab"
+        },
+        "swc": {
+          "bytes": 100593,
+          "sha256": "82240e967b7a7ed093ad81a2935d09e7ab29d6174b79a2afe4a3bf715b3dadc9"
+        },
+        "json": {
+          "bytes": 5736,
+          "sha256": "dfb79324dca06f7aa35091cce39f9ae0fcc64e765c4d83223c7a47e2e53306bd"
+        }
+      }
+    },
+    {
+      "specimen_id": 320668879,
+      "cre_line": "Scnn1a-Tg2-Cre",
+      "cortical_layer": "4",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 497229075,
+      "swc_wkf_id": 491119502,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(320668879)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/491119502",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497229075)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 47933576,
+          "sha256": "dbf572a915fec0743026de2f82156e24dfbb94fb6888cbe5376cb32148d77f0a"
+        },
+        "swc": {
+          "bytes": 168493,
+          "sha256": "d86b2e4c2c3831ab5b3844499c2c81d1bcf3327ca6999bc799398b7519aa37af"
+        },
+        "json": {
+          "bytes": 5728,
+          "sha256": "88cfc92cd26370a94b45635064eada114f63bcf3b9fbe6feaf4c9899c4156544"
+        }
+      }
+    },
+    {
+      "specimen_id": 321906005,
+      "cre_line": "Nr5a1-Cre",
+      "cortical_layer": "4",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 497229061,
+      "swc_wkf_id": 495334978,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(321906005)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/495334978",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497229061)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 56303438,
+          "sha256": "267f3b06fadc9c8697e302188b07578e852735f3d42971ca4c330c978b974cb3"
+        },
+        "swc": {
+          "bytes": 83960,
+          "sha256": "659b05b4c5cdcdcbb9056c20c6c055e11524a5ca7032f9c8efce51d5f56e7ede"
+        },
+        "json": {
+          "bytes": 5735,
+          "sha256": "b066f11f2d61575f9e6dafdddd53a5fc50dc8bf4b2d9e2627dcfc515c354be5b"
+        }
+      }
+    },
+    {
+      "specimen_id": 323535089,
+      "cre_line": "Gad2-IRES-Cre",
+      "cortical_layer": "5",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 501349520,
+      "swc_wkf_id": 491119951,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(323535089)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/491119951",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(501349520)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 60868320,
+          "sha256": "99337d42a333d21b6bfbe5e197ddd7a84291b74696252067223538a0b7049ed4"
+        },
+        "swc": {
+          "bytes": 82442,
+          "sha256": "c7b74c85cf38a4255eb20176ea60758211fac980d34d9b7375c017909ab00a1a"
+        },
+        "json": {
+          "bytes": 5736,
+          "sha256": "1b9b65774195d7e9cb1128c0a80962c6bb1bea9792fbbf24839c830163746dc3"
+        }
+      }
+    },
+    {
+      "specimen_id": 324266189,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "2/3",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497230567,
+      "swc_wkf_id": 657301039,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(324266189)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/657301039",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497230567)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 57170096,
+          "sha256": "c88c7b761f6431858fb78145d5230a385c436438eb89e711b121070014ebbec5"
+        },
+        "swc": {
+          "bytes": 715164,
+          "sha256": "a5082215111a01519e231d3dfcccdfc15045214e82a65a429f570a40287f9bf4"
+        },
+        "json": {
+          "bytes": 5733,
+          "sha256": "2924013a4f417a1c3a19fc5fb59e005b2a8530a161ca51243f37cb70bf9018ea"
+        }
+      }
+    },
+    {
+      "specimen_id": 324493977,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "2/3",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497230547,
+      "swc_wkf_id": 657247333,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(324493977)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/657247333",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497230547)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 93243897,
+          "sha256": "cc94750ecf16ba60015914769a2ed993f294464ed18cd0554591585e8431f1ef"
+        },
+        "swc": {
+          "bytes": 597065,
+          "sha256": "1e31e2424dbc94091aad88282f858c9aed7e39016a690e5e7c81106cc379e7cc"
+        },
+        "json": {
+          "bytes": 5730,
+          "sha256": "081da374febd9e3ba4adf7b2b6038f2ac2b0bd099feda862f4bd666b70ab085b"
+        }
+      }
+    },
+    {
+      "specimen_id": 327962063,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "2/3",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497230511,
+      "swc_wkf_id": 491119421,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(327962063)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/491119421",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497230511)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 41280997,
+          "sha256": "15e73a7710c3c57c1b61eea46c5576a50f9016cfbe2ccd4bce9f2268628c89ae"
+        },
+        "swc": {
+          "bytes": 169774,
+          "sha256": "a79402cbe396c7cb44e8f7a3a5ef2af1a0b0136ed2f3efa90e7322a1e5174855"
+        },
+        "json": {
+          "bytes": 5738,
+          "sha256": "e39c2c02d4d85e0f314d4aefea70d2f46e87aa17afe3f8ca9c4fabcc142535fa"
+        }
+      }
+    },
+    {
+      "specimen_id": 333604946,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "2/3",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497230490,
+      "swc_wkf_id": 491119486,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(333604946)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/491119486",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497230490)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 64614041,
+          "sha256": "ccdd0aa62a4bbe3c7a946f4e7f32a86c5a10e6070b8980b2d7368d727bbe98e9"
+        },
+        "swc": {
+          "bytes": 309257,
+          "sha256": "7215269338ce2308c95b6f744a7237be5ed83d2b94ec8771ad597f009af6bf7b"
+        },
+        "json": {
+          "bytes": 5739,
+          "sha256": "8f30b0d5086b4a755202f57acc90e28e9450cf0cc6cd385034472357790c1dda"
+        }
+      }
+    },
+    {
+      "specimen_id": 341442651,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "2/3",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497230463,
+      "swc_wkf_id": 657253249,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(341442651)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/657253249",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497230463)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 87791928,
+          "sha256": "02604560436c649a91efdbc962fb08eec66372c152ba99c1b22590ef9d43262a"
+        },
+        "swc": {
+          "bytes": 496990,
+          "sha256": "af0d42f3b8834c1cbca1e4e6f2b09d215a8d3e1213f82027627377db1424fa63"
+        },
+        "json": {
+          "bytes": 5735,
+          "sha256": "194e9b947c6991a5108364af7dea064d577c3511eb530611f22e1dc73b8aafab"
+        }
+      }
+    },
+    {
+      "specimen_id": 382982932,
+      "cre_line": "Nr5a1-Cre",
+      "cortical_layer": "2/3",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497233292,
+      "swc_wkf_id": 674389901,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(382982932)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/674389901",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497233292)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 94207824,
+          "sha256": "d38b43fcbdf1c88dfa6741a565ac689289aef931d66b9eb6b64ca5598f237b63"
+        },
+        "swc": {
+          "bytes": 335924,
+          "sha256": "71bb551b6ed6ce2fa03d916a648b1bf5fbcb3aa5e902ac8abc413956631ef36c"
+        },
+        "json": {
+          "bytes": 5738,
+          "sha256": "bcffd56bbcec001be9ed329efd8badca3c2608d7a39a84fb94640b690deb5963"
+        }
+      }
+    },
+    {
+      "specimen_id": 396608557,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "5",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497233271,
+      "swc_wkf_id": 673116805,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(396608557)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/673116805",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497233271)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 66598376,
+          "sha256": "c5ddb39fa8303c650f9929cb38cfdfe31b474682e45cdeccdca6731ffe1c0b7f"
+        },
+        "swc": {
+          "bytes": 409092,
+          "sha256": "8a755b96f785bcd7ce7df0b774f8d2de7231a7c2180bc30050afb9c77bbbc01e"
+        },
+        "json": {
+          "bytes": 5738,
+          "sha256": "343272ac019528f21b6b3140ee97c39cf805b12c514dfeb367a5aabf33050314"
+        }
+      }
+    },
+    {
+      "specimen_id": 471077857,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "5",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497233075,
+      "swc_wkf_id": 491119236,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(471077857)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/491119236",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497233075)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 93680625,
+          "sha256": "dc5129c532f4046e7cd20201ab49f83781640be2e558caf8e9b3065c67834de5"
+        },
+        "swc": {
+          "bytes": 499675,
+          "sha256": "0f82e3868441baa90be40f58d548ed0ca2bef913ee851a88ea3dcda6c07f1aa1"
+        },
+        "json": {
+          "bytes": 5735,
+          "sha256": "6d7d44c1ef74550cfc7ee2d53f0de40f7df32d1a05a0bb5c4a517600bc0a4a54"
+        }
+      }
+    },
+    {
+      "specimen_id": 471129934,
+      "cre_line": "Rbp4-Cre_KL100",
+      "cortical_layer": "5",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 497233049,
+      "swc_wkf_id": 495335493,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(471129934)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/495335493",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497233049)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 117131886,
+          "sha256": "ecab60d2424d27d50f773ada32f669b8a88caa31469d552bf046c1511b59e085"
+        },
+        "swc": {
+          "bytes": 185694,
+          "sha256": "a810d5ae22263cfa8c9234ce3470eaa26d126a726f3c38d60a6dc6745ba89af5"
+        },
+        "json": {
+          "bytes": 5736,
+          "sha256": "62396e011e3ececc3489fa2882ababebeb99fef5aa12cdcd3f2054023fb6b443"
+        }
+      }
+    },
+    {
+      "specimen_id": 471819401,
+      "cre_line": "Ntsr1-Cre_GN220",
+      "cortical_layer": "6a",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 497232999,
+      "swc_wkf_id": 491771183,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(471819401)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/491771183",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497232999)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 118589265,
+          "sha256": "2e04e0ff71836fad2f4564b6a7bfad8c1220836f0b94bd54576f08ac049f9dd2"
+        },
+        "swc": {
+          "bytes": 107610,
+          "sha256": "ab7df3416fa491ffacfc8bd6db274bbda20bac2f587f081d88045bb4de3e4bef"
+        },
+        "json": {
+          "bytes": 5738,
+          "sha256": "f72db147660c010bfbdec70b80eb7be46fb99f398f98ab290a6f0cf40bf6780b"
+        }
+      }
+    },
+    {
+      "specimen_id": 473020156,
+      "cre_line": "Rorb-IRES2-Cre",
+      "cortical_layer": "4",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 497232985,
+      "swc_wkf_id": 491771277,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(473020156)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/491771277",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497232985)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 117588412,
+          "sha256": "2a52cf14d3f4b1150f2f792206d144ef85cad46d13cba9a45edec031bb5fc26d"
+        },
+        "swc": {
+          "bytes": 109123,
+          "sha256": "f0a53dfcd4ffbc0c941267d05c790cbf842a0325d01b6e2886701113e25bf6e6"
+        },
+        "json": {
+          "bytes": 5740,
+          "sha256": "8e4645b1df7939290a308aa7f42b250c042e15a147393db5d2caafc3ad19482b"
+        }
+      }
+    },
+    {
+      "specimen_id": 473540161,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "2/3",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497232978,
+      "swc_wkf_id": 760239950,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(473540161)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/760239950",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497232978)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 29776529,
+          "sha256": "ce8be402921be9078bfe12fda4ed7dbf22f99d8682aa108ea6fbbe5d57ae4ff0"
+        },
+        "swc": {
+          "bytes": 709642,
+          "sha256": "5144140c6ea43fe2651d6a9ddb104eb9f70af3c58756aec71f654be74227cc5c"
+        },
+        "json": {
+          "bytes": 5735,
+          "sha256": "20d2350f86492ebcd10085f77ed263dc07789fdecfbc635078a8e58865d50f24"
+        }
+      }
+    },
+    {
+      "specimen_id": 473601979,
+      "cre_line": "Rorb-IRES2-Cre",
+      "cortical_layer": "5",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 497232946,
+      "swc_wkf_id": 491392835,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(473601979)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/491392835",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497232946)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 19943344,
+          "sha256": "fa9929c10c13be1394a0cee63eb95e6f3ce7759a83a7e0a0b1fdca6e758c7d3f"
+        },
+        "swc": {
+          "bytes": 74534,
+          "sha256": "bf742a9d6941b0c39a1ddcbcebcd79f053120e55c15757225e7e88263d6c709b"
+        },
+        "json": {
+          "bytes": 5737,
+          "sha256": "7316d7b29be31dc33272fde6c92d71a5ed60a384f14afcc0afe2939e031073ff"
+        }
+      }
+    },
+    {
+      "specimen_id": 473943881,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "2/3",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497232939,
+      "swc_wkf_id": 657249259,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(473943881)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/657249259",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497232939)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 117284023,
+          "sha256": "a7cf4e18b0cfad9f6c62e7792801c2a0ff7c3a413641c0db7818e109db7933e7"
+        },
+        "swc": {
+          "bytes": 671681,
+          "sha256": "80fd8922fb66d7863c4638f38c36c0f3e998c53e0f5e1d79436da96379573661"
+        },
+        "json": {
+          "bytes": 5738,
+          "sha256": "1f0788d0f2746328c867565f9d68560f9e5ddaab1772750e5dfef98fba85d72a"
+        }
+      }
+    },
+    {
+      "specimen_id": 474626527,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "4",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497232925,
+      "swc_wkf_id": 491120375,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(474626527)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/491120375",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497232925)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 41391307,
+          "sha256": "49c607b20c35a485bdd1957b993c55daa62e8bf9d7338e9dfe9fd86233a28686"
+        },
+        "swc": {
+          "bytes": 412193,
+          "sha256": "8161fe655c2568eefd8b1e248ff7991c679aacc8d24f595d031a4305d1232919"
+        },
+        "json": {
+          "bytes": 5733,
+          "sha256": "6c3acfecea45e0f7fead874fe60c58231980c74ae0ea9090931d678d322bd508"
+        }
+      }
+    },
+    {
+      "specimen_id": 475057898,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "5",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497232918,
+      "swc_wkf_id": 491771292,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(475057898)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/491771292",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497232918)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 91624795,
+          "sha256": "ebfa9945508c7233ac22f330658a6fb0684d20034fac47c114747fee440d7fb6"
+        },
+        "swc": {
+          "bytes": 519900,
+          "sha256": "3525bc0071dac5dba0bc9ac6cbd0aeb0f1105cf7e8c246e21432c2f39fa5c614"
+        },
+        "json": {
+          "bytes": 5742,
+          "sha256": "70af1db111fdb7013d95c08ec9832791b78323991c7a8b6fbfa0bf5429e1d2f6"
+        }
+      }
+    },
+    {
+      "specimen_id": 475585413,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "1",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497232880,
+      "swc_wkf_id": 657300335,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(475585413)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/657300335",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497232880)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 88761627,
+          "sha256": "f68cedf27f18c1036d6b849c37f6e80f20ec03eefc979f0542101f3b15839b37"
+        },
+        "swc": {
+          "bytes": 353664,
+          "sha256": "77f16747ec6b46873d9e3253fa5591c7129bfc8b4a67730f2ff769927916ffff"
+        },
+        "json": {
+          "bytes": 5738,
+          "sha256": "49ae86d2c28b5523031f670196a9af61a50480002e4caeb49171df6151736992"
+        }
+      }
+    },
+    {
+      "specimen_id": 477127614,
+      "cre_line": "Slc17a6-IRES-Cre",
+      "cortical_layer": "2/3",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497232641,
+      "swc_wkf_id": 706381807,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(477127614)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/706381807",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497232641)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 75201928,
+          "sha256": "8845bf16d40a8de134ffc9a2b958e2602f027b58ed7cd927d337320c6b836a1d"
+        },
+        "swc": {
+          "bytes": 227511,
+          "sha256": "fb8db78303b87183f7602181cbaa606cd8f828bba4f01366d8011cd20027180a"
+        },
+        "json": {
+          "bytes": 5737,
+          "sha256": "13eb15d3ce711ee9ac7c1b96d1b51801578d669eed328b3b532f086518e2da68"
+        }
+      }
+    },
+    {
+      "specimen_id": 478110866,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "5",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497232593,
+      "swc_wkf_id": 759946060,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(478110866)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/759946060",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(497232593)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 54870071,
+          "sha256": "09d984580d2f2946892d51cb802601b91df9c73b7079eb0d7397b4e59a414fee"
+        },
+        "swc": {
+          "bytes": 460314,
+          "sha256": "916f7a6db75946da44787f3cffae32eb3e4a16b05c6fb2563478f8c3cc4e985f"
+        },
+        "json": {
+          "bytes": 5740,
+          "sha256": "d6a62248308bacdf9b64701c7853abbab836b973c1d4fad9a647be6304bb75b9"
+        }
+      }
+    },
+    {
+      "specimen_id": 483101699,
+      "cre_line": "Cux2-CreERT2",
+      "cortical_layer": "4",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 515175354,
+      "swc_wkf_id": 514351603,
+      "assets": {
+        "ephys_nwb": {
+          "fetch": "CellTypesCache.get_ephys_data(483101699)",
+          "est_mb": 95,
+          "protocols": [
+            "Long Square",
+            "Short Square",
+            "Ramp",
+            "Ramp to Rheobase",
+            "Noise 1",
+            "Noise 2",
+            "Square - 2s Suprathreshold",
+            "Short Square - Triple"
+          ]
+        },
+        "morphology_swc": {
+          "fetch": "well_known_file_download/514351603",
+          "est_mb": 0.5
+        },
+        "all_active_model": {
+          "fetch": "BiophysicalApi.cache_data(515175354)",
+          "est_mb": 2,
+          "includes": [
+            "fit.json",
+            "16 mod files",
+            "manifest",
+            "morphology"
+          ]
+        }
+      },
+      "status": "fetched_verified",
+      "fetched": {
+        "nwb": {
+          "bytes": 115341713,
+          "sha256": "5a1af970d6c7c3cc749324102c28c4fb07f2bece721fbe52827c75f189c861ee"
+        },
+        "swc": {
+          "bytes": 110033,
+          "sha256": "21cdf3cae7ca441c06398a837dcb22989ba73b2242fcb1cb0d65f72f094e8e86"
+        },
+        "json": {
+          "bytes": 5741,
+          "sha256": "d92df6d2c997418e369c6c65b7b4d35b268ed67c2cffad937094534b8c675d93"
+        }
+      }
+    }
+  ],
+  "fetch_result": {
+    "run_date": "2026-11-27",
+    "full_triple": 30,
+    "partial": 0,
+    "total_gb": 2.099,
+    "budget_gb": 3.5,
+    "budget_hit": false,
+    "catalog": "experiments/data_acquisition/allen_celltypes_catalog.json",
+    "fetcher": "experiments/data_acquisition/fetch_allen_celltypes.py"
+  }
+}

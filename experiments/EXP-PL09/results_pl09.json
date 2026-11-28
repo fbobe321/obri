@@ -393,5 +393,5 @@
     },
     "honest_bound": "summary-qualified; Handler plot-only + Yamada N=5-7 (raw traces not public, audit 12b151c); e3_biological = not_evaluable; synthetic_validation on a modeled rule; no human->fly transfer; no per-delay-point / per-condition fitting underlies any positive claim."
   },
-  "runtime_s": 0.325
+  "runtime_s": 0.318
 }

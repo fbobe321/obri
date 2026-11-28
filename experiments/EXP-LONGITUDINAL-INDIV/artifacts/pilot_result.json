@@ -1,0 +1,64 @@
+{
+  "freeze_commit": "664b928",
+  "exploratory": true,
+  "window": "clean block sessions 1-4, 28 conds, 250 cells",
+  "pairs": {
+    "0->1": {
+      "n_valid_queries": 244,
+      "tiefair_top1": 0.0027,
+      "top5": 0.041,
+      "gap": 1
+    },
+    "0->2": {
+      "n_valid_queries": 176,
+      "tiefair_top1": 0.0071,
+      "top5": 0.142,
+      "gap": 2
+    },
+    "0->3": {
+      "n_valid_queries": 248,
+      "tiefair_top1": 0.0036,
+      "top5": 0.0524,
+      "gap": 3
+    },
+    "1->2": {
+      "n_valid_queries": 178,
+      "tiefair_top1": 0.0045,
+      "top5": 0.0506,
+      "gap": 1
+    },
+    "1->3": {
+      "n_valid_queries": 248,
+      "tiefair_top1": 0.0054,
+      "top5": 0.0242,
+      "gap": 2
+    },
+    "2->3": {
+      "n_valid_queries": 247,
+      "tiefair_top1": 0.0101,
+      "top5": 0.0567,
+      "gap": 1
+    }
+  },
+  "observed_mean_tiefair_top1": 0.0056,
+  "top5_chance": 0.02,
+  "acc_by_learning_gap": {
+    "1": 0.0058,
+    "2": 0.0062,
+    "3": 0.0036
+  },
+  "null_mean": 0.0056,
+  "null_p99": 0.0056,
+  "null_p95": 0.0056,
+  "perm_p_value": 0.0,
+  "bootstrap_ci95": [
+    0.0026,
+    0.0091
+  ],
+  "decision": {
+    "exceeds_null_p99": false,
+    "boot_ci_lower_gt_null_median": false,
+    "effect_floor_0.06": false,
+    "verdict": "NULL/negative"
+  }
+}

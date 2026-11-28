@@ -1,0 +1,80 @@
+# Provenance manifest -- EXP-AJILE12 (OBRI PRD v2.3 Program B)
+# Human intracranial ECoG cross-session move-vs-rest decoding.
+# NO raw data is committed. Files are STREAMED over HTTP range requests (partial reads of
+# remote HDF5); only bounded slices (reach-interval table, electrode table, short ECoG
+# windows around a bounded set of reach events) are ever read. No bulk download.
+
+dataset:
+  name: AJILE12
+  full_title: "Long-term naturalistic human intracranial neural recordings and pose"
+  dandiset: "000055"
+  version: draft
+  archive_url: https://dandiarchive.org/dandiset/000055
+  license: CC-BY-4.0            # spdx:CC-BY-4.0 (confirmed from DANDI dandiset metadata)
+  species: human
+  modality: intracranial ECoG (500 Hz, microvolts) + upper-limb pose / reach events
+  n_subjects_total: 12
+  citation: >-
+    Peterson, Steven M.; Singh, Satpreet H.; Dichter, Benjamin; Scheid, Micheal;
+    Rao, Rajesh P. N.; Brunton, Bingni W. AJILE12: Long-term naturalistic human
+    intracranial neural recordings and pose. DANDI Archive, dandiset 000055.
+
+access:
+  method: HTTP range requests on presigned S3 URL (dependency-free HTTPRangeFile + h5py)
+  resolver: https://api.dandiarchive.org/api/dandisets/000055/versions/draft/assets/{asset_id}/
+  auth_required: false
+  verified: HTTP 206 Partial Content, valid HDF5; metadata + bounded slices only
+  bulk_download: false
+  raw_data_committed: false
+
+nwb_layout:
+  ecog: acquisition/ElectricalSeries/data        # (43200000, 94) float32, rate 500 Hz, conv 1e-6 V
+  reach_events: intervals/reaches                 # TimeIntervals: start_time, stop_time (+ features)
+  electrodes: general/extracellular_ephys/electrodes  # 'good' bool, x/y/z, location per channel
+  pose: processing/behavior/Position              # upper-limb keypoints (not used as features)
+
+# assets STREAMED (bounded partial reads only). sizes are the FULL remote file sizes
+# (for reference) -- only a small fraction of bytes is ever fetched.
+assets_streamed:
+  - subject: sub-01
+    role: day0_checkpoint
+    session: ses-3
+    asset_id: 7b9e2ca1-9097-488a-b4e9-ac407fb31457
+    path: sub-01/sub-01_ses-3_behavior+ecephys.nwb
+    full_size_gb: 15.9
+  - subject: sub-01
+    role: heldout_different_day
+    session: ses-4
+    asset_id: f47baec3-984b-419c-998e-b47414f9aa4c
+    path: sub-01/sub-01_ses-4_behavior+ecephys.nwb
+    full_size_gb: 15.9
+  - subject: sub-02
+    role: day0_checkpoint
+    session: ses-3
+    asset_id: 42f73251-88be-4407-a7bf-4ea671bbb448
+    path: sub-02/sub-02_ses-3_behavior+ecephys.nwb
+    full_size_gb: 13.9
+  - subject: sub-02
+    role: heldout_different_day
+    session: ses-4
+    asset_id: f908df60-207d-452b-81a8-3b47680d31c9
+    path: sub-02/sub-02_ses-4_behavior+ecephys.nwb
+    full_size_gb: 13.9
+  - subject: sub-03
+    role: day0_checkpoint
+    session: ses-3
+    asset_id: 5122cc42-981c-4fa3-92f4-5f9ccfb8c092
+    path: sub-03/sub-03_ses-3_behavior+ecephys.nwb
+    full_size_gb: 13.0
+  - subject: sub-03
+    role: heldout_different_day
+    session: ses-4
+    asset_id: 263d8a0a-167b-4a35-83b6-f924a455178f
+    path: sub-03/sub-03_ses-4_behavior+ecephys.nwb
+    full_size_gb: 13.0
+
+# per-run streamed-bytes accounting is written to result_ajile12.json
+# (per_subject[*].day0_meta.mb_streamed / heldout_meta.mb_streamed).
+privacy:
+  pii: none copied; subjects referenced by de-identified labels only (sub-01..sub-03)
+  deidentified: true

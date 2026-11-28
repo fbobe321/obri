@@ -1,0 +1,80 @@
+# Provenance manifest - Fish1.5 (clem_zfish1) larval-zebrafish CLEM
+# EXP-FISH01 (PRD_CAUSAL_TWIN Flagship B). CC-BY-4.0. No large data committed.
+# Every source below is read by BOUNDED HTTP range-reads only (NO bulk download);
+# the CAVE/auth whole-volume is NOT used.
+dataset:
+  name: Fish1.5 / clem_zfish1
+  species: larval zebrafish (Danio rerio)
+  region: anterior hindbrain
+  same_animal: true
+  specimen_id: clem_zfish1
+  paper: >-
+    Boulanger-Weill, Kaempf, Bahl et al., Correlative light and electron microscopy
+    reveals synaptic motifs for evidence accumulation in larval zebrafish
+  preprint_doi: 10.1101/2025.03.14.643363
+license: CC-BY-4.0
+
+sources:
+  - id: functional_calcium
+    file: clem_zfish1_functional_data.h5
+    zenodo_record: 10.5281/zenodo.19231045
+    url: https://zenodo.org/api/records/19231045/files/clem_zfish1_functional_data.h5/content
+    size_bytes: 589249712
+    credential: none
+    access: OPEN
+    read_mode: >-
+      direct-path HDF5 group reads (neuron_<functional_id>) over an on-disk fsspec
+      blockcache; the ~15,017-group root CANNOT be enumerated under the bounded
+      budget, so only a TIME-BOXED SUBSAMPLE of unit_centroid_ants_registered was read.
+    used_for: STEP0 registration gate (functional ROI centroids, subsample)
+    mirror: 10.5281/zenodo.16893093 (fish1.5_functional_data.h5, identical size)
+  - id: proofread_circuit
+    file: traced_axons_neurons.zip
+    zenodo_record: 10.5281/zenodo.19231045
+    url: https://zenodo.org/api/records/19231045/files/traced_axons_neurons.zip/content
+    size_bytes: 5594632503
+    credential: none
+    access: OPEN
+    read_mode: >-
+      ZIP64 central-directory parsed via range-reads; individual members
+      range-extracted and inflated (SWC headers partially inflated for metadata +
+      soma node + presynapse partner list; per-cell *_dynamics.hdf5 ~41KB fully
+      extracted for dF/F). NO full-zip download.
+    used_for: EM somata (301), cell classes/E-I/projection, presyn connectivity, dF/F (97)
+  - id: ants_field
+    file: ANTs_dfield_inverse.nii.gz
+    zenodo_record: 10.5281/zenodo.19231045
+    size_bytes: 1750249739
+    credential: none
+    access: OPEN
+    read_mode: NOT read (1.75GB nonlinear warp exceeds the bounded budget)
+    note: >-
+      Exact functional<->EM frame reconciliation needs this field; a global-similarity
+      surrogate was used for the gate instead (documented as a limitation).
+  - id: identity_table
+    file: all_reconstructed_neurons.csv
+    repo: github.com/jboulanger91/Zebrafish_CLEM (branch main)
+    path: "1. Downloading_neuronal_morphologies_and_metadata/all_reconstructed_neurons.csv"
+    rows: 301
+    credential: none
+    access: OPEN
+    used_for: functional_id per proofread neuron; EM ids; class/E-I/projection labels
+  - id: extract_script_ref
+    repo: github.com/jboulanger91/fish1.5-notebooks (branch main)
+    path: scripts/extract_functional_data.py
+    used_for: documents h5 schema (neuron_<N> groups; functional_id == global unit index)
+
+auth_gated_NOT_used:
+  - component: full EM volume / live synapse query / complete ~62745-cell segmentation
+    route: CAVE lichtman_zebrafish_hindbrain @ https://proofreading.zetta.ai
+    credential: CAVE token + admin-created account (email boulangerweill@fas.harvard.edu)
+    status: NOT used (bounded test runs entirely on the OPEN 301-neuron circuit)
+
+guardrails:
+  no_bulk_download: true
+  no_large_data_committed: true
+  committed_artifacts: [exp_fish01.py, result_fish01.json]   # small text/JSON only
+  intermediate_cache: /tmp/fish01_cache (gitignored; NOT committed)
+  no_pii: fish
+  do_not_substitute_generic_connectome_unlabeled: true   # class-matched null is the LABELED generic
+  different_fish_not_collapsed: biorxiv 2025.06.12.659365 is a DIFFERENT fish

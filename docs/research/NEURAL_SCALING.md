@@ -14,12 +14,12 @@
 
 ## 1. What this delivers
 A reusable, deterministic connectome graph-expansion module with provenance:
-`obri/scaling/graph_expand.py` (+ `obri/scaling/__init__.py`). It loads
+`projectv/scaling/graph_expand.py` (+ `projectv/scaling/__init__.py`). It loads
 the real 630-release connectome once and expands it under two explicit growth
 rules, with a compact `scipy.sparse`-compatible representation, memory estimation
 before allocation, invariant validation, and checkpointing.
 
-- Module: `obri/scaling/graph_expand.py`
+- Module: `projectv/scaling/graph_expand.py`
 - Pilot: `experiments/EXP-NSE01/run_pilot.py` → `experiments/EXP-NSE01/pilot_stats.json`
 - Tests: `tests/test_scaling.py`
 
@@ -29,7 +29,7 @@ numpy arrays — `pre`/`post` (int32 node indices), `contacts` (int32, the Shiu
 `Connectivity` synaptic-contact weight), `sign` (int8, **+1 excitatory /
 -1 inhibitory**, the Shiu `Excitatory` column). `to_csr()` compiles to a
 `scipy.sparse` CSR matrix `W[post, pre]` of signed weights (`sign * contacts`,
-float32), matching `obri.connectome.graph.Connectome.sparse_weight_matrix`.
+float32), matching `projectv.connectome.graph.Connectome.sparse_weight_matrix`.
 
 Edge cost = 13 bytes (int32·3 + int8). CSR adds `nnz·8 + (n+1)·4`. Both are
 reported by `estimate_memory(n_nodes, n_edges)` and checked *before* allocating.

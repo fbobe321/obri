@@ -12,7 +12,7 @@ Honesty: synthetic_validation — biologically-motivated local rules, not fit to
 import numpy as np
 import pytest
 
-from obri.circuits.plastic_synapse import (
+from projectv.circuits.plastic_synapse import (
     ObservationModel, PlasticityParams, RULES, baseline_gain_weights, make_rule,
 )
 

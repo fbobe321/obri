@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from obri.embodiment.switch import NeuronSwitch, compare_to_biology
+from projectv.embodiment.switch import NeuronSwitch, compare_to_biology
 
 
 def _sim_with_spikes(spike_idx, n, vrest=-70.0, vpeak=20.0):

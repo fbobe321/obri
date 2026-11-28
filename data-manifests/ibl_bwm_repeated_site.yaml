@@ -1,0 +1,63 @@
+# Data provenance manifest — EXP-IBL01 (PRD v2.3 §9 data-acquisition record)
+# IBL Brain-Wide Map — REPEATED-SITE insertions (cross-animal, same coordinate).
+# Streaming-only via ONE-api (public openalyx; S3-backed). NO bulk download, NO raw ap.cbin,
+# NO video. NO recordings redistributed. NO large data committed to the repo.
+dataset:
+  id: "IBL Brain-Wide Map — repeated-site / reproducible-ephys subset"
+  tag: "2022_Q2_IBL_et_al_RepeatedSite"
+  source: "International Brain Laboratory (IBL)"
+  publication:
+    - "IBL et al., A brain-wide map of neural activity during complex behaviour, Nature (2025), doi:10.1038/s41586-025-09235-0"
+    - "IBL et al., Reproducibility of in vivo electrophysiological measurements in mice (repeated-site / reproducible-ephys), eLife (2024)"
+  access:
+    route: "ONE-api -> https://openalyx.internationalbrainlab.org (public read-only Alyx)"
+    credentials: "documented PUBLIC credentials (username=intbrainlab, password=international) — NOT an access bypass"
+    s3_mirror: "s3://ibl-brain-wide-map-public (anonymous, not requester-pays) — not used for bulk here"
+  version: "openalyx public release as streamed 2026-11-17 (ONE-api 3.6.2; iblatlas 1.3.1 Beryl mapping)"
+  license: "CC-BY-4.0 — VERIFIED (AWS Open Data registry + Nature 2025 + IBL data policy). Attribution to IBL required."
+  access_restrictions: "none — public read-only server + anonymous S3 mirror"
+  species: "Mus musculus (house mouse). Mouse nicknames (e.g. NYU-45) are animal IDs -> NO human PII."
+  modality: "extracellular electrophysiology (Neuropixels 1.0); spike-sorted (pykilosort) spike times + clusters + QC"
+  repeated_site:
+    description: "~83 insertions at ONE canonical stereotaxic coordinate (~ -2243 AP, -2000 ML, 15 deg), each in a DIFFERENT animal."
+    interpretation: "CROSS-ANIMAL reproducibility of a LOCATION — NOT same-neuron re-identification, NOT within-animal longitudinal continuity."
+  known_limitations:
+    - "Acute recordings: NO cross-day same-neuron identity -> literal same-neuron checkpoint is DATA-BLOCKED on IBL (EXP-IBL00)."
+    - "Different animals have different neurons at the same coordinate -> cross-animal transfer requires a common feature space (here: normalized-depth bins)."
+    - "Spike-sorting / QC noise -> gate on clusters.metrics label and firing rate."
+    - "Behaviour: choice is confounded by movement (wheel) -> stimulus SIDE used as the externally-defined, less-confounded target; wheel-only baseline reported."
+
+acquisition:
+  acquisition: "streamed per-session: _ibl_trials.table.pqt + spikes.{times,clusters} + clusters.{channels,depths,metrics} + channels.brainLocationIds_ccf_2017 + wheel"
+  bulk_download: false
+  raw_apcbin: false
+  video: false
+  cache_location: "OUTSIDE the repo (~/Downloads/ONE/...); spike tables ~0.3-0.4 GB/probe; total bounded to a few GB; NEVER committed"
+  n_sessions_requested: 8
+  n_animals_loaded: 8
+  subjects: [UCLA037, ibl_witten_27, ZFM-02368, ibl_witten_13, SWC_058, SWC_042, NYU-45, NYU-12]
+  one_insertion_per_animal: true          # cross-animal integrity (no animal appears twice)
+  trials: "non-zero-contrast trials only; stimulus side L/R target; >=150 usable trials/session"
+  spike_window_s: [0.0, 0.2]              # post-stimOn count window
+  unit_qc: "clusters.metrics label >= 0.5 AND firing_rate >= 1.0 Hz"
+  regions_analyzed:                        # Beryl (Allen CCF atlas) labels — from anatomy, not activity
+    VISa: {n_animals: 6, units_per_animal: {UCLA037: 30, ZFM-02368: 37, ibl_witten_13: 30, SWC_042: 11, NYU-45: 13, NYU-12: 22}}
+    CA1:  {n_animals: 7, units_per_animal: {UCLA037: 26, ibl_witten_27: 9, ZFM-02368: 19, ibl_witten_13: 21, SWC_042: 13, NYU-45: 21, NYU-12: 17}}
+    DG:   {n_animals: 7, units_per_animal: {UCLA037: 6, ZFM-02368: 15, ibl_witten_13: 10, SWC_058: 11, SWC_042: 21, NYU-45: 16, NYU-12: 7}}
+    LP:   {n_animals: 5, units_per_animal: {ZFM-02368: 121, ibl_witten_13: 81, SWC_058: 87, NYU-45: 53, NYU-12: 23}}
+    PO:   {n_animals: 3, units_per_animal: {ZFM-02368: 123, ibl_witten_13: 63, NYU-45: 135}}
+
+usage_in_experiment:
+  experiment: EXP-IBL01
+  evidence_class: cross_session_biological_generalization
+  target_variable: stimulus_side
+  scope: "population-level DECODING reproducibility across INDIVIDUALS at a fixed repeated-site coordinate; shared vs individual-specific components reported SEPARATELY"
+  not_claimed: [causal_validation, individual_memory_state_preservation, synaptic_weight_recovery, same_neuron_cross_day_identity, mind_upload, "decoder == individual state", "depth-bin == neuron"]
+  leakage_safeguards:
+    - "pseudo-session null relabels from the block prior only (never splits one recording into fake sessions)"
+    - "leave-ONE-animal-out: held-out animal never in train; animal IDs asserted disjoint"
+    - "within-session CV held-out trials; z-score + fit on train trials only"
+    - "common cross-animal space from normalized DEPTH (anatomy), label-free feature; region labels from Allen CCF atlas"
+    - "frozen checkpoint reloaded in fresh namespace, applied with NO refit"
+  data_committed: "NONE (code + result JSON + manifest + docs + tests only)"
+  reproduce: ".venv/bin/python experiments/EXP-IBL01/exp_ibl01.py   # deterministic seed=0, ~3.5 min, bit-identical re-run verified"

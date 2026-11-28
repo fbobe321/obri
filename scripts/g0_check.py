@@ -43,9 +43,9 @@ def main() -> int:
 
     # 1. Package imports + core round-trip
     try:
-        from obri.connectome import generators
-        from obri.models import get_model, available
-        from obri.simulators import SimulationRuntime
+        from projectv.connectome import generators
+        from projectv.models import get_model, available
+        from projectv.simulators import SimulationRuntime
         c = generators.erdos_renyi(n=50, p=0.05, seed=0)
         rt = SimulationRuntime(c, get_model("lif"), seed=0)
         res = rt.run(10)
@@ -57,7 +57,7 @@ def main() -> int:
 
     # 2. Acquisition manifest cataloged
     try:
-        from obri.provenance import Manifest
+        from projectv.provenance import Manifest
         man = Manifest.load(os.path.join(ROOT, "data-manifests",
                                          "acquisition_plan.yaml"))
         names = {a.name for a in man.artifacts}
@@ -69,7 +69,7 @@ def main() -> int:
 
     # 3. Experiment backlog
     try:
-        from obri.experiments import Backlog
+        from projectv.experiments import Backlog
         bl = Backlog.load(os.path.join(ROOT, "experiments", "backlog.yaml"))
         results.append(_check("experiment backlog loads", len(bl) >= 20,
                               f"{len(bl)} experiments"))
@@ -78,9 +78,9 @@ def main() -> int:
 
     # 4. Determinism (FR-08)
     try:
-        from obri.connectome import generators
-        from obri.models import get_model
-        from obri.simulators import SimulationRuntime
+        from projectv.connectome import generators
+        from projectv.models import get_model
+        from projectv.simulators import SimulationRuntime
         c = generators.erdos_renyi(n=80, p=0.04, seed=1)
         h1 = SimulationRuntime(c, get_model("lif"), seed=7).run(100).content_hash()
         h2 = SimulationRuntime(c, get_model("lif"), seed=7).run(100).content_hash()

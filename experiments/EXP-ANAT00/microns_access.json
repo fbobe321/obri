@@ -1,0 +1,168 @@
+{
+  "experiment": "EXP-ANAT00",
+  "title": "MICrONS anatomy-to-function: access verification, licensing & suitability recon (PRD v2.3 Program C, Milestone M1)",
+  "date": "2026-11-17",
+  "agent": "OBRI Agent D (recon)",
+  "evidence_class": "data_characterization (NOT a modeling result; no biological fit claimed)",
+  "probe_type": "metadata + bounded sample only (no bulk download). CAVE probe without token; DANDI REST (anon); BossDB S3 HEAD/range + 14 KB coregistration sample.",
+  "scripts": [
+    "experiments/EXP-ANAT00/cave_probe.py",
+    "experiments/EXP-ANAT00/dandi_probe.py",
+    "experiments/EXP-ANAT00/static_access_probe.sh"
+  ],
+  "clients_installed": ["caveclient==8.2.1 (into .venv; NOT committed)", "dandi (into .venv; NOT committed)"],
+
+  "same_neuron_link_assessment": {
+    "crux_question": "Is there a published table mapping functional ROIs (2P calcium) to EM-reconstructed cells for the SAME neurons, and at what scale?",
+    "answer": "YES. MICrONS publishes functional<->EM coregistration tables mapping each 2P functional unit to an EM-reconstructed cell (segment root_id + nucleus_id) in the SAME mouse, SAME tissue volume.",
+    "scale": {
+      "manual_coregistration_table_cave": "coregistration_manual_v4 = 15,352 EM root_ids / 19,181 functional ROIs (supersedes _v3; _v3 was 15,434-class figure).",
+      "analysis_ready_subset_wiring_rule_paper": "13,952 excitatory neurons manually matched functional<->EM (s41586-025-08840-3).",
+      "automated_table_cave": "coregistration_auto_phase3_fwd_apl_vess_combined_v2 (more ROIs, no manual verification).",
+      "token_free_static_release_sample": "func_unit_em_match_release.csv = 200 matched functional-unit<->EM-cell rows, 14,392 bytes (small curated release subset; full ~14-15k set is in CAVE / larger static dumps).",
+      "fraction_of_connectome": "~13-15k coregistered neurons out of ~200,000 EM-segmented cells (~7%); of ~75,000 calcium-imaged neurons, ~15k are EM-matched (~20%)."
+    },
+    "prd_level_classification": {
+      "same_animal": "YES (single minnie65 mouse; functional 2P and EM from the same animal).",
+      "same_tissue_volume": "YES (2P imaging field is co-registered into the ~1.3 x 0.87 x 0.82 mm EM volume).",
+      "same_neuron": "YES (coregistration table links functional ROI -> EM root_id for ~14-15k neurons). ANAT02 (does connectivity predict activity for the SAME cells) IS possible.",
+      "same_synapse": "NO. EM gives synapse STRUCTURE (cleft size, contact count, multiplicity) only; there is NO functional measurement at individual synapses. Synaptic weight/strength is NOT measured. The EM-contacts != synaptic-weight rule is in force. Do NOT imply same-synapse functional data exists."
+    }
+  },
+
+  "access_verification_results": {
+    "cave_minnie65_public": {
+      "route": "CAVEclient('minnie65_public') -> global.daf-apis.com",
+      "verified": "BLOCKED without token: AuthException raised on get_datastack_info() (no token configured).",
+      "credential": "FREE token required: Google sign-in + accept MICrONS CC-BY ToU at https://global.daf-apis.com/auth/api/v1/refresh_token . Not a paywall; one-time registration.",
+      "blocker_for_obri": "This session has no token. Full coregistration_manual_v4, synapse table, cell types, and digital_twin_properties_bcm_coreg_v4 require the director to register once. Recorded as a soft blocker; NOT bypassed."
+    },
+    "bossdb_open_data_s3": {
+      "route": "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/...",
+      "verified": "OPEN / anonymous (HTTP 206 on range requests, no credentials). PROVEN.",
+      "token_free_tables": [
+        {"file": "functional_coregistration/func_unit_em_match_release.csv", "bytes": 14392, "rows": 200, "content": "functional unit <-> EM cell (root_id in last col, nucleus_id 2nd-last) + unit coords. SAME-NEURON link, token-free sample."},
+        {"file": "proofreading_status/proofreading_status_public_release.csv", "bytes": 57324},
+        {"file": "minnie65/nucleus_neuron_classification/nucleus_neuron_svm.csv", "bytes": 13439975, "content": "nucleus-based neuron/non-neuron + cell-type classification"},
+        {"file": "minnie65/nucleus_detection/nucleus_detection_v0.csv", "bytes": 10988660},
+        {"file": "minnie65/synapse_graph/synapses_pni_2.csv", "bytes": 51020159848, "content": "full synapse graph CSV (~51 GB); stream-filter to coregistered root_ids, do NOT download whole."},
+        {"file": "functional_data/digital_twin_properties/v2/readout/readout_weights.npy", "content": "digital-twin feature-weight readouts (functional embedding used by the like-to-like rule)"}
+      ],
+      "note": "units_visual_properties/v2/anatomy/units.csv returned HTTP 404 on this path (moved/renamed; functional unit metadata also reachable via DANDI 000402)."
+    },
+    "dandi_000402": {
+      "route": "https://api.dandiarchive.org/api/dandisets/000402/ (REST, anonymous)",
+      "verified": "OPEN. PROVEN. name='MICrONS Two Photon Functional Imaging', 19 assets, 1,347,665,448,061 bytes (~1.35 TB), published version 0.230307.2132, status Valid.",
+      "content": "Processed 2P functional imaging in NWB: calcium traces, inferred spikes, stimulus (Clip/Monet2/Trippy), scan/field metadata.",
+      "license_caveat": "DANDI metadata 'license' field is NULL and 'access' empty for 000402; the governing license is MICrONS CC-BY-4.0 from microns-explorer.org/terms-and-conditions, NOT asserted in the DANDI record itself."
+    },
+    "dandi_other_functional": {
+      "001532": {"bytes": 3606164177, "status": "Valid/draft", "note": "2P calcium (drifting gratings + natural movies) + spatial transcriptomics; related Baylor/Allen functional set, NOT the MICrONS coregistered volume. Open."},
+      "001778": {"bytes": 8837176939, "status": "Valid/draft", "note": "same description, larger; open; also NOT the coregistered MICrONS EM set."}
+    },
+    "zenodo_16744240": {
+      "doi": "10.5281/zenodo.16744240",
+      "title": "Connectomics of (part of) the MICrONS mm3 dataset",
+      "verified": "token-free, no registration; HDF5.",
+      "content": "connectome graph (full + condensed) + cell types (mtype, E/I). EXCLUDES synapse spatial locations and ~20k peripheral neurons; NO coregistration table.",
+      "license": "CC-BY-4.0",
+      "sizes": {"main_connectome": "761.0 MB", "distance_control": "103.1 MB"}
+    },
+    "zenodo_5760218": {"note": "minnie.tar.gz ground-truth segmentation mirror (older); token-free."}
+  },
+
+  "provenance_records": [
+    {
+      "id": "MICRONS-EM-minnie65_public",
+      "source": "MICrONS Consortium / microns-explorer.org (IARPA MICrONS 'minnie65' / cortical-mm3)",
+      "publication": "MICrONS Consortium, 'Functional connectomics spanning multiple areas of mouse visual cortex', Nature 640:435-447 (2025)",
+      "doi": "10.1038/s41586-025-08790-w",
+      "version": "public release; CAVE materialization versions 343/661/795/943/1078/1300/1412",
+      "license": "CC-BY-4.0 (microns-explorer.org/terms-and-conditions) — VERIFIED",
+      "modality": "serial-section TEM electron microscopy -> dense segmentation + synapses (structural connectome)",
+      "n_cells_volume": "~200,000 cells; ~523M synapses; volume ~1.3 x 0.87 x 0.82 mm (V1, RL, AL, LM)",
+      "functional_channels_rate": "n/a (structural)",
+      "conditions": "n/a",
+      "raw_vs_processed": "both: raw EM imagery (117 TB) + processed seg/synapse/nucleus/cell-type tables",
+      "approx_file_sizes": "EM imagery 117 TB; seg ~12 TB/version; synapse CSV ~51 GB; nucleus ~11 MB; cell-type ~13 MB",
+      "access_restrictions": "static tables & imagery: anonymous S3/GCS (no token). CAVE live queries (full coregistration, cell types, digital-twin props): FREE token (Google sign-in + ToU).",
+      "known_limitations": "EM contact count != synaptic weight; proofreading is partial (only subsets fully proofread); automated segmentation errors remain outside proofread cells."
+    },
+    {
+      "id": "MICRONS-FUNC-coregistration",
+      "source": "MICrONS / Baylor (Tolias lab) functional 2P + coregistration",
+      "publication": "Same Nature 640:435-447 (2025); wiring-rule analysis in Ding et al., Nature 2025 (10.1038/s41586-025-08840-3)",
+      "doi": "10.1038/s41586-025-08790-w ; 10.1038/s41586-025-08840-3 ; DANDI:000402",
+      "version": "coregistration_manual_v4 (CAVE); func_unit_em_match_release.csv (static); DANDI 000402 v0.230307.2132",
+      "license": "CC-BY-4.0 (MICrONS terms); NOTE DANDI 000402 record carries null license field",
+      "modality": "2-photon calcium imaging (GCaMP6s), excitatory neurons L2-5; processed traces + inferred spikes + digital-twin functional embeddings",
+      "n_cells_volume": "~75,000 calcium-imaged neurons; ~14-15k coregistered to EM (manual_v4: 15,352 root_ids / 19,181 ROIs; 13,952 in wiring-rule analysis)",
+      "functional_channels_rate": "2P raster scan, multi-plane; ~16 session-scans; stimulus classes Clip (natural video), Monet2 (global directional), Trippy (local directional)",
+      "conditions": "awake mouse viewing natural + parametric visual stimuli",
+      "raw_vs_processed": "raw 2P scans (~1.3 TB TIF) + stimulus movies (~186 GB AVI) + processed traces/spikes (DANDI 000402, ~1.35 TB NWB)",
+      "approx_file_sizes": "coregistration sample 14 KB; DANDI 000402 ~1.35 TB; digital-twin readout .npy small",
+      "access_restrictions": "DANDI 000402 open; coregistration sample (200 rows) open; FULL 14-15k coregistration table via CAVE free token.",
+      "known_limitations": "same-neuron YES but same-synapse NO (no per-synapse functional readout); calcium is a slow, nonlinear proxy for spiking; coregistration is a subset (~20%) of imaged neurons; single animal."
+    },
+    {
+      "id": "ZENODO-16744240-connectome",
+      "source": "Zenodo static mirror of MICrONS mm3 connectome",
+      "publication": "derived from MICrONS mm3",
+      "doi": "10.5281/zenodo.16744240",
+      "version": "mm3 subset",
+      "license": "CC-BY-4.0 — VERIFIED",
+      "modality": "connectome graph (HDF5) + cell types",
+      "n_cells_volume": "mm3 minus ~20k peripheral neurons; no synapse locations",
+      "raw_vs_processed": "processed graph only",
+      "approx_file_sizes": "761 MB (main) + 103 MB (control)",
+      "access_restrictions": "none (token-free download)",
+      "known_limitations": "no coregistration table, no synapse spatial locations -> cannot do ADP (axon-dendrite proximity) control from this file alone."
+    }
+  ],
+
+  "proposed_flagship_subset": {
+    "bounded_token_free_tier (do first)": {
+      "files": [
+        "func_unit_em_match_release.csv (14 KB, 200 coregistered pairs)",
+        "nucleus_neuron_svm.csv (13 MB, cell types)",
+        "digital_twin_properties/v2/readout/readout_weights.npy (functional feature weights)",
+        "stream-filtered slice of synapses_pni_2.csv restricted to the 200 coregistered root_ids (NOT the 51 GB whole)",
+        "DANDI 000402 calcium traces restricted to the coregistered units only (bounded asset pull)"
+      ],
+      "disk_budget": "< a few GB; no full EM imagery, no full synapse CSV, no full 1.35 TB functional."
+    },
+    "full_scale_tier (needs free CAVE token)": {
+      "tables": ["coregistration_manual_v4", "synapses (synapse table)", "nucleus_neuron / cell_type", "digital_twin_properties_bcm_coreg_v4"],
+      "scale": "~13,952 excitatory coregistered neurons",
+      "blocker": "one-time free token registration by director."
+    }
+  },
+
+  "experiment_plan": {
+    "ANAT01_reproduction": {
+      "goal": "Reproduce a bounded published MICrONS result linking structure to function on the coregistered subset.",
+      "target_result": "The 'like-to-like' rule (Ding et al., 10.1038/s41586-025-08840-3): neurons with higher functional/feature-weight similarity form more and larger synapses, BEYOND axon-dendrite proximity.",
+      "bounded_version": "On the coregistered neurons, confirm positive correlation between digital-twin feature-weight similarity (or signal correlation) and synapse count/cleft size, controlling for ADP.",
+      "evidence_ceiling": "retrospective_biological_fit (reproduction of a published correlation on real data); reaches held_out_biological_prediction only if evaluated on held-out stimuli/neuron pairs."
+    },
+    "ANAT02_structural_predictive_value": {
+      "goal": "Does MEASURED connectivity improve activity prediction for the SAME cells, beyond simpler baselines, at equal fitting budgets on held-out stimuli?",
+      "baselines_to_beat": [
+        "stimulus-only (digital-twin response prediction, no connectivity)",
+        "population-average",
+        "cell-type-only",
+        "degree-preserving configuration-model null",
+        "axon-dendrite-proximity (ADP) null  <-- critical: the published finding is that feature similarity predicts connectivity BEYOND proximity",
+        "vs real measured connectivity"
+      ],
+      "evidence_ceiling": "held_out_biological_prediction at best (held-out stimuli / held-out pairs). CANNOT reach causal_biological_validation (no perturbation) or cross_session_biological_generalization (single EM volume, single animal) or individual_specific_memory. No mind-upload claim.",
+      "hard_rule": "EM contact/synapse count is NOT synaptic weight; never infer exact synaptic weights from EM contact counts (PRD Program C, ANAT03 territory)."
+    }
+  },
+
+  "blockers": [
+    "Full 14-15k coregistration + synapse + digital-twin tables require a FREE CAVE token (Google sign-in + accept MICrONS CC-BY ToU); this session has none. Not bypassed. Director registers once.",
+    "DANDI 000402 license field is null in the DANDI record; governing license is MICrONS CC-BY-4.0 (terms-and-conditions) — document explicitly, do not rely on DANDI metadata.",
+    "Full datasets are very large (EM 117 TB; synapse CSV 51 GB; functional 1.35 TB) — must stay bounded per PRD."
+  ]
+}

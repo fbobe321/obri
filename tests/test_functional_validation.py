@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from obri.validation import functional as fn
+from projectv.validation import functional as fn
 
 
 def test_first_spike_latency():

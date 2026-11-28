@@ -1,0 +1,71 @@
+{
+  "_about": "ORKB POST-REVIEW result-ingest payload for TASK 0 (close the research loop): the flagship EXP-WORM receptor-sign experiment completed (152/152 fits, frozen protocol) -> verdict NO-GO (bounded negative) -> INDEPENDENTLY CONFIRMED-NO-GO (verification commit 6a8ddd9). Fed through orkb/harness/ingest_reviewed.py (the post-review hook, which reuses orkb/ingest_shiu2024.py VERBATIM: content-hash UPSERT, idempotent, non-destructive). The review gate requires >=1 independently_reviewed review and refuses to attach a verdict to any experiment lacking one. This payload: (1) moves EXP-WORM-RECEPTORSIGN from status=running/verdict=NULL to status=complete/verdict=negative (NO-GO bounded negative, independently confirmed); (2) adds the independent-verification review row (REV-WORM-RECEPTORSIGN-VERDICT, independently_reviewed); (3) adds the RESOLVED NEGATIVE key claim CLM-WORM-RECEPTORSIGN-NOGO (review_status=independently_reviewed, polarity=negative, held_out_biological_prediction) -- NOT promoted beyond its evidence status, NOT 'receptor biology unimportant'; (4) SUPERSEDES (does NOT delete) the prior in-progress open-question claim CLM-WORM-RECEPTORSIGN-INPROGRESS via a 'supersedes' relationship edge + the superseded_by/supersedes_id FK columns (set by a separate guarded idempotent UPDATE, since the proven ingester does not write those columns). Evidence discipline: provenance_type MEASURED + evidence_class held_out_biological_prediction MATCHES the already-reviewed sibling negative on this same experiment (CLM-WORM-BASELINE-BELOW-STIMONLY); the sign itself is tagged [INFERRED] in the statement. Nothing promoted beyond evidence status; the frozen fits (gpu/outputs/addprop) are untouched (cited, read-only).",
+  "_provenance": {
+    "verdict_doc": "experiments/EXP-WORM/RECEPTOR_SIGN_VERDICT.md",
+    "verification_doc": "experiments/EXP-WORM/RECEPTOR_SIGN_VERDICT_VERIFICATION.md",
+    "verification_commit": "6a8ddd9",
+    "verdict_pipeline": "experiments/EXP-WORM/gpu/receptor_sign_verdict.py",
+    "frozen_result_json": "experiments/EXP-WORM/gpu/outputs/addprop/addprop_result.json (read-only, not ingested)",
+    "key_numbers": "paired Delta1 = M_held - B_fit = 0.10599 - 0.08745 = +0.01854; 95% CI [-0.00786, +0.04664] includes 0; p vs flip-matched null = 0.2157 (11/51); M 0.106 < stim-only 0.1291; S1 signed Delta -0.0048 (CI incl 0); S2 sign-agreement Delta -0.0335. 152/152 fits, identical 120k-eval ABC budget, leakage guard passed on all.",
+    "retrieved_at": "2026-11-25",
+    "honesty": "A NO-GO is a VALID, informative result. It bounds THIS specific [INFERRED] representation (CeNGEN threshold-4 expression x Fenyves NT+R rule -> postsynaptic sign) under THESE conditions (across-animal calcium, held-out amplitude-Spearman). It does NOT prove receptor biology is unimportant. Converges with the measured-vs-inferred axis (an INFERRED property, not a MEASURED one, did not clear the matched-random bar)."
+  },
+
+  "publications": [],
+  "datasets": [],
+  "models": [],
+
+  "experiments": [
+    {
+      "id": "EXP-WORM-RECEPTORSIGN",
+      "title": "C. elegans receptor-specific synaptic sign: held-out functional-prediction attribution (frozen candidate-(b) run)",
+      "program": "EXP-WORM",
+      "status": "complete",
+      "verdict": "negative",
+      "commit_hash": "6a8ddd9",
+      "key_limitation": "NO-GO (bounded negative), independently CONFIRMED-NO-GO (verification commit 6a8ddd9: re-compute bit-identical, leakage-clean, full 120k-eval ABC budget on all 152 fits, flip-matched null preserves per-presynaptic flip count). The [INFERRED] CeNGEN threshold-4 x Fenyves receptor-sign does NOT beat flip-matched-random signs on held-out across-animal amplitude-Spearman (p_flip=0.2157; paired Delta1 = M-B_fit = +0.01854, 95% CI [-0.0079, +0.0466] includes 0), and M (0.106) stays below the trivial stim-only baseline (0.129). Sign-sensitive secondaries S1 (Delta -0.005, CI incl 0) and S2 (Delta -0.034) also show no gain, so this is 'the inferred sign does not carry the missing info', NOT metric-blindness. Bounds THIS inferred representation under THIS endpoint; does NOT show receptor biology is unimportant.",
+      "sources": [
+        {"path": "experiments/EXP-WORM/RECEPTOR_SIGN_VERDICT.md", "locator": "Decision: NO-GO (bounded negative); the two binding verdicts (beats matched-random signs? NO; reaches reconstruction? NO)", "commit_hash": "6a8ddd9"},
+        {"path": "experiments/EXP-WORM/RECEPTOR_SIGN_VERDICT_VERIFICATION.md", "locator": "One-line result: CONFIRMED-NO-GO; numbers reproduce bit-identical; leakage-clean; genuine bounded negative", "commit_hash": "6a8ddd9"},
+        {"path": "experiments/EXP-WORM/gpu/receptor_sign_verdict.py", "locator": "director-audited verdict pipeline; does NOT self-promote (a NO-GO fires no mandatory-review marker)"}
+      ]
+    }
+  ],
+
+  "reviews": [
+    {
+      "id": "REV-WORM-RECEPTORSIGN-VERDICT",
+      "experiment_id": "EXP-WORM-RECEPTORSIGN",
+      "verdict": "CONFIRMED-NO-GO (bounded negative): independent numpy re-compute bit-identical to the verdict script + driver JSON (M 0.10599, B_fit 0.08745, Delta1 0.01854, CI [-0.0079,+0.0466] incl 0, p_flip 0.2157); same 29 held IDs for M/B/nulls; leakage guard passes on all 152; full 120k-eval ABC budget per null; S1/S2 also flat-to-negative so not a metric/power artifact; interpretation honest, scope correctly bounded, [INFERRED]!=[MEASURED] preserved. Verification only; no biological conclusion drawn beyond confirming the computation + interpretation.",
+      "review_status": "independently_reviewed",
+      "reviewer": "independent verifier (CPU-only, READ-ONLY on the frozen fits; OBRI review protocol)",
+      "artifact_path": "experiments/EXP-WORM/RECEPTOR_SIGN_VERDICT_VERIFICATION.md"
+    }
+  ],
+
+  "claims": [
+    {
+      "id": "CLM-WORM-RECEPTORSIGN-NOGO",
+      "statement": "RESOLVED NEGATIVE (independently CONFIRMED-NO-GO, verification commit 6a8ddd9): the OBRI [INFERRED] receptor-sign representation (CeNGEN threshold-4 single-neuron receptor expression x the Fenyves 2020 NT+R literature rule -> per-edge postsynaptic sign) does NOT beat matched-random (flip-matched) sign assignments on held-out across-animal amplitude-Spearman prediction. Pre-registered rule computed on all 152/152 fits: p vs the decisive flip-matched null = 0.2157 (not <=0.05); paired Delta1 = M_held - B_fit = +0.01854 with 95% CI [-0.0079, +0.0466] INCLUDING 0; and the receptor-sign model M (0.106) remains BELOW the trivial stim-only baseline (0.129), so it is a partial close of the connectome-only shortfall, never a clean functional win. Sign-sensitive secondaries agree (S1 signed-response Delta -0.0048, CI incl 0; S2 per-edge sign-agreement Delta -0.0335), so the correct reading is 'the INFERRED sign does not carry the missing functional info under this coverage/rule and endpoint', NOT a metric-blindness artifact. This is a VALID, informative BOUNDED NEGATIVE: it bounds THIS specific [INFERRED] representation under THESE conditions (across-animal calcium, held-out amplitude-Spearman) and does NOT establish that receptor biology is unimportant. It resolves and SUPERSEDES the prior in-progress open-question claim CLM-WORM-RECEPTORSIGN-INPROGRESS.",
+      "experiment_id": "EXP-WORM-RECEPTORSIGN",
+      "publication_id": null,
+      "provenance_type": "MEASURED",
+      "evidence_class": "held_out_biological_prediction",
+      "review_status": "independently_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "sources": [
+        {"path": "experiments/EXP-WORM/RECEPTOR_SIGN_VERDICT.md", "locator": "Decision table + 'The two binding verdicts' (beats matched-random signs? NO, p=0.22; reaches reconstruction? NO, M 0.106 < stim-only 0.129)", "commit_hash": "6a8ddd9"},
+        {"path": "experiments/EXP-WORM/RECEPTOR_SIGN_VERDICT_VERIFICATION.md", "locator": "sections 1-4 (numbers reproduce bit-identical; leakage-clean + full-budget nulls; genuine bounded-negative not a metric/power artifact; interpretation honest) -> CONFIRMED-NO-GO", "commit_hash": "6a8ddd9"},
+        {"path": "experiments/EXP-WORM/gpu/receptor_sign_verdict.py", "locator": "pre-registered GO rule on 152/152 fits; flip/plain/degree nulls K=50; does not self-promote"}
+      ]
+    }
+  ],
+
+  "relationships": [
+    {"from_type": "claim", "from_id": "CLM-WORM-RECEPTORSIGN-NOGO", "to_type": "claim", "to_id": "CLM-WORM-RECEPTORSIGN-INPROGRESS", "relation": "supersedes", "evidence_ref": "The resolved NO-GO answers the prior OPEN in-progress question (whether receptor-specific signs improve held-out C. elegans functional prediction): the answer is a bounded NEGATIVE. The in-progress claim is preserved (not deleted) and marked superseded_by this claim."},
+    {"from_type": "claim", "from_id": "CLM-WORM-RECEPTORSIGN-NOGO", "to_type": "claim", "to_id": "CLM-CENGEN-RECEPTORSIGN-INFERRED", "relation": "depends_on", "evidence_ref": "The tested object is exactly the measured-expression -> INFERRED-sign construction: CeNGEN threshold-4 receptor expression (MEASURED) x the Fenyves NT+R rule (LITERATURE) -> per-edge sign (INFERRED). The NO-GO bounds that inferred representation; it does not touch the measured expression substrate."},
+    {"from_type": "claim", "from_id": "CLM-WORM-RECEPTORSIGN-NOGO", "to_type": "claim", "to_id": "CLM-WORM-BASELINE-BELOW-STIMONLY", "relation": "depends_on", "evidence_ref": "The 'reaches reconstruction? NO' arm (M 0.106 < stim-only 0.129) rests on the already-reviewed baseline-shortfall fact: connectome-only B is itself below stim-only, so beating connectome-only is not a functional win unless M also clears stim-only -- which it does not."},
+    {"from_type": "claim", "from_id": "CLM-WORM-RECEPTORSIGN-NOGO", "to_type": "experiment", "to_id": "EXP-WORM-RECEPTORSIGN", "relation": "supports", "evidence_ref": "This is the resolved, independently-reviewed conclusion OF the EXP-WORM-RECEPTORSIGN experiment (152/152 fits, frozen protocol): a bounded negative, independently CONFIRMED-NO-GO."}
+  ]
+}

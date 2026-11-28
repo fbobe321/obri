@@ -1,0 +1,572 @@
+{
+ "experiment": "EXP-LEARN01",
+ "title": "Biological learned-state checkpoint recovery from task-OFF resting-state cortical dF/F (DANDI 001425 BraiDyn-BC)",
+ "date": "2026-11-17",
+ "prd": "v2.3 Program E / Continuation Workstream C",
+ "evidence_class_ceiling": "held_out_biological_prediction + cross_session_biological_generalization",
+ "not_claimed": [
+  "causal_biological_validation",
+  "individual_specific_memory_state_preservation",
+  "single_neuron_or_synaptic",
+  "memory_engram",
+  "mind_upload"
+ ],
+ "scope": "mesoscale 44-region wide-field dF/F; motor-skill learning; observational (no perturbation).",
+ "seed": 1425,
+ "dandiset": "DANDI:001425",
+ "version": "0.250705.0947",
+ "license": "CC-BY-4.0",
+ "n_subjects_total": 25,
+ "model_subjects": [
+  "VG1-GC#105",
+  "VG1-GC#109",
+  "VG1-GC#116",
+  "VG1-GC#117",
+  "VG1-GC#124",
+  "VG1-GC#125",
+  "VG1-GC#127",
+  "VG1-GC#129",
+  "VG1-GC#130",
+  "VG1-GC#48",
+  "VG1-GC#51",
+  "VG1-GC#52"
+ ],
+ "n_model_subjects": 12,
+ "gate": {
+  "n_gate_subjects": 25,
+  "learners_success_rate": 11,
+  "learners_reaction_time": 13,
+  "learners_slope": 9,
+  "learners_any_criterion": 19,
+  "fraction_learning": 0.76,
+  "mean_sr_gain": 0.02662030972339499,
+  "mean_rt_gain": 0.03479046674569448,
+  "criterion": "learner = SR gain(>0.05, late d11-15 vs early d1-4) OR RT improvement(>10%) OR positive SR-vs-day rank slope",
+  "gate_pass": true,
+  "per_subject": [
+   {
+    "subject": "VG1-GC#105",
+    "n_days": 15,
+    "early_sr": 0.46858699388678443,
+    "late_sr": 0.42447830117890656,
+    "sr_gain": -0.04410869270787787,
+    "rt_early": 0.19065000116825104,
+    "rt_late": 0.18638000041246414,
+    "rt_gain": 0.004270000755786901,
+    "sr_slope": -0.009840375445438152,
+    "sr_day_spearman": -0.25357142857142856,
+    "learns_sr": false,
+    "learns_rt": false,
+    "learns_slope": false
+   },
+   {
+    "subject": "VG1-GC#109",
+    "n_days": 14,
+    "early_sr": 0.45481614270461124,
+    "late_sr": 0.5059852841722281,
+    "sr_gain": 0.05116914146761686,
+    "rt_early": 0.25272499956190586,
+    "rt_late": 0.2289500031620264,
+    "rt_gain": 0.023774996399879456,
+    "sr_slope": 0.003717806330251229,
+    "sr_day_spearman": 0.14285714285714285,
+    "learns_sr": true,
+    "learns_rt": false,
+    "learns_slope": false
+   },
+   {
+    "subject": "VG1-GC#116",
+    "n_days": 15,
+    "early_sr": 0.7574673864147549,
+    "late_sr": 0.6619973035439137,
+    "sr_gain": -0.09547008287084113,
+    "rt_early": 0.5089249983429909,
+    "rt_late": 0.28918000161647794,
+    "rt_gain": 0.21974499672651293,
+    "sr_slope": -0.0051645642362901385,
+    "sr_day_spearman": -0.0857142857142857,
+    "learns_sr": false,
+    "learns_rt": true,
+    "learns_slope": false
+   },
+   {
+    "subject": "VG1-GC#117",
+    "n_days": 14,
+    "early_sr": 0.6943541471934855,
+    "late_sr": 0.5881239487824854,
+    "sr_gain": -0.10623019841100012,
+    "rt_early": 0.27139999717473984,
+    "rt_late": 0.360150009393692,
+    "rt_gain": -0.08875001221895218,
+    "sr_slope": -0.013949203396903828,
+    "sr_day_spearman": -0.1824175824175824,
+    "learns_sr": false,
+    "learns_rt": false,
+    "learns_slope": false
+   },
+   {
+    "subject": "VG1-GC#119",
+    "n_days": 15,
+    "early_sr": 0.5560456901366657,
+    "late_sr": 0.6897097245978038,
+    "sr_gain": 0.13366403446113806,
+    "rt_early": 0.3323500081896782,
+    "rt_late": 0.3626399964094162,
+    "rt_gain": -0.030289988219737995,
+    "sr_slope": 0.013716803496405961,
+    "sr_day_spearman": 0.5857142857142856,
+    "learns_sr": true,
+    "learns_rt": false,
+    "learns_slope": true
+   },
+   {
+    "subject": "VG1-GC#122",
+    "n_days": 15,
+    "early_sr": 0.6806084197061641,
+    "late_sr": 0.6861257937408239,
+    "sr_gain": 0.005517374034659794,
+    "rt_early": 0.3817250058054924,
+    "rt_late": 0.31158000230789185,
+    "rt_gain": 0.07014500349760056,
+    "sr_slope": 0.0015677469733721924,
+    "sr_day_spearman": 0.15,
+    "learns_sr": false,
+    "learns_rt": true,
+    "learns_slope": false
+   },
+   {
+    "subject": "VG1-GC#124",
+    "n_days": 14,
+    "early_sr": 0.21799987028762843,
+    "late_sr": 0.5823471063578458,
+    "sr_gain": 0.36434723607021735,
+    "rt_early": 0.5390333284934362,
+    "rt_late": 0.3807399943470955,
+    "rt_gain": 0.15829333414634073,
+    "sr_slope": 0.03216190422783893,
+    "sr_day_spearman": 0.7406593406593407,
+    "learns_sr": true,
+    "learns_rt": true,
+    "learns_slope": true
+   },
+   {
+    "subject": "VG1-GC#125",
+    "n_days": 14,
+    "early_sr": 0.4782559904777755,
+    "late_sr": 0.3906127586624041,
+    "sr_gain": -0.08764323181537143,
+    "rt_early": 0.3905666669209798,
+    "rt_late": 0.42499999701976776,
+    "rt_gain": -0.03443333009878796,
+    "sr_slope": -0.015149469166258492,
+    "sr_day_spearman": -0.27472527472527475,
+    "learns_sr": false,
+    "learns_rt": false,
+    "learns_slope": false
+   },
+   {
+    "subject": "VG1-GC#127",
+    "n_days": 15,
+    "early_sr": 0.5071938595401683,
+    "late_sr": 0.6810139753720594,
+    "sr_gain": 0.17382011583189116,
+    "rt_early": 0.3285749964416027,
+    "rt_late": 0.2972800016403198,
+    "rt_gain": 0.031294994801282894,
+    "sr_slope": 0.019901068271963997,
+    "sr_day_spearman": 0.7249999999999999,
+    "learns_sr": true,
+    "learns_rt": false,
+    "learns_slope": true
+   },
+   {
+    "subject": "VG1-GC#129",
+    "n_days": 14,
+    "early_sr": 0.7049049049049049,
+    "late_sr": 0.711191769105303,
+    "sr_gain": 0.006286864200398146,
+    "rt_early": 0.29542500153183937,
+    "rt_late": 0.35442499071359634,
+    "rt_gain": -0.05899998918175697,
+    "sr_slope": 0.0026342264896211014,
+    "sr_day_spearman": 0.0857142857142857,
+    "learns_sr": false,
+    "learns_rt": false,
+    "learns_slope": false
+   },
+   {
+    "subject": "VG1-GC#130",
+    "n_days": 15,
+    "early_sr": 0.6523514015535292,
+    "late_sr": 0.3799807596784341,
+    "sr_gain": -0.27237064187509513,
+    "rt_early": 0.3346250019967556,
+    "rt_late": 0.4332199960947037,
+    "rt_gain": -0.09859499409794809,
+    "sr_slope": -0.015557592014042486,
+    "sr_day_spearman": -0.4035714285714285,
+    "learns_sr": false,
+    "learns_rt": false,
+    "learns_slope": false
+   },
+   {
+    "subject": "VG1-GC#48",
+    "n_days": 15,
+    "early_sr": 0.5136151891586673,
+    "late_sr": 0.4516477948886667,
+    "sr_gain": -0.06196739427000064,
+    "rt_early": 0.24922499991953373,
+    "rt_late": 0.21177999973297118,
+    "rt_gain": 0.03744500018656255,
+    "sr_slope": 0.0007832070967226036,
+    "sr_day_spearman": 0.06071428571428571,
+    "learns_sr": false,
+    "learns_rt": true,
+    "learns_slope": false
+   },
+   {
+    "subject": "VG1-GC#51",
+    "n_days": 14,
+    "early_sr": 0.26697020296472607,
+    "late_sr": 0.5627075729605211,
+    "sr_gain": 0.29573736999579503,
+    "rt_early": 0.5717249996960163,
+    "rt_late": 0.24561999887228012,
+    "rt_gain": 0.32610500082373617,
+    "sr_slope": 0.026327891197089545,
+    "sr_day_spearman": 0.5472527472527472,
+    "learns_sr": true,
+    "learns_rt": true,
+    "learns_slope": true
+   },
+   {
+    "subject": "VG1-GC#52",
+    "n_days": 15,
+    "early_sr": 0.21773841612116546,
+    "late_sr": 0.6217857651887339,
+    "sr_gain": 0.4040473490675684,
+    "rt_early": 0.38659999519586563,
+    "rt_late": 0.25107999742031095,
+    "rt_gain": 0.13551999777555468,
+    "sr_slope": 0.039174669534683015,
+    "sr_day_spearman": 0.7285714285714285,
+    "learns_sr": true,
+    "learns_rt": true,
+    "learns_slope": true
+   },
+   {
+    "subject": "VG1-GC#53",
+    "n_days": 15,
+    "early_sr": 0.6037573831989378,
+    "late_sr": 0.554211778948492,
+    "sr_gain": -0.04954560425044574,
+    "rt_early": 0.2389499992132187,
+    "rt_late": 0.2001799985766411,
+    "rt_gain": 0.038770000636577595,
+    "sr_slope": -0.0031009714086012658,
+    "sr_day_spearman": -0.024999999999999998,
+    "learns_sr": false,
+    "learns_rt": true,
+    "learns_slope": false
+   },
+   {
+    "subject": "VG1-GC#54",
+    "n_days": 15,
+    "early_sr": 0.5129051545591468,
+    "late_sr": 0.6352146902302506,
+    "sr_gain": 0.12230953567110381,
+    "rt_early": 0.30524999648332596,
+    "rt_late": 0.234919998049736,
+    "rt_gain": 0.07032999843358995,
+    "sr_slope": 0.007760155415851078,
+    "sr_day_spearman": 0.21428571428571427,
+    "learns_sr": true,
+    "learns_rt": true,
+    "learns_slope": false
+   },
+   {
+    "subject": "VG1-GC#60",
+    "n_days": 15,
+    "early_sr": 0.6184852812570526,
+    "late_sr": 0.6452879391376245,
+    "sr_gain": 0.0268026578805719,
+    "rt_early": 0.3123999983072281,
+    "rt_late": 0.262240007519722,
+    "rt_gain": 0.050159990787506104,
+    "sr_slope": 0.003189063024129566,
+    "sr_day_spearman": 0.2964285714285714,
+    "learns_sr": false,
+    "learns_rt": true,
+    "learns_slope": false
+   },
+   {
+    "subject": "VG1-GC#61",
+    "n_days": 15,
+    "early_sr": 0.7140095693779904,
+    "late_sr": 0.5363326528128594,
+    "sr_gain": -0.17767691656513107,
+    "rt_early": 0.3864750023931265,
+    "rt_late": 0.28219999819993974,
+    "rt_gain": 0.10427500419318675,
+    "sr_slope": -0.016006367336462265,
+    "sr_day_spearman": -0.5178571428571428,
+    "learns_sr": false,
+    "learns_rt": true,
+    "learns_slope": false
+   },
+   {
+    "subject": "VG1-GC#63",
+    "n_days": 13,
+    "early_sr": 0.6866684750316464,
+    "late_sr": 0.7460504893966393,
+    "sr_gain": 0.05938201436499291,
+    "rt_early": 0.19823333124319711,
+    "rt_late": 0.16950000263750553,
+    "rt_gain": 0.028733328605691583,
+    "sr_slope": 0.01517717898253411,
+    "sr_day_spearman": 0.4450549450549451,
+    "learns_sr": true,
+    "learns_rt": true,
+    "learns_slope": true
+   },
+   {
+    "subject": "VG1-GC#66",
+    "n_days": 14,
+    "early_sr": 0.6776517781883138,
+    "late_sr": 0.5330407246018505,
+    "sr_gain": -0.1446110535864633,
+    "rt_early": 0.2064666673541069,
+    "rt_late": 0.2686199933290482,
+    "rt_gain": -0.062153325974941276,
+    "sr_slope": -0.010567735129964999,
+    "sr_day_spearman": -0.3538461538461538,
+    "learns_sr": false,
+    "learns_rt": false,
+    "learns_slope": false
+   },
+   {
+    "subject": "VG1-GC#73",
+    "n_days": 15,
+    "early_sr": 0.3269627205627955,
+    "late_sr": 0.4756470318262731,
+    "sr_gain": 0.1486843112634776,
+    "rt_early": 0.19490000046789646,
+    "rt_late": 0.29314000010490415,
+    "rt_gain": -0.09823999963700769,
+    "sr_slope": 0.01933343811194667,
+    "sr_day_spearman": 0.5071428571428571,
+    "learns_sr": true,
+    "learns_rt": false,
+    "learns_slope": true
+   },
+   {
+    "subject": "VG1-GC#78",
+    "n_days": 13,
+    "early_sr": 0.4795641523025916,
+    "late_sr": 0.6217229581891236,
+    "sr_gain": 0.142158805886532,
+    "rt_early": 0.24187499843537807,
+    "rt_late": 0.2572333365678787,
+    "rt_gain": -0.015358338132500648,
+    "sr_slope": 0.01615124741433958,
+    "sr_day_spearman": 0.4450549450549451,
+    "learns_sr": true,
+    "learns_rt": false,
+    "learns_slope": true
+   },
+   {
+    "subject": "VG1-GC#85",
+    "n_days": 15,
+    "early_sr": 0.3362907676236005,
+    "late_sr": 0.44208082141903243,
+    "sr_gain": 0.10579005379543194,
+    "rt_early": 0.18185000121593475,
+    "rt_late": 0.29003999680280684,
+    "rt_gain": -0.10818999558687209,
+    "sr_slope": 0.011878393241925798,
+    "sr_day_spearman": 0.36785714285714277,
+    "learns_sr": true,
+    "learns_rt": false,
+    "learns_slope": true
+   },
+   {
+    "subject": "VG1-GC#87",
+    "n_days": 15,
+    "early_sr": 0.5094761941048356,
+    "late_sr": 0.33342603633413176,
+    "sr_gain": -0.17605015777070382,
+    "rt_early": 0.2607499975711107,
+    "rt_late": 0.2267200008034706,
+    "rt_gain": 0.034029996767640125,
+    "sr_slope": -0.018668878223962217,
+    "sr_day_spearman": -0.3321428571428571,
+    "learns_sr": false,
+    "learns_rt": true,
+    "learns_slope": false
+   },
+   {
+    "subject": "VG1-GC#99",
+    "n_days": 15,
+    "early_sr": 0.46678538160130645,
+    "late_sr": 0.30825023481771635,
+    "sr_gain": -0.1585351467835901,
+    "rt_early": 0.35119999945163727,
+    "rt_late": 0.2193200021982193,
+    "rt_gain": 0.13187999725341798,
+    "sr_slope": -0.021612267313050288,
+    "sr_day_spearman": -0.532142857142857,
+    "learns_sr": false,
+    "learns_rt": true,
+    "learns_slope": false
+   }
+  ]
+ },
+ "n_pooled_samples": 174,
+ "held_out_later_in_time": {
+  "scheme": "train task-days<=7, predict success-rate on genuinely later task-days>=8 (pooled across model subjects)",
+  "results": {
+   "BASE_without_state": {
+    "r2": -0.3173436837713375,
+    "r": 0.02278919358698745,
+    "n_train": 82,
+    "n_test": 92
+   },
+   "WITH_learned_state": {
+    "r2": -0.404273907279604,
+    "r": -0.08364400767914,
+    "n_train": 82,
+    "n_test": 92
+   },
+   "DECOY_session_index": {
+    "r2": -0.30998770906929973,
+    "r": 0.02720579955552473,
+    "n_train": 82,
+    "n_test": 92
+   },
+   "UV_drift_surrogate": {
+    "r2": -0.3039748963662525,
+    "r": 0.03585442015765251,
+    "n_train": 82,
+    "n_test": 92
+   },
+   "STATE_only": {
+    "r2": -0.3489543701275115,
+    "r": -0.2096605866921302,
+    "n_train": 82,
+    "n_test": 92
+   }
+  },
+  "with_minus_base_r2": -0.08693022350826651,
+  "with_minus_uv_r2": -0.10029901091335147,
+  "with_minus_decoy_r2": -0.09428619821030426
+ },
+ "leave_subject_out": {
+  "results": {
+   "BASE_without_state": {
+    "r2": -0.009918607132922475,
+    "r": 0.12647854114358842
+   },
+   "WITH_learned_state": {
+    "r2": -0.021538135255648516,
+    "r": 0.09796675278686336
+   },
+   "DECOY_session_index": {
+    "r2": 0.013893925354147352,
+    "r": 0.16130557585418273
+   },
+   "UV_drift_surrogate": {
+    "r2": -0.038907978793319975,
+    "r": 0.15568880568160465
+   },
+   "STATE_only": {
+    "r2": -0.05620055093732734,
+    "r": -0.21366092993626237
+   }
+  },
+  "with_minus_base_r2_mean": -0.01162903887795401,
+  "with_minus_base_r2_CI95": [
+   -0.021538165613922047,
+   -0.00323556422900201
+  ],
+  "with_minus_uv_r2_mean": 0.021347550698543705,
+  "with_minus_uv_r2_CI95": [
+   -0.07486032280590149,
+   0.1886229857960075
+  ]
+ },
+ "confound_discriminators": {
+  "a_curve_shape": {
+   "mean_latent_vs_behavior_r": 0.4468669060862018,
+   "mean_latent_vs_dayindex_r": 0.5470023688658566,
+   "n_subjects": 12,
+   "interpretation": "latent should correlate with behavioral-curve values MORE than with a linear day index; if it tracks day-index as strongly/more, it is a session-ramp (drift), not learning.",
+   "verdict": "FAIL (tracks day-index >= behavior)"
+  },
+  "b_session_index_decoy": {
+   "later_in_time": {
+    "with_r2": -0.404273907279604,
+    "decoy_r2": -0.30998770906929973
+   },
+   "leave_subject_out": {
+    "with_r2": -0.021538135255648516,
+    "decoy_r2": 0.013893925354147352
+   },
+   "interpretation": "if a pure session/day-index regressor explains the same variance as the learned state, the 'learned state' is indistinguishable from drift (NEGATIVE).",
+   "verdict": "FAIL (session-index substitutes for learned state)"
+  },
+  "c_subject_specific": {
+   "true_with_r2": -0.021538135255648516,
+   "base_r2": -0.009918607132922475,
+   "permuted_mean_r2": -0.012865295939937507,
+   "permuted_p95": 0.0001851267327566383,
+   "p_value": 0.8557213930348259,
+   "nperm": 200,
+   "interpretation": "a subject's own resting latent must predict its OWN later behavior better than a permuted/other-subject latent. p<=0.05 => subject-specific; else the latent carries no individual information.",
+   "verdict": "FAIL (not subject-specific)"
+  },
+  "d_uv_drift_control": {
+   "later_in_time": {
+    "blue_with_r2": -0.404273907279604,
+    "uv_with_r2": -0.3039748963662525
+   },
+   "leave_subject_out": {
+    "blue_with_r2": -0.021538135255648516,
+    "uv_with_r2": -0.038907978793319975
+   },
+   "with_minus_uv_r2_CI95": [
+    -0.07486032280590149,
+    0.1886229857960075
+   ],
+   "with_minus_uv_r2_mean": 0.021347550698543705,
+   "interpretation": "a pure drift/bleaching signal appears equally in UV(isosbestic)+blue and does NOT carry learning. The blue(corrected) learned-state effect must EXCEED the UV surrogate; if UV predicts as well, the effect is drift (NEGATIVE).",
+   "verdict": "FAIL (UV drift surrogate matches/exceeds blue learned state)"
+  }
+ },
+ "latent_stability": {
+  "within_session_split_half_power_r": 0.9748781733214847,
+  "across_probe_day7_vs_day8_r": null,
+  "n_adjacent_pairs": 0,
+  "interpretation": "split-half (within session) tests reliability of the resting power feature; day7-vs-day8 tests across-probe reproducibility of the latent. Low values => latent is noise, not a stable checkpoint."
+ },
+ "verdict": "NEGATIVE / DATA-LIMITED: the resting-state learned-state latent does not reliably beat the movement+arousal+drift+session-index baseline on held-out-later prediction. No persistent learned-state checkpoint is recoverable at this (mesoscale, N-limited) resolution.",
+ "verdict_detail": {
+  "loso_with_minus_base_r2": -0.011619528122726042,
+  "with_minus_base_CI95": [
+   -0.021538165613922047,
+   -0.00323556422900201
+  ],
+  "beats_base": false,
+  "beats_uv_drift": false,
+  "discriminators_passed": {
+   "a_curve_shape": false,
+   "b_session_index_decoy": false,
+   "c_subject_specific": false,
+   "d_uv_drift_control": false
+  },
+  "n_discriminators_passed": 0,
+  "latent_reproducible": true
+ },
+ "runtime_s": 604.6,
+ "streamed_MB": 609.0,
+ "streaming_note": "Only analysis-ready DfOverF dF/F (blue+UV, ~6-19 MB/session) and tiny downsampled covariates/trials streamed via remfile byte-range. Raw ~18 GB widefield stacks NEVER materialized."
+}

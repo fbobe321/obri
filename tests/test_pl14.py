@@ -20,7 +20,7 @@ for p in (ROOT, os.path.join(ROOT, "experiments", "EXP-PL14"),
         sys.path.insert(0, p)
 
 import mappings as M  # noqa: E402
-from obri.circuits.plastic_synapse import baseline_gain_weights  # noqa: E402
+from projectv.circuits.plastic_synapse import baseline_gain_weights  # noqa: E402
 
 
 def test_candidate_a_is_the_frozen_baseline():

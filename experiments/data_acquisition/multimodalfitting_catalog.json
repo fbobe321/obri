@@ -1,0 +1,130 @@
+{
+  "repo": "alejoe91/multimodalfitting",
+  "license": "Apache-2.0",
+  "commit": "24e8e6168b2d5be45c551bcc08b62fde187d01c7",
+  "cells": {
+    "cell1_211006_3148": {
+      "param_files": [
+        "parameters.json",
+        "parameters_abd.json",
+        "parameters_abd_ra.json",
+        "parameters_release.json",
+        "parameters_release_abd.json",
+        "parameters_release_abd_ra.json"
+      ],
+      "release_param_count": [
+        "parameters_release.json",
+        62
+      ],
+      "n_mechanisms": 19,
+      "morphology": [
+        "morphology_corrected.swc"
+      ],
+      "efeature_files": [
+        "features.json",
+        "features_BPO_all.json",
+        "features_BPO_sections.json",
+        "features_BPO_single.json",
+        "features_BPO_soma.json",
+        "holding_threshold_currents.json",
+        "probe_BPO.json",
+        "protocols.json",
+        "protocols_BPO_all.json",
+        "protocols_BPO_sections.json",
+        "protocols_BPO_single.json",
+        "protocols_BPO_soma.json"
+      ]
+    },
+    "cell1_211011_3436": {
+      "param_files": [
+        "parameters.json",
+        "parameters_abd.json",
+        "parameters_abd_ra.json",
+        "parameters_cm_ra.json",
+        "parameters_release.json",
+        "parameters_release_abd.json",
+        "parameters_release_abd_ra.json",
+        "parameters_release_cm_ra.json"
+      ],
+      "release_param_count": [
+        "parameters_release.json",
+        62
+      ],
+      "n_mechanisms": 19,
+      "morphology": [
+        "morphology_corrected.swc"
+      ],
+      "efeature_files": [
+        "features.json",
+        "features_BPO_all.json",
+        "features_BPO_sections.json",
+        "features_BPO_single.json",
+        "features_BPO_soma.json",
+        "holding_threshold_currents.json",
+        "probe_BPO.json",
+        "protocols.json",
+        "protocols_BPO_all.json",
+        "protocols_BPO_sections.json",
+        "protocols_BPO_single.json",
+        "protocols_BPO_soma.json"
+      ]
+    },
+    "hay": {
+      "param_files": [
+        "parameters.json",
+        "parameters_release.json"
+      ],
+      "release_param_count": [
+        "parameters_release.json",
+        36
+      ],
+      "n_mechanisms": 11,
+      "morphology": [
+        "morphology.asc"
+      ],
+      "efeature_files": [
+        "features.json",
+        "features_BPO_all.json",
+        "features_BPO_sections.json",
+        "features_BPO_single.json",
+        "holding_threshold_currents.json",
+        "probe_BPO.json",
+        "protocols.json",
+        "protocols_BPO_all.json",
+        "protocols_BPO_sections.json",
+        "protocols_BPO_single.json"
+      ]
+    },
+    "hay_ais": {
+      "param_files": [
+        "parameters.json",
+        "parameters_release.json"
+      ],
+      "release_param_count": [
+        "parameters_release.json",
+        55
+      ],
+      "n_mechanisms": 13,
+      "morphology": [
+        "cell2.asc",
+        "morphology.asc",
+        "cell3.asc"
+      ],
+      "efeature_files": [
+        "features.json",
+        "features_BPO_all.json",
+        "features_BPO_sections.json",
+        "features_BPO_single.json",
+        "features_BPO_soma.json",
+        "holding_threshold_currents.json",
+        "probe_BPO.json",
+        "protocols.json",
+        "protocols_BPO_all.json",
+        "protocols_BPO_sections.json",
+        "protocols_BPO_single.json",
+        "protocols_BPO_soma.json"
+      ]
+    }
+  },
+  "_CORRECTION_2026-11-28": "VERIFIED CORRECTION (supervisor spot-check + agent c30c2f4): the parameters_release*.json files are NOT fitted/degenerate parameter sets - all 42/42 bounded params equal EXACTLY the bound midpoint (lo+hi)/2 (independently confirmed). They are frozen reference/INITIALIZATION templates (repo model.py:169). The abd/abd_ra/cm_ra variants are different MODEL CONFIGURATIONS, not re-fits. This repo is a genuine SUBSTRATE to GENERATE fits (real multimodal model + real same-cell measured target efeatures + BluePyOpt pipeline) but ships NO fitted parameters - generating them = the deferred ~300-400 CPU-hr NEURON sample-gen, NOT a shortcut. Earlier 'fitted all-active models' characterization was a filename over-interpretation."
+}

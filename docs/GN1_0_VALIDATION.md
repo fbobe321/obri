@@ -13,11 +13,11 @@
 
 | Deliverable | Artifact |
 |---|---|
-| Cellular simulation environment | NEURON 9.0.2 + RxD, verified (electrical + reaction-diffusion smoke tests) — `obri/cellular/neuron_env.py` |
+| Cellular simulation environment | NEURON 9.0.2 + RxD, verified (electrical + reaction-diffusion smoke tests) — `projectv/cellular/neuron_env.py` |
 | Pinned environment | `requirements-track-b.txt` |
 | Human neuron reference data | Allen specimen **508279351** (MTG spiny/pyramidal): morphology SWC (10,529 points) + summary ephys features — `data-manifests/track_b_cellular.yaml` |
 | Biological mechanism inventory | `docs/NEURON_MECHANISM_INVENTORY.md` |
-| Baseline model | reduced single-compartment HH — `obri/cellular/single_cell.py` |
+| Baseline model | reduced single-compartment HH — `projectv/cellular/single_cell.py` |
 | Validation experiment | `experiments/gn1_0_validate_neuron.py` (logged to `results/runs/GN1.0_*`) |
 
 ## 2. Reference neuron (all values MEASURED from one living cell)
@@ -113,5 +113,5 @@ proposed, and fit it to the Allen sweeps:
 ```bash
 .venv/bin/python experiments/gn1_0_acquire_allen.py       # fetch Allen data + manifest
 .venv/bin/python experiments/gn1_0_validate_neuron.py     # fit + predict + score
-.venv/bin/python -c "from obri.cellular import environment_report; print(environment_report()['all_passed'])"
+.venv/bin/python -c "from projectv.cellular import environment_report; print(environment_report()['all_passed'])"
 ```

@@ -1,0 +1,218 @@
+{
+  "audit": "EXP-NL_AUDIT — Neuralink public-research AUDIT (OBRI PRD v2.3, Program A §3.2, priority #3)",
+  "agent": "OBRI Agent A",
+  "date": "2026-11-17",
+  "scope": "LITERATURE + SOFTWARE + DATA-RIGHTS audit only. NO data downloaded. NO access restriction bypassed. NO Neuralink collaboration or endorsement implied.",
+  "verification_methods": [
+    "GitHub REST API (repo metadata, default branch, license, file tree) — no clone, no data fetch",
+    "HTTP HEAD / text-only fetch of official source (no data.zip download)",
+    "Wayback Machine CDX API (availability of official source over time)",
+    "arXiv Atom API (title/author/date verification of preprints)",
+    "Crossref API (DOI -> title/venue/year verification of peer-reviewed papers)"
+  ],
+  "datasets": [
+    {
+      "id": "neuralink_compression_challenge_data",
+      "name": "Neuralink Compression Challenge dataset (N1 implant raw electrode recordings)",
+      "official_source": "https://content.neuralink.com/compression-challenge/data.zip",
+      "official_source_status": "GONE (HTTP 404 NoSuchKey from AmazonS3/CloudFront, verified 2026-11-17). README.html at same path also 404.",
+      "last_known_live": "Wayback 200 snapshots: data.zip 2025-08-04; README.html 2025-09-01. Challenge launched ~2024-04/05.",
+      "nature_origin": "Raw extracellular broadband electrode recordings from a Neuralink N1 implant in the MOTOR CORTEX of a NON-HUMAN PRIMATE (monkey), recorded while the animal played a video game. Released only to seed a lossless-compression engineering challenge.",
+      "implant_spec_claimed": "N1 implant: ~1024 electrodes @ 20 kHz, 10-bit resolution, ~200 Mbps aggregate (this is the IMPLANT/SOURCE spec stated in the README, VERIFIED as stated text, not an independently measured property of the released files).",
+      "distributed_artifact_actual": "A bag of UNCOMPRESSED MONOCHANNEL (single-channel) WAV files, ~5 seconds each, ~193 KB/file, UUID filenames (e.g. 0052503c-....wav), ~143 MB uncompressed (~48–65 MB zipped). Aggregates to '~one hour' total across files.",
+      "channels": "Released as SINGLE-CHANNEL snippets; the 1024-channel array structure, channel identity, and electrode geometry are NOT preserved in the distributed files.",
+      "sample_rate": "20 kHz (per README spec; consistent with WAV headers reported by community tooling).",
+      "duration": "~1 hour aggregate, split into ~5 s per-file snippets.",
+      "format": "WAV (uncompressed, monochannel, UUID-named).",
+      "metadata_for_biological_interpretation": "ESSENTIALLY NONE. No channel/electrode identity, no array geometry/position, no absolute timestamps, no behavioral/kinematic labels, no task alignment, no spike-sorting ground truth, no subject metadata. Biological or decoding interpretation is NOT supportable from the released artifact; it is a compression benchmark corpus, not a functional-reconstruction dataset.",
+      "license": "NONE. No license file, no data-use terms attached to the dataset. The README grants NO data license (it solicits compression algorithms and a submission email).",
+      "governing_terms": "As an asset of content.neuralink.com, it falls under the Neuralink Website Terms of Use (https://neuralink.com/terms-of-use/): all content is owned by Neuralink and copyright-protected; permitted for 'personal, non-commercial use only'; users 'must not reproduce, publish, distribute, modify, create derivative works of ... republish, download, store or transmit' site material except a single personal copy; 'must not access or use for any commercial purposes'.",
+      "redistribution_permission": "NOT GRANTED / PROHIBITED. No open license; restrictive proprietary ToU. Third-party mirrors that commit the data.zip do so WITHOUT authorization.",
+      "verified": true,
+      "verification_notes": "Spec + nature confirmed from the verbatim README (reproduced in DovRine readme.md and consistent across multiple independent community sources). Official-source-offline confirmed by direct HEAD (404) + Wayback CDX. License-absence confirmed by README text + Neuralink ToU text (fetched).",
+      "access_blocker": "HARD BLOCKER for OBRI use: (1) no redistribution license + restrictive proprietary ToU; (2) authoritative source is OFFLINE (404) — cannot re-acquire from origin nor verify authenticity of any mirror against an official checksum; (3) stripped metadata precludes biological/functional interpretation and any multi-session/longitudinal analysis; (4) purpose-built for compression benchmarking, not functional reconstruction. DO NOT acquire or use.",
+      "obri_usability_verdict": "NOT USABLE by OBRI."
+    }
+  ],
+  "mirrors": [
+    {
+      "id": "dovrine_mirror",
+      "repo": "https://github.com/DovRine/neuralink-compression-challenge",
+      "default_branch": "main",
+      "note_404_resolution": "Earlier OBRI probe got 404 on 'master' because the default branch is 'main' (there is no 'master' branch). Repo exists and is reachable on 'main'.",
+      "contains_data": true,
+      "data_files": "data.zip (65,414,611 bytes) committed at repo root — an unauthorized redistributed copy of the Neuralink challenge data. Also Go solution code (src/encode, src/decode, src/spike/packer) + sample WAVs.",
+      "license": "NONE (no LICENSE file; license: null via GitHub API).",
+      "pushed": "2024-05-29",
+      "authenticity": "Plausibly a faithful copy of the official data.zip, but UNVERIFIABLE — the official reference is now offline, and we did NOT download the mirror to compare checksums (per rights discipline). Treat as unverified + unauthorized.",
+      "redistribution_status": "Unauthorized redistribution of proprietary Neuralink data; its mere fetchability does NOT confer rights.",
+      "verified": true
+    },
+    {
+      "id": "kaggle_mirror",
+      "source": "https://www.kaggle.com/datasets/kepler296b/neuralink-compression-challenge",
+      "license": "Listed as 'Unknown' on Kaggle.",
+      "redistribution_status": "Unauthorized / rights unclear; not a valid license grant.",
+      "note": "Other community repos (efwoods, nikolaydubina, neurotech-berkeley, etc.) similarly host or reference the data or decline to publish it citing uncertain licensing.",
+      "verified": true
+    }
+  ],
+  "software": [
+    {
+      "id": "neuralink_datarepo",
+      "name": "Neuralink Datarepo (datarepo catalog)",
+      "repo": "https://github.com/neuralinkcorp/datarepo",
+      "what_it_is": "Open-source data-catalog Python library: declarative 'catalog-as-code' that federates disparate data sources behind a uniform query interface, generating a web UI, a stateless API server, and a Python SDK. Built on Rust-native libraries (Polars, Apache DataFusion, Delta-rs). Neuralink states it is used in their production data engineering; the catalog is the first open-sourced component.",
+      "contains_neural_data": false,
+      "contains_neural_data_note": "Explicitly a tool for users to manage THEIR OWN data — 'not a release of any Neuralink data.' Repo tree is source/docs/tests only; NO recordings.",
+      "license": "Apache-2.0 (LICENSE.md: 'Copyright 2025 Neuralink Corp. Licensed under the Apache License, Version 2.0'; GitHub reports NOASSERTION only because of the prepended copyright header).",
+      "language": "Python",
+      "stars": 208,
+      "created": "2025-05-22",
+      "last_push": "2026-11-03",
+      "archived": false,
+      "obri_usefulness": "POTENTIALLY USEFUL for ORGANIZING OBRI's own multi-source datasets (MICrONS, BrainGate/Dryad, Zenodo NHP, DANDI, OpenNeuro). Apache-2.0 permits OBRI use/modification. Catalog-as-code + uniform query over heterogeneous sources matches OBRI's provenance-tracking needs. CAVEAT: adds a Rust-backed dependency stack vs OBRI's current lightweight per-dataset YAML manifests (e.g. data-manifests/odoherty_makin_nhp.yaml); adopt only if dataset count/heterogeneity grows enough to justify it. Evaluation, not adoption, recommended.",
+      "verified": true
+    }
+  ],
+  "publications": [
+    {
+      "id": "neuralink_2019_jmir",
+      "citation": "Musk E, Neuralink. An Integrated Brain-Machine Interface Platform With Thousands of Channels. J Med Internet Res 2019.",
+      "doi": "10.2196/16194",
+      "relevance": "The N1/early platform spec paper (thousands of electrodes, high-rate extracellular recording). Context for the compression-challenge data's provenance.",
+      "methods": "Flexible polymer threads, 1024+ channel ASIC, spike detection/compression on-chip.",
+      "numerical_results": "PENDING full-text extraction (no fabricated numbers).",
+      "verified": true
+    },
+    {
+      "id": "azabou_2023_poyo",
+      "citation": "Azabou M, et al. A Unified, Scalable Framework for Neural Population Decoding (POYO). NeurIPS 2023.",
+      "arxiv": "2310.16046",
+      "relevance": "HIGH — NL01/NL02/NL03. Tokenizes individual spikes/units, enabling pretraining across SESSIONS, SUBJECTS, and variable channel sets; natively handles missing/added channels (NL02) and cross-session transfer (NL03).",
+      "methods": "Per-unit spike tokenization + PerceiverIO-style latent cross-attention; unit-identity embeddings allow new electrode sets at test time; large multi-session/multi-animal pretraining then few-shot decode.",
+      "numerical_results": "PENDING full-text extraction.",
+      "verified": true
+    },
+    {
+      "id": "ye_2021_ndt",
+      "citation": "Ye J, Pandarinath C. Representation learning for neural population activity with Neural Data Transformers (NDT). 2021.",
+      "arxiv": "2108.01210",
+      "relevance": "HIGH — NL01. Self-supervised masked modeling of binned spiking; learns latent population dynamics without behavior labels.",
+      "methods": "Transformer with masked-neuron/masked-timestep self-supervision over spike-count bins.",
+      "numerical_results": "PENDING full-text extraction.",
+      "verified": true
+    },
+    {
+      "id": "ye_2023_ndt2",
+      "citation": "Ye J, Collinger JL, Wehbe L, Gaunt R. Neural Data Transformer 2: Multi-context Pretraining for Neural Spiking Activity. NeurIPS 2023.",
+      "doi": "10.1101/2023.09.18.558113",
+      "code": "https://github.com/joel99/context_general_bci",
+      "relevance": "HIGH — NL02/NL03. Multi-context (session/subject/task) pretraining of a spatiotemporal transformer; masked pretraining + context embeddings transfer across distribution shift and variable channels.",
+      "methods": "Spatiotemporal transformer, masked spike reconstruction, per-context (session/subject/array) embeddings; fine-tune/transfer to new sessions.",
+      "numerical_results": "PENDING full-text extraction.",
+      "verified": true
+    },
+    {
+      "id": "pandarinath_2018_lfads",
+      "citation": "Pandarinath C, et al. Inferring single-trial neural population dynamics using sequential auto-encoders (LFADS). Nat Methods 2018.",
+      "doi": "10.1038/s41592-018-0109-9",
+      "relevance": "MEDIUM-HIGH — NL01. Latent dynamical-systems model of population spiking; strong de-noising/latent-recovery baseline.",
+      "methods": "Sequential (RNN) variational autoencoder inferring low-D latent dynamics + inferred inputs from single-trial spikes.",
+      "numerical_results": "PENDING full-text extraction.",
+      "verified": true
+    },
+    {
+      "id": "degenhart_2020",
+      "citation": "Degenhart AD, et al. Stabilization of a brain–computer interface via the alignment of low-dimensional spaces of neural activity. Nat Biomed Eng 2020.",
+      "doi": "10.1038/s41551-020-0542-9",
+      "relevance": "HIGH — directly addresses OBRI NL03's negative week-apart transfer. Aligns latent neural subspaces across days to restore decoder performance WITHOUT recalibration data.",
+      "methods": "Unsupervised alignment of low-D factor spaces (distribution matching) to a reference day; stabilizes a fixed decoder under instability/channel loss.",
+      "numerical_results": "PENDING full-text extraction.",
+      "verified": true
+    },
+    {
+      "id": "karpowicz_2025_nomad",
+      "citation": "Karpowicz BM, et al. Stabilizing brain-computer interfaces through alignment of latent dynamics (NoMAD). Nat Commun 2025.",
+      "doi": "10.1038/s41467-025-59652-y",
+      "biorxiv": "10.1101/2022.04.06.487388",
+      "relevance": "HIGH — NL03. Nonlinear manifold alignment of latent dynamics (built on LFADS-type dynamics) to maintain decoding across days with no new labels.",
+      "methods": "Align new-day latent trajectories to a learned dynamical manifold via distribution matching (adversarial/ADA); recover stable readout.",
+      "numerical_results": "PENDING full-text extraction.",
+      "verified": true
+    },
+    {
+      "id": "jude_2022_domainadapt",
+      "citation": "Jude J, Perich MG, Miller LE, Hennig MH. Robust alignment of cross-session recordings of neural population activity by behaviour via unsupervised domain adaptation. 2022.",
+      "arxiv": "2202.06159",
+      "relevance": "HIGH — NL03. Behaviour-conditioned unsupervised domain adaptation for cross-session alignment.",
+      "methods": "Sequential autoencoder (LFADS-like) + adversarial domain adaptation aligning session latent distributions, supervised by behaviour.",
+      "numerical_results": "PENDING full-text extraction.",
+      "verified": true
+    },
+    {
+      "id": "jude_2022_ensembles",
+      "citation": "Jude J, Perich MG, Miller LE, Hennig MH. Capturing cross-session neural population variability through self-supervised identification of consistent neuron ensembles. 2022.",
+      "arxiv": "2205.09829",
+      "relevance": "MEDIUM-HIGH — NL01/NL03. Self-supervised identification of stable ensembles across sessions.",
+      "methods": "Self-supervised consistency objective isolating neurons/ensembles whose covariance structure is stable across days.",
+      "numerical_results": "PENDING full-text extraction.",
+      "verified": true
+    },
+    {
+      "id": "willett_2021_handwriting",
+      "citation": "Willett FR, et al. High-performance brain-to-text communication via handwriting. Nature 2021.",
+      "doi": "10.1038/s41586-021-03506-2",
+      "relevance": "MEDIUM — intracortical decoding SOTA + public data practices; representation of fine motor from Utah-array spiking.",
+      "numerical_results": "PENDING full-text extraction.",
+      "verified": true
+    },
+    {
+      "id": "willett_2023_speech",
+      "citation": "Willett FR, et al. A high-performance speech neuroprosthesis. Nature 2023.",
+      "doi": "10.1038/s41586-023-06377-x",
+      "relevance": "MEDIUM — longitudinal intracortical decoding + drift handling in a deployed system.",
+      "numerical_results": "PENDING full-text extraction.",
+      "verified": true
+    },
+    {
+      "id": "gilja_2012_refit",
+      "citation": "Gilja V, et al. A high-performance neural prosthesis enabled by control algorithm design. Nat Neurosci 2012.",
+      "doi": "10.1038/nn.3265",
+      "relevance": "MEDIUM — ReFIT-KF closed-loop decoder; classic robust-decoding baseline for cursor control (matches OBRI NHP cursor-decode task in NL01/NL03).",
+      "numerical_results": "PENDING full-text extraction.",
+      "verified": true
+    },
+    {
+      "id": "wei_2026_sscdl",
+      "citation": "Wei J, et al. Self-Supervised Consistency Enhanced Disentangled Learning for Neural Decoding Generalization in BMI (SSCDL). 2026.",
+      "arxiv": "2607.24023",
+      "relevance": "HIGH — NL03. Recent self-supervised teacher-student consistency w/ simulated neural perturbations to be invariant to drift without daily recalibration.",
+      "methods": "Teacher-student consistency under simulated signal perturbations; disentangle drift-invariant representation.",
+      "numerical_results": "PENDING full-text extraction.",
+      "verified": true,
+      "verification_note": "Recent (2026) preprint; methods verified, results UNREAD — treat as PENDING."
+    },
+    {
+      "id": "tang_2026_pretrain",
+      "citation": "Tang B, Spalding Z, Cogan GB. Pretraining for Sample-Efficient Neural Interfaces. 2026.",
+      "arxiv": "2609.13507",
+      "relevance": "MEDIUM-HIGH — NL01/NL04. Pretraining to reduce per-session calibration data.",
+      "numerical_results": "PENDING full-text extraction.",
+      "verified": true
+    },
+    {
+      "id": "fang_2026_rpnt",
+      "citation": "Fang H, et al. RPNT: Robust Pre-trained Neural Transformer — A Pathway for Generalized Motor Decoding. 2026.",
+      "arxiv": "2601.17641",
+      "relevance": "MEDIUM-HIGH — NL02/NL03. Pretrained transformer for generalized/robust motor decoding.",
+      "numerical_results": "PENDING full-text extraction.",
+      "verified": true
+    }
+  ],
+  "obri_internal_crossrefs": {
+    "NL01_NL02_NL03": "docs/research/NL01_NL02_NL03_RESULTS.md",
+    "substrate_used_instead_of_neuralink": "O'Doherty–Makin NHP reach, Zenodo 10.5281/zenodo.583331, CC-BY-4.0 (data-manifests/odoherty_makin_nhp.yaml) — the authorized, metadata-rich, genuinely multi-day substrate that the Neuralink challenge data cannot replace."
+  },
+  "honesty_framing": "Audit only. No Neuralink collaboration or endorsement implied. No dataset downloaded, acquired, or committed. No access restriction bypassed. Specific quantitative paper results are marked PENDING rather than fabricated."
+}

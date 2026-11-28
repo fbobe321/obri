@@ -4,7 +4,7 @@ Track-C discovery agent, 2026-11-14. Records how the public DANDI:000289 NWB
 RoiResponseSeries maps to the Basnak/Wilson analysis pipeline, verified by reading
 github.com/mbasnak/analysis_code (cue_brightness_experiment/). The repo has NO license,
 so its code is NOT copied here — only the spec, restated, plus a tiny streaming helper
-that REUSES obri.living.fly_nwb.HTTPRangeFile to pull the ROI+cue series from 000289.
+that REUSES projectv.living.fly_nwb.HTTPRangeFile to pull the ROI+cue series from 000289.
 
 CRITICAL (see roi_ordering_spec.md): this does NOT unblock the across-fly absolute-phase
 test. The ROI axis origin/handedness is a per-session gauge (hand-drawn midline), AND the
@@ -34,10 +34,10 @@ ROI_SPEC = {
 def stream_roi_and_cue(dandiset="000289", asset_path_contains="sub-30", version="draft"):
     """Within-fly only. Stream (roi_dff[T,R], cue_rad[T]) for one 000289 session.
 
-    Reuses the project's HTTPRangeFile (obri.living.fly_nwb) — nothing bulk-downloaded.
+    Reuses the project's HTTPRangeFile (projectv.living.fly_nwb) — nothing bulk-downloaded.
     Returns None if h5py/network unavailable. Deliberately provides NO across-fly alignment.
     """
-    from obri.living.fly_nwb import list_assets, s3_url, open_nwb
+    from projectv.living.fly_nwb import list_assets, s3_url, open_nwb
     assets = [a for a in list_assets(dandiset, version) if a[0].endswith(".nwb")
               and asset_path_contains in a[0]]
     if not assets:

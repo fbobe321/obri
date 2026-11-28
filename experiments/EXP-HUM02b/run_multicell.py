@@ -11,14 +11,14 @@ independently-recorded human neurons and their distinct long-square stimulation 
 Method (reuses the validated EXP-HUM02 machinery WITHOUT modification):
   * The scored task, its amplitude-disjoint train / E1-interpolation / E2-extrapolation split,
     the candidates (LIF, AdEx, resting-null), the passive measurement, the trace simulators,
-    and the held-out leakage check all come from `obri_rc.tasks_human` / `obri.*` by import.
+    and the held-out leakage check all come from `obri_rc.tasks_human` / `projectv.*` by import.
   * `obri_rc.tasks_human.pick_cell` selects the single best cell in a data directory. To run
     the SAME task per-cell, we point it at a one-file directory (a symlink to one NWB) for each
     cell that passes the validated EXP-HUM02 selection filter (enough suprathreshold + sub-
     threshold sweeps, a sane measured passive). Cells that fail that filter (degenerate passive,
     no subthreshold sweeps, too little firing) are excluded for the SAME reasons EXP-HUM02
     excludes them, and reported.
-  * We ADD an HH candidate (N2 conductance rung) that reuses `obri.cellular.hh_neuron`
+  * We ADD an HH candidate (N2 conductance rung) that reuses `projectv.cellular.hh_neuron`
     (NEURON backend), fit with the SAME spike-count objective as LIF/AdEx. HH is a known-fragile
     rung (squid kinetics, high-Rin human cells near rheobase); where it fails to engage firing
     we record that honestly rather than hide it.
@@ -53,7 +53,7 @@ from obri_rc.interface import Reconstructor  # noqa: E402
 from obri_rc.tasks_human import (  # noqa: E402
     AdExHumanReconstructor, HumanNeuronElectricalTask, LIFHumanReconstructor,
     RestingNullReconstructor, _passive_from)
-from obri.cellular import hh_neuron, traces  # noqa: E402
+from projectv.cellular import hh_neuron, traces  # noqa: E402
 from scipy.optimize import least_squares  # noqa: E402
 
 DATA_DIR = os.path.join(ROOT, "data", "raw", "dandi_000023")
@@ -63,7 +63,7 @@ DATA_DIR = os.path.join(ROOT, "data", "raw", "dandi_000023")
 class HHHumanReconstructor(Reconstructor):
     """Hodgkin-Huxley conductance-based candidate (the N2 rung of the complexity ladder).
 
-    Reuses obri.cellular.hh_neuron.simulate_hh_trace (NEURON backend). Passive geometry is
+    Reuses projectv.cellular.hh_neuron.simulate_hh_trace (NEURON backend). Passive geometry is
     set from the measured passive core; the active Na/K densities (gnabar, gkbar) are the two
     fit parameters, calibrated to the spike COUNTS of the suprathreshold TRAINING sweeps — the
     SAME objective as the LIF/AdEx candidates. Mirrors the HH seeding/bounds of EXP-N01/N02

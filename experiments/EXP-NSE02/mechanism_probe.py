@@ -9,13 +9,13 @@ fan-out CONVERGES onto downstream targets in each graph. Replication preserves t
 convergence (it IS the real circuit); Chung-Lu preserves degree + E/I ratio but
 RANDOMISES edge placement, scattering the fan-out so targets rarely reach threshold.
 
-Run locally (needs obri + the 630 parquet); writes results/mechanism.json.
+Run locally (needs projectv + the 630 parquet); writes results/mechanism.json.
 """
 from __future__ import annotations
 import json
 import os
 import numpy as np
-from obri.scaling import graph_expand as gx
+from projectv.scaling import graph_expand as gx
 
 PARQUET = "external/shiu/2023_03_23_connectivity_630_final.parquet"
 SEED = 20260101

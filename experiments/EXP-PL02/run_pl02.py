@@ -2,7 +2,7 @@
 
 Runs the PL02 protocol battery (odor-alone / DA-alone / paired / odor->DA / DA->odor /
 activity levels / DA compartments) for the FIVE interchangeable LOCAL rules in
-``obri/circuits/plastic_synapse.py`` on the MB sub-circuit extracted from the
+``projectv/circuits/plastic_synapse.py`` on the MB sub-circuit extracted from the
 FlyWire/Shiu 630 connectome (reused read-only via ``extract_circuit``).
 
 For each rule x protocol it records which KC->MBON synapses STRENGTHEN / WEAKEN /
@@ -30,10 +30,10 @@ import numpy as np
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
 
-from obri.circuits.mushroom_body import (  # noqa: E402  (read-only reuse)
+from projectv.circuits.mushroom_body import (  # noqa: E402  (read-only reuse)
     MBModel, MBParams, extract_circuit, make_odor,
 )
-from obri.circuits.plastic_synapse import (  # noqa: E402
+from projectv.circuits.plastic_synapse import (  # noqa: E402
     ObservationModel, PlasticityParams, RULES, baseline_gain_weights, make_rule,
 )
 

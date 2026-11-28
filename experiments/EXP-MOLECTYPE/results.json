@@ -1,0 +1,103 @@
+{
+ "prereg_commit": "9411c23",
+ "device": "cuda",
+ "n_labeled": 44,
+ "a_binary_EI": {
+  "observed": 0.9545454545454546,
+  "null_mean": 0.4839772727272727,
+  "null_p95": 0.6363636363636364,
+  "null_max": 0.7954545454545454,
+  "p_value": 0.000999000999000999,
+  "majority": 0.5,
+  "classifier": "closed-form ridge LOO (lambda=1.0)"
+ },
+ "a_multifamily": {
+  "observed": 0.8227941176470589,
+  "null_mean": 0.22169738562091504,
+  "null_p95": 0.34673202614379084,
+  "null_max": 0.5473039215686275,
+  "p_value": 0.000999000999000999,
+  "majority": 0.4857142857142857,
+  "classifier": "closed-form ridge LOO (lambda=1.0)",
+  "classes": [
+   "IT",
+   "Lamp5",
+   "Pvalb",
+   "Sst"
+  ]
+ },
+ "b_variance_partition": {
+  "per_feature": {
+   "resting_vm": 0.0829394996149867,
+   "input_resistance_Mohm": 0.6015793341309728,
+   "sag_ratio": 0.4456003502354682,
+   "rheobase_pA": 0.34811760432703687,
+   "latency_ms": 0.26695136442155626,
+   "max_firing_rate_hz": 0.872296220869317,
+   "fi_slope_hz_per_pA": 0.7898771497571868,
+   "ap_threshold": 0.23806184005491077,
+   "ap_peak": 0.7133692002462436,
+   "ap_amplitude": 0.7513642039418988,
+   "ap_halfwidth_ms": 0.8617040137400966,
+   "ahp_depth": 0.7359101123900852,
+   "upstroke_downstroke_ratio": 0.8076694809554005,
+   "adaptation_index": 0.502563094781386
+  },
+  "median_eta2": 0.6574742671886082,
+  "ci": [
+   0.5904838533810051,
+   0.7828863875444855
+  ],
+  "families_used": [
+   "IT",
+   "Lamp5",
+   "PT",
+   "Pvalb",
+   "Sst",
+   "Vip"
+  ]
+ },
+ "b_subthreshold_only_EI": {
+  "observed": 0.6818181818181819,
+  "null_mean": 0.46495454545454545,
+  "null_p95": 0.6136363636363636,
+  "null_max": 0.75,
+  "p_value": 0.015968063872255488,
+  "majority": 0.5,
+  "classifier": "closed-form ridge LOO (lambda=1.0)"
+ },
+ "c_nested_icc": {
+  "threshold": {
+   "icc_cell": 0.3245646099139532,
+   "ci": [
+    0.18688691561883006,
+    0.41174813166959023
+   ],
+   "n_sweeps_per_cell_median": 64.5
+  },
+  "amplitude": {
+   "icc_cell": 0.2710919112054567,
+   "ci": [
+    0.1712689938683329,
+    0.3271344602229496
+   ],
+   "n_sweeps_per_cell_median": 64.5
+  },
+  "halfwidth_ms": {
+   "icc_cell": 0.4342150886615233,
+   "ci": [
+    0.18651566486962667,
+    0.4813374978376391
+   ],
+   "n_sweeps_per_cell_median": 64.5
+  },
+  "ahp_depth": {
+   "icc_cell": 0.225632504012455,
+   "ci": [
+    0.11071047783698518,
+    0.2895020205277288
+   ],
+   "n_sweeps_per_cell_median": 64.5
+  }
+ }
+}

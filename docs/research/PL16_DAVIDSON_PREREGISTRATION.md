@@ -166,5 +166,5 @@ on ≥263 paired boutons compute the **primary** statistic; `ca_sign_magnitude` 
 Runner/sim/power: `experiments/EXP-PL16/run_pl16.py` · results:
 `experiments/EXP-PL16/results_pl16.json` · tests: `tests/test_pl16.py`. Reused **READ-ONLY**:
 `experiments/EXP-PL07/run_pl07.py` (real bouton extraction), `experiments/EXP-PL14/mappings.py`
-(the frozen conflated map), `obri/circuits/{mushroom_body,plastic_synapse}.py`. No
+(the frozen conflated map), `projectv/circuits/{mushroom_body,plastic_synapse}.py`. No
 frozen/other-agent file is edited.

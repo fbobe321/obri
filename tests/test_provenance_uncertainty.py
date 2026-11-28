@@ -1,8 +1,8 @@
 import pytest
 
-from obri.provenance import Artifact, Manifest, sha256_bytes
-from obri.uncertainty import Provenance, UncertaintyLedger
-from obri.uncertainty.ledger import ProvenanceError
+from projectv.provenance import Artifact, Manifest, sha256_bytes
+from projectv.uncertainty import Provenance, UncertaintyLedger
+from projectv.uncertainty.ledger import ProvenanceError
 
 
 # -- provenance manifest ----------------------------------------------------

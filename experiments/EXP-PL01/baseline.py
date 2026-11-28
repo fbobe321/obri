@@ -8,7 +8,7 @@ WHAT IS REAL vs MODELLED (PRD v2.1 honesty; §13 safeguards)
   * REAL / measured STRUCTURE: the neuron identities (FlyWire root_ids), cell types, the
     KC->MBON / PN->KC / DAN->MBON connectivity and per-pair EM contact counts come from the
     FlyWire proofread connectome, Shiu 630 release, via
-    obri.circuits.mushroom_body.extract_circuit (used READ-ONLY, never edited here).
+    projectv.circuits.mushroom_body.extract_circuit (used READ-ONLY, never edited here).
   * MODELLED DYNAMICS: the point-neuron membrane dynamics are a model. We reuse the project's
     Brian2-faithful VOLTAGE-based LIF formulation (EXP-FLY04b/torch_lif.py) and its AdEx
     adaptation extension (EXP-FLY21/torch_adex.py) READ-ONLY -- the exact same constants and
@@ -44,7 +44,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 # --- reuse the REAL connectome extraction (read-only) ---
-from obri.circuits.mushroom_body import (  # noqa: E402
+from projectv.circuits.mushroom_body import (  # noqa: E402
     extract_circuit, COMP_CSV, ANNOT_TSV,
 )
 # --- reuse the Brian2-faithful LIF/AdEx constants (read-only) ---
@@ -346,7 +346,7 @@ class FixedWeightMBCompartment:
             "n_steps": n_steps, "dt": self.cfg.dt,
         }
 
-    # -- checkpoint / restore (project dict convention: see obri/generative/spiking.py) ---
+    # -- checkpoint / restore (project dict convention: see projectv/generative/spiking.py) ---
     def checkpoint(self) -> dict:
         return {"v_kc": self.v_kc.clone(), "g_kc": self.g_kc.clone(), "w_kc": self.w_kc.clone(),
                 "ref_kc": self.ref_kc.clone(), "v_mb": self.v_mb.clone(), "g_mb": self.g_mb.clone(),

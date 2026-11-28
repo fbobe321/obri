@@ -1,0 +1,255 @@
+{
+ "_comment": "REPRESENTATIVE sample of DANDI:000008 (Scala et al. 2021, mouse motor cortex Patch-seq, CC-BY-4.0, dandi:OpenAccess, DOI 10.48324/dandi.000008/0.211014.0808). One cell per unique mouse subject (max individual + transcriptomic-type diversity), capped 50, smallest-file-per-subject. Paired patch-clamp current-clamp ephys NWB; transcriptomic type + morphology are dataset-level companion metadata. Extends B1 individual-neuron mouse corpus with molecular identity. Raw NEVER committed (goes to ${OBRI_DATA_DIR}/dandi/000008).",
+ "assets": [
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-AAYYT/sub-mouse-AAYYT_ses-20180420-sample-3_slice-20180420-slice-3_cell-20180420-sample-3_icephys.nwb",
+   "size": 9310558
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-AEJGZ/sub-mouse-AEJGZ_ses-20180315-sample-2_slice-20180315-slice-2_cell-20180315-sample-2_icephys.nwb",
+   "size": 5212607
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-ALHXK/sub-mouse-ALHXK_ses-20180313-sample-3_slice-20180313-slice-3_cell-20180313-sample-3_icephys.nwb",
+   "size": 8269986
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-ANUPT/sub-mouse-ANUPT_ses-20180725-sample-4_slice-20180725-slice-4_cell-20180725-sample-4_icephys.nwb",
+   "size": 8282199
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-APLSV/sub-mouse-APLSV_ses-20180817-sample-3_slice-20180817-slice-3_cell-20180817-sample-3_icephys.nwb",
+   "size": 8797764
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-AVLEY/sub-mouse-AVLEY_ses-20190515-sample-3_slice-20190515-slice-3_cell-20190515-sample-3_icephys.nwb",
+   "size": 8498072
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-AWOAY/sub-mouse-AWOAY_ses-20190829-sample-1_slice-20190829-slice-1_cell-20190829-sample-1_icephys.nwb",
+   "size": 9078860
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-AXEMD/sub-mouse-AXEMD_ses-20181214-sample-1_slice-20181214-slice-1_cell-20181214-sample-1_icephys.nwb",
+   "size": 8999848
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-AYGIX/sub-mouse-AYGIX_ses-20180309-sample-4_slice-20180309-slice-4_cell-20180309-sample-4_icephys.nwb",
+   "size": 8394379
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-AZZAO/sub-mouse-AZZAO_ses-20181116-sample-7_slice-20181116-slice-7_cell-20181116-sample-7_icephys.nwb",
+   "size": 8843592
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-BAPWW/sub-mouse-BAPWW_ses-20180322-sample-1_slice-20180322-slice-1_cell-20180322-sample-1_icephys.nwb",
+   "size": 8335152
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-BFVKP/sub-mouse-BFVKP_ses-20180524-sample-8_slice-20180524-slice-8_cell-20180524-sample-8_icephys.nwb",
+   "size": 8564280
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-BICAU/sub-mouse-BICAU_ses-20190501-sample-9_slice-20190501-slice-9_cell-20190501-sample-9_icephys.nwb",
+   "size": 9047059
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-BSSDD/sub-mouse-BSSDD_ses-20190926-sample-2_slice-20190926-slice-2_cell-20190926-sample-2_icephys.nwb",
+   "size": 8831686
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-BTYFA/sub-mouse-BTYFA_ses-20190529-sample-3_slice-20190529-slice-3_cell-20190529-sample-3_icephys.nwb",
+   "size": 9413536
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-BULZF/sub-mouse-BULZF_ses-20180515-sample-1_slice-20180515-slice-1_cell-20180515-sample-1_icephys.nwb",
+   "size": 8745496
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-BVPYH/sub-mouse-BVPYH_ses-20181121-sample-2_slice-20181121-slice-1_cell-20181121-sample-2_icephys.nwb",
+   "size": 9082694
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-BXLFB/sub-mouse-BXLFB_ses-20180103-sample-6_slice-20180103-slice-6_cell-20180103-sample-6_icephys.nwb",
+   "size": 3719919
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-BXMFE/sub-mouse-BXMFE_ses-20190708-sample-6_slice-20190708-slice-6_cell-20190708-sample-6_icephys.nwb",
+   "size": 7222242
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-CAASK/sub-mouse-CAASK_ses-20190110-sample-7_slice-20190110-slice-6_cell-20190110-sample-7_icephys.nwb",
+   "size": 8612063
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-CCAHV/sub-mouse-CCAHV_ses-20190801-sample-1_slice-20190801-slice-1_cell-20190801-sample-1_icephys.nwb",
+   "size": 8856619
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-CCRZS/sub-mouse-CCRZS_ses-20190610-sample-9_slice-20190610-slice-9_cell-20190610-sample-9_icephys.nwb",
+   "size": 8677951
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-CIEXQ/sub-mouse-CIEXQ_ses-20180904-sample-1_slice-20180904-slice-1_cell-20180904-sample-1_icephys.nwb",
+   "size": 8793332
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-CIQQT/sub-mouse-CIQQT_ses-20190205-sample-6_slice-20190205-slice-3_cell-20190205-sample-6_icephys.nwb",
+   "size": 9284140
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-CNQDR/sub-mouse-CNQDR_ses-20180123-sample-3_slice-20180123-slice-3_cell-20180123-sample-3_icephys.nwb",
+   "size": 4128806
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-CPDRQ/sub-mouse-CPDRQ_ses-20190201-sample-4_slice-20190201-slice-3_cell-20190201-sample-4_icephys.nwb",
+   "size": 8861513
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-CQEQX/sub-mouse-CQEQX_ses-20180508-sample-3_slice-20180508-slice-3_cell-20180508-sample-3_icephys.nwb",
+   "size": 8216987
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-CSHED/sub-mouse-CSHED_ses-20190710-sample-8_slice-20190710-slice-8_cell-20190710-sample-8_icephys.nwb",
+   "size": 9482084
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-CSPPC/sub-mouse-CSPPC_ses-20180710-sample-2_slice-20180710-slice-2_cell-20180710-sample-2_icephys.nwb",
+   "size": 9264902
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-CSTGT/sub-mouse-CSTGT_ses-20180619-sample-5_slice-20180619-slice-5_cell-20180619-sample-5_icephys.nwb",
+   "size": 8338733
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-CTDSZ/sub-mouse-CTDSZ_ses-20180608-sample-3_slice-20180608-slice-3_cell-20180608-sample-3_icephys.nwb",
+   "size": 9196957
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-CTOOX/sub-mouse-CTOOX_ses-20190619-sample-1_slice-20190619-slice-1_cell-20190619-sample-1_icephys.nwb",
+   "size": 9219666
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-CUEES/sub-mouse-CUEES_ses-20190821-sample-6_slice-20190821-slice-6_cell-20190821-sample-6_icephys.nwb",
+   "size": 9312159
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-CWKKR/sub-mouse-CWKKR_ses-20190226-sample-5_slice-20190226-slice-7_cell-20190226-sample-5_icephys.nwb",
+   "size": 8367667
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-CWQZH/sub-mouse-CWQZH_ses-20190123-sample-5_slice-20190123-slice-3_cell-20190123-sample-5_icephys.nwb",
+   "size": 8758602
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-DAEWZ/sub-mouse-DAEWZ_ses-20181208-sample-3_slice-20181208-slice-2_cell-20181208-sample-3_icephys.nwb",
+   "size": 9255082
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-DAQHB/sub-mouse-DAQHB_ses-20190509-sample-9_slice-20190509-slice-9_cell-20190509-sample-9_icephys.nwb",
+   "size": 9795306
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-DFHTC/sub-mouse-DFHTC_ses-20180717-sample-4_slice-20180717-slice-4_cell-20180717-sample-4_icephys.nwb",
+   "size": 8647323
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-DFYAE/sub-mouse-DFYAE_ses-20190911-sample-4_slice-20190911-slice-4_cell-20190911-sample-4_icephys.nwb",
+   "size": 9175321
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-DHDXY/sub-mouse-DHDXY_ses-20190610-sample-16_slice-20190610-slice-16_cell-20190610-sample-16_icephys.nwb",
+   "size": 5580659
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-DMKCA/sub-mouse-DMKCA_ses-20190722-sample-1_slice-20190722-slice-1_cell-20190722-sample-1_icephys.nwb",
+   "size": 9259561
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-DMTAH/sub-mouse-DMTAH_ses-20180925-sample-9_slice-20180925-slice-9_cell-20180925-sample-9_icephys.nwb",
+   "size": 8808875
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-DOFVQ/sub-mouse-DOFVQ_ses-20190715-sample-6_slice-20190715-slice-6_cell-20190715-sample-6_icephys.nwb",
+   "size": 9386279
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-DVQIA/sub-mouse-DVQIA_ses-20190422-sample-7_slice-20190422-slice-7_cell-20190422-sample-7_icephys.nwb",
+   "size": 8657746
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-DYNRZ/sub-mouse-DYNRZ_ses-20180111-sample-5_slice-20180111-slice-5_cell-20180111-sample-5_icephys.nwb",
+   "size": 8568425
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-EAHUL/sub-mouse-EAHUL_ses-20181009-sample-7_slice-20181009-slice-7_cell-20181009-sample-7_icephys.nwb",
+   "size": 8702060
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-EBFUB/sub-mouse-EBFUB_ses-20190604-sample-12_slice-20190604-slice-12_cell-20190604-sample-12_icephys.nwb",
+   "size": 9472010
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-ECLYT/sub-mouse-ECLYT_ses-20190218-sample-3_slice-20190218-slice-3_cell-20190218-sample-3_icephys.nwb",
+   "size": 8717818
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-EEWII/sub-mouse-EEWII_ses-20180709-sample-2_slice-20180709-slice-2_cell-20180709-sample-2_icephys.nwb",
+   "size": 9087714
+  },
+  {
+   "dandiset": "000008",
+   "path": "sub-mouse-EFCUW/sub-mouse-EFCUW_ses-20190506-sample-4_slice-20190506-slice-4_cell-20190506-sample-4_icephys.nwb",
+   "size": 8432092
+  }
+ ]
+}

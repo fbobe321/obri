@@ -1,0 +1,337 @@
+{
+  "_about": "ORKB PRIMARY-SOURCE extraction for the #7 target (Wave 7): the Izquierdo-Beer C. elegans NEUROMECHANICAL / EMBODIED-MODELLING layer (evolved brain-body-environment models of klinotaxis and forward locomotion). Like OpenWorm (Wave 6) these are MODELS/SIMULATIONS, not measurements: every claim is classified MODEL-PREDICTED (a simulated result/prediction) or LITERATURE-INTERPRETED (a reading of the paper's architecture/assumptions/limitations) -- NEVER MEASURED. The central ask captured here is the CONSUMES(measured) -vs- ASSUMES(signs/weights/physiology, set by evolutionary search) -vs- VALIDATES(what, how qualitatively) distinction for each model, plus the authors' OWN non-identifiability caveats ('not a unique model, but rather an ensemble of possible models'; 'a massively under-constrained problem'). Produced by the reusable primary-source pipeline (orkb/ingest_izquierdo.py -> orkb/ingest_shiu2024.py, proven verbatim on Shiu 2024 + Randi 2023 + Creamer 2024 + neuropeptide 2023 + CeNGEN/NeuroPAL 2021 + OpenWorm/c302/BAAIWorm 2024). EXTRACTED FACTS ONLY (no model code, no simulation outputs bulk-ingested; the model software is indexed as METADATA only). Targets: (1) Izquierdo & Beer 2013 'Connecting a connectome to behavior' -- an evolved neuroanatomically-grounded brain-body-environment model of salt klinotaxis (PLoS Comput Biol, CC-BY); (2) Izquierdo & Beer 2018 'From head to tail' -- a neuromechanical model of forward locomotion (Phil Trans R Soc B; NOT in the PMC OA subset -- abstract-only, full text NOT fetched); (3) Olivares, Izquierdo & Beer 2018 'Potential role of a ventral nerve cord CPG' (Network Neuroscience, CC-BY) and (4) Olivares, Izquierdo & Beer 2021 'A Neuromechanical Model of Multiple Network Rhythmic Pattern Generators for Forward Locomotion' (Front Comput Neurosci, CC-BY). HONESTY (the load-bearing point): these models CONSUME the SAME measured substrate OBRI uses (the White/Varshney/Cook/Jarrell wiring diagram; the Haspel & O'Donovan repeating-unit statistics derived from it) but ASSUME or OPTIMIZE exactly the quantities OBRI treats as the binding reconstruction gap -- the synaptic SIGNS (polarities), functional WEIGHTS/STRENGTHS and per-neuron PHYSIOLOGY -- which the authors state outright are 'unknown' and are set by an evolutionary algorithm fit to behaviour. They VALIDATE only qualitatively (chemotaxis/locomotion demonstrations, emergent kinematics, existence proofs), not via held-out neural-activity prediction, and the fits are explicitly ENSEMBLES of degenerate solutions. They CONVERGE with OBRI's digital-worm finding, the EXP-WORM receptor-sign NO-GO and the SCOPED worm convergent-negative (measured functional dynamics/signs/weights, NOT the count-based connectome, are the gap).",
+  "_provenance": {
+    "fulltext_source": "THREE of the four papers are OPEN ACCESS (CC-BY) in PMC and were read in FULL TEXT via the SANCTIONED NCBI E-utilities efetch API (db=pmc): Izquierdo&Beer 2013 PMC3567170 (CC-BY, ~198KB), Olivares et al. 2018 PMC6145852 (CC-BY, ~140KB), Olivares et al. 2021 PMC7930337 (CC-BY, ~191KB). The FOURTH paper -- Izquierdo&Beer 2018 'From head to tail' (PMC6158225, Phil Trans R Soc B) -- is NOT in the PMC OA subset: efetch returns 'The publisher of this article does not allow downloading of the full text in XML form' and Europe PMC reports isOpenAccess=N, license=none. Its full text was therefore NOT fetched and NOT bypassed; it is ingested ABSTRACT-ONLY from the lawfully-public Europe PMC abstract, flagged in-record as LITERATURE-INTERPRETED (abstract-only). NO paywall / anti-bot control bypassed on any paper. Metadata from Crossref + Europe PMC public REST APIs. Model source code + simulation outputs recorded as METADATA ONLY (0 bytes bulk-ingested).",
+    "klinotaxis2013_doi": "10.1371/journal.pcbi.1002890", "klinotaxis2013_pmid": "23408877", "klinotaxis2013_pmcid": "PMC3567170",
+    "klinotaxis2013_venue": "PLoS Computational Biology 9(2):e1002890 (2013); Izquierdo EJ, Beer RD; CC-BY; isOpenAccess=Y.",
+    "headtotail2018_doi": "10.1098/rstb.2017.0374", "headtotail2018_pmid": "30201838", "headtotail2018_pmcid": "PMC6158225",
+    "headtotail2018_venue": "Philosophical Transactions of the Royal Society B 373(1758):20170374 (2018); Izquierdo EJ, Beer RD; part of the 'Connectome to behaviour: modelling C. elegans at cellular resolution' issue. NOT in PMC OA subset (isOpenAccess=N; publisher disallows full-text XML download) -- ABSTRACT-ONLY ingest.",
+    "olivares2018_doi": "10.1162/netn_a_00036", "olivares2018_pmid": "30294702", "olivares2018_pmcid": "PMC6145852",
+    "olivares2018_venue": "Network Neuroscience 2(3):323-343 (2018); Olivares EO, Izquierdo EJ, Beer RD; CC-BY; isOpenAccess=Y.",
+    "olivares2021_doi": "10.3389/fncom.2021.572339", "olivares2021_pmid": "33679357", "olivares2021_pmcid": "PMC7930337",
+    "olivares2021_venue": "Frontiers in Computational Neuroscience 15:572339 (2021); Olivares E, Izquierdo EJ, Beer RD; CC-BY; isOpenAccess=Y.",
+    "model_software": "Izquierdo-Beer brain-body-environment models (connectome-path-search code; CTRNN-style neural units; Boyle et al. biomechanical body; agar environment) + the Olivares VNC-unit models. Author public code org: github.com/edizquierdo (NOT separately fetched/verified this wave). METADATA ONLY (0 bytes bulk-ingested).",
+    "fulltext_content_hash": null,
+    "fulltext_content_hash_note": "Not snapshot-hashed this wave (fetched via NCBI efetch render + Crossref/Europe-PMC REST metadata, not a pinned snapshot). Re-fetchable from the PMCIDs above; recorded honestly as null, not faked (same stance as prior waves).",
+    "retrieved_at": "2026-11-25",
+    "extraction_locator_convention": "'PMC3567170 <SECTION>' / 'PMC6145852 <SECTION>' / 'PMC7930337 <SECTION>' anchors a fact into the open-access full text by section, verified by section title in the fetched efetch XML. 'PMC6158225 ABSTRACT' marks the abstract-only (non-OA) head-to-tail paper. Consequential interpretations (the connectome-mining of the klinotaxis circuit; the 'strength and polarity of the connections are still unknown' evolved via genetic algorithm; the 'not a unique model, but rather an ensemble of possible models' and 'massively under-constrained problem' non-identifiability caveats; the Haspel & O'Donovan repeating-unit basis; the signs constrained only for neuromuscular junctions; the four dorsal-core sign patterns; the mapping of key gap junctions onto the Varshney/Jarrell/Cook reconstructions) were read against the open-access primary sources, not only secondary descriptions."
+  },
+
+  "publications": [
+    {
+      "id": "10.1371/journal.pcbi.1002890",
+      "type": "paper",
+      "doi": "10.1371/journal.pcbi.1002890",
+      "title": "Connecting a connectome to behavior: an ensemble of neuroanatomical models of C. elegans klinotaxis (Izquierdo & Beer) - an evolved neuroanatomically-grounded brain-body-environment model of salt klinotaxis, with the unknown electrophysiological parameters set by an evolutionary algorithm",
+      "year": "2013",
+      "venue": "PLoS Computational Biology 9(2):e1002890 (PMID 23408877; PMC3567170; open access, CC-BY)",
+      "license": "CC-BY (PLoS open access; PMC3567170, isOpenAccess=Y).",
+      "source_api": "crossref+europepmc+ncbi-efetch",
+      "retrieved_at": "2026-11-25",
+      "authors": ["Izquierdo, Eduardo J.", "Beer, Randall D."],
+      "citing_files": ["docs/ORKB_PRIMARY_SOURCE_IZQUIERDO.md", "orkb/seed/izquierdo_primary_source.json"]
+    },
+    {
+      "id": "10.1098/rstb.2017.0374",
+      "type": "paper",
+      "doi": "10.1098/rstb.2017.0374",
+      "title": "From head to tail: a neuromechanical model of forward locomotion in Caenorhabditis elegans (Izquierdo & Beer) - an evolved neuromechanical model integrating neuroanatomy, neurophysiology and body mechanics; ABSTRACT-ONLY in ORKB (not in the PMC open-access subset)",
+      "year": "2018",
+      "venue": "Philosophical Transactions of the Royal Society B 373(1758):20170374 (PMID 30201838; PMC6158225; NOT in PMC OA subset -- isOpenAccess=N; abstract-only)",
+      "license": "Not open access (isOpenAccess=N; publisher disallows full-text XML download). Abstract-only ingest from the lawfully-public Europe PMC abstract; full text NOT fetched.",
+      "source_api": "crossref+europepmc",
+      "retrieved_at": "2026-11-25",
+      "authors": ["Izquierdo, Eduardo J.", "Beer, Randall D."],
+      "citing_files": ["orkb/seed/izquierdo_primary_source.json"]
+    },
+    {
+      "id": "10.1162/netn_a_00036",
+      "type": "paper",
+      "doi": "10.1162/netn_a_00036",
+      "title": "Potential role of a ventral nerve cord central pattern generator in forward and backward locomotion in Caenorhabditis elegans (Olivares, Izquierdo & Beer) - an evolved model of a repeating VNC neural unit; existence proof that a VNC CPG can generate locomotion-like oscillations",
+      "year": "2018",
+      "venue": "Network Neuroscience 2(3):323-343 (PMID 30294702; PMC6145852; open access, CC-BY)",
+      "license": "CC-BY (MIT Press / Network Neuroscience open access; PMC6145852, isOpenAccess=Y).",
+      "source_api": "crossref+europepmc+ncbi-efetch",
+      "retrieved_at": "2026-11-25",
+      "authors": ["Olivares, Erick O.", "Izquierdo, Eduardo J.", "Beer, Randall D."],
+      "citing_files": ["orkb/seed/izquierdo_primary_source.json"]
+    },
+    {
+      "id": "10.3389/fncom.2021.572339",
+      "type": "paper",
+      "doi": "10.3389/fncom.2021.572339",
+      "title": "A Neuromechanical Model of Multiple Network Rhythmic Pattern Generators for Forward Locomotion in C. elegans (Olivares, Izquierdo & Beer) - an embodied anatomically-constrained VNC neuromechanical model; evolved multiple network rhythmic pattern generators drive forward locomotion without pacemakers or stretch-receptor feedback",
+      "year": "2021",
+      "venue": "Frontiers in Computational Neuroscience 15:572339 (PMID 33679357; PMC7930337; open access, CC-BY)",
+      "license": "CC-BY (Frontiers open access; PMC7930337, isOpenAccess=Y).",
+      "source_api": "crossref+europepmc+ncbi-efetch",
+      "retrieved_at": "2026-11-25",
+      "authors": ["Olivares, Erick", "Izquierdo, Eduardo J.", "Beer, Randall D."],
+      "citing_files": ["docs/ORKB_PRIMARY_SOURCE_IZQUIERDO.md", "orkb/seed/izquierdo_primary_source.json"]
+    }
+  ],
+
+  "datasets": [
+    {
+      "id": "RESOURCE:izquierdo_klinotaxis_model",
+      "name": "Izquierdo-Beer klinotaxis model - an evolved neuroanatomically-grounded brain-body-environment model of C. elegans salt klinotaxis (Izquierdo & Beer 2013). SIMULATION SOFTWARE / MODEL, not measured data.",
+      "repo_url": null,
+      "species_strain": "Caenorhabditis elegans (hermaphrodite; minimal chemosensory->neck-motor klinotaxis circuit mined from the connectome; model, not an animal)",
+      "modality": "MODEL / evolved brain-body-environment simulation. Minimal klinotaxis circuit (ASE/ASEL/ASER chemosensors -> AIY/AIZ interneurons -> SMB/SMD neck motorneurons) extracted by a breadth-first search of the C. elegans connectome; neurons as passive isopotential nodes with tonic sigmoidal chemical synapses; body + agar chemical-gradient environment. CONSUMES a measured connectome topology; ASSUMES/OPTIMIZES the unknown synaptic signs, strengths, biases and time-constants via an evolutionary algorithm. Produces model predictions, NOT measurements.",
+      "availability": "restricted",
+      "access_conditions": "Model/analysis code described in the paper; author public code org github.com/edizquierdo (NOT separately fetched/verified this wave). METADATA ONLY in ORKB (0 bytes of model code bulk-ingested).",
+      "license": "Primary publication CC-BY (PMC3567170); code license not asserted here (not fetched).",
+      "primary_pub_doi": "10.1371/journal.pcbi.1002890"
+    },
+    {
+      "id": "RESOURCE:izquierdo_locomotion_model",
+      "name": "Izquierdo-Beer / Olivares neuromechanical forward-locomotion models - evolved anatomically-constrained ventral-nerve-cord neuromechanical models of C. elegans forward (and backward) locomotion (Izquierdo & Beer 2018; Olivares, Izquierdo & Beer 2018, 2021). SIMULATION SOFTWARE / MODEL, not measured data.",
+      "repo_url": null,
+      "species_strain": "Caenorhabditis elegans (hermaphrodite; repeating VNC motorneuron unit AS/DA/DB/VD/VA/VB (+DD) from Haspel & O'Donovan statistics; embodied in a Boyle-et-al-style soft body on agar; model, not an animal)",
+      "modality": "MODEL / embodied neuromechanical simulation. Repeating VNC neural subunit(s) coupled to a 2D biomechanical body + agar environment; CTRNN-style motorneurons with tonic sigmoidal chemical synapses + ohmic gap junctions; forward locomotion emerges from multiple network rhythmic pattern generators coordinated by interunit gap junctions. CONSUMES measured connectome topology (White/Varshney/Cook/Jarrell; Haspel & O'Donovan repeating unit); ASSUMES/OPTIMIZES the unknown synaptic signs, weights, gap-junction strengths and neuron physiology via an evolutionary algorithm fit to locomotion kinematics. Produces model predictions, NOT measurements.",
+      "availability": "restricted",
+      "access_conditions": "Model/analysis code described in the papers; author public code org github.com/edizquierdo (NOT separately fetched/verified this wave). METADATA ONLY in ORKB (0 bytes of model code bulk-ingested).",
+      "license": "Primary publications CC-BY (PMC6145852, PMC7930337); head-to-tail 2018 NOT OA (abstract-only). Code license not asserted here (not fetched).",
+      "primary_pub_doi": "10.3389/fncom.2021.572339"
+    }
+  ],
+
+  "models": [
+    {
+      "id": "model:izquierdo-klinotaxis",
+      "description": "Izquierdo & Beer 2013 klinotaxis model: a neuroanatomically-grounded brain-body-environment model of C. elegans salt klinotaxis. A minimal circuit linking chemosensory neurons (ASE) through interneurons (AIY, AIZ) to neck motorneurons (SMB/SMD) is extracted by systematically searching the connectome, then pruned by experimental considerations + simplifying assumptions. The unknown electrophysiological parameters are set by an evolutionary algorithm so the whole embodied model performs efficient chemotaxis; the result is an ENSEMBLE of possible models, not a unique fit.",
+      "core_equations": "Neurons modeled as passive isopotential nodes: tau * dy/dt = -y + (chemical synaptic input) + (electrical/gap-junction input) + external input, where y is membrane potential relative to rest (can be +/-). Chemical synapses release neurotransmitter tonically; steady-state postsynaptic voltage is a sigmoidal function of presynaptic voltage with a bias term theta (shifts sensitivity range) and a strength term (interpreted as number x size of chemical synapses). Gap junctions = ohmic electrical connections (nature in C. elegans 'unknown'; non-rectifying assumed). Evolved parameters: time-constants, biases, self-connections, synaptic strengths + signs; symmetrical across the dorsoventral midline; 20-element real-valued genome.",
+      "param_provenance": "CONSUMES (measured): the C. elegans connectome topology -- the minimal klinotaxis circuit is obtained by a breadth-first search of the connectome for chemosensory->neck-motor pathways ('constrained to known neuroanatomy'). ASSUMES / OPTIMIZES (model-set, not measured): 'The strength and polarity of the connections are still unknown' -- shown from the best evolved network; 'the unknown electrophysiological parameters are evolved such that the behavioral performance of the entire model is optimized to match that of the animal'; electrical-synapse nature unknown (non-rectifying assumed). VALIDATES: the evolved ensemble reproduces the sinusoidal turning-bias-vs-bearing and linear turning-bias-vs-gradient relationships seen in real worms -- 'an emergent property of the evolved networks' NOT explicitly selected for; graceful (non-brittle) degradation under parameter perturbation; framed as a 'semi-automated hypothesis generator', NOT a held-out neural prediction. NON-IDENTIFIABILITY (authors' own words): 'The result of evolutionary optimization is not a unique model, but rather an ensemble of possible models. Given the underconstrained nature of optimization (due to the lack of electrophysiological data ...)'."
+    },
+    {
+      "id": "model:izquierdo-locomotion",
+      "description": "Izquierdo-Beer / Olivares neuromechanical forward-locomotion models (Izquierdo & Beer 2018 'head to tail'; Olivares, Izquierdo & Beer 2018 VNC CPG; Olivares, Izquierdo & Beer 2021 multiple network rhythmic pattern generators): embodied, anatomically-constrained models of C. elegans forward (and backward) locomotion. A repeating ventral-nerve-cord neural unit (from Haspel & O'Donovan's statistical analysis of the connectome) is coupled to a biomechanical body on agar; forward locomotion emerges from multiple network rhythmic pattern generators coordinated by interunit gap junctions, deliberately WITHOUT pacemaker neurons or stretch-receptor feedback (2021) -- an existence proof that the VNC circuitry alone can generate the traveling wave.",
+      "core_equations": "Motorneurons as isopotential nodes able to produce regenerative responses: tau_i * dy_i/dt = -y_i + sum_j w_ji * sigma(y_j + theta_j) + sum_k g_ki (y_k - y_i) + I_i, with sigmoidal tonic chemical synapses and ohmic gap junctions. Embodied in a 2D cross-section biomechanical body (variable-width interconnected segments, damped spring lateral + diagonal elements; Boyle et al. 2012 lineage) with muscles driven by motorneuron output on an agar environment. Repeating VNC unit = AS, DA, DB, VD, VA, VB (+DD); 34 unknown parameters (2018) / 44 free parameters (2021, assuming identical repeating units). Neuromuscular-junction signs fixed by neurotransmitter identity (A/B/AS cholinergic->excitatory; D-class GABAergic->inhibitory); all other signs + strengths evolved.",
+      "param_provenance": "CONSUMES (measured): the C. elegans connectome topology -- the repeating VNC unit is grounded in Haspel & O'Donovan's statistical analysis of the measured connectome, and the key coordinating interunit gap junctions are explicitly mapped onto the most recent hermaphrodite + male reconstructions (White 1986; Varshney 2011; Jarrell 2012; Cook 2019). ASSUMES / OPTIMIZES (model-set, not measured): 'the physiological parameters of this neural unit are largely unknown, including which chemical synapses are excitatory or inhibitory and their strengths, the strengths of the gap junctions, and the intrinsic physiological properties of the motorneurons' (2018); 'The strengths of the connections in the circuit are unknown. The signs ... were constrained only for the neuromuscular junctions, but not for the chemical synapses between motorneurons' (2021); all such unknowns set by an evolutionary algorithm fit to locomotion kinematics. VALIDATES: ensembles of model worms produce forward locomotion consistent with observations they were not designed to fit (wavelength/frequency of the wave; posterior undulation persists despite anterior paralysis; gap-junction over-coupling impairs locomotion) -- but the models DELIBERATELY EXCLUDE proprioceptive feedback, intrinsic A/B pacemaker activity and descending command input (2021), so this is an existence proof / qualitative consistency, NOT a held-out neural prediction. NON-IDENTIFIABILITY (authors' own words): 'the experimental constraints are sufficiently weak at present that many other circuit configurations may also be consistent with the observed neuroanatomy' (2018; ensemble of 110 solutions, four distinct dorsal-core sign patterns); 'the signs of its connections are yet to be elucidated ... making modeling the neural basis of its behavior a massively under-constrained problem' (2021)."
+    }
+  ],
+
+  "experiments": [],
+  "reviews": [],
+
+  "claims": [
+    {
+      "id": "CLM-IZQ-KLINOTAXIS-MODEL",
+      "statement": "Izquierdo & Beer 2013 ('Connecting a connectome to behavior') is a neuroanatomically-grounded brain-body-environment MODEL of C. elegans salt klinotaxis. A minimal circuit linking chemosensory neurons (ASE) through interneurons (AIY, AIZ) to the neck motorneurons (SMB/SMD) responsible for steering is identified by systematically searching the connectome and pruning by experimental considerations + simplifying assumptions; the embodied model is then optimized to perform efficient chemotaxis. It is a MODEL whose outputs are simulations, not measurements.",
+      "publication_id": "10.1371/journal.pcbi.1002890",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC3567170", "locator": "Abstract + Introduction ('we develop a neuroanatomically-grounded model of salt klinotaxis'; 'identify a minimal klinotaxis circuit by systematically searching the C. elegans connectome for pathways linking chemosensory neurons to the neck motor neurons ... and then pruning ... based on both experimental considerations and several simplifying assumptions')"}
+      ]
+    },
+    {
+      "id": "CLM-IZQ-KLINOTAXIS-CONSUMES-WIRING",
+      "statement": "CONSUMES (measured input): the klinotaxis model's circuit is extracted from the MEASURED connectome -- 'we developed code that finds paths connecting two sets of neurons in the C. elegans connectome' via a recursive breadth-first search, and 'the model is constrained to known neuroanatomy'. This is the measured wiring-diagram substrate the model reads -- the same connectome axis OBRI consumes.",
+      "publication_id": "10.1371/journal.pcbi.1002890",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC3567170", "locator": "Methods 'Connectome data mining' ('we developed code that finds paths connecting two sets of neurons in the C. elegans connectome ... recursively performs a breadth-first search of the C. elegans connectome database') + Introduction ('the model is constrained to known neuroanatomy')"}
+      ]
+    },
+    {
+      "id": "CLM-IZQ-KLINOTAXIS-ASSUMES-EVOLVED",
+      "statement": "ASSUMES / OPTIMIZES (the consumes-vs-assumes core for the klinotaxis model): the connectome gives topology but NOT physiology, so 'the unknown electrophysiological parameters are evolved such that the behavioral performance of the entire model is optimized to match that of the animal'. Critically, 'The strength and polarity of the connections are still unknown' -- the signs and weights shown are taken 'from the best evolved network', not measured; the nature of electrical synapses in C. elegans is likewise 'unknown' (non-rectifying assumed). So the model CONSUMES measured wiring but ASSUMES/evolves the signs, weights and per-neuron dynamics.",
+      "publication_id": "10.1371/journal.pcbi.1002890",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC3567170", "locator": "Introduction ('the unknown electrophysiological parameters are evolved such that the behavioral performance ... is optimized to match that of the animal') + Figure 1 caption ('The strength and polarity of the connections are still unknown. We show the strength and polarity from the best evolved network') + Methods 'Interneurons' ('there is no concrete evidence about the nature of electrical synapses in C. elegans ... the model assumed [non-rectifying]')"}
+      ]
+    },
+    {
+      "id": "CLM-IZQ-KLINOTAXIS-NONIDENTIFIABILITY",
+      "statement": "HONESTY / non-identifiability (the klinotaxis authors' own words): 'The result of evolutionary optimization is not a unique model, but rather an ensemble of possible models. Given the underconstrained nature of optimization (due to the lack of electrophysiological data and the possibility of variability ...), understanding the structure of this ensemble is a key aspect of the approach'. The fitted signs/weights/dynamics are therefore DEGENERATE (one of many solutions), NOT a recovered biological ground truth -- directly corroborating OBRI's measured-vs-assumed / identifiability concern: fitting behaviour does not pin down the biological parameters.",
+      "publication_id": "10.1371/journal.pcbi.1002890",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "sources": [
+        {"path": "PMC3567170", "locator": "Results 'Population analysis' ('The result of evolutionary optimization is not a unique model, but rather an ensemble of possible models. Given the underconstrained nature of optimization (due to the lack of electrophysiological data ...)') + Discussion ('the current minimal model is not the ultimate model of the actual klinotaxis circuit, only a useful starting point')"}
+      ]
+    },
+    {
+      "id": "CLM-IZQ-KLINOTAXIS-VALIDATES",
+      "statement": "MODEL-PREDICTED (simulated result, NOT measured): the evolved klinotaxis ensemble reproduces the sinusoidal turning-bias-vs-bearing and linear turning-bias-vs-gradient relationships observed in real worms as an EMERGENT property -- 'as we did not explicitly include selection criteria in the evolutionary algorithm to approximate these features, this similarity is an emergent property of the evolved networks'. The approach is framed as a 'semi-automated hypothesis generator' that fills in missing electrophysiological parameters 'in plausible ways', NOT a held-out comparison to measured C. elegans neural activity.",
+      "publication_id": "10.1371/journal.pcbi.1002890",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "synthetic_validation",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC3567170", "locator": "Results 'Sensorimotor transformation' ('as we did not explicitly include selection criteria in the evolutionary algorithm to approximate these features, this similarity is an emergent property of the evolved networks') + Discussion ('evolutionary algorithms can be used as a kind of semi-automated hypothesis generator ... optimization can fill in missing electrophysiological parameters in plausible ways')"}
+      ]
+    },
+    {
+      "id": "CLM-IZQ-LOCOMOTION-MODEL",
+      "statement": "Izquierdo & Beer 2018 ('From head to tail') is an evolved neuromechanical MODEL of C. elegans forward locomotion that integrates the neuroanatomy, neurophysiology and body mechanics of the worm (head motoneuron circuit + ventral nerve cord circuit + a Boyle-et-al-style biomechanical body with muscles and stretch receptors). [INGESTED ABSTRACT-ONLY: this paper is NOT in the PMC open-access subset; its full text was not fetched. Per its abstract, 'Unknown parameters were evolved using an evolutionary algorithm to match the speed of the worm on agar', and 'The ensemble of successful solutions reproduced key experimental observations that they were not designed to fit, including the wavelength and frequency of the propagating wave'.] A MODEL, not a measurement.",
+      "publication_id": "10.1098/rstb.2017.0374",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC6158225", "locator": "ABSTRACT (full text NOT in PMC OA subset; abstract-only): 'a model of forward locomotion that integrates the neuroanatomy, neurophysiology and body mechanics'; 'Unknown parameters were evolved using an evolutionary algorithm to match the speed of the worm on agar'; 'The ensemble of successful solutions reproduced key experimental observations that they were not designed to fit, including the wavelength and frequency of the propagating wave'; 'short-range posteriorly directed proprioceptive feedback is sufficient to propagate the wave'"}
+      ]
+    },
+    {
+      "id": "CLM-OLIVARES-CONSUMES-ANATOMY",
+      "statement": "CONSUMES (measured input) for the Olivares VNC neuromechanical models: the repeating ventral-nerve-cord neural unit is grounded in Haspel & O'Donovan's statistical analysis of the MEASURED connectome (motorneurons re-aligned to the muscles they innervate: AS, DA, DB, VD, VA, VB, DD), and the key coordinating interunit gap junctions are explicitly checked against the most recent hermaphrodite + male reconstructions (White 1986; Varshney 2011; Jarrell 2012; Cook 2019). These are the measured wiring substrates OBRI treats as given.",
+      "publication_id": "10.3389/fncom.2021.572339",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC7930337", "locator": "Methods 2.1.4 ('As connectome data is incomplete for the ventral nerve cord (White et al., 1986; Varshney et al., 2011; Cook et al., 2019), we relied on a statistical analysis of the motorneurons ... (Haspel and O'Donovan, 2011) ... seven identical subunits') + Results 3.5 'Interunit Gap Junctions Present in Connectome' (key gap junctions mapped onto hermaphrodite + male; Jarrell 2012, Varshney 2011, Cook 2019)"},
+        {"path": "PMC6145852", "locator": "Model and Methods 'Neuroanatomical Unit' (repeating VNC unit from Haspel & O'Donovan 2011) + Results 'Minimal Functional Subcircuit Present in Connectome' (mapped onto Jarrell 2012 + Xu 2013 reconstructions)"}
+      ]
+    },
+    {
+      "id": "CLM-OLIVARES-ASSUMES-EVOLVED",
+      "statement": "ASSUMES / OPTIMIZES (the consumes-vs-assumes core for the Olivares models): 'the physiological parameters of this neural unit are largely unknown, including which chemical synapses are excitatory or inhibitory and their strengths, the strengths of the gap junctions, and the intrinsic physiological properties of the motorneurons' (2018, 34 unknown parameters); 'The strengths of the connections in the circuit are unknown. The signs ... were constrained only for the neuromuscular junctions, but not for the chemical synapses between motorneurons' (2021, 44 free parameters). All such unknowns -- signs, weights, gap-junction strengths, neuron time-constants/biases -- are set by an evolutionary algorithm fit to locomotion kinematics, not measured.",
+      "publication_id": "10.3389/fncom.2021.572339",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC7930337", "locator": "Methods 2.1.4 ('The strengths of the connections in the circuit are unknown. The signs ... were constrained only for the neuromuscular junctions, but not for the chemical synapses between motorneurons') + 2.3 ('As the parameters for the physiological properties of neurons and synapses ... are largely unknown, we used an evolutionary algorithm to search ... different configurations'; 44 free parameters)"},
+        {"path": "PMC6145852", "locator": "Model and Methods ('the physiological parameters of this neural unit are largely unknown, including which chemical synapses are excitatory or inhibitory and their strengths, the strengths of the gap junctions, and the intrinsic physiological properties of the motorneurons ... we used [evolutionary algorithm]'; 'Each individual encoded the 34 unknown parameters')"}
+      ]
+    },
+    {
+      "id": "CLM-OLIVARES-NONIDENTIFIABILITY",
+      "statement": "HONESTY / non-identifiability (the Olivares authors' own words): 'the experimental constraints are sufficiently weak at present that many other circuit configurations may also be consistent with the observed neuroanatomy, making it difficult to draw general conclusions from this single example' (2018; motivating an ensemble of 110 solutions with FOUR distinct dorsal-core excitation/inhibition sign patterns); and 'the signs of its connections are yet to be elucidated, and a systematic characterization of the physiological properties of the neurons ... remains experimentally challenging, making modeling the neural basis of its behavior a massively under-constrained problem' (2021). The evolved signs/weights are degenerate ensembles, NOT a recovered ground truth.",
+      "publication_id": "10.1162/netn_a_00036",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "sources": [
+        {"path": "PMC6145852", "locator": "Results 'Variations in the Ensemble' ('the experimental constraints are sufficiently weak at present that many other circuit configurations may also be consistent with the observed neuroanatomy, making it difficult to draw general conclusions from this single example') + 'Four different sign patterns of dorsal core subcircuits were identified'"},
+        {"path": "PMC7930337", "locator": "Discussion ('Despite the breadth of knowledge available about the worm's connectome, the signs of its connections are yet to be elucidated ... making modeling the neural basis of its behavior a massively under-constrained problem. Our approach takes this challenge seriously, generating multiple possible hypotheses')"}
+      ]
+    },
+    {
+      "id": "CLM-OLIVARES-VNC-CPG-EXISTENCE",
+      "statement": "MODEL-PREDICTED (simulated existence proof, NOT measured): using an evolutionary algorithm, Olivares et al. 2018 found configurations of the repeating VNC unit that intrinsically generate locomotion-like oscillations matching features of forward and backward neural traces (over 11% of 1000 runs satisfied all three oscillation/phase/dominance criteria; ensemble of 110 solutions), providing 'an existence proof for the possibility of a CPG in the VNC' and a set of testable hypotheses. In Olivares et al. 2021 the embodied model produces forward locomotion (15 model worms with head-to-tail traveling waves) WITHOUT pacemaker neurons or stretch-receptor feedback. These are model predictions about simulated worms, not measurements of an animal.",
+      "publication_id": "10.1162/netn_a_00036",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "synthetic_validation",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC6145852", "locator": "Abstract + Results ('we performed 1,000 evolutionary runs and consistently found configurations ... that produced oscillations matching the main characteristic observed in experimental recordings'; 'over 11% of the circuits ... satisfied all three criteria'; 'an existence proof for the possibility of a CPG in the VNC ... a series of testable hypotheses')"},
+        {"path": "PMC7930337", "locator": "Results 3.1-3.2 ('all 15 selected model worms exhibited regular dorsoventral bends that propagated from head to tail'; 'in the absence of stretch-receptors or pacemaker neurons')"}
+      ]
+    },
+    {
+      "id": "CLM-OLIVARES-LOCOMOTION-CONSISTENCY",
+      "statement": "MODEL-PREDICTED (simulated result consistent with experiment, NOT a held-out neural prediction): the Olivares 2021 ensemble reproduces observations it was not fit to -- posterior rhythmic undulation persists despite anterior paralysis (consistent with Fouad 2018 / Xu 2018), and strengthening B-class gap junctions impairs locomotion (consistent with Xu 2018 unc-9 overexpression) -- while coordination is carried by interunit gap junctions. BUT the model DELIBERATELY EXCLUDES proprioceptive feedback, intrinsic A/B pacemaker activity and descending command input, so 'the conditions of the model worm are different from those of the wild type worm' and the result is qualitative consistency, not a held-out quantitative match to measured neural activity.",
+      "publication_id": "10.3389/fncom.2021.572339",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "synthetic_validation",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC7930337", "locator": "Results 3.2.1-3.2.3 ('Rhythmic posterior undulation persists despite anterior paralysis'; 'strengthening the gap junctions ... in the B-class motorneurons leads to constitutive paralysis') + Discussion ('the model deliberately excluded proprioceptive feedback, it excluded the ability of A- and B-type motorneurons to exhibit intrinsic oscillatory activity, and it excluded descending signals from the command interneurons'; 'the conditions of the model worm are different from those of the wild type worm')"}
+      ]
+    },
+    {
+      "id": "CLM-IZQUIERDO-OBRI-CONSUMES-VS-ASSUMES",
+      "statement": "OBRI LINK (the consumes-vs-assumes-vs-validates framing): the Izquierdo-Beer / Olivares neuromechanical models CONSUME the SAME measured substrate OBRI consumes -- the C. elegans wiring diagram (White/Varshney/Cook/Jarrell) and the Haspel & O'Donovan repeating-unit statistics derived from it -- but they ASSUME or evolve exactly the quantities OBRI treats as the binding reconstruction gap: synaptic SIGNS/polarities (OBRI biofidelity F1 / receptor-sign), functional WEIGHTS/STRENGTHS (F4), per-neuron DYNAMICS/physiology (F3), and sensorimotor EMBODIMENT (F7). And they VALIDATE qualitatively (chemotaxis/locomotion demonstrations, emergent kinematics, existence proofs) rather than by held-out neural-activity prediction. So these are MODEL-PREDICTED / LITERATURE-INTERPRETED resources, never MEASURED ground truth for the dynamics/sign/weight layer.",
+      "publication_id": "10.3389/fncom.2021.572339",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC7930337", "locator": "Methods/Discussion (signs constrained only for neuromuscular junctions, all else evolved; connectome consumed as topology) -- the assumed-sign/weight layer over consumed wiring"},
+        {"path": "PMC3567170", "locator": "'The strength and polarity of the connections are still unknown' -- evolved, not measured; connectome mined for topology"}
+      ]
+    },
+    {
+      "id": "CLM-IZQUIERDO-VS-OBRI-CONVERGENCE",
+      "statement": "CONVERGENCE / discrepancy vs OBRI's findings: the Izquierdo-Beer neuromechanical models independently corroborate OBRI's central negative result -- that measured functional dynamics/signs/weights, NOT the count-based connectome, are the binding reconstruction gap. Across klinotaxis (2013) and locomotion (2018, 2021) the authors state the connection signs and strengths are 'unknown', set them by evolutionary search, and recover 'not a unique model, but rather an ensemble of possible models' / 'a massively under-constrained problem'. This triangulates OBRI's digital-worm conclusion (the worm cannot be made to crawl from the count-based connectome alone), the EXP-WORM receptor-sign NO-GO (an INFERRED sign does not beat matched-random on held-out prediction) and the SCOPED worm convergent-negative. It is a convergent READING of published models, NOT a new measurement; nothing here is promoted beyond LITERATURE-INTERPRETED.",
+      "publication_id": "10.1371/journal.pcbi.1002890",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "sources": [
+        {"path": "PMC3567170", "locator": "'not a unique model, but rather an ensemble of possible models ... underconstrained nature of optimization'"},
+        {"path": "PMC7930337", "locator": "'the signs of its connections are yet to be elucidated ... a massively under-constrained problem'"},
+        {"path": "experiments/EXP-WORM/RECEPTOR_SIGN_VERDICT.md", "locator": "NO-GO bounded negative (inferred receptor-sign does not beat matched-random on held-out amplitude-Spearman); the count-based connectome under-determines sign/weight/dynamics"}
+      ]
+    }
+  ],
+
+  "relationships": [
+    {"from_type": "claim", "from_id": "CLM-IZQ-KLINOTAXIS-MODEL", "to_type": "publication", "to_id": "10.1371/journal.pcbi.1002890", "relation": "depends_on", "evidence_ref": "Source of the klinotaxis model description: Izquierdo & Beer 2013 (open access PMC3567170), read against the author full text via NCBI efetch."},
+    {"from_type": "claim", "from_id": "CLM-IZQ-KLINOTAXIS-MODEL", "to_type": "model", "to_id": "model:izquierdo-klinotaxis", "relation": "depends_on", "evidence_ref": "The klinotaxis framework description is captured as model:izquierdo-klinotaxis (assumptions + core equations + param provenance)."},
+    {"from_type": "claim", "from_id": "CLM-IZQ-KLINOTAXIS-CONSUMES-WIRING", "to_type": "claim", "to_id": "CLM-IZQ-KLINOTAXIS-MODEL", "relation": "depends_on", "evidence_ref": "The connectome-consumption fact is part of the klinotaxis model construction."},
+    {"from_type": "claim", "from_id": "CLM-IZQ-KLINOTAXIS-CONSUMES-WIRING", "to_type": "dataset", "to_id": "connectome:Cook2019", "relation": "depends_on", "evidence_ref": "The klinotaxis circuit is mined from a measured C. elegans wiring diagram; the Cook 2019 connectome is the ORKB measured-wiring substrate of the same kind OBRI consumes."},
+    {"from_type": "claim", "from_id": "CLM-IZQ-KLINOTAXIS-ASSUMES-EVOLVED", "to_type": "claim", "to_id": "CLM-IZQ-KLINOTAXIS-CONSUMES-WIRING", "relation": "depends_on", "evidence_ref": "The consumes-vs-assumes split: klinotaxis consumes measured wiring (parent) but assumes/evolves the signs, weights and dynamics layered on top."},
+    {"from_type": "claim", "from_id": "CLM-IZQ-KLINOTAXIS-ASSUMES-EVOLVED", "to_type": "mechanism", "to_id": "F1", "relation": "supports", "evidence_ref": "'The strength and polarity of the connections are still unknown' -- the evolved synaptic SIGN is exactly the OBRI F1 receptor-specific-sign axis, assumed not measured; the same axis the EXP-WORM receptor-sign NO-GO bounds."},
+    {"from_type": "claim", "from_id": "CLM-IZQ-KLINOTAXIS-ASSUMES-EVOLVED", "to_type": "mechanism", "to_id": "F3", "relation": "supports", "evidence_ref": "The evolved per-neuron time-constants/biases/dynamics are the OBRI F3 realistic-neuron-dynamics gap -- model-evolved, not measured."},
+    {"from_type": "claim", "from_id": "CLM-IZQ-KLINOTAXIS-ASSUMES-EVOLVED", "to_type": "mechanism", "to_id": "F4", "relation": "supports", "evidence_ref": "The evolved synaptic strengths are the OBRI F4 functional-synaptic-weight gap (efficacy != count), fit not measured."},
+    {"from_type": "claim", "from_id": "CLM-IZQ-KLINOTAXIS-NONIDENTIFIABILITY", "to_type": "claim", "to_id": "CLM-IZQ-KLINOTAXIS-ASSUMES-EVOLVED", "relation": "depends_on", "evidence_ref": "The non-identifiability caveat is about the evolved parameters in the claim above (ensemble, not unique)."},
+    {"from_type": "claim", "from_id": "CLM-IZQ-KLINOTAXIS-VALIDATES", "to_type": "claim", "to_id": "CLM-IZQ-KLINOTAXIS-ASSUMES-EVOLVED", "relation": "depends_on", "evidence_ref": "The emergent-kinematics validation rests on the evolved parameters; it is a model prediction conditioned on those (degenerate) fits."},
+    {"from_type": "claim", "from_id": "CLM-IZQ-LOCOMOTION-MODEL", "to_type": "publication", "to_id": "10.1098/rstb.2017.0374", "relation": "depends_on", "evidence_ref": "Source of the head-to-tail neuromechanical model description: Izquierdo & Beer 2018 (PMC6158225) -- ABSTRACT-ONLY (not in the PMC OA subset; full text not fetched)."},
+    {"from_type": "claim", "from_id": "CLM-IZQ-LOCOMOTION-MODEL", "to_type": "model", "to_id": "model:izquierdo-locomotion", "relation": "depends_on", "evidence_ref": "Captured as model:izquierdo-locomotion (neuromechanical forward-locomotion; assumptions + param provenance)."},
+    {"from_type": "claim", "from_id": "CLM-IZQ-LOCOMOTION-MODEL", "to_type": "mechanism", "to_id": "F7", "relation": "supports", "evidence_ref": "The head-to-tail neuromechanical model's neural+body+environment integration is the OBRI F7 embodiment / sensorimotor-coupling axis."},
+    {"from_type": "claim", "from_id": "CLM-OLIVARES-CONSUMES-ANATOMY", "to_type": "claim", "to_id": "CLM-IZQ-LOCOMOTION-MODEL", "relation": "depends_on", "evidence_ref": "The Olivares VNC models are the fully-open-access realization of the forward-locomotion neuromechanical model family; their measured-anatomy inputs elaborate the head-to-tail model."},
+    {"from_type": "claim", "from_id": "CLM-OLIVARES-CONSUMES-ANATOMY", "to_type": "dataset", "to_id": "connectome:Cook2019", "relation": "depends_on", "evidence_ref": "The Olivares VNC unit + key interunit gap junctions are grounded in / mapped onto the measured connectome (Haspel & O'Donovan statistics; Varshney/Jarrell/Cook reconstructions) -- the same measured-wiring substrate OBRI consumes."},
+    {"from_type": "claim", "from_id": "CLM-OLIVARES-CONSUMES-ANATOMY", "to_type": "model", "to_id": "model:izquierdo-locomotion", "relation": "depends_on", "evidence_ref": "The measured-anatomy inputs are part of the Olivares neuromechanical-model construction (model:izquierdo-locomotion)."},
+    {"from_type": "claim", "from_id": "CLM-OLIVARES-ASSUMES-EVOLVED", "to_type": "claim", "to_id": "CLM-OLIVARES-CONSUMES-ANATOMY", "relation": "depends_on", "evidence_ref": "The consumes-vs-assumes split for Olivares: it consumes measured VNC topology but evolves the signs, weights, gap-junction strengths and neuron physiology."},
+    {"from_type": "claim", "from_id": "CLM-OLIVARES-ASSUMES-EVOLVED", "to_type": "mechanism", "to_id": "F1", "relation": "supports", "evidence_ref": "'which chemical synapses are excitatory or inhibitory' is unknown and evolved (signs constrained only for neuromuscular junctions) = the OBRI F1 receptor-sign axis, assumed not measured."},
+    {"from_type": "claim", "from_id": "CLM-OLIVARES-ASSUMES-EVOLVED", "to_type": "mechanism", "to_id": "F3", "relation": "supports", "evidence_ref": "The evolved intrinsic physiological properties of the motorneurons (time-constants, biases, self-connections) = the OBRI F3 realistic-dynamics gap, filled by optimization not measurement."},
+    {"from_type": "claim", "from_id": "CLM-OLIVARES-ASSUMES-EVOLVED", "to_type": "mechanism", "to_id": "F4", "relation": "supports", "evidence_ref": "The evolved chemical-synapse + gap-junction strengths = the OBRI F4 functional-synaptic-weight gap, fit not measured."},
+    {"from_type": "claim", "from_id": "CLM-OLIVARES-NONIDENTIFIABILITY", "to_type": "claim", "to_id": "CLM-OLIVARES-ASSUMES-EVOLVED", "relation": "depends_on", "evidence_ref": "The non-identifiability caveat ('many other circuit configurations ... consistent with the observed neuroanatomy'; 'massively under-constrained') is about the evolved parameters in the claim above."},
+    {"from_type": "claim", "from_id": "CLM-OLIVARES-VNC-CPG-EXISTENCE", "to_type": "publication", "to_id": "10.1162/netn_a_00036", "relation": "depends_on", "evidence_ref": "Source of the VNC-CPG existence proof: Olivares, Izquierdo & Beer 2018 (open access PMC6145852), read against the author full text via NCBI efetch."},
+    {"from_type": "claim", "from_id": "CLM-OLIVARES-VNC-CPG-EXISTENCE", "to_type": "claim", "to_id": "CLM-OLIVARES-ASSUMES-EVOLVED", "relation": "depends_on", "evidence_ref": "The existence-proof oscillations are predictions of the evolved model, conditioned on the fitted (degenerate) signs/weights/dynamics."},
+    {"from_type": "claim", "from_id": "CLM-OLIVARES-VNC-CPG-EXISTENCE", "to_type": "mechanism", "to_id": "F7", "relation": "supports", "evidence_ref": "The embodied VNC CPG producing forward locomotion without stretch-receptor feedback is the OBRI F7 embodiment / sensorimotor axis."},
+    {"from_type": "claim", "from_id": "CLM-OLIVARES-LOCOMOTION-CONSISTENCY", "to_type": "claim", "to_id": "CLM-OLIVARES-VNC-CPG-EXISTENCE", "relation": "depends_on", "evidence_ref": "The experiment-consistency results elaborate the existence-proof locomotion in the embodied 2021 model."},
+    {"from_type": "claim", "from_id": "CLM-IZQUIERDO-OBRI-CONSUMES-VS-ASSUMES", "to_type": "claim", "to_id": "CLM-IZQ-KLINOTAXIS-ASSUMES-EVOLVED", "relation": "depends_on", "evidence_ref": "The cross-model consumes-vs-assumes framing rests on the klinotaxis model's evolved (unknown) signs/weights/dynamics."},
+    {"from_type": "claim", "from_id": "CLM-IZQUIERDO-OBRI-CONSUMES-VS-ASSUMES", "to_type": "claim", "to_id": "CLM-OLIVARES-ASSUMES-EVOLVED", "relation": "depends_on", "evidence_ref": "... and on the Olivares locomotion models' evolved (unknown) signs/weights/physiology."},
+    {"from_type": "claim", "from_id": "CLM-IZQUIERDO-OBRI-CONSUMES-VS-ASSUMES", "to_type": "mechanism", "to_id": "F7", "relation": "supports", "evidence_ref": "The embodied brain-body-environment framing is the OBRI F7 embodiment axis (consumed anatomy + assumed dynamics closed into behaviour)."},
+    {"from_type": "claim", "from_id": "CLM-IZQUIERDO-OBRI-CONSUMES-VS-ASSUMES", "to_type": "experiment", "to_id": "EXP-WORM", "relation": "supports", "evidence_ref": "The consumes-vs-assumes framing links the Izquierdo-Beer model layer to the OBRI EXP-WORM biofidelity program (which tests which measured/inferred properties improve held-out prediction)."},
+    {"from_type": "claim", "from_id": "CLM-IZQUIERDO-VS-OBRI-CONVERGENCE", "to_type": "claim", "to_id": "CLM-IZQ-KLINOTAXIS-NONIDENTIFIABILITY", "relation": "depends_on", "evidence_ref": "The convergence reading rests on the klinotaxis 'ensemble of possible models' non-identifiability admission."},
+    {"from_type": "claim", "from_id": "CLM-IZQUIERDO-VS-OBRI-CONVERGENCE", "to_type": "claim", "to_id": "CLM-OLIVARES-NONIDENTIFIABILITY", "relation": "depends_on", "evidence_ref": "... and on the Olivares 'massively under-constrained problem' admission."},
+    {"from_type": "claim", "from_id": "CLM-IZQUIERDO-VS-OBRI-CONVERGENCE", "to_type": "claim", "to_id": "CLM-WORM-RECEPTORSIGN-NOGO", "relation": "supports", "evidence_ref": "The evolved/degenerate signs+weights converge with the EXP-WORM receptor-sign NO-GO (inferred sign does not beat matched-random on held-out prediction) -- independent corroboration that measured dynamics/signs, not wiring counts, are the gap."},
+    {"from_type": "claim", "from_id": "CLM-IZQUIERDO-VS-OBRI-CONVERGENCE", "to_type": "claim", "to_id": "CLM-WORM-CONVERGENT-NEGATIVE-SCOPED", "relation": "supports", "evidence_ref": "The Izquierdo-Beer model layer converges with the SCOPED worm convergent-negative: embodied evolved models re-derive that the count-based connectome under-determines sign/weight/dynamics, so behaviour cannot be reconstructed from wiring counts alone."},
+    {"from_type": "claim", "from_id": "CLM-IZQUIERDO-VS-OBRI-CONVERGENCE", "to_type": "mechanism", "to_id": "F3", "relation": "supports", "evidence_ref": "The convergent reading reinforces F3 (realistic neuron dynamics) as a binding gap: the Izquierdo-Beer models evolve/assume it, OBRI finds it unresolved from wiring alone."},
+    {"from_type": "dataset", "from_id": "RESOURCE:izquierdo_klinotaxis_model", "to_type": "publication", "to_id": "10.1371/journal.pcbi.1002890", "relation": "depends_on", "evidence_ref": "RESOURCE:izquierdo_klinotaxis_model is the model/software artifact of Izquierdo & Beer 2013."},
+    {"from_type": "dataset", "from_id": "RESOURCE:izquierdo_locomotion_model", "to_type": "publication", "to_id": "10.3389/fncom.2021.572339", "relation": "depends_on", "evidence_ref": "RESOURCE:izquierdo_locomotion_model is the model/software artifact of the Izquierdo-Beer / Olivares forward-locomotion models (2018 head-to-tail; 2018, 2021 VNC)."},
+    {"from_type": "model", "from_id": "model:izquierdo-klinotaxis", "to_type": "publication", "to_id": "10.1371/journal.pcbi.1002890", "relation": "depends_on", "evidence_ref": "model:izquierdo-klinotaxis captures the Izquierdo & Beer 2013 model's assumptions + non-identifiability caveat."},
+    {"from_type": "model", "from_id": "model:izquierdo-locomotion", "to_type": "publication", "to_id": "10.3389/fncom.2021.572339", "relation": "depends_on", "evidence_ref": "model:izquierdo-locomotion captures the Izquierdo-Beer / Olivares forward-locomotion models' assumptions + non-identifiability caveats."}
+  ]
+}

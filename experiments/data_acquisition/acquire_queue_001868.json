@@ -1,0 +1,55 @@
+{
+ "_comment": "DANDI:001868 longitudinal same-animal chronic ephys+2P calcium during ICMS learning (OPEN). Representative: FULL sub-ICMS43 ophys time-series (8 sessions over ~2 months, same animal) + 2 multimodal sub-ICMS100 sessions to verify ecephys+ophys structure. Raw->${OBRI_DATA_DIR}/dandi/001868 (gitignored).",
+ "assets": [
+  {
+   "dandiset": "001868",
+   "path": "sub-ICMS43/sub-ICMS43_ses-2022-01-11_ophys.nwb",
+   "size": 4607848
+  },
+  {
+   "dandiset": "001868",
+   "path": "sub-ICMS43/sub-ICMS43_ses-2022-01-21_ophys.nwb",
+   "size": 3383970
+  },
+  {
+   "dandiset": "001868",
+   "path": "sub-ICMS43/sub-ICMS43_ses-2022-01-27_ophys.nwb",
+   "size": 3848992
+  },
+  {
+   "dandiset": "001868",
+   "path": "sub-ICMS43/sub-ICMS43_ses-2022-02-05_ophys.nwb",
+   "size": 4119568
+  },
+  {
+   "dandiset": "001868",
+   "path": "sub-ICMS43/sub-ICMS43_ses-2022-02-12_ophys.nwb",
+   "size": 4266104
+  },
+  {
+   "dandiset": "001868",
+   "path": "sub-ICMS43/sub-ICMS43_ses-2022-02-19_ophys.nwb",
+   "size": 4683804
+  },
+  {
+   "dandiset": "001868",
+   "path": "sub-ICMS43/sub-ICMS43_ses-2022-02-25_ophys.nwb",
+   "size": 3907016
+  },
+  {
+   "dandiset": "001868",
+   "path": "sub-ICMS43/sub-ICMS43_ses-2022-03-03_ophys.nwb",
+   "size": 3348076
+  },
+  {
+   "dandiset": "001868",
+   "path": "sub-ICMS100/sub-ICMS100_ses-2023-10-26_behavior+ecephys+ophys.nwb",
+   "size": 73503222
+  },
+  {
+   "dandiset": "001868",
+   "path": "sub-ICMS100/sub-ICMS100_ses-2023-11-02_behavior+ecephys+ophys.nwb",
+   "size": 34731876
+  }
+ ]
+}

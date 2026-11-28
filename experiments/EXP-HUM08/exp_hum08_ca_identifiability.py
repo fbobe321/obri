@@ -64,7 +64,7 @@ warnings.filterwarnings("ignore", category=RuntimeWarning)  # nanmean on edge bi
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, ROOT)
-from obri.living import fly_nwb  # noqa: E402
+from projectv.living import fly_nwb  # noqa: E402
 
 # ------------------------------------------------------------------ data identity
 DANDISET, VERSION = "001850", "draft"

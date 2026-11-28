@@ -1,0 +1,857 @@
+{
+  "queue_id": "allen_celltypes_allactive_B1_2026-11-27",
+  "source": "Allen Brain Map RMA API (api.brain-map.org) + AllenSDK CellTypesCache/BiophysicalApi",
+  "license": "Allen Institute Terms of Use \u2014 free for research with attribution/citation; NON-COMMERCIAL honored. Cite: Allen Cell Types Database, celltypes.brain-map.org.",
+  "generated": "2026-11-27T22:37:19Z",
+  "out_dir": "data/raw/allen_celltypes",
+  "budget_gb": 3.5,
+  "cells": {
+    "313862167": {
+      "specimen_id": 313862167,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "4",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497229152,
+      "assets": {
+        "nwb": {
+          "file": "313862167_ephys.nwb",
+          "bytes": 55554870,
+          "sha256": "325b03e6893c46410ca2e925e4cd0e0e24905ee8e485867899114ca145a5101d",
+          "source_link": "/api/v2/well_known_file_download/491199181"
+        },
+        "swc": {
+          "file": "313862167_recon.swc",
+          "bytes": 498619,
+          "sha256": "53f602a098bd2b23b8a6916977d4f9c84130aab57d30183d9a408ad7ad305889",
+          "source_link": "/api/v2/well_known_file_download/759904806"
+        },
+        "json": {
+          "file": "313862167_allactive_fit.json",
+          "bytes": 5740,
+          "sha256": "d8a9cbcd0152a992cc0347b007ec06be44e92ae82d85a0c2960a6ce647114657",
+          "source_link": "/api/v2/well_known_file_download/568145382"
+        }
+      },
+      "status": "full_triple"
+    },
+    "314642645": {
+      "specimen_id": 314642645,
+      "cre_line": "Rorb-IRES2-Cre",
+      "cortical_layer": "4",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 497229138,
+      "assets": {
+        "nwb": {
+          "file": "314642645_ephys.nwb",
+          "bytes": 71364287,
+          "sha256": "8086e33bc40e85c7ec742ffca65cf079c13587734032a18727629e208d98eb5e",
+          "source_link": "/api/v2/well_known_file_download/491201802"
+        },
+        "swc": {
+          "file": "314642645_recon.swc",
+          "bytes": 79847,
+          "sha256": "0610eba77394b70fde8bf687871f25581e89bdbe8e1bc55b862a9f5e8802064f",
+          "source_link": "/api/v2/well_known_file_download/491770142"
+        },
+        "json": {
+          "file": "314642645_allactive_fit.json",
+          "bytes": 5740,
+          "sha256": "b05f1a4f9bdf7ba7851238c28f88747a2f4d315eaa2922f3aafef3e13220f061",
+          "source_link": "/api/v2/well_known_file_download/568145084"
+        }
+      },
+      "status": "full_triple"
+    },
+    "314822529": {
+      "specimen_id": 314822529,
+      "cre_line": "Rorb-IRES2-Cre",
+      "cortical_layer": "5",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 497229124,
+      "assets": {
+        "nwb": {
+          "file": "314822529_ephys.nwb",
+          "bytes": 72256543,
+          "sha256": "93265596925bccfc1a6043d8f9533e756ba8b081367d69a16bfac2b0df67964f",
+          "source_link": "/api/v2/well_known_file_download/491202285"
+        },
+        "swc": {
+          "file": "314822529_recon.swc",
+          "bytes": 186145,
+          "sha256": "4c5f25ba8928cf0a742b375828b1b1c171cf1cacc96755099e9df5210277cb13",
+          "source_link": "/api/v2/well_known_file_download/495334940"
+        },
+        "json": {
+          "file": "314822529_allactive_fit.json",
+          "bytes": 5737,
+          "sha256": "a8a5f14280f3a6bc1c614e972169f8068f6c8111701eb2cb42795bce9f09672e",
+          "source_link": "/api/v2/well_known_file_download/568144778"
+        }
+      },
+      "status": "full_triple"
+    },
+    "314831019": {
+      "specimen_id": 314831019,
+      "cre_line": "Scnn1a-Tg3-Cre",
+      "cortical_layer": "5",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 497229117,
+      "assets": {
+        "nwb": {
+          "file": "314831019_ephys.nwb",
+          "bytes": 19166558,
+          "sha256": "49b11c7c6f3901684f4fe211de298f8ff66493c8d781e3b4afcaed1b66b74c9a",
+          "source_link": "/api/v2/well_known_file_download/491200590"
+        },
+        "swc": {
+          "file": "314831019_recon.swc",
+          "bytes": 150241,
+          "sha256": "606d65fe0ec1fa579a5fec4575206d907baab6d84269d7da8359ff723f29361b",
+          "source_link": "/api/v2/well_known_file_download/491119595"
+        },
+        "json": {
+          "file": "314831019_allactive_fit.json",
+          "bytes": 5739,
+          "sha256": "512e8becef949dcdf01fb3ee3efad1d7b9f1d5ae024fb3a491b2375ec4a86a4a",
+          "source_link": "/api/v2/well_known_file_download/517656698"
+        }
+      },
+      "status": "full_triple"
+    },
+    "318808427": {
+      "specimen_id": 318808427,
+      "cre_line": "Nr5a1-Cre",
+      "cortical_layer": "2/3",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 497229089,
+      "assets": {
+        "nwb": {
+          "file": "318808427_ephys.nwb",
+          "bytes": 50432181,
+          "sha256": "c3165dba999168807b61f4336ce93cd07c3bdd1cd8e1b1428d04d47070f1ce47",
+          "source_link": "/api/v2/well_known_file_download/491199000"
+        },
+        "swc": {
+          "file": "318808427_recon.swc",
+          "bytes": 66139,
+          "sha256": "d164756ef52670f151530999b7f510176886d6a478bf41d5dd67d658686c3deb",
+          "source_link": "/api/v2/well_known_file_download/491119756"
+        },
+        "json": {
+          "file": "318808427_allactive_fit.json",
+          "bytes": 5738,
+          "sha256": "cbe718ebc0278cba628a62e0fac00d88bf47b0f909b93e41ffaf101266df00d5",
+          "source_link": "/api/v2/well_known_file_download/517656919"
+        }
+      },
+      "status": "full_triple"
+    },
+    "320207387": {
+      "specimen_id": 320207387,
+      "cre_line": "Scnn1a-Tg3-Cre",
+      "cortical_layer": "4",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 497229082,
+      "assets": {
+        "nwb": {
+          "file": "320207387_ephys.nwb",
+          "bytes": 101941434,
+          "sha256": "7ea86f72c07bc310f0b1dc728dbd784678aca250ee1401cb11f2d068918e9d7a",
+          "source_link": "/api/v2/well_known_file_download/491201195"
+        },
+        "swc": {
+          "file": "320207387_recon.swc",
+          "bytes": 142910,
+          "sha256": "776278669746cde41ab2ff3202cb667d5e96dff1f8bb688abf384662ead6d422",
+          "source_link": "/api/v2/well_known_file_download/491392847"
+        },
+        "json": {
+          "file": "320207387_allactive_fit.json",
+          "bytes": 5733,
+          "sha256": "9913e7cf92b7afc2402350ba26ddf2791299ac87f2e16934d70644f181e570a4",
+          "source_link": "/api/v2/well_known_file_download/568144485"
+        }
+      },
+      "status": "full_triple"
+    },
+    "320654829": {
+      "specimen_id": 320654829,
+      "cre_line": "Rorb-IRES2-Cre",
+      "cortical_layer": "5",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 501349563,
+      "assets": {
+        "nwb": {
+          "file": "320654829_ephys.nwb",
+          "bytes": 53057893,
+          "sha256": "fd164a3091fbbb3be358238088afa2e2f08981d49edffa87d55309931a9853ab",
+          "source_link": "/api/v2/well_known_file_download/491201608"
+        },
+        "swc": {
+          "file": "320654829_recon.swc",
+          "bytes": 100593,
+          "sha256": "82240e967b7a7ed093ad81a2935d09e7ab29d6174b79a2afe4a3bf715b3dadc9",
+          "source_link": "/api/v2/well_known_file_download/491119973"
+        },
+        "json": {
+          "file": "320654829_allactive_fit.json",
+          "bytes": 5736,
+          "sha256": "dfb79324dca06f7aa35091cce39f9ae0fcc64e765c4d83223c7a47e2e53306bd",
+          "source_link": "/api/v2/well_known_file_download/517663146"
+        }
+      },
+      "status": "full_triple"
+    },
+    "320668879": {
+      "specimen_id": 320668879,
+      "cre_line": "Scnn1a-Tg2-Cre",
+      "cortical_layer": "4",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 497229075,
+      "assets": {
+        "nwb": {
+          "file": "320668879_ephys.nwb",
+          "bytes": 47933576,
+          "sha256": "dbf572a915fec0743026de2f82156e24dfbb94fb6888cbe5376cb32148d77f0a",
+          "source_link": "/api/v2/well_known_file_download/491201841"
+        },
+        "swc": {
+          "file": "320668879_recon.swc",
+          "bytes": 168493,
+          "sha256": "d86b2e4c2c3831ab5b3844499c2c81d1bcf3327ca6999bc799398b7519aa37af",
+          "source_link": "/api/v2/well_known_file_download/491119502"
+        },
+        "json": {
+          "file": "320668879_allactive_fit.json",
+          "bytes": 5728,
+          "sha256": "88cfc92cd26370a94b45635064eada114f63bcf3b9fbe6feaf4c9899c4156544",
+          "source_link": "/api/v2/well_known_file_download/517656819"
+        }
+      },
+      "status": "full_triple"
+    },
+    "321906005": {
+      "specimen_id": 321906005,
+      "cre_line": "Nr5a1-Cre",
+      "cortical_layer": "4",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 497229061,
+      "assets": {
+        "nwb": {
+          "file": "321906005_ephys.nwb",
+          "bytes": 56303438,
+          "sha256": "267f3b06fadc9c8697e302188b07578e852735f3d42971ca4c330c978b974cb3",
+          "source_link": "/api/v2/well_known_file_download/491199154"
+        },
+        "swc": {
+          "file": "321906005_recon.swc",
+          "bytes": 83960,
+          "sha256": "659b05b4c5cdcdcbb9056c20c6c055e11524a5ca7032f9c8efce51d5f56e7ede",
+          "source_link": "/api/v2/well_known_file_download/495334978"
+        },
+        "json": {
+          "file": "321906005_allactive_fit.json",
+          "bytes": 5735,
+          "sha256": "b066f11f2d61575f9e6dafdddd53a5fc50dc8bf4b2d9e2627dcfc515c354be5b",
+          "source_link": "/api/v2/well_known_file_download/517656974"
+        }
+      },
+      "status": "full_triple"
+    },
+    "323535089": {
+      "specimen_id": 323535089,
+      "cre_line": "Gad2-IRES-Cre",
+      "cortical_layer": "5",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 501349520,
+      "assets": {
+        "nwb": {
+          "file": "323535089_ephys.nwb",
+          "bytes": 60868320,
+          "sha256": "99337d42a333d21b6bfbe5e197ddd7a84291b74696252067223538a0b7049ed4",
+          "source_link": "/api/v2/well_known_file_download/491202497"
+        },
+        "swc": {
+          "file": "323535089_recon.swc",
+          "bytes": 82442,
+          "sha256": "c7b74c85cf38a4255eb20176ea60758211fac980d34d9b7375c017909ab00a1a",
+          "source_link": "/api/v2/well_known_file_download/491119951"
+        },
+        "json": {
+          "file": "323535089_allactive_fit.json",
+          "bytes": 5736,
+          "sha256": "1b9b65774195d7e9cb1128c0a80962c6bb1bea9792fbbf24839c830163746dc3",
+          "source_link": "/api/v2/well_known_file_download/517657723"
+        }
+      },
+      "status": "full_triple"
+    },
+    "324266189": {
+      "specimen_id": 324266189,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "2/3",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497230567,
+      "assets": {
+        "nwb": {
+          "file": "324266189_ephys.nwb",
+          "bytes": 57170096,
+          "sha256": "c88c7b761f6431858fb78145d5230a385c436438eb89e711b121070014ebbec5",
+          "source_link": "/api/v2/well_known_file_download/491199854"
+        },
+        "swc": {
+          "file": "324266189_recon.swc",
+          "bytes": 715164,
+          "sha256": "a5082215111a01519e231d3dfcccdfc15045214e82a65a429f570a40287f9bf4",
+          "source_link": "/api/v2/well_known_file_download/657301039"
+        },
+        "json": {
+          "file": "324266189_allactive_fit.json",
+          "bytes": 5733,
+          "sha256": "2924013a4f417a1c3a19fc5fb59e005b2a8530a161ca51243f37cb70bf9018ea",
+          "source_link": "/api/v2/well_known_file_download/517664447"
+        }
+      },
+      "status": "full_triple"
+    },
+    "324493977": {
+      "specimen_id": 324493977,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "2/3",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497230547,
+      "assets": {
+        "nwb": {
+          "file": "324493977_ephys.nwb",
+          "bytes": 93243897,
+          "sha256": "cc94750ecf16ba60015914769a2ed993f294464ed18cd0554591585e8431f1ef",
+          "source_link": "/api/v2/well_known_file_download/491200139"
+        },
+        "swc": {
+          "file": "324493977_recon.swc",
+          "bytes": 597065,
+          "sha256": "1e31e2424dbc94091aad88282f858c9aed7e39016a690e5e7c81106cc379e7cc",
+          "source_link": "/api/v2/well_known_file_download/657247333"
+        },
+        "json": {
+          "file": "324493977_allactive_fit.json",
+          "bytes": 5730,
+          "sha256": "081da374febd9e3ba4adf7b2b6038f2ac2b0bd099feda862f4bd666b70ab085b",
+          "source_link": "/api/v2/well_known_file_download/517665189"
+        }
+      },
+      "status": "full_triple"
+    },
+    "327962063": {
+      "specimen_id": 327962063,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "2/3",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497230511,
+      "assets": {
+        "nwb": {
+          "file": "327962063_ephys.nwb",
+          "bytes": 41280997,
+          "sha256": "15e73a7710c3c57c1b61eea46c5576a50f9016cfbe2ccd4bce9f2268628c89ae",
+          "source_link": "/api/v2/well_known_file_download/491197934"
+        },
+        "swc": {
+          "file": "327962063_recon.swc",
+          "bytes": 169774,
+          "sha256": "a79402cbe396c7cb44e8f7a3a5ef2af1a0b0136ed2f3efa90e7322a1e5174855",
+          "source_link": "/api/v2/well_known_file_download/491119421"
+        },
+        "json": {
+          "file": "327962063_allactive_fit.json",
+          "bytes": 5738,
+          "sha256": "e39c2c02d4d85e0f314d4aefea70d2f46e87aa17afe3f8ca9c4fabcc142535fa",
+          "source_link": "/api/v2/well_known_file_download/517664285"
+        }
+      },
+      "status": "full_triple"
+    },
+    "333604946": {
+      "specimen_id": 333604946,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "2/3",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497230490,
+      "assets": {
+        "nwb": {
+          "file": "333604946_ephys.nwb",
+          "bytes": 64614041,
+          "sha256": "ccdd0aa62a4bbe3c7a946f4e7f32a86c5a10e6070b8980b2d7368d727bbe98e9",
+          "source_link": "/api/v2/well_known_file_download/491199980"
+        },
+        "swc": {
+          "file": "333604946_recon.swc",
+          "bytes": 309257,
+          "sha256": "7215269338ce2308c95b6f744a7237be5ed83d2b94ec8771ad597f009af6bf7b"
+        },
+        "json": {
+          "file": "333604946_allactive_fit.json",
+          "bytes": 5739,
+          "sha256": "8f30b0d5086b4a755202f57acc90e28e9450cf0cc6cd385034472357790c1dda"
+        }
+      },
+      "status": "full_triple"
+    },
+    "341442651": {
+      "specimen_id": 341442651,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "2/3",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497230463,
+      "assets": {
+        "nwb": {
+          "file": "341442651_ephys.nwb",
+          "bytes": 87791928,
+          "sha256": "02604560436c649a91efdbc962fb08eec66372c152ba99c1b22590ef9d43262a",
+          "source_link": "/api/v2/well_known_file_download/491200479"
+        },
+        "swc": {
+          "file": "341442651_recon.swc",
+          "bytes": 496990,
+          "sha256": "af0d42f3b8834c1cbca1e4e6f2b09d215a8d3e1213f82027627377db1424fa63",
+          "source_link": "/api/v2/well_known_file_download/657253249"
+        },
+        "json": {
+          "file": "341442651_allactive_fit.json",
+          "bytes": 5735,
+          "sha256": "194e9b947c6991a5108364af7dea064d577c3511eb530611f22e1dc73b8aafab",
+          "source_link": "/api/v2/well_known_file_download/568146282"
+        }
+      },
+      "status": "full_triple"
+    },
+    "382982932": {
+      "specimen_id": 382982932,
+      "cre_line": "Nr5a1-Cre",
+      "cortical_layer": "2/3",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497233292,
+      "assets": {
+        "nwb": {
+          "file": "382982932_ephys.nwb",
+          "bytes": 94207824,
+          "sha256": "d38b43fcbdf1c88dfa6741a565ac689289aef931d66b9eb6b64ca5598f237b63",
+          "source_link": "/api/v2/well_known_file_download/491199232"
+        },
+        "swc": {
+          "file": "382982932_recon.swc",
+          "bytes": 335924,
+          "sha256": "71bb551b6ed6ce2fa03d916a648b1bf5fbcb3aa5e902ac8abc413956631ef36c",
+          "source_link": "/api/v2/well_known_file_download/674389901"
+        },
+        "json": {
+          "file": "382982932_allactive_fit.json",
+          "bytes": 5738,
+          "sha256": "bcffd56bbcec001be9ed329efd8badca3c2608d7a39a84fb94640b690deb5963",
+          "source_link": "/api/v2/well_known_file_download/568156386"
+        }
+      },
+      "status": "full_triple"
+    },
+    "396608557": {
+      "specimen_id": 396608557,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "5",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497233271,
+      "assets": {
+        "nwb": {
+          "file": "396608557_ephys.nwb",
+          "bytes": 66598376,
+          "sha256": "c5ddb39fa8303c650f9929cb38cfdfe31b474682e45cdeccdca6731ffe1c0b7f",
+          "source_link": "/api/v2/well_known_file_download/491200199"
+        },
+        "swc": {
+          "file": "396608557_recon.swc",
+          "bytes": 409092,
+          "sha256": "8a755b96f785bcd7ce7df0b774f8d2de7231a7c2180bc30050afb9c77bbbc01e",
+          "source_link": "/api/v2/well_known_file_download/673116805"
+        },
+        "json": {
+          "file": "396608557_allactive_fit.json",
+          "bytes": 5738,
+          "sha256": "343272ac019528f21b6b3140ee97c39cf805b12c514dfeb367a5aabf33050314",
+          "source_link": "/api/v2/well_known_file_download/517864191"
+        }
+      },
+      "status": "full_triple"
+    },
+    "471077857": {
+      "specimen_id": 471077857,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "5",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497233075,
+      "assets": {
+        "nwb": {
+          "file": "471077857_ephys.nwb",
+          "bytes": 93680625,
+          "sha256": "dc5129c532f4046e7cd20201ab49f83781640be2e558caf8e9b3065c67834de5",
+          "source_link": "/api/v2/well_known_file_download/491200330"
+        },
+        "swc": {
+          "file": "471077857_recon.swc",
+          "bytes": 499675,
+          "sha256": "0f82e3868441baa90be40f58d548ed0ca2bef913ee851a88ea3dcda6c07f1aa1",
+          "source_link": "/api/v2/well_known_file_download/491119236"
+        },
+        "json": {
+          "file": "471077857_allactive_fit.json",
+          "bytes": 5735,
+          "sha256": "6d7d44c1ef74550cfc7ee2d53f0de40f7df32d1a05a0bb5c4a517600bc0a4a54",
+          "source_link": "/api/v2/well_known_file_download/517649283"
+        }
+      },
+      "status": "full_triple"
+    },
+    "471129934": {
+      "specimen_id": 471129934,
+      "cre_line": "Rbp4-Cre_KL100",
+      "cortical_layer": "5",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 497233049,
+      "assets": {
+        "nwb": {
+          "file": "471129934_ephys.nwb",
+          "bytes": 117131886,
+          "sha256": "ecab60d2424d27d50f773ada32f669b8a88caa31469d552bf046c1511b59e085",
+          "source_link": "/api/v2/well_known_file_download/491202812"
+        },
+        "swc": {
+          "file": "471129934_recon.swc",
+          "bytes": 185694,
+          "sha256": "a810d5ae22263cfa8c9234ce3470eaa26d126a726f3c38d60a6dc6745ba89af5",
+          "source_link": "/api/v2/well_known_file_download/495335493"
+        },
+        "json": {
+          "file": "471129934_allactive_fit.json",
+          "bytes": 5736,
+          "sha256": "62396e011e3ececc3489fa2882ababebeb99fef5aa12cdcd3f2054023fb6b443",
+          "source_link": "/api/v2/well_known_file_download/568155524"
+        }
+      },
+      "status": "full_triple"
+    },
+    "471819401": {
+      "specimen_id": 471819401,
+      "cre_line": "Ntsr1-Cre_GN220",
+      "cortical_layer": "6a",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 497232999,
+      "assets": {
+        "nwb": {
+          "file": "471819401_ephys.nwb",
+          "bytes": 118589265,
+          "sha256": "2e04e0ff71836fad2f4564b6a7bfad8c1220836f0b94bd54576f08ac049f9dd2",
+          "source_link": "/api/v2/well_known_file_download/491202950"
+        },
+        "swc": {
+          "file": "471819401_recon.swc",
+          "bytes": 107610,
+          "sha256": "ab7df3416fa491ffacfc8bd6db274bbda20bac2f587f081d88045bb4de3e4bef",
+          "source_link": "/api/v2/well_known_file_download/491771183"
+        },
+        "json": {
+          "file": "471819401_allactive_fit.json",
+          "bytes": 5738,
+          "sha256": "f72db147660c010bfbdec70b80eb7be46fb99f398f98ab290a6f0cf40bf6780b",
+          "source_link": "/api/v2/well_known_file_download/568155226"
+        }
+      },
+      "status": "full_triple"
+    },
+    "473020156": {
+      "specimen_id": 473020156,
+      "cre_line": "Rorb-IRES2-Cre",
+      "cortical_layer": "4",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 497232985,
+      "assets": {
+        "nwb": {
+          "file": "473020156_ephys.nwb",
+          "bytes": 117588412,
+          "sha256": "2a52cf14d3f4b1150f2f792206d144ef85cad46d13cba9a45edec031bb5fc26d",
+          "source_link": "/api/v2/well_known_file_download/496390158"
+        },
+        "swc": {
+          "file": "473020156_recon.swc",
+          "bytes": 109123,
+          "sha256": "f0a53dfcd4ffbc0c941267d05c790cbf842a0325d01b6e2886701113e25bf6e6",
+          "source_link": "/api/v2/well_known_file_download/491771277"
+        },
+        "json": {
+          "file": "473020156_allactive_fit.json",
+          "bytes": 5740,
+          "sha256": "8e4645b1df7939290a308aa7f42b250c042e15a147393db5d2caafc3ad19482b",
+          "source_link": "/api/v2/well_known_file_download/568154907"
+        }
+      },
+      "status": "full_triple"
+    },
+    "473540161": {
+      "specimen_id": 473540161,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "2/3",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497232978,
+      "assets": {
+        "nwb": {
+          "file": "473540161_ephys.nwb",
+          "bytes": 29776529,
+          "sha256": "ce8be402921be9078bfe12fda4ed7dbf22f99d8682aa108ea6fbbe5d57ae4ff0",
+          "source_link": "/api/v2/well_known_file_download/496281354"
+        },
+        "swc": {
+          "file": "473540161_recon.swc",
+          "bytes": 709642,
+          "sha256": "5144140c6ea43fe2651d6a9ddb104eb9f70af3c58756aec71f654be74227cc5c",
+          "source_link": "/api/v2/well_known_file_download/760239950"
+        },
+        "json": {
+          "file": "473540161_allactive_fit.json",
+          "bytes": 5735,
+          "sha256": "20d2350f86492ebcd10085f77ed263dc07789fdecfbc635078a8e58865d50f24",
+          "source_link": "/api/v2/well_known_file_download/517649298"
+        }
+      },
+      "status": "full_triple"
+    },
+    "473601979": {
+      "specimen_id": 473601979,
+      "cre_line": "Rorb-IRES2-Cre",
+      "cortical_layer": "5",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 497232946,
+      "assets": {
+        "nwb": {
+          "file": "473601979_ephys.nwb",
+          "bytes": 19943344,
+          "sha256": "fa9929c10c13be1394a0cee63eb95e6f3ce7759a83a7e0a0b1fdca6e758c7d3f",
+          "source_link": "/api/v2/well_known_file_download/496387926"
+        },
+        "swc": {
+          "file": "473601979_recon.swc",
+          "bytes": 74534,
+          "sha256": "bf742a9d6941b0c39a1ddcbcebcd79f053120e55c15757225e7e88263d6c709b",
+          "source_link": "/api/v2/well_known_file_download/491392835"
+        },
+        "json": {
+          "file": "473601979_allactive_fit.json",
+          "bytes": 5737,
+          "sha256": "7316d7b29be31dc33272fde6c92d71a5ed60a384f14afcc0afe2939e031073ff",
+          "source_link": "/api/v2/well_known_file_download/517649305"
+        }
+      },
+      "status": "full_triple"
+    },
+    "473943881": {
+      "specimen_id": 473943881,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "2/3",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497232939,
+      "assets": {
+        "nwb": {
+          "file": "473943881_ephys.nwb",
+          "bytes": 117284023,
+          "sha256": "a7cf4e18b0cfad9f6c62e7792801c2a0ff7c3a413641c0db7818e109db7933e7",
+          "source_link": "/api/v2/well_known_file_download/496390193"
+        },
+        "swc": {
+          "file": "473943881_recon.swc",
+          "bytes": 671681,
+          "sha256": "80fd8922fb66d7863c4638f38c36c0f3e998c53e0f5e1d79436da96379573661",
+          "source_link": "/api/v2/well_known_file_download/657249259"
+        },
+        "json": {
+          "file": "473943881_allactive_fit.json",
+          "bytes": 5738,
+          "sha256": "1f0788d0f2746328c867565f9d68560f9e5ddaab1772750e5dfef98fba85d72a",
+          "source_link": "/api/v2/well_known_file_download/568154683"
+        }
+      },
+      "status": "full_triple"
+    },
+    "474626527": {
+      "specimen_id": 474626527,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "4",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497232925,
+      "assets": {
+        "nwb": {
+          "file": "474626527_ephys.nwb",
+          "bytes": 41391307,
+          "sha256": "49c607b20c35a485bdd1957b993c55daa62e8bf9d7338e9dfe9fd86233a28686",
+          "source_link": "/api/v2/well_known_file_download/491198297"
+        },
+        "swc": {
+          "file": "474626527_recon.swc",
+          "bytes": 412193,
+          "sha256": "8161fe655c2568eefd8b1e248ff7991c679aacc8d24f595d031a4305d1232919",
+          "source_link": "/api/v2/well_known_file_download/491120375"
+        },
+        "json": {
+          "file": "474626527_allactive_fit.json",
+          "bytes": 5733,
+          "sha256": "6c3acfecea45e0f7fead874fe60c58231980c74ae0ea9090931d678d322bd508",
+          "source_link": "/api/v2/well_known_file_download/517649374"
+        }
+      },
+      "status": "full_triple"
+    },
+    "475057898": {
+      "specimen_id": 475057898,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "5",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497232918,
+      "assets": {
+        "nwb": {
+          "file": "475057898_ephys.nwb",
+          "bytes": 91624795,
+          "sha256": "ebfa9945508c7233ac22f330658a6fb0684d20034fac47c114747fee440d7fb6",
+          "source_link": "/api/v2/well_known_file_download/491202763"
+        },
+        "swc": {
+          "file": "475057898_recon.swc",
+          "bytes": 519900,
+          "sha256": "3525bc0071dac5dba0bc9ac6cbd0aeb0f1105cf7e8c246e21432c2f39fa5c614",
+          "source_link": "/api/v2/well_known_file_download/491771292"
+        },
+        "json": {
+          "file": "475057898_allactive_fit.json",
+          "bytes": 5742,
+          "sha256": "70af1db111fdb7013d95c08ec9832791b78323991c7a8b6fbfa0bf5429e1d2f6",
+          "source_link": "/api/v2/well_known_file_download/568154590"
+        }
+      },
+      "status": "full_triple"
+    },
+    "475585413": {
+      "specimen_id": 475585413,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "1",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497232880,
+      "assets": {
+        "nwb": {
+          "file": "475585413_ephys.nwb",
+          "bytes": 88761627,
+          "sha256": "f68cedf27f18c1036d6b849c37f6e80f20ec03eefc979f0542101f3b15839b37",
+          "source_link": "/api/v2/well_known_file_download/491201503"
+        },
+        "swc": {
+          "file": "475585413_recon.swc",
+          "bytes": 353664,
+          "sha256": "77f16747ec6b46873d9e3253fa5591c7129bfc8b4a67730f2ff769927916ffff",
+          "source_link": "/api/v2/well_known_file_download/657300335"
+        },
+        "json": {
+          "file": "475585413_allactive_fit.json",
+          "bytes": 5738,
+          "sha256": "49ae86d2c28b5523031f670196a9af61a50480002e4caeb49171df6151736992",
+          "source_link": "/api/v2/well_known_file_download/568154434"
+        }
+      },
+      "status": "full_triple"
+    },
+    "477127614": {
+      "specimen_id": 477127614,
+      "cre_line": "Slc17a6-IRES-Cre",
+      "cortical_layer": "2/3",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497232641,
+      "assets": {
+        "nwb": {
+          "file": "477127614_ephys.nwb",
+          "bytes": 75201928,
+          "sha256": "8845bf16d40a8de134ffc9a2b958e2602f027b58ed7cd927d337320c6b836a1d",
+          "source_link": "/api/v2/well_known_file_download/496605204"
+        },
+        "swc": {
+          "file": "477127614_recon.swc",
+          "bytes": 227511,
+          "sha256": "fb8db78303b87183f7602181cbaa606cd8f828bba4f01366d8011cd20027180a",
+          "source_link": "/api/v2/well_known_file_download/706381807"
+        },
+        "json": {
+          "file": "477127614_allactive_fit.json",
+          "bytes": 5737,
+          "sha256": "13eb15d3ce711ee9ac7c1b96d1b51801578d669eed328b3b532f086518e2da68",
+          "source_link": "/api/v2/well_known_file_download/568154351"
+        }
+      },
+      "status": "full_triple"
+    },
+    "478110866": {
+      "specimen_id": 478110866,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "5",
+      "reconstruction_type": "full",
+      "neuronal_model_id_all_active": 497232593,
+      "assets": {
+        "nwb": {
+          "file": "478110866_ephys.nwb",
+          "bytes": 54870071,
+          "sha256": "09d984580d2f2946892d51cb802601b91df9c73b7079eb0d7397b4e59a414fee",
+          "source_link": "/api/v2/well_known_file_download/491201378"
+        },
+        "swc": {
+          "file": "478110866_recon.swc",
+          "bytes": 460314,
+          "sha256": "916f7a6db75946da44787f3cffae32eb3e4a16b05c6fb2563478f8c3cc4e985f",
+          "source_link": "/api/v2/well_known_file_download/759946060"
+        },
+        "json": {
+          "file": "478110866_allactive_fit.json",
+          "bytes": 5740,
+          "sha256": "d6a62248308bacdf9b64701c7853abbab836b973c1d4fad9a647be6304bb75b9",
+          "source_link": "/api/v2/well_known_file_download/568154343"
+        }
+      },
+      "status": "full_triple"
+    },
+    "483101699": {
+      "specimen_id": 483101699,
+      "cre_line": "Cux2-CreERT2",
+      "cortical_layer": "4",
+      "reconstruction_type": "dendrite-only",
+      "neuronal_model_id_all_active": 515175354,
+      "assets": {
+        "nwb": {
+          "file": "483101699_ephys.nwb",
+          "bytes": 115341713,
+          "sha256": "5a1af970d6c7c3cc749324102c28c4fb07f2bece721fbe52827c75f189c861ee",
+          "source_link": "/api/v2/well_known_file_download/496605995"
+        },
+        "swc": {
+          "file": "483101699_recon.swc",
+          "bytes": 110033,
+          "sha256": "21cdf3cae7ca441c06398a837dcb22989ba73b2242fcb1cb0d65f72f094e8e86",
+          "source_link": "/api/v2/well_known_file_download/514351603"
+        },
+        "json": {
+          "file": "483101699_allactive_fit.json",
+          "bytes": 5741,
+          "sha256": "d92df6d2c997418e369c6c65b7b4d35b268ed67c2cffad937094534b8c675d93",
+          "source_link": "/api/v2/well_known_file_download/568159333"
+        }
+      },
+      "status": "full_triple"
+    }
+  },
+  "summary": {
+    "cells_in_queue": 30,
+    "cells_full_triple": 30,
+    "cells_partial": 0,
+    "total_bytes": 2254239320,
+    "total_gb": 2.099,
+    "budget_gb": 3.5,
+    "budget_hit": false
+  }
+}

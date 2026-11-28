@@ -1,0 +1,175 @@
+{
+  "experiment": "EXP-BWSI03-robustness",
+  "n_seeds": 10,
+  "purpose": "tighten the magnitude_dependent continued-learning W1 CI (soft at n=4)",
+  "per_rule": {
+    "three_factor": {
+      "levels": {
+        "W0": {
+          "continued_fidelity_mean": 0.0,
+          "prior_fidelity_mean": 0.0,
+          "continued_sign_matches_gt_of_n": 10
+        },
+        "W1": {
+          "continued_fidelity_mean": 1.0,
+          "prior_fidelity_mean": 1.0,
+          "continued_sign_matches_gt_of_n": 10
+        },
+        "W2": {
+          "continued_fidelity_mean": 1.0,
+          "prior_fidelity_mean": 1.0,
+          "continued_sign_matches_gt_of_n": 10
+        },
+        "W3": {
+          "continued_fidelity_mean": 1.0,
+          "prior_fidelity_mean": 1.0,
+          "continued_sign_matches_gt_of_n": 10
+        },
+        "W4": {
+          "continued_fidelity_mean": 1.0,
+          "prior_fidelity_mean": 1.0,
+          "continued_sign_matches_gt_of_n": 10
+        },
+        "W5": {
+          "continued_fidelity_mean": 1.0,
+          "prior_fidelity_mean": 1.0,
+          "continued_sign_matches_gt_of_n": 10
+        }
+      },
+      "lowest_sufficient_continued": "W1",
+      "lowest_sufficient_prior": "W1",
+      "continued_fidelity_ci": {
+        "W1": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n": 10
+        },
+        "W2": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n": 10
+        }
+      },
+      "continued_below_0.90_all_seeds": {
+        "W1": false,
+        "W2": false
+      },
+      "continued_per_seed": {
+        "W1": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "W2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "magnitude_dependent": {
+      "levels": {
+        "W0": {
+          "continued_fidelity_mean": 0.0,
+          "prior_fidelity_mean": 0.0,
+          "continued_sign_matches_gt_of_n": 5
+        },
+        "W1": {
+          "continued_fidelity_mean": 0.864202,
+          "prior_fidelity_mean": 1.0,
+          "continued_sign_matches_gt_of_n": 9
+        },
+        "W2": {
+          "continued_fidelity_mean": 1.0,
+          "prior_fidelity_mean": 1.0,
+          "continued_sign_matches_gt_of_n": 10
+        },
+        "W3": {
+          "continued_fidelity_mean": 1.0,
+          "prior_fidelity_mean": 1.0,
+          "continued_sign_matches_gt_of_n": 10
+        },
+        "W4": {
+          "continued_fidelity_mean": 1.0,
+          "prior_fidelity_mean": 1.0,
+          "continued_sign_matches_gt_of_n": 10
+        },
+        "W5": {
+          "continued_fidelity_mean": 1.0,
+          "prior_fidelity_mean": 1.0,
+          "continued_sign_matches_gt_of_n": 10
+        }
+      },
+      "lowest_sufficient_continued": "W2",
+      "lowest_sufficient_prior": "W1",
+      "continued_fidelity_ci": {
+        "W1": {
+          "mean": 0.8642,
+          "ci95": [
+            0.8286,
+            0.8998
+          ],
+          "n": 10
+        },
+        "W2": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n": 10
+        }
+      },
+      "continued_below_0.90_all_seeds": {
+        "W1": false,
+        "W2": false
+      },
+      "continued_per_seed": {
+        "W1": [
+          0.8015,
+          0.8704,
+          0.9718,
+          0.7758,
+          0.8226,
+          0.9189,
+          0.8677,
+          0.8798,
+          0.8931,
+          0.8406
+        ],
+        "W2": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  }
+}

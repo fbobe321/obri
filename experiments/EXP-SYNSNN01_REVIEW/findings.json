@@ -1,0 +1,126 @@
+{
+  "review": "EXP-SYNSNN01_REVIEW",
+  "reviewer": "OBRI Independent Reviewer (did not run or implement the experiment)",
+  "date": "2026-11-19",
+  "target_commit": "61e6ce4",
+  "target_experiment": "EXP-SYNSNN01",
+  "target_files": [
+    "experiments/EXP-SYNSNN01/exp_synsnn01.py",
+    "experiments/EXP-SYNSNN01/result_synsnn01.json",
+    "tests/test_synsnn01.py",
+    "docs/research/SYNSNN01_RESULTS.md"
+  ],
+  "independence": "reviewer did not implement the experiment; no experiment/result/test/scoreboard files modified; only the two review deliverables committed",
+  "bottom_line": "RESULTS STAND - RE-FRAME HEADLINE (M_obs is within-connection autocorrelation; foreground M_release's modest/rank-only mechanistic gain)",
+  "blocker_count": 0,
+  "major_count": 1,
+  "minor_count": 3,
+  "ok_count": 4,
+  "pytest": "14 passed (tests/test_synsnn01.py)",
+  "reproduced_numbers": {
+    "step1_recovery": {
+      "B1_proxy_r2": 0.1249,
+      "M_obs_r2": 0.1933,
+      "M_release_r2": 0.1533,
+      "M_mlpred_ref_r2": 0.3122,
+      "M_obs_minus_B1_mean": 0.0685,
+      "M_obs_minus_B1_ci95": [0.0218, 0.1150],
+      "M_obs_minus_B1_ci_separated": true,
+      "M_release_minus_B1_mean": 0.0282,
+      "M_release_minus_B1_ci95": [-0.0140, 0.0699],
+      "M_release_minus_B1_ci_separated": false,
+      "M_release_minus_B1_spearman_mean": 0.0549,
+      "M_release_minus_B1_spearman_ci_separated": true
+    },
+    "step1_induction_secondary": {
+      "B1_proxy_r2": 0.2293,
+      "M_release_r2": 0.2807,
+      "M_obs_r2": 0.1863,
+      "M_release_minus_B1_ci_separated": true,
+      "M_obs_minus_B1_ci_separated": false
+    },
+    "step2_checkpoint": {
+      "restored_nrmse": 0.0,
+      "reset_nrmse": 1.4856,
+      "static_nrmse": 9.2749,
+      "resting_baseline_nrmse": 2.2262,
+      "restored_vs_reset_gap": 1.4856,
+      "persistent_bit_exact": "200/200",
+      "fresh_process_reload_bit_exact": true
+    },
+    "step3_identifiability": {
+      "sites_pr_ratio_equals_n_over_Pr_corr": 1.0,
+      "sites_pr_ratio_log10_span_orders": 3.505,
+      "q_per_spike_vs_nPr_corr": 1.0,
+      "structural_r2_q_per_spike": 0.3189,
+      "structural_r2_Pr": 0.1091,
+      "structural_r2_n_sites": 0.0720,
+      "structural_r2_sites_pr_ratio": 0.0105,
+      "structural_r2_mini_amp": 0.0085,
+      "per_connection_CIs_available": false
+    },
+    "step4_snn_demo": {
+      "spikes_full_reference": 63,
+      "spikes_restored": 63,
+      "spikes_reset": 63,
+      "restored_reproduces_continuation_exactly": true,
+      "json_roundtrip_ok": true
+    }
+  },
+  "leakage_verdict": "NO predictor/fit leak. Experiment-grouped 5-fold is disjoint by experiment_id (re-verified set(groups[tr]).isdisjoint(groups[te]) on all folds; exp_synsnn01.py:266-268 asserts the same). B1 cell-type-pair means computed train-only (:291-296); all ridge feature means/std/winsor bounds and alpha selection fit train-only (build_features/select_alpha take train_idx, :219-252,:300-303). Target never a predictor. Clean set 1758 connections / 915 experiments.",
+  "m_obs_vs_m_release_framing_verdict": "THE KEY CONCERN IS VALID. M_obs predicts measured stp_recovery_250ms from measured PPR + induction of the SAME connection. Own correlation analysis (n=1728): induction-recovery r=0.471, PPR-recovery r=-0.007, PPR-induction r=-0.033; in-sample PPR+ind->rec R2=0.222. M_obs's gain is essentially entirely the induction<->recovery within-connection autocorrelation (two facets of one connection's short-term depression/recovery); PPR is inert for this target. This is STP-profile self-consistency, NOT a mechanism->function reconstruction. The actual mechanistic reconstruction M_release (release params -> function) beats the cell-type proxy only modestly and RANK-ONLY (dR2 +0.028 NOT CI-separated; Spearman +0.055 separated), and is target-dependent (beats proxy on induction, not recovery magnitude). Headline and JSON verdict currently lead with M_obs and the _verdict gate is satisfied by M_obs alone -> overstates. Must re-frame to foreground M_release.",
+  "checkpoint_verdict": "SOUND, correctly scoped as engineering. Restored=0.000 bit-exact is trivially true by construction (deterministic noiseless simulator resumed from exact saved state reproduces its own continuation) - the doc labels it MECHANISM/ENGINEERING, not a biological-future claim. Meaningful content = restored-vs-reset gap (temporary u,x state carries info absent from persistent params) + GENUINE fresh-process subprocess reload (--reload, SHA-256 over canonical param bytes, exact float round-trip). Persistent-identity vs temporary-activity distinction cleanly and honestly made.",
+  "identifiability_verdict": "CONFIRMED and HONEST. n x Pr degeneracy real (sites_pr_ratio span 3.5 orders); product identified / factors not; structural regression substantive (q_per_spike pinned R2=0.319 vs n/Pr split and quantal size near-free R2~0.01). Scope reduction stated straight: per-connection CI columns are literal 'null' and stp_all_stimuli empty '[]' in small-tier, disclosed in STEP0 and STEP3. CAVEAT: the corr=1.000 headline lines are definitional identities (sites_pr_ratio IS n/Pr; q IS n*Pr), not empirical - flagged MINOR.",
+  "honesty_boundary_verdict": "STATED, NOT VIOLATED. measured aggregate paired-connection != single-synapse authentic weight; ML params = max-likelihood fits with uncertainty on a discrete grid; cortical slice not in-vivo; no LTP/neuromod/NMDA/network/behavioral ground truth; SNN demo explicitly NON-VALIDATED; no memory/identity claim. All present in honesty[], STEP3 missing[], and tests. Negatives preserved (B2~0; induction-target flip).",
+  "findings": [
+    {
+      "id": "MAJOR-1",
+      "severity": "MAJOR",
+      "title": "Headline leads with M_obs (within-connection STP autocorrelation); mechanistic reconstruction M_release beats the proxy only modestly/rank-only",
+      "where": "SYNSNN01_RESULTS.md STEP-1 headline table + verdict; result_synsnn01.json verdict.answer_summary; exp_synsnn01.py:758-793 _verdict (more_faithful = obs_beats OR rel_beats, satisfied by M_obs alone)",
+      "evidence": "M_obs predicts measured recovery from measured PPR+induction of the SAME connection; gain is carried by induction<->recovery autocorr (r=0.471), PPR inert (r=-0.007). M_release (true mechanism->function) dR2=+0.028 NOT CI-separated (CI[-0.014,0.070]); only Spearman +0.055 separated; target-dependent.",
+      "correction": "Lead STEP-1 headline and JSON answer_summary with M_release (modest, RANK-ONLY gain over cell-type proxy, target-dependent). Explicitly re-label M_obs as within-connection STP self-consistency (not mechanism->function reconstruction) and demote it from the headline; keep it reported. Tighten _verdict so the functional-reconstruction verdict is driven by / separately reports M_release, not satisfied by M_obs alone."
+    },
+    {
+      "id": "MINOR-1",
+      "severity": "MINOR",
+      "title": "STEP2 restored nRMSE 0.000 bit-exact is trivially true by construction",
+      "where": "result_synsnn01.json STEP2; SYNSNN01_RESULTS.md STEP2 table",
+      "evidence": "Ground truth = same deterministic noiseless tm_simulate; restoring exact saved (u,x) state reproduces the simulator's own continuation by construction. Doc already labels it MECHANISM/ENGINEERING, not a biological claim.",
+      "correction": "State that 0.000 is expected-by-construction so it is not read as empirical fidelity; lead STEP-2 with the restored-vs-reset gap (the informative quantity)."
+    },
+    {
+      "id": "MINOR-2",
+      "severity": "MINOR",
+      "title": "STEP3 headline correlations (1.000) are definitional identities, not empirical findings",
+      "where": "result_synsnn01.json STEP3 degeneracy/product_structure; SYNSNN01_RESULTS.md STEP3",
+      "evidence": "sites_pr_ratio IS n/Pr and quanta_per_spike IS n*Pr by model construction -> corr 1.000 tautological. Substantive results are the 3.5-order span and the structural-identifiability regression.",
+      "correction": "Flag the corr=1.000 lines as definitional; keep the 3.5-order span and structural R2 as the identifiability evidence (doc already notes 'model limit, not measured fact')."
+    },
+    {
+      "id": "MINOR-3",
+      "severity": "MINOR",
+      "title": "STEP4 note claims reset does not reproduce, but the result does not substantiate it",
+      "where": "result_synsnn01.json STEP4 (note); exp_synsnn01.py run_step4",
+      "evidence": "Reports restored==continuation (True) and all three spike counts = 63, but records no reset-vs-reference comparison; code computes restored_matches only. STEP4 is explicitly a non-validated demo.",
+      "correction": "Add reset_reproduces_continuation_exactly (expected False) or drop the reset claim from the note."
+    }
+  ],
+  "ok_items": [
+    "pytest 14/14 pass; all STEP1-4 headline numbers reproduce from the local DB bit-for-bit",
+    "experiment-grouped split is genuinely leakage-free; proxies and scalers train-only",
+    "honesty boundary fully stated and not violated (slice, ML-fit uncertainty, no LTP/neuromod/NMDA/network, SNN non-validated, no memory/identity)",
+    "DB not committed (git ls-files *.sqlite empty; committed_to_git=False)"
+  ],
+  "verified_myself": [
+    ".venv/bin/python -m pytest tests/test_synsnn01.py -q -> 14 passed",
+    "independent re-run of run_step1(meas_rec): B1 0.1249 / M_obs 0.1933 / M_release 0.1533 match committed",
+    "M_obs-B1 +0.0685 CI[0.022,0.115] separated; M_release-B1 +0.0282 CI[-0.014,0.070] NOT separated; Spearman +0.055 separated - match committed",
+    "re-verified all 5 folds experiment-disjoint (no experiment in train & test)",
+    "computed raw STP-scalar correlations n=1728: ind-rec 0.471, ppr-rec -0.007, ppr-ind -0.033; in-sample PPR+ind->rec R2=0.222",
+    "STEP2 restored 0.0 / reset 1.486 / static 9.275 / baseline 2.226; persistent 200/200; fresh pair 26597 reload bit-exact vs in-process and ground truth",
+    "STEP3 sites_pr_ratio=n/Pr corr 1.0 span 3.505 orders; q=n*Pr corr 1.0; structural R2 q_per_spike 0.319 / Pr 0.109 / sites_pr_ratio 0.011 / mini_amp 0.009; per_connection_CIs_available False",
+    "STEP4 restored reproduces continuation exactly True; roundtrip True; counts full/restored/reset all 63",
+    "git ls-files '*.sqlite' empty; no synsnn experiment-dir drift in working tree"
+  ]
+}

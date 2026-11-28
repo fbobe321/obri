@@ -1,0 +1,74 @@
+{
+  "_about": "ORKB POST-REVIEW promotion payload: promote ONLY the INDEPENDENTLY-REVIEWED, SCOPED program-level convergent-negative conclusion endorsed by docs/OBRI_CONVERGENT_SYNTHESIS_REVIEW.md (committed 3c187eb). An independent adversarial synthesis review examined four held-out-by-identity C. elegans worm experiments (CELEGANS01 linear propagation twin, SNSR-01/02 learned functional-edge twin, receptor-sign L2 ABC-graded recurrent + INFERRED sign, EXP-WORM-L1 parameter-free signed-reachability) and ENDORSED a scoped program-level negative while REJECTING a list of over-reaches. This payload promotes EXACTLY that scoped claim + the review record, through orkb/harness/ingest_reviewed.py (post-review hook, reuses orkb/ingest_shiu2024.py VERBATIM: content-hash UPSERT, idempotent, non-destructive; refuses to attach a verdict/claim without an independently_reviewed review). It (1) registers EXP-WORM-CONVERGENT-SYNTHESIS as the reviewed synthesis anchor (program=EXP-WORM, verdict=negative); (2) adds the independent-review row REV-WORM-CONVERGENT-SYNTHESIS (independently_reviewed, ENDORSED scoped); (3) adds the ONE scoped program claim CLM-WORM-CONVERGENT-NEGATIVE-SCOPED (provenance MODEL-PREDICTED since it is a synthesis over model results, evidence_class held_out_biological_prediction, review_status independently_reviewed, maturity reviewed, polarity negative) with ALL caveats bound into the statement; (4) links it (depends_on; 'synthesizes' is not a valid relation-enum label, closest existing used) to the per-experiment claims it synthesizes, including the SNSR-01 first-hop POSITIVE exception so that exception stays discoverable. NOTHING beyond the scoped version is promoted: none of the DO-NOT-PROMOTE framings (unqualified 'anatomy insufficient', 'measured weights would fail', 'measured weights WILL succeed / 100-300x', 'same-animal impossible', L1==L2 as one finding, 'receptor biology unimportant') enters any field.",
+  "_provenance": {
+    "review_doc": "docs/OBRI_CONVERGENT_SYNTHESIS_REVIEW.md",
+    "review_commit": "3c187eb",
+    "synthesized_experiments": ["EXP-CELEGANS01", "EXP-SNSR-01", "EXP-SNSR-02", "EXP-WORM-RECEPTORSIGN", "EXP-WORM-L1"],
+    "key_numbers": "L2 amplitude: CELEGANS01 linear twin 0.074<stim 0.129; receptor-sign M 0.106<stim 0.129, p_flip=0.216 (CI incl 0). L1 participation: signed-reachability AP 0.412<target-marginal 0.545 (CI excl 0), p_shuffle=0.886/0.89. SOLE positive exception: SNSR-01 first-hop +0.0225, CI[0.005,0.041]; does NOT extend beyond first hop (SNSR-02 deep Delta CI incl 0, explicit-2-hop beta=0). Across-animal reliability ceiling r=0.11 vs intra-animal 0.61. n=29 held identities.",
+    "retrieved_at": "2026-11-25",
+    "honesty": "This is a MODEL-PREDICTED synthesis over model results, NOT a measured biological fact. The scoped claim is PROMOTABLE per the review; the unscoped reading is explicitly REJECTED. Caveats are bound into the statement, not left as external notes: (a) ACROSS-animal only (ceiling confound unexcluded, same-animal untested); (b) INFERRED properties only (silent on whether MEASURED functional weights would succeed); (c) anatomy is NOT worthless (buys a first-hop increment); (d) bounded by n=29 power and the GCaMP calcium observation model."
+  },
+
+  "publications": [],
+  "datasets": [],
+  "models": [],
+
+  "experiments": [
+    {
+      "id": "EXP-WORM-CONVERGENT-SYNTHESIS",
+      "title": "C. elegans worm convergent-negative synthesis: scoped program-level conclusion across four held-out-by-identity experiments (adversarial synthesis review)",
+      "question": "Across the four held-out-by-identity worm experiments (CELEGANS01 linear twin, SNSR-01/02 learned functional-edge twin, receptor-sign L2, EXP-WORM-L1 signed-reachability), what program-level conclusion GENERALIZES and what remains SPECIFIC to model/dataset/endpoint?",
+      "hypothesis": "A model built from anatomical connectivity plus [INFERRED] biological properties is insufficient for deep/whole-network held-out worm functional prediction, convergently across levels.",
+      "method_summary": "Independent adversarial synthesis meta-review (CPU-only, read-only; no experiment or ORKB record modified during review). Compared {model, dataset, endpoint, baseline/null, result, scope} across four experiments on across-animal DANDI:001075, held out by neuron identity (145/29). Tried to BREAK the program claim; endorsed only the part all four support, with binding caveats.",
+      "program": "EXP-WORM",
+      "status": "complete",
+      "verdict": "negative",
+      "commit_hash": "3c187eb",
+      "key_limitation": "SCOPED convergent negative ONLY. Binds: (a) ACROSS-animal only (reliability ceiling r=0.11 vs intra 0.61 is an unexcluded alternative cause; same-animal UNTESTED); (b) [INFERRED] properties only (does NOT test whether [MEASURED] functional weights would succeed); (c) anatomy is NOT worthless -- it buys a small FIRST-HOP-only increment (SNSR-01 +0.0225); (d) bounded by n=29 held-identity power and the GCaMP calcium observation model. The review REJECTS the unscoped 'anatomy is insufficient to predict worm function', 'measured weights would also fail', 'measured weights WILL succeed / 100-300x', 'same-animal impossible', L1==L2 as one finding, and 'receptor biology unimportant'.",
+      "sources": [
+        {"path": "docs/OBRI_CONVERGENT_SYNTHESIS_REVIEW.md", "locator": "Section 2 (what GENERALIZES) + Section 7 PROMOTABLE CONCLUSION (scoped + caveated)", "commit_hash": "3c187eb"},
+        {"path": "docs/OBRI_CONVERGENT_SYNTHESIS_REVIEW.md", "locator": "Section 1 comparison table {model,dataset,endpoint,baseline/null,result,scope} across CELEGANS01/SNSR-01/SNSR-02/receptor-sign/EXP-WORM-L1", "commit_hash": "3c187eb"}
+      ]
+    }
+  ],
+
+  "reviews": [
+    {
+      "id": "REV-WORM-CONVERGENT-SYNTHESIS",
+      "experiment_id": "EXP-WORM-CONVERGENT-SYNTHESIS",
+      "verdict": "ENDORSED (scoped): the convergent negative is robust only in its scoped form -- '[INFERRED] structure is insufficient for DEEP, ACROSS-animal held-out worm functional prediction at both L1 and L2, with a first-hop-only positive exception.' Four model classes / two levels / two baselines / multiple matched nulls converge; the two inferred-sign models fail their decisive sign-shuffle nulls (p=0.22, p=0.89). REJECTS the unscoped reading.",
+      "review_status": "independently_reviewed",
+      "reviewer": "independent adversarial synthesis reviewer (CPU-only, read-only; no ORKB/experiment record modified during review; OBRI review protocol)",
+      "artifact_path": "docs/OBRI_CONVERGENT_SYNTHESIS_REVIEW.md"
+    }
+  ],
+
+  "claims": [
+    {
+      "id": "CLM-WORM-CONVERGENT-NEGATIVE-SCOPED",
+      "statement": "[SCOPED program-level convergent negative] Across four held-out-by-identity experiments on ACROSS-ANIMAL C. elegans optogenetic calcium (DANDI:001075) -- linear propagation twin (CELEGANS01), learned functional-edge twin (SNSR-01/02), ABC-graded recurrent model with [INFERRED] receptor-sign (receptor-sign L2), and parameter-free signed-reachability (EXP-WORM-L1) -- anatomical connectivity plus [INFERRED] biological properties fails to beat a trivial [MEASURED]-marginal baseline for DEEP / whole-network held-out functional prediction, convergently at an L2 amplitude endpoint AND an L1 participation endpoint, against multiple matched nulls (incl. decisive sign-shuffles the inferred-sign models fail, p=0.22 / p=0.89). SOLE EXCEPTION: a small, reproducible, FIRST-HOP-only structure->function correction (SNSR-01, +0.0225, CI[0.005,0.041]) that does NOT extend beyond first hop (SNSR-02, beta=0). CAVEATS THAT BIND THE CLAIM: (a) ACROSS-animal only -- the across-animal reliability ceiling (r=0.11 vs intra-animal 0.61) is an unexcluded alternative cause; same-animal is UNTESTED; (b) [INFERRED] properties only -- does NOT test whether [MEASURED] functional weights would succeed; (c) anatomy is NOT worthless -- it buys a first-hop increment; (d) bounded by n=29 held-identity power and the GCaMP calcium observation model.",
+      "experiment_id": "EXP-WORM-CONVERGENT-SYNTHESIS",
+      "publication_id": null,
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "held_out_biological_prediction",
+      "review_status": "independently_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "sources": [
+        {"path": "docs/OBRI_CONVERGENT_SYNTHESIS_REVIEW.md", "locator": "Section 7 VERDICT -> PROMOTABLE CONCLUSION (scoped + caveated): 'Program-level convergent negative (scoped)' block, incl. the DO-NOT-PROMOTE exclusion list", "commit_hash": "3c187eb"},
+        {"path": "docs/OBRI_CONVERGENT_SYNTHESIS_REVIEW.md", "locator": "Section 2 (strongest version all four support) + Section 3 (binding caveats a-d) + one-line verdict", "commit_hash": "3c187eb"}
+      ]
+    }
+  ],
+
+  "relationships": [
+    {"from_type": "claim", "from_id": "CLM-WORM-CONVERGENT-NEGATIVE-SCOPED", "to_type": "experiment", "to_id": "EXP-WORM-CONVERGENT-SYNTHESIS", "relation": "supports", "evidence_ref": "This is the independently-reviewed scoped conclusion OF the EXP-WORM-CONVERGENT-SYNTHESIS adversarial synthesis review (docs/OBRI_CONVERGENT_SYNTHESIS_REVIEW.md @3c187eb)."},
+    {"from_type": "claim", "from_id": "CLM-WORM-CONVERGENT-NEGATIVE-SCOPED", "to_type": "claim", "to_id": "CLM-WORM-RECEPTORSIGN-NOGO", "relation": "depends_on", "evidence_ref": "Synthesizes the receptor-sign L2 per-experiment claim (ABC-graded recurrent + [INFERRED] CeNGEN x Fenyves sign; NO-GO, p_flip=0.216, M 0.106 < stim 0.129). 'synthesizes' is not a valid relation-enum label; depends_on is the closest existing type (the synthesis rests on this result)."},
+    {"from_type": "claim", "from_id": "CLM-WORM-CONVERGENT-NEGATIVE-SCOPED", "to_type": "claim", "to_id": "CLM-RANDI-OBRI-CELEGANS01", "relation": "depends_on", "evidence_ref": "Synthesizes the CELEGANS01 per-experiment claim (linear anatomy propagation twin P=(I-alpha A)^-1 falsified; twin 0.074 < stim 0.129; adds marginal over degree-null). Closest existing relation type to 'synthesizes'."},
+    {"from_type": "claim", "from_id": "CLM-WORM-CONVERGENT-NEGATIVE-SCOPED", "to_type": "claim", "to_id": "CLM-SB-CELEGANS01-Flagship-A-C-elegans-CAUSAL-twin-held-out-interventions", "relation": "depends_on", "evidence_ref": "Also links the task-named CLM-SB-CELEGANS01 (resolved to its live full id): the Flagship-A CELEGANS01 causal-twin held-out-interventions negative, a per-experiment claim on EXP-CELEGANS01 that the synthesis rests on. Closest existing relation type to 'synthesizes'."},
+    {"from_type": "claim", "from_id": "CLM-WORM-CONVERGENT-NEGATIVE-SCOPED", "to_type": "claim", "to_id": "CLM-RANDI-ANATOMY-FUNCTION-POOR", "relation": "depends_on", "evidence_ref": "Synthesizes the reproduced Randi/Leifer anatomy-weakly-predicts-function result the worm program rests on. Closest existing relation type to 'synthesizes'."},
+    {"from_type": "claim", "from_id": "CLM-WORM-CONVERGENT-NEGATIVE-SCOPED", "to_type": "claim", "to_id": "CLM-WORM-BASELINE-BELOW-STIMONLY", "relation": "depends_on", "evidence_ref": "Synthesizes the already-reviewed baseline-shortfall fact (connectome-only B below the trivial stim-only marginal), the shared L2 baseline the deep negatives are measured against. Closest existing relation type to 'synthesizes'."},
+    {"from_type": "claim", "from_id": "CLM-WORM-CONVERGENT-NEGATIVE-SCOPED", "to_type": "claim", "to_id": "CLM-RANDI-OBRI-SNSR01", "relation": "depends_on", "evidence_ref": "Synthesizes the SNSR-01 first-hop POSITIVE exception (learned structure->function first-hop map beats stim-only +0.0225, CI[0.005,0.041]). This edge makes the first-hop-positive exception DISCOVERABLE: the scoped negative explicitly carves it out, so anatomy is NOT worthless. Closest existing relation type to 'synthesizes'."},
+    {"from_type": "claim", "from_id": "CLM-WORM-CONVERGENT-NEGATIVE-SCOPED", "to_type": "claim", "to_id": "CLM-RANDI-OBRI-SNSR02", "relation": "depends_on", "evidence_ref": "Synthesizes the SNSR-02 bound (the SNSR-01 first-hop gain does NOT extend to the >=2-hop/DEEP stratum; deep Delta CI incl 0, explicit-2-hop beta=0), which localizes the sole positive to first hop. Closest existing relation type to 'synthesizes'."}
+  ]
+}

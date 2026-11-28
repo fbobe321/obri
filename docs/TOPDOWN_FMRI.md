@@ -200,4 +200,4 @@ reconstruction of the person.
 ```bash
 .venv/bin/python experiments/EXP-TB01/exp_tb01_topdown_fmri.py
 ```
-Builds on `obri/living/nsd.py` and the EXP-D01 repeated-recording pipeline.
+Builds on `projectv/living/nsd.py` and the EXP-D01 repeated-recording pipeline.

@@ -1,5 +1,5 @@
 # Project V — Data and Software Acquisition Plan (PRD section 9)
-# This file is a provenance Manifest (obri.provenance.Manifest).
+# This file is a provenance Manifest (projectv.provenance.Manifest).
 # sizes/sha256 are filled in by `Artifact.fill_from_disk` once an asset is
 # actually downloaded. Until then they stay empty — an empty sha256 means
 # "not yet locally verified", never "verified".

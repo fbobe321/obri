@@ -3,12 +3,12 @@
 import numpy as np
 import pytest
 
-from obri.living.reconstruction import Passive
-from obri.synapses import chemical, circuit
-from obri.synapses.receptors import AMPA, NMDA, GABAA
-from obri.synapses.chemical import TsodyksMarkram
-from obri.synapses.plasticity import STDP
-from obri.synapses.electrical import GapJunction
+from projectv.living.reconstruction import Passive
+from projectv.synapses import chemical, circuit
+from projectv.synapses.receptors import AMPA, NMDA, GABAA
+from projectv.synapses.chemical import TsodyksMarkram
+from projectv.synapses.plasticity import STDP
+from projectv.synapses.electrical import GapJunction
 
 P = Passive(rin_Mohm=150.0, tau_ms=12.0, vrest_mV=-70.0)
 
@@ -63,7 +63,7 @@ def test_paired_pulse_depressing_vs_facilitating():
 
 # -- STDP -------------------------------------------------------------------
 def test_saturating_is_compressive():
-    from obri.synapses import stp_models as sm
+    from projectv.synapses import stp_models as sm
     t = [i * 20.0 for i in range(8)]                 # 50 Hz train
     base = sm.rel_single_tm(t, 0.5, 100.0, 400.0)
     big_k = sm.rel_saturating(t, 0.5, 100.0, 400.0, 100.0)   # k large -> ~ single-TM
@@ -74,7 +74,7 @@ def test_saturating_is_compressive():
 
 
 def test_desensitization_increases_depression():
-    from obri.synapses import stp_models as sm
+    from projectv.synapses import stp_models as sm
     t = [i * 20.0 for i in range(8)]
     base = sm.rel_single_tm(t, 0.5, 100.0, 400.0)
     # desensitization adds multiplicative run-down -> MORE depressed ratio
@@ -86,7 +86,7 @@ def test_desensitization_increases_depression():
 
 
 def test_combined_increases_depression_and_reduces_to_single_tm():
-    from obri.synapses import stp_models as sm
+    from projectv.synapses import stp_models as sm
     t = [i * 10.0 for i in range(12)]              # 100 Hz, 12-pulse train
     base = sm.rel_single_tm(t, 0.5, 100.0, 400.0)
     # coupled release-depletion + release-dependent desensitization -> MORE depressed
@@ -106,7 +106,7 @@ def test_combined_increases_depression_and_reduces_to_single_tm():
 
 
 def test_fast_refractory_increases_depression_and_reduces_to_single_tm():
-    from obri.synapses import stp_models as sm
+    from projectv.synapses import stp_models as sm
     t = [i * 10.0 for i in range(12)]              # 100 Hz, 12-pulse train
     base = sm.rel_single_tm(t, 0.5, 100.0, 400.0)
     # multiplicative fast refractory pool -> MORE depressed ratio
@@ -128,7 +128,7 @@ def test_fast_refractory_increases_depression_and_reduces_to_single_tm():
 
 
 def test_use_dependent_increases_depression_and_reduces_to_single_tm():
-    from obri.synapses import stp_models as sm
+    from projectv.synapses import stp_models as sm
     t = [i * 10.0 for i in range(12)]              # 100 Hz, 12-pulse train
     base = sm.rel_single_tm(t, 0.5, 100.0, 400.0)
     # use-dependent decline of release probability -> MORE depressed ratio
@@ -146,7 +146,7 @@ def test_use_dependent_increases_depression_and_reduces_to_single_tm():
 
 
 def test_dittman_calcium_recovery_direction_and_reduces_to_single_tm():
-    from obri.synapses import stp_models as sm
+    from projectv.synapses import stp_models as sm
     t = [i * 10.0 for i in range(12)]              # 100 Hz, 12-pulse train
     base = sm.rel_single_tm(t, 0.5, 100.0, 400.0)
 

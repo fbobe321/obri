@@ -1,0 +1,112 @@
+{
+  "review": "EXP-SYNSNN02_REVIEW",
+  "reviewer": "independent (did not run the experiment)",
+  "date": "2026-11-19",
+  "target_commit": "ddf1daa",
+  "scope": "read-only; commits only SYNSNN02_REVIEW.md + this findings.json",
+  "top_line_verdict": "RESULT STANDS",
+  "summary": {
+    "result_stands": true,
+    "mpfa_framing_honest": true,
+    "mpfa_credited_as_established": true,
+    "model_dependent_novel_input_negative_sound": true,
+    "real_data_gain_honestly_scoped": true,
+    "honesty_boundary_stated_and_not_violated": true,
+    "blockers": 0,
+    "majors": 0,
+    "minors": 5
+  },
+  "tests": {
+    "command": ".venv/bin/python -m pytest tests/test_synsnn02.py -q",
+    "result": "14 passed",
+    "assessment": "substantive (numeric identities, output-equivalence, MPFA recovery, honesty labels); not vacuous"
+  },
+  "reproduction": {
+    "deterministic_byte_identical": true,
+    "db_present_locally_and_gitignored": true,
+    "db_tracked_in_git": false,
+    "reproduced_numbers": {
+      "family_size": 12,
+      "log10_span_orders": 3.51,
+      "baseline_mean_pulse1_separability_R2": 0.00592,
+      "baseline_ppr_separability_R2": 0.117,
+      "resting_CV_pulse1_separability_R2": 0.9448,
+      "block_CV_cohens_d_extremes": 5.72,
+      "single_trial_AUC_extremes": 0.76,
+      "novel_freq_mean_VARIANT_P_R2": [0.008, 0.022, 0.031, 0.132],
+      "novel_freq_mean_VARIANT_D_R2": [0.889, 0.889, 0.784, 1.000],
+      "mpfa_recover_n_spearman": 0.993,
+      "mpfa_recover_n_log_R2": 0.937,
+      "step4_log10_n_sites_dR2": 0.084,
+      "step4_Pr_dR2": 0.082,
+      "step4_n_connections": 1082,
+      "step4_n_experiments": 656
+    }
+  },
+  "independent_checks": {
+    "trivially_true_by_construction": {
+      "assessment": "in-silico separability is a mathematical consequence of quantal statistics (Var=n*p*(1-p)*q^2; CV^2=(1-Pr)/(n*Pr)); the doc and code state this identity openly and make no novelty claim. Contribution correctly located in the identifiability framing + real-data grounding + the negative result, not the method.",
+      "overstatement_found": false
+    },
+    "honest_negative_novel_input_mean": {
+      "reported_straight": true,
+      "variant_P_null_R2_max": 0.132,
+      "variant_D_model_dependent_R2": [0.784, 1.0],
+      "note": "labeled MODEL-DEPENDENT; the central honest negative"
+    },
+    "step4_leakage": {
+      "experiment_grouping_correct": true,
+      "no_experiment_in_train_and_test": true,
+      "scaler_train_only": false,
+      "scaler_leakage_material": false,
+      "train_only_rerun_dR2": {"log10_n_sites": 0.083, "Pr": 0.082},
+      "committed_dR2": {"log10_n_sites": 0.084, "Pr": 0.082}
+    }
+  },
+  "findings": [
+    {
+      "id": "MINOR-1",
+      "severity": "MINOR",
+      "type": "numeric_doc_error",
+      "location": "docs/research/SYNSNN02_RESULTS.md line 58",
+      "detail": "Doc states baseline PPR negative-control separability R2 = 0.064; committed JSON value is 0.117. Both below the 0.2 null threshold so conclusion unaffected, but doc number is wrong.",
+      "verdict_impact": "none"
+    },
+    {
+      "id": "MINOR-2",
+      "severity": "MINOR",
+      "type": "missing_caveat",
+      "location": "STEP-2 table, VARIANT_D (depletion) row",
+      "detail": "VARIANT_D mean-separability R2 (0.78-1.0) is over only 6 calibration-surviving configs spanning sites_pr_ratio 1->64 (~1.8 orders), not the full 12-config 3.5-order family used for VARIANT_P. Disclosed in JSON (kept_configs=6, span [1,64]) but not caveated in the doc table.",
+      "verdict_impact": "none; directional finding sound"
+    },
+    {
+      "id": "MINOR-3",
+      "severity": "MINOR",
+      "type": "scaler_leakage_immaterial",
+      "location": "exp_synsnn02.py run_step4 standardize()",
+      "detail": "Feature standardization (centering/scaling + 1/99 winsorize) is fit on the full dataset before CV splitting, not strictly train-only (contra 'scalers train-only'). Verified immaterial: train-only re-run gives identical dR2 (+0.083/+0.082). The substantive leakage guard (experiment grouping) is correct.",
+      "verdict_impact": "none"
+    },
+    {
+      "id": "MINOR-4",
+      "severity": "MINOR",
+      "type": "missing_citation",
+      "location": "docs/research/SYNSNN02_RESULTS.md (method naming)",
+      "detail": "MPFA / variance-mean analysis named as established but foundational references (e.g. Silver 2003; Clements & Silver 2000; Saviane & Silver 2006) not cited. No overstatement results; citing origin would make 'applying a known result' framing airtight.",
+      "verdict_impact": "none"
+    },
+    {
+      "id": "MINOR-5",
+      "severity": "MINOR",
+      "type": "presentational_elision",
+      "location": "docs/research/SYNSNN02_RESULTS.md line 87 (MPFA examples)",
+      "detail": "Example list shows clean low-n recoveries (1->1.0 ... 8->8.5) and elides noisier high-n cases in the JSON (15->10.2, 21->15.8, 29->33.0). Spearman 0.99 / log-R2 0.94 honestly reported and full list in result; cosmetic.",
+      "verdict_impact": "none"
+    }
+  ],
+  "required_corrections": [
+    "MINOR-1: fix PPR R2 in doc (0.064 -> 0.117)",
+    "MINOR-2: add VARIANT_D narrower-family (6 configs, 1->64) caveat to the doc table"
+  ]
+}

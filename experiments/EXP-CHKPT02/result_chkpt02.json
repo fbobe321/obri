@@ -1,0 +1,962 @@
+{
+  "experiment": "EXP-CHKPT02",
+  "title": "Minimal per-neuron (NPU) checkpoint from the HUM10 identifiability map",
+  "project": "OBRI Biological Checkpoint Project (C4 per-unit minimality, C5 bridge)",
+  "evidence_level": "synthetic_validation / in-silico -- identifiability of a MODELED (AdEx) neuron's checkpoint, NOT biological validity, NOT mechanistic recovery, NO mind-uploading claim.",
+  "npu_model": "AdEx (projectv.cellular.traces.simulate_adex_trace); full checkpoint = {passive gL,C,EL} + {vth,vreset,DeltaT,a,b,tau_w} + state {V,w}. Fit = committed EXP-HUM10 AdEx fit to DANDI 000023 (reused read-only; verified to reproduce its stored cost).",
+  "held_out_inputs": "the SAME interleaved held-out suprathreshold long-square sweeps as EXP-HUM10 (odd-indexed supra sweeps).",
+  "primary_readout": "held-out I/O of NPU(ablated) vs NPU(full checkpoint) (pure checkpoint sufficiency, in-silico). Secondary: held-out I/O vs the biological trace (generalisation).",
+  "hum10_input": {
+    "identifiable": [
+      "vth_mV",
+      "DeltaT_mV"
+    ],
+    "degenerate": [
+      "a_nS",
+      "b_pA",
+      "tauw_ms",
+      "vreset_mV"
+    ]
+  },
+  "n_cells": 4,
+  "baseline_discipline": "a param is 'discardable' only if a RANDOM-REINIT of it (uniform in physiological bounds, others fixed) leaves held-out I/O vs full ~intact (median gamma>=0.95, dcount=0); else indispensable.",
+  "per_cell": [
+    {
+      "cell": "674562997",
+      "species": "Homo Sapiens",
+      "passive": {
+        "rin_Mohm": 132.656,
+        "tau_ms": 83.995,
+        "vrest_mV": -82.484
+      },
+      "theta_full": {
+        "vth_mV": -74.723,
+        "vreset_mV": -77.484,
+        "DeltaT_mV": 2.67,
+        "a_nS": 1.151,
+        "b_pA": 13.694,
+        "tauw_ms": 122.953
+      },
+      "test_amps_pA": [
+        120,
+        240
+      ],
+      "n_heldout": 2,
+      "n_informative_heldout": 2,
+      "roundtrip_vs_bio": {
+        "median_count_err": 0.5,
+        "median_gamma": 0.092,
+        "median_sub_rmse_mV": 11.77
+      },
+      "per_param_random_reinit": {
+        "vth_mV": {
+          "median_gamma_vs_full": 0.0,
+          "p5_gamma_vs_full": -0.045,
+          "median_dcount_vs_full": 23.0,
+          "preserved_fraction": 0.0,
+          "verdict": "indispensable"
+        },
+        "vreset_mV": {
+          "median_gamma_vs_full": 0.087,
+          "p5_gamma_vs_full": 0.037,
+          "median_dcount_vs_full": 8.0,
+          "preserved_fraction": 0.0,
+          "verdict": "indispensable"
+        },
+        "DeltaT_mV": {
+          "median_gamma_vs_full": 0.069,
+          "p5_gamma_vs_full": -0.042,
+          "median_dcount_vs_full": 7.0,
+          "preserved_fraction": 0.0,
+          "verdict": "indispensable"
+        },
+        "a_nS": {
+          "median_gamma_vs_full": 0.063,
+          "p5_gamma_vs_full": -0.035,
+          "median_dcount_vs_full": 3.5,
+          "preserved_fraction": 0.0,
+          "verdict": "indispensable"
+        },
+        "b_pA": {
+          "median_gamma_vs_full": 0.098,
+          "p5_gamma_vs_full": 0.022,
+          "median_dcount_vs_full": 17.0,
+          "preserved_fraction": 0.0,
+          "verdict": "indispensable"
+        },
+        "tauw_ms": {
+          "median_gamma_vs_full": 0.271,
+          "p5_gamma_vs_full": 0.211,
+          "median_dcount_vs_full": 3.0,
+          "preserved_fraction": 0.05,
+          "verdict": "indispensable"
+        }
+      },
+      "population_default_per_param": {
+        "vth_mV": {
+          "pop_default_value": -59.455,
+          "worst_gamma_vs_full": 0.0,
+          "worst_dcount_vs_full": 19,
+          "n_informative": 2,
+          "io_survives": false,
+          "beats_random_frac": 0.7
+        },
+        "vreset_mV": {
+          "pop_default_value": -77.592,
+          "worst_gamma_vs_full": 0.448,
+          "worst_dcount_vs_full": 0,
+          "n_informative": 2,
+          "io_survives": false,
+          "beats_random_frac": 1.0
+        },
+        "DeltaT_mV": {
+          "pop_default_value": 2.625,
+          "worst_gamma_vs_full": 0.494,
+          "worst_dcount_vs_full": 0,
+          "n_informative": 2,
+          "io_survives": false,
+          "beats_random_frac": 0.95
+        },
+        "a_nS": {
+          "pop_default_value": 0.902,
+          "worst_gamma_vs_full": 0.255,
+          "worst_dcount_vs_full": 1,
+          "n_informative": 2,
+          "io_survives": false,
+          "beats_random_frac": 0.95
+        },
+        "b_pA": {
+          "pop_default_value": 28.94,
+          "worst_gamma_vs_full": 0.07,
+          "worst_dcount_vs_full": 4,
+          "n_informative": 2,
+          "io_survives": false,
+          "beats_random_frac": 0.95
+        },
+        "tauw_ms": {
+          "pop_default_value": 116.347,
+          "worst_gamma_vs_full": 0.54,
+          "worst_dcount_vs_full": 1,
+          "n_informative": 2,
+          "io_survives": false,
+          "beats_random_frac": 1.0
+        }
+      },
+      "drop_a_only_vs_full": {
+        "worst_gamma_vs_full": 0.05,
+        "worst_dcount_vs_full": 2,
+        "n_informative": 2,
+        "preserved": false
+      },
+      "group_drop_adaptation": {
+        "worst_gamma_vs_full": 0.127,
+        "worst_dcount_vs_full": 6,
+        "n_informative": 2,
+        "preserved": false,
+        "vs_bio": {
+          "median_count_err": 5.5,
+          "median_gamma": 0.068,
+          "median_sub_rmse_mV": 11.82
+        }
+      },
+      "coarse_adaptation_pair_3bit": {
+        "bits_each": 3,
+        "worst_gamma_vs_full": 0.044,
+        "worst_dcount_vs_full": 4,
+        "n_informative": 2
+      },
+      "precision_bits": {
+        "vth_mV": {
+          "bits": 10,
+          "range": 43.0
+        },
+        "vreset_mV": {
+          "bits": 1,
+          "range": 15.0
+        },
+        "DeltaT_mV": {
+          "bits": 7,
+          "range": 7.5
+        },
+        "a_nS": {
+          "bits": 7,
+          "range": 10.0
+        },
+        "b_pA": {
+          "bits": 10,
+          "range": 400.0
+        },
+        "tauw_ms": {
+          "bits": 7,
+          "range": 590.0
+        }
+      },
+      "state_test": {
+        "sweep_amp_pA": 240,
+        "w_at_checkpoint_pA": 0.48,
+        "V_at_checkpoint_mV": -77.28,
+        "n_spikes_in_remainder_full": 24,
+        "restore_full_state": {
+          "dcount": 0,
+          "gamma_vs_full": 1.0
+        },
+        "drop_V_keep_w": {
+          "dcount": 1,
+          "gamma_vs_full": -0.102
+        },
+        "drop_w_keep_V": {
+          "dcount": 0,
+          "gamma_vs_full": 1.0
+        },
+        "drop_both_rest_start": {
+          "dcount": 1,
+          "gamma_vs_full": -0.102
+        }
+      }
+    },
+    {
+      "cell": "676839274",
+      "species": "Homo Sapiens",
+      "passive": {
+        "rin_Mohm": 102.344,
+        "tau_ms": 15.0,
+        "vrest_mV": -75.453
+      },
+      "theta_full": {
+        "vth_mV": -59.049,
+        "vreset_mV": -70.72,
+        "DeltaT_mV": 3.433,
+        "a_nS": 0.208,
+        "b_pA": 44.889,
+        "tauw_ms": 108.884
+      },
+      "test_amps_pA": [
+        130,
+        170,
+        210,
+        290
+      ],
+      "n_heldout": 4,
+      "n_informative_heldout": 4,
+      "roundtrip_vs_bio": {
+        "median_count_err": 1.0,
+        "median_gamma": 0.042,
+        "median_sub_rmse_mV": 12.18
+      },
+      "per_param_random_reinit": {
+        "vth_mV": {
+          "median_gamma_vs_full": -0.004,
+          "p5_gamma_vs_full": -0.051,
+          "median_dcount_vs_full": 20.5,
+          "preserved_fraction": 0.0,
+          "verdict": "indispensable"
+        },
+        "vreset_mV": {
+          "median_gamma_vs_full": 0.017,
+          "p5_gamma_vs_full": 0.016,
+          "median_dcount_vs_full": 1.0,
+          "preserved_fraction": 0.05,
+          "verdict": "indispensable"
+        },
+        "DeltaT_mV": {
+          "median_gamma_vs_full": -0.007,
+          "p5_gamma_vs_full": -0.071,
+          "median_dcount_vs_full": 4.0,
+          "preserved_fraction": 0.0,
+          "verdict": "indispensable"
+        },
+        "a_nS": {
+          "median_gamma_vs_full": -0.007,
+          "p5_gamma_vs_full": -0.007,
+          "median_dcount_vs_full": 10.0,
+          "preserved_fraction": 0.0,
+          "verdict": "indispensable"
+        },
+        "b_pA": {
+          "median_gamma_vs_full": 0.071,
+          "p5_gamma_vs_full": 0.019,
+          "median_dcount_vs_full": 16.0,
+          "preserved_fraction": 0.0,
+          "verdict": "indispensable"
+        },
+        "tauw_ms": {
+          "median_gamma_vs_full": -0.005,
+          "p5_gamma_vs_full": -0.005,
+          "median_dcount_vs_full": 11.0,
+          "preserved_fraction": 0.0,
+          "verdict": "indispensable"
+        }
+      },
+      "population_default_per_param": {
+        "vth_mV": {
+          "pop_default_value": -52.423,
+          "worst_gamma_vs_full": -0.025,
+          "worst_dcount_vs_full": 10,
+          "n_informative": 4,
+          "io_survives": false,
+          "beats_random_frac": 0.8
+        },
+        "vreset_mV": {
+          "pop_default_value": -70.561,
+          "worst_gamma_vs_full": 1.0,
+          "worst_dcount_vs_full": 0,
+          "n_informative": 4,
+          "io_survives": true,
+          "beats_random_frac": 0.85
+        },
+        "DeltaT_mV": {
+          "pop_default_value": 2.625,
+          "worst_gamma_vs_full": 0.0,
+          "worst_dcount_vs_full": 1,
+          "n_informative": 4,
+          "io_survives": false,
+          "beats_random_frac": 0.95
+        },
+        "a_nS": {
+          "pop_default_value": 0.902,
+          "worst_gamma_vs_full": 0.0,
+          "worst_dcount_vs_full": 1,
+          "n_informative": 4,
+          "io_survives": false,
+          "beats_random_frac": 0.95
+        },
+        "b_pA": {
+          "pop_default_value": 28.94,
+          "worst_gamma_vs_full": 0.078,
+          "worst_dcount_vs_full": 7,
+          "n_informative": 4,
+          "io_survives": false,
+          "beats_random_frac": 0.9
+        },
+        "tauw_ms": {
+          "pop_default_value": 116.347,
+          "worst_gamma_vs_full": -0.005,
+          "worst_dcount_vs_full": 1,
+          "n_informative": 4,
+          "io_survives": false,
+          "beats_random_frac": 0.95
+        }
+      },
+      "drop_a_only_vs_full": {
+        "worst_gamma_vs_full": -0.006,
+        "worst_dcount_vs_full": 1,
+        "n_informative": 4,
+        "preserved": false
+      },
+      "group_drop_adaptation": {
+        "worst_gamma_vs_full": -0.007,
+        "worst_dcount_vs_full": 33,
+        "n_informative": 4,
+        "preserved": false,
+        "vs_bio": {
+          "median_count_err": 17.0,
+          "median_gamma": 0.05,
+          "median_sub_rmse_mV": 12.11
+        }
+      },
+      "coarse_adaptation_pair_3bit": {
+        "bits_each": 3,
+        "worst_gamma_vs_full": 0.0,
+        "worst_dcount_vs_full": 2,
+        "n_informative": 4
+      },
+      "precision_bits": {
+        "vth_mV": {
+          "bits": 16,
+          "range": 43.0
+        },
+        "vreset_mV": {
+          "bits": 1,
+          "range": 15.0
+        },
+        "DeltaT_mV": {
+          "bits": 16,
+          "range": 7.5
+        },
+        "a_nS": {
+          "bits": 16,
+          "range": 10.0
+        },
+        "b_pA": {
+          "bits": 10,
+          "range": 400.0
+        },
+        "tauw_ms": {
+          "bits": 13,
+          "range": 590.0
+        }
+      },
+      "state_test": {
+        "sweep_amp_pA": 290,
+        "w_at_checkpoint_pA": 0.29,
+        "V_at_checkpoint_mV": -55.51,
+        "n_spikes_in_remainder_full": 25,
+        "restore_full_state": {
+          "dcount": 0,
+          "gamma_vs_full": 1.0
+        },
+        "drop_V_keep_w": {
+          "dcount": 0,
+          "gamma_vs_full": -0.11
+        },
+        "drop_w_keep_V": {
+          "dcount": 0,
+          "gamma_vs_full": 1.0
+        },
+        "drop_both_rest_start": {
+          "dcount": 0,
+          "gamma_vs_full": -0.11
+        }
+      }
+    },
+    {
+      "cell": "685740095",
+      "species": "Homo Sapiens",
+      "passive": {
+        "rin_Mohm": 134.453,
+        "tau_ms": 15.0,
+        "vrest_mV": -83.5
+      },
+      "theta_full": {
+        "vth_mV": -38.557,
+        "vreset_mV": -78.505,
+        "DeltaT_mV": 1.917,
+        "a_nS": 1.053,
+        "b_pA": 42.054,
+        "tauw_ms": 105.126
+      },
+      "test_amps_pA": [
+        400,
+        440,
+        560
+      ],
+      "n_heldout": 3,
+      "n_informative_heldout": 3,
+      "roundtrip_vs_bio": {
+        "median_count_err": 13.0,
+        "median_gamma": -0.008,
+        "median_sub_rmse_mV": 9.24
+      },
+      "per_param_random_reinit": {
+        "vth_mV": {
+          "median_gamma_vs_full": 0.081,
+          "p5_gamma_vs_full": 0.016,
+          "median_dcount_vs_full": 22.0,
+          "preserved_fraction": 0.0,
+          "verdict": "indispensable"
+        },
+        "vreset_mV": {
+          "median_gamma_vs_full": 0.14,
+          "p5_gamma_vs_full": -0.03,
+          "median_dcount_vs_full": 0.0,
+          "preserved_fraction": 0.125,
+          "verdict": "indispensable"
+        },
+        "DeltaT_mV": {
+          "median_gamma_vs_full": 0.124,
+          "p5_gamma_vs_full": -0.005,
+          "median_dcount_vs_full": 2.0,
+          "preserved_fraction": 0.0,
+          "verdict": "indispensable"
+        },
+        "a_nS": {
+          "median_gamma_vs_full": -0.007,
+          "p5_gamma_vs_full": -0.008,
+          "median_dcount_vs_full": 20.0,
+          "preserved_fraction": 0.0,
+          "verdict": "indispensable"
+        },
+        "b_pA": {
+          "median_gamma_vs_full": 0.057,
+          "p5_gamma_vs_full": 0.017,
+          "median_dcount_vs_full": 20.0,
+          "preserved_fraction": 0.0,
+          "verdict": "indispensable"
+        },
+        "tauw_ms": {
+          "median_gamma_vs_full": 0.195,
+          "p5_gamma_vs_full": 0.115,
+          "median_dcount_vs_full": 12.0,
+          "preserved_fraction": 0.0,
+          "verdict": "indispensable"
+        }
+      },
+      "population_default_per_param": {
+        "vth_mV": {
+          "pop_default_value": -60.47,
+          "worst_gamma_vs_full": 0.129,
+          "worst_dcount_vs_full": 31,
+          "n_informative": 3,
+          "io_survives": false,
+          "beats_random_frac": 0.95
+        },
+        "vreset_mV": {
+          "pop_default_value": -78.608,
+          "worst_gamma_vs_full": 1.0,
+          "worst_dcount_vs_full": 0,
+          "n_informative": 3,
+          "io_survives": true,
+          "beats_random_frac": 0.85
+        },
+        "DeltaT_mV": {
+          "pop_default_value": 2.625,
+          "worst_gamma_vs_full": 0.006,
+          "worst_dcount_vs_full": 0,
+          "n_informative": 3,
+          "io_survives": false,
+          "beats_random_frac": 0.95
+        },
+        "a_nS": {
+          "pop_default_value": 0.902,
+          "worst_gamma_vs_full": 0.155,
+          "worst_dcount_vs_full": 1,
+          "n_informative": 3,
+          "io_survives": false,
+          "beats_random_frac": 1.0
+        },
+        "b_pA": {
+          "pop_default_value": 28.94,
+          "worst_gamma_vs_full": 0.145,
+          "worst_dcount_vs_full": 6,
+          "n_informative": 3,
+          "io_survives": false,
+          "beats_random_frac": 0.95
+        },
+        "tauw_ms": {
+          "pop_default_value": 116.347,
+          "worst_gamma_vs_full": 0.208,
+          "worst_dcount_vs_full": 1,
+          "n_informative": 3,
+          "io_survives": false,
+          "beats_random_frac": 0.95
+        }
+      },
+      "drop_a_only_vs_full": {
+        "worst_gamma_vs_full": 0.194,
+        "worst_dcount_vs_full": 6,
+        "n_informative": 3,
+        "preserved": false
+      },
+      "group_drop_adaptation": {
+        "worst_gamma_vs_full": 0.102,
+        "worst_dcount_vs_full": 30,
+        "n_informative": 3,
+        "preserved": false,
+        "vs_bio": {
+          "median_count_err": 36.0,
+          "median_gamma": 0.03,
+          "median_sub_rmse_mV": 11.27
+        }
+      },
+      "coarse_adaptation_pair_3bit": {
+        "bits_each": 3,
+        "worst_gamma_vs_full": 0.166,
+        "worst_dcount_vs_full": 1,
+        "n_informative": 3
+      },
+      "precision_bits": {
+        "vth_mV": {
+          "bits": 10,
+          "range": 43.0
+        },
+        "vreset_mV": {
+          "bits": 1,
+          "range": 15.0
+        },
+        "DeltaT_mV": {
+          "bits": 9,
+          "range": 7.5
+        },
+        "a_nS": {
+          "bits": 8,
+          "range": 10.0
+        },
+        "b_pA": {
+          "bits": 8,
+          "range": 400.0
+        },
+        "tauw_ms": {
+          "bits": 9,
+          "range": 590.0
+        }
+      },
+      "state_test": {
+        "sweep_amp_pA": 560,
+        "w_at_checkpoint_pA": 3.65,
+        "V_at_checkpoint_mV": -36.55,
+        "n_spikes_in_remainder_full": 31,
+        "restore_full_state": {
+          "dcount": 0,
+          "gamma_vs_full": 1.0
+        },
+        "drop_V_keep_w": {
+          "dcount": 0,
+          "gamma_vs_full": -0.104
+        },
+        "drop_w_keep_V": {
+          "dcount": 1,
+          "gamma_vs_full": 0.984
+        },
+        "drop_both_rest_start": {
+          "dcount": 0,
+          "gamma_vs_full": -0.141
+        }
+      }
+    },
+    {
+      "cell": "695464588",
+      "species": "Homo Sapiens",
+      "passive": {
+        "rin_Mohm": 54.688,
+        "tau_ms": 15.0,
+        "vrest_mV": -71.5
+      },
+      "theta_full": {
+        "vth_mV": -48.489,
+        "vreset_mV": -66.659,
+        "DeltaT_mV": 2.479,
+        "a_nS": 1.195,
+        "b_pA": 15.122,
+        "tauw_ms": 128.426
+      },
+      "test_amps_pA": [
+        270,
+        330,
+        430
+      ],
+      "n_heldout": 3,
+      "n_informative_heldout": 1,
+      "roundtrip_vs_bio": {
+        "median_count_err": 1.0,
+        "median_gamma": 0.0,
+        "median_sub_rmse_mV": 4.0
+      },
+      "per_param_random_reinit": {
+        "vth_mV": {
+          "median_gamma_vs_full": 0.0,
+          "p5_gamma_vs_full": -0.014,
+          "median_dcount_vs_full": 9.0,
+          "preserved_fraction": 0.0,
+          "verdict": "indispensable"
+        },
+        "vreset_mV": {
+          "median_gamma_vs_full": 0.077,
+          "p5_gamma_vs_full": 0.077,
+          "median_dcount_vs_full": 0.0,
+          "preserved_fraction": 0.2,
+          "verdict": "indispensable"
+        },
+        "DeltaT_mV": {
+          "median_gamma_vs_full": 0.035,
+          "p5_gamma_vs_full": -0.048,
+          "median_dcount_vs_full": 6.0,
+          "preserved_fraction": 0.025,
+          "verdict": "indispensable"
+        },
+        "a_nS": {
+          "median_gamma_vs_full": 0.0,
+          "p5_gamma_vs_full": -0.008,
+          "median_dcount_vs_full": 8.0,
+          "preserved_fraction": 0.0,
+          "verdict": "indispensable"
+        },
+        "b_pA": {
+          "median_gamma_vs_full": 0.15,
+          "p5_gamma_vs_full": 0.118,
+          "median_dcount_vs_full": 6.0,
+          "preserved_fraction": 0.0,
+          "verdict": "indispensable"
+        },
+        "tauw_ms": {
+          "median_gamma_vs_full": 0.106,
+          "p5_gamma_vs_full": 0.086,
+          "median_dcount_vs_full": 2.0,
+          "preserved_fraction": 0.025,
+          "verdict": "indispensable"
+        }
+      },
+      "population_default_per_param": {
+        "vth_mV": {
+          "pop_default_value": -48.47,
+          "worst_gamma_vs_full": 0.539,
+          "worst_dcount_vs_full": 0,
+          "n_informative": 1,
+          "io_survives": false,
+          "beats_random_frac": 1.0
+        },
+        "vreset_mV": {
+          "pop_default_value": -66.608,
+          "worst_gamma_vs_full": 1.0,
+          "worst_dcount_vs_full": 0,
+          "n_informative": 1,
+          "io_survives": true,
+          "beats_random_frac": 0.95
+        },
+        "DeltaT_mV": {
+          "pop_default_value": 2.625,
+          "worst_gamma_vs_full": 0.18,
+          "worst_dcount_vs_full": 1,
+          "n_informative": 1,
+          "io_survives": false,
+          "beats_random_frac": 1.0
+        },
+        "a_nS": {
+          "pop_default_value": 0.902,
+          "worst_gamma_vs_full": 0.069,
+          "worst_dcount_vs_full": 1,
+          "n_informative": 1,
+          "io_survives": false,
+          "beats_random_frac": 0.95
+        },
+        "b_pA": {
+          "pop_default_value": 28.94,
+          "worst_gamma_vs_full": 0.095,
+          "worst_dcount_vs_full": 2,
+          "n_informative": 1,
+          "io_survives": false,
+          "beats_random_frac": 0.9
+        },
+        "tauw_ms": {
+          "pop_default_value": 116.347,
+          "worst_gamma_vs_full": 0.423,
+          "worst_dcount_vs_full": 0,
+          "n_informative": 1,
+          "io_survives": false,
+          "beats_random_frac": 0.9
+        }
+      },
+      "drop_a_only_vs_full": {
+        "worst_gamma_vs_full": 0.243,
+        "worst_dcount_vs_full": 4,
+        "n_informative": 1,
+        "preserved": false
+      },
+      "group_drop_adaptation": {
+        "worst_gamma_vs_full": 0.032,
+        "worst_dcount_vs_full": 8,
+        "n_informative": 1,
+        "preserved": false,
+        "vs_bio": {
+          "median_count_err": 2.0,
+          "median_gamma": 0.0,
+          "median_sub_rmse_mV": 3.35
+        }
+      },
+      "coarse_adaptation_pair_3bit": {
+        "bits_each": 3,
+        "worst_gamma_vs_full": 0.051,
+        "worst_dcount_vs_full": 4,
+        "n_informative": 1
+      },
+      "precision_bits": {
+        "vth_mV": {
+          "bits": 11,
+          "range": 43.0
+        },
+        "vreset_mV": {
+          "bits": 1,
+          "range": 15.0
+        },
+        "DeltaT_mV": {
+          "bits": 6,
+          "range": 7.5
+        },
+        "a_nS": {
+          "bits": 9,
+          "range": 10.0
+        },
+        "b_pA": {
+          "bits": 9,
+          "range": 400.0
+        },
+        "tauw_ms": {
+          "bits": 6,
+          "range": 590.0
+        }
+      },
+      "state_test": {
+        "sweep_amp_pA": 430,
+        "w_at_checkpoint_pA": 1.07,
+        "V_at_checkpoint_mV": -56.87,
+        "n_spikes_in_remainder_full": 9,
+        "restore_full_state": {
+          "dcount": 0,
+          "gamma_vs_full": 1.0
+        },
+        "drop_V_keep_w": {
+          "dcount": 0,
+          "gamma_vs_full": -0.038
+        },
+        "drop_w_keep_V": {
+          "dcount": 0,
+          "gamma_vs_full": 1.0
+        },
+        "drop_both_rest_start": {
+          "dcount": 0,
+          "gamma_vs_full": -0.038
+        }
+      }
+    }
+  ],
+  "per_parameter_verdict": {
+    "vth_mV": {
+      "tally": {
+        "discardable": 0,
+        "indispensable": 4
+      },
+      "verdict": "indispensable / constrained",
+      "median_gamma_vs_full_random_reinit": 0.0,
+      "median_precision_bits": 10,
+      "n_cells_bits": 4,
+      "hum10": "identifiable"
+    },
+    "vreset_mV": {
+      "tally": {
+        "discardable": 0,
+        "indispensable": 4
+      },
+      "verdict": "indispensable / constrained",
+      "median_gamma_vs_full_random_reinit": 0.082,
+      "median_precision_bits": 1,
+      "n_cells_bits": 4,
+      "hum10": "degenerate"
+    },
+    "DeltaT_mV": {
+      "tally": {
+        "discardable": 0,
+        "indispensable": 4
+      },
+      "verdict": "indispensable / constrained",
+      "median_gamma_vs_full_random_reinit": 0.052,
+      "median_precision_bits": 8,
+      "n_cells_bits": 4,
+      "hum10": "identifiable"
+    },
+    "a_nS": {
+      "tally": {
+        "discardable": 0,
+        "indispensable": 4
+      },
+      "verdict": "indispensable / constrained",
+      "median_gamma_vs_full_random_reinit": -0.004,
+      "median_precision_bits": 8,
+      "n_cells_bits": 4,
+      "hum10": "degenerate"
+    },
+    "b_pA": {
+      "tally": {
+        "discardable": 0,
+        "indispensable": 4
+      },
+      "verdict": "indispensable / constrained",
+      "median_gamma_vs_full_random_reinit": 0.084,
+      "median_precision_bits": 9,
+      "n_cells_bits": 4,
+      "hum10": "degenerate"
+    },
+    "tauw_ms": {
+      "tally": {
+        "discardable": 0,
+        "indispensable": 4
+      },
+      "verdict": "indispensable / constrained",
+      "median_gamma_vs_full_random_reinit": 0.15,
+      "median_precision_bits": 8,
+      "n_cells_bits": 4,
+      "hum10": "degenerate"
+    }
+  },
+  "per_neuron_measurement_C5": {
+    "vth_mV": {
+      "pop_default": "EL+23.03 mV (EL-relative offset)",
+      "io_survives_pop_default_in_cells": 0,
+      "n_cells": 4,
+      "must_measure_per_neuron": true,
+      "hum10": "identifiable"
+    },
+    "vreset_mV": {
+      "pop_default": "EL+4.89 mV (EL-relative offset)",
+      "io_survives_pop_default_in_cells": 3,
+      "n_cells": 4,
+      "must_measure_per_neuron": true,
+      "hum10": "degenerate"
+    },
+    "DeltaT_mV": {
+      "pop_default": 2.625,
+      "io_survives_pop_default_in_cells": 0,
+      "n_cells": 4,
+      "must_measure_per_neuron": true,
+      "hum10": "identifiable"
+    },
+    "a_nS": {
+      "pop_default": 0.902,
+      "io_survives_pop_default_in_cells": 0,
+      "n_cells": 4,
+      "must_measure_per_neuron": true,
+      "hum10": "degenerate"
+    },
+    "b_pA": {
+      "pop_default": 28.94,
+      "io_survives_pop_default_in_cells": 0,
+      "n_cells": 4,
+      "must_measure_per_neuron": true,
+      "hum10": "degenerate"
+    },
+    "tauw_ms": {
+      "pop_default": 116.347,
+      "io_survives_pop_default_in_cells": 0,
+      "n_cells": 4,
+      "must_measure_per_neuron": true,
+      "hum10": "degenerate"
+    }
+  },
+  "minimal_npu_checkpoint": {
+    "spike_core_params_bits": {
+      "vth_mV": 10,
+      "DeltaT_mV": 8,
+      "vreset_mV": 1
+    },
+    "spike_core_bits": 19,
+    "passive_core_bits": {
+      "gL_nS": 7,
+      "C_pF": 7,
+      "EL_mV": 7
+    },
+    "passive_bits": 21,
+    "adaptation": {
+      "a_nS": "droppable (0 bits) -- weakest; group/drop_a preserves I/O",
+      "b_pA_tau_w_ms": "charge-degenerate PAIR; where adaptation is needed it compresses to ~3 bits each (6 bits), not 2 free params at full precision; where HUM10 shows no held-out benefit it is fully droppable (0 bits).",
+      "droppable_in_cells": [],
+      "needed_in_cells": [
+        "674562997",
+        "676839274",
+        "685740095",
+        "695464588"
+      ],
+      "pair_compresses_3bit_in_cells": [
+        "676839274",
+        "685740095"
+      ]
+    },
+    "state_rest_start": "none (V,w re-equilibrated to EL,0) -- held-out steps start from rest, so no state is checkpointed.",
+    "state_mid_trajectory": "the FAST membrane state V is indispensable (dropping V->EL breaks the continuation); the slow adaptation state w matters only weakly here because accumulated w is small (w_c ~ 0.3-3.6 pA) -- it would matter more for strongly-adapting neurons. (MEASURED; opposite of the naive 'only slow state matters' guess -- negative preserved.)",
+    "total_bits_rest_start_adaptation_dropped": 40,
+    "total_bits_rest_start_adaptation_kept_coarse": 46,
+    "note": "size is for reproducing long-square-step held-out I/O of the MODELED neuron; bits are the coarsest per-param precision preserving held-out I/O vs the full checkpoint (worst informative sweep, gamma>=0.95, dcount=0). Full checkpoint as 6 float64 params + 3 passive = 576 bits; the minimal checkpoint is ~40-46 bits."
+  },
+  "biological_measurement_spec_C5": {
+    "MUST_measure": [
+      "passive core gL,C,EL (subthreshold sweeps)",
+      "vth -- spike threshold (rheobase + f-I)",
+      "DeltaT -- spike onset sharpness (phase-plane dV/dt at threshold, f-I curvature near rheobase)"
+    ],
+    "NEED_NOT_measure_for_step_IO": [
+      "a -- subthreshold adaptation coupling (degenerate; ~zero held-out effect)",
+      "b, tau_w individually (charge-degenerate pair; only a coarse identified combination is needed)",
+      "vreset at high precision (weakly identified)"
+    ],
+    "caveat": "This 'need-not-measure' set is RELATIVE to the long-square-step held-out input class. If the held-out inputs include the recovery-gap / sub-rheobase ZAP protocols HUM10 names, adaptation becomes identifiable AND affects I/O, so it would enter the checkpoint. The minimal checkpoint is defined w.r.t. the input distribution it must generalise over.",
+    "biological_validity_gap": "DATA-BLOCKED. This establishes which MODEL quantities a recording must pin to populate a behaviour-reproducing NPU checkpoint; it does NOT establish that the real cell IS an AdEx neuron. That needs independent identifiability of the real cell's mechanisms (HUM10's disambiguating protocols), which 000023 lacks."
+  },
+  "wall_s": 96.1
+}

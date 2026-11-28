@@ -1,0 +1,75 @@
+# Data provenance manifest — EXP-LEARN01 (biological learned-state checkpoint recovery)
+# PRD v2.3 Program E / Continuation Workstream C. Companion to EXP-LEARN00 access audit.
+# NO large data committed; bounded HTTP byte-range streaming of analysis-ready dF/F only.
+
+dataset:
+  name: "BraiDyn-BC: mouse cued-lever-pull task dataset"
+  source: DANDI Archive
+  accession: "DANDI:001425"
+  version: "0.250705.0947"
+  doi: "10.48324/dandi.001425/0.250705.0947"
+  url: "https://dandiarchive.org/dandiset/001425/0.250705.0947"
+  companion_preprint: "bioRxiv 10.1101/2025.02.03.631599"
+  pipeline_code:
+    - "github.com/BraiDyn-BC/bdbc-data-pipeline"
+    - "github.com/BraiDyn-BC/bdbc-nwb-explorer"
+  lab: "Matsuzaki lab, University of Tokyo (Kondo, Sehara, Nakae et al., 2025)"
+
+license:
+  spdx: "CC-BY-4.0"
+  access_status: "dandi:OpenAccess"
+  credential_required: none
+  token_free: true
+  attribution_required: true
+  redistribution: "attribution required; NO raw recordings redistributed in this repo"
+
+scale:
+  total_bytes: 8064863266752        # ~8.06 TB — do NOT bulk-download
+  n_assets: 1838
+  n_nwb: 495
+  n_mp4: 1343
+  n_subjects: 25
+  nwb_by_kind: {task: 364, resting_state: 98, sensory_stim: 33}
+
+modality:
+  neural: "wide-field one-photon calcium imaging, GCaMP6s (VGluT1-Cre::Ai162, excitatory cortex)"
+  field: "dorsal cortex, 30 Hz, dual-wavelength (blue GCaMP + UV/violet isosbestic)"
+  analysis_ready: "processing/ophys/DfOverF/dFF = [T x 44] hemodynamic-corrected region dF/F; plus dFF_B, dFF_V"
+  parcellation: "44 Allen-CCF bilateral dorsal-cortex ROIs (MOp,MOs,SSp-*,SSs,VISp+higher,AUDp/s,RSP,OB; L/R)"
+  resolution_note: "MESOSCALE region-level — NOT single-neuron, NOT synaptic."
+  raw_stacks: "2 x [frames,288,288] uint16 (~18 GB/task-session) — NEVER materialized."
+
+sessions:
+  longitudinal: "same-subject, ~2 weeks motor-skill learning"
+  task_days: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+  resting_state_days: [0,1,7,8,15]   # task-OFF 'silent state' probes (PRE/EARLY/MID/LATE)
+  behavior_task: "operant cued forelimb lever-pull for water after tone"
+  trials_table: "trial_outcome {success,miss,failure}, reaction_time, pull_onset, pull_duration_for_success"
+  covariates:
+    movement: [motion, body/face/eye keypoints, lever kinematics]
+    arousal: [pupil_tracking/diameter, eye_position]
+    environmental: [CO2_level, air_pressure, humidity, room_temp]
+    drift_control: "UV/violet isosbestic dFF_V (optical bleaching/hemodynamic control)"
+
+access_method:
+  technique: "remfile HTTP byte-range + h5py (streaming)"
+  resolver: "DANDI asset download endpoint -> public anonymous S3"
+  bulk_download: false
+  per_session_streamed: "resting dF/F blue+UV ~12 MB; task trials table ~tiny"
+  bounded_read_proven: true   # EXP-LEARN00 + EXP-LEARN01
+
+usage_in_experiment:
+  experiment: EXP-LEARN01
+  subjects_gate: 25            # learning-curve gate (trials tables, all subjects)
+  subjects_modeling: 12        # resting-state learned-state modeling (bounded subset)
+  evidence_class_ceiling: "held_out_biological_prediction + cross_session_biological_generalization"
+  not_claimed: [causal_biological_validation, individual_specific_memory_state_preservation,
+                single_neuron, synaptic_weights, memory_engram, mind_upload]
+
+known_limitations:
+  - "mesoscale wide-field (region-level), not single-neuron/synaptic"
+  - "observational only; no causal perturbation -> cannot causally localize the store"
+  - "retention readout within the 2-week window; no long-delay retention / extinction probe"
+  - "metadata quirk: optophysiology excitation_lambda labels appear swapped (design unambiguous); flag to curator"
+  - "DANDI ethicsApproval field empty (animal protocol presumably in preprint)"
+  - "no PII; subject = mouse"

@@ -432,5 +432,5 @@
     "calibration_not_validation": "the alpha sweep in (e) is a CAPACITY demonstration; no alpha is selected or fit to Stahl. Selecting alpha to match Stahl would be CALIBRATION, explicitly NOT validation.",
     "null_aware": "H0 (no zero-shot contact-derived fix) is the expected and reported outcome; the negative is preserved."
   },
-  "runtime_s": 0.38
+  "runtime_s": 0.46
 }

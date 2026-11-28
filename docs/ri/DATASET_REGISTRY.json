@@ -1,0 +1,172 @@
+{
+  "registry": "OBRI C. elegans dataset registry (RI-3)",
+  "prd": "docs/OBRI_PRD_SCIENTIFIC_INTELLIGENCE_v1.0.md",
+  "generated_by": "OBRI Scientific Discovery & Dataset-Verification agent",
+  "access_date": "2026-11-22",
+  "committed": false,
+  "verification_sources": ["Crossref REST", "NCBI eutils", "Europe PMC REST", "DANDI REST API", "GitHub REST API", "prior OBRI experiment docs"],
+  "availability_legend": {
+    "described": "publicly described in a primary source",
+    "downloadable": "publicly fetchable via a verified route",
+    "locally_verified": "streamed/fetched and opened in a prior OBRI pass"
+  },
+  "honesty_notes": [
+    "A many-animals corpus is NOT a complete single-animal recording. Fields below mark per-dataset.",
+    "Fields marked 'not_verified_this_pass' were not re-confirmed from source in this pass and must not be cited as verified."
+  ],
+  "datasets": [
+    {
+      "id": "DANDI:001075",
+      "name": "Neural signal propagation atlas of C. elegans (Randi/Leifer)",
+      "identifier": "DANDI 001075",
+      "published_version": "0.240930.1859",
+      "primary_publication_doi": "10.1038/s41586-023-06683-4",
+      "publication": "Randi, Sharma, Dvali, Leifer, Nature 623(7986):406-414 (2023)",
+      "repo_url": "https://dandiarchive.org/dandiset/001075/0.240930.1859",
+      "species_strain": "C. elegans; NeuroPAL + optogenetic actuator lines",
+      "n_animals": 113,
+      "n_assets": "223 NWB (110 desc-segmentation ~1.7 GB total + 113 desc-imaging ~4 TB total)",
+      "n_neurons_per_recording": "order 100-281 recorded neurons per animal (e.g. sub-16: 281)",
+      "identity_coverage": "per-neuron NeuroPAL identity with graded confidences; both stimulated and response identities resolvable per trial; unlabeled/low-confidence ROIs discarded not imputed",
+      "recording_modality_resolution": "whole-brain GCaMP calcium imaging + single-neuron optogenetic stimulation (temporal-focusing); pump-probe; ~1.7 s volume rate class (calcium, not spikes)",
+      "intervention_metadata": "YES - OptogeneticStimulusTable: start/stop time, power, pattern, targeted ROI, target_pumpprobe_id; single-neuron-intended stims",
+      "behavior_availability": "no behavioral/arousal/state covariates recorded (immobilized pump-probe) - primary scientific limit",
+      "same_animal_cross_modal": "YES within animal (NeuroPAL structural + activity + stim registered); identity is the across-animal alignment key",
+      "many_animals_vs_single": "MANY-ANIMALS corpus; pooled across 113 genetically-identical but distinct individuals; NOT one complete single-animal lifelong recording",
+      "size_format": "NWB; ~1.7 GB processed + ~4 TB raw imaging",
+      "access_conditions": "CC-BY-4.0, open; no PII (worm)",
+      "availability": "locally_verified",
+      "evidence_ref": "docs/research/CELEGANS00_QUAL.md (bounded streaming reads); used by EXP-SNSR-01/02",
+      "verified_this_pass": "DANDI REST metadata + Crossref DOI; local access from prior OBRI doc"
+    },
+    {
+      "id": "DANDI:000776",
+      "name": "Brain-wide representations of behavior... in C. elegans (Flavell / WormWideWeb)",
+      "identifier": "DANDI 000776",
+      "published_version": "0.241009.1509",
+      "primary_publication_doi": "10.1016/j.cell.2023.07.035",
+      "publication": "Atanas, Kim, Wang, ... Flavell, Cell 186:4134-4151.e31 (2023)",
+      "repo_url": "https://dandiarchive.org/dandiset/000776",
+      "species_strain": "C. elegans; NeuroPAL",
+      "n_animals": "not_verified_this_pass (multiple freely-moving animals; 38 assets in version 0.241009.1509)",
+      "n_assets": 38,
+      "n_neurons_per_recording": "not_verified_this_pass (whole-brain, ~100+ neurons typical)",
+      "identity_coverage": "NeuroPAL identity for a subset of neuron classes",
+      "recording_modality_resolution": "FREELY-MOVING whole-brain GCaMP calcium imaging with simultaneous behavior (contrast to 001075 immobilized)",
+      "intervention_metadata": "no optogenetic perturbation (observational); CePNEM encoding model derived",
+      "behavior_availability": "YES - simultaneous behavior (locomotion/feeding/state) across multiple timescales - key complement to 001075",
+      "same_animal_cross_modal": "YES - same-animal neural + behavior; NeuroPAL structural volume + activity",
+      "many_animals_vs_single": "MANY-ANIMALS corpus of freely-behaving recordings; individual recordings are minutes-scale, NOT a lifelong single-animal record",
+      "size_format": "NWB",
+      "access_conditions": "open via DANDI (license not re-verified this pass)",
+      "availability": "downloadable",
+      "evidence_ref": "DANDI REST API (name/version/38 assets) + Crossref DOI verified 2026-11-22",
+      "verified_this_pass": "DANDI REST metadata + Crossref DOI"
+    },
+    {
+      "id": "PORTAL:wormwideweb",
+      "name": "WormWideWeb",
+      "identifier": "wormwideweb.org",
+      "repo_url": "https://wormwideweb.org/",
+      "content": "interactive portal for Flavell-lab freely-moving whole-brain calcium datasets, CePNEM encoding model, and connectome views",
+      "backing_dataset": "DANDI:000776 (Atanas et al. 2023 Cell)",
+      "many_animals_vs_single": "dozens of freely-behaving whole-brain datasets (count not stated on landing page this pass)",
+      "access_conditions": "open web portal; programmatic download route not confirmed via portal this pass (use DANDI 000776 for bulk)",
+      "availability": "described",
+      "verified_this_pass": "WebFetch landing page reachable 2026-11-22"
+    },
+    {
+      "id": "PORTAL:wormid",
+      "name": "WormID",
+      "identifier": "wormid.org",
+      "repo_url": "https://wormid.org/",
+      "content": "standardization/storage/sharing portal + tools (NWB conversion, statistical atlas training for cell ID, GUI for segmentation/time-series/identification of NeuroPAL+activity volumes)",
+      "backing_dataset": "growing corpus of C. elegans whole-brain NWB datasets on DANDI",
+      "access_conditions": "datasets downloadable or streamable from DANDI; open tools",
+      "availability": "downloadable",
+      "verified_this_pass": "WebFetch landing page reachable 2026-11-22"
+    },
+    {
+      "id": "RESOURCE:neuropal",
+      "name": "NeuroPAL (multicolor whole-brain neuronal ID atlas + strains + software)",
+      "identifier": "DOI 10.1016/j.cell.2020.12.012",
+      "publication": "Yemini et al., Cell 184(1):272-288.e11 (2021)",
+      "content": "deterministic multicolor landmark strain enabling per-neuron identity; software for ID",
+      "role": "identity substrate underlying DANDI 001075 and 000776",
+      "access_conditions": "paper open-accessible; strains via CGC; software open",
+      "availability": "described",
+      "verified_this_pass": "Crossref DOI verified 2026-11-22"
+    },
+    {
+      "id": "RESOURCE:cengen",
+      "name": "CeNGEN - single-cell gene expression atlas of the C. elegans nervous system",
+      "identifier": "DOI 10.1016/j.cell.2021.06.023; cengen.org",
+      "publication": "Taylor et al. 'Molecular topography of an entire nervous system', Cell 184:4329-4347.e23 (2021)",
+      "repo_url": "https://www.cengen.org/",
+      "content": "scRNA-seq + bulk RNA-seq across L1/L4/adult herm/adult male; alternative splicing (splicing.cengen.org); ncRNA",
+      "role": "expression substrate for the neuropeptidergic connectome (Ripoll-Sanchez 2023)",
+      "access_conditions": "explorable online via CengenApp web apps; open",
+      "availability": "downloadable",
+      "verified_this_pass": "Crossref DOI + cengen.org reachable 2026-11-22"
+    },
+    {
+      "id": "RESOURCE:connectome_cook2019",
+      "name": "Whole-animal connectomes of both C. elegans sexes (Cook 2019)",
+      "identifier": "DOI 10.1038/s41586-019-1352-7",
+      "publication": "Cook et al., Nature 571:63-71 (2019)",
+      "content": "chemical + gap-junction adjacency, neuron-name-indexed, both sexes (reference / generic individuals)",
+      "repo_url": "wormwiring.org (SI xlsx) ; readable via openworm/ConnectomeToolbox (cect) Cook2019HermReader",
+      "many_animals_vs_single": "reference connectome from DIFFERENT individuals than any functional recording - across-individual anatomy substitution",
+      "access_conditions": "free for research; SI adjacency xlsx HTTP 200 4.19 MB",
+      "availability": "locally_verified",
+      "evidence_ref": "docs/research/CELEGANS00_QUAL.md",
+      "verified_this_pass": "Crossref DOI verified 2026-11-22; download verified in prior OBRI doc"
+    },
+    {
+      "id": "RESOURCE:connectome_witvliet2021",
+      "name": "Connectomes across development (Witvliet 2021)",
+      "identifier": "DOI 10.1038/s41586-021-03778-8",
+      "publication": "Witvliet et al., Nature 596:257-261 (2021)",
+      "content": "8 isogenic connectomes across larval development",
+      "role": "connectome variability / developmental anatomy; informs individual-vs-reference substitution error",
+      "availability": "described",
+      "verified_this_pass": "Crossref DOI verified 2026-11-22"
+    },
+    {
+      "id": "RESOURCE:connectome_toolbox",
+      "name": "C. elegans Connectome Toolbox (cect)",
+      "identifier": "github.com/openworm/ConnectomeToolbox ; PyPI cect",
+      "repo_url": "https://github.com/openworm/ConnectomeToolbox",
+      "language": "Python",
+      "license": "MIT",
+      "last_push": "2026-09-29",
+      "content": "readers for published connectomes incl. Cook2019HermReader and Randi_2023 reader -> structure/function alignment",
+      "availability": "downloadable",
+      "evidence_ref": "used in docs/research/CELEGANS00_QUAL.md",
+      "verified_this_pass": "GitHub REST API 2026-11-22"
+    },
+    {
+      "id": "RESOURCE:wormbase",
+      "name": "WormBase",
+      "identifier": "wormbase.org",
+      "repo_url": "https://wormbase.org/",
+      "content": "genome, gene, anatomy, expression, connectivity reference database for C. elegans",
+      "access_conditions": "open",
+      "availability": "described",
+      "verified_this_pass": "WebFetch BLOCKED (HTTP 403 bot protection); host exists; release identifier (WSxxx) NOT captured this pass"
+    },
+    {
+      "id": "RESOURCE:neuropeptide_connectome",
+      "name": "Neuropeptidergic connectome of C. elegans (draft network)",
+      "identifier": "DOI 10.1016/j.neuron.2023.09.043; PMID 37935195; PMC7615469",
+      "publication": "Ripoll-Sanchez et al., Neuron 111:3570-3589.e5 (2023)",
+      "content": "draft extrasynaptic neuropeptide signaling network; edges = computationally inferred from CeNGEN co-expression of biochemically-determined ligand-receptor pairs; high connection density, decentralized",
+      "experimental_vs_inferred": "ligand-receptor pairings biochemically grounded; neuron-level expression measured (CeNGEN); specific neuron-to-neuron EDGES computationally inferred (draft)",
+      "availability": "described",
+      "verified_this_pass": "Crossref + Europe PMC abstract verified 2026-11-22; exact biochemically-determined pair count NOT re-verified"
+    }
+  ],
+  "unreachable_or_blocked_hosts": [
+    {"host": "wormbase.org", "issue": "WebFetch HTTP 403 (bot protection); host exists, content not machine-fetchable this pass"}
+  ]
+}

@@ -24,7 +24,7 @@ recurrent effects emerge that the single-compartment story missed? We test, at f
 
 WHAT IS REAL vs ENCODED vs MODELLED (anti-circularity; PRD v2.1 S13):
   * REAL (connectome STRUCTURE, read-only): the full MB sub-circuit from FlyWire/Shiu-630 via
-    obri.circuits.mushroom_body.extract_circuit -- all PN/KC/MBON/DAN identities, the
+    projectv.circuits.mushroom_body.extract_circuit -- all PN/KC/MBON/DAN identities, the
     KC->MBON / PN->KC / DAN->MBON / DAN->KC wiring + per-pair EM contact counts, and the DAN
     IDENTITY per compartment (PAM=appetitive vs PPL1=aversive) read from the cell_type field
     (as PL07). The 5 gamma compartments span 10 MBON columns over a UNION of 4900 KCs (~96% of
@@ -68,10 +68,10 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "experiments", "EXP-PL09"))
 
-from obri.circuits.mushroom_body import (  # noqa: E402  (read-only reuse)
+from projectv.circuits.mushroom_body import (  # noqa: E402  (read-only reuse)
     MBModel, MBParams, extract_circuit, make_odor, similar_odor, ANNOT_TSV, COMP_CSV,
 )
-from obri.circuits.plastic_synapse import (  # noqa: E402  (read-only reuse)
+from projectv.circuits.plastic_synapse import (  # noqa: E402  (read-only reuse)
     PlasticityParams, baseline_gain_weights,
 )
 from unified_rule import UnifiedPlasticityRule, TimingParams  # noqa: E402  (PL09, read-only)

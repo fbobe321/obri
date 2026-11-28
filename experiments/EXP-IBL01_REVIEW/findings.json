@@ -1,0 +1,91 @@
+{
+  "review": "EXP-IBL01 independent adversarial review",
+  "reviewer": "OBRI Independent Reviewer (did not implement EXP-IBL01)",
+  "date": "2026-11-17",
+  "prd": "v2.3 Workstream A, section 9 independent review",
+  "evidence_class_reviewed": "cross_session_biological_generalization",
+  "method": "code read + pytest (15/15 pass) + independent recomputation of every headline number from committed JSON; experiment NOT modified",
+  "tests": {"suite": "tests/test_ibl01.py", "result": "15/15 pass"},
+  "verdicts": {
+    "within_session_positive": "STANDS",
+    "cross_animal_transfer_negative": "STANDS_NEEDS_QUALIFICATION",
+    "individual_specificity_conclusion": "STANDS_AT_MATCHED_RESOLUTION_NEEDS_QUALIFICATION",
+    "pseudo_null_correctness": "CORRECT_AND_CONSERVATIVE",
+    "transfer_fairness": "FAIR_AT_MATCHED_RESOLUTION_BUT_ALIGNMENT_LANGUAGE_OVERSTATED"
+  },
+  "severity_counts": {"BLOCKER": 0, "MAJOR": 2, "MINOR": 5, "OK": 6},
+  "checks": [
+    {
+      "id": 1, "name": "pseudo-session null correctness", "severity": "OK",
+      "finding": "Within-session null REFITS the CV ridge on labels redrawn from per-trial block prior (probabilityLeft), reusing the real block sequence -> preserves block autocorrelation and absorbs block confound + decoder flexibility. Null means sit >0.5 (block inflation) which is correct, not a weak null. Every beats_null-flagged animal has auc_within>null_p95.",
+      "evidence": "exp_ibl01.py:161-166 (pseudo_sides), :327-337 (refit null + p-value), result null_mean ranges VISa[0.506,0.606] CA1[0.497,0.595] DG[0.495,0.565] LP[0.550,0.570] PO[0.534,0.584]",
+      "note_non_inflationary": "two-sided |null-0.5| test vs an above-0.5 null is >= one-sided P(null>=real), i.e. marginally conservative, not lenient",
+      "correction": "optional: report one-sided P(null>=auc_within)"
+    },
+    {
+      "id": 2, "name": "leakage / session integrity", "severity": "MINOR",
+      "finding": "Train-only standardization in CV; genuine leave-ONE-animal-out with disjoint asserted animal IDs; one insertion per animal; pseudo relabels only (no fake sessions); region labels from Allen CCF Beryl atlas. MINOR: depth_feature per-unit z-score fit over ALL trials (unsupervised, label-free) feeds the within-animal depth-bin ceiling, slightly inflating it.",
+      "evidence": "exp_ibl01.py:143-158 (cv_decode train-only), :308 assert distinct subjects, :364-373 LOAO, :206 atlas labels, :259 depth_feature full-data z",
+      "correction": "fit per-unit z inside CV train fold for a fully clean matched ceiling"
+    },
+    {
+      "id": 3, "name": "cross-animal transfer fairness", "severity": "MAJOR",
+      "finding": "Matched-depth-bin gap IS apples-to-apples (within-ceiling and transfer both on held-out animal's same 8-dim depth features; only weight source differs) so individual_gap_depthbin (LP +0.105, PO +0.197) is a real individual-vs-shared quantity. BUT the common space is per-animal min-max RELATIVE depth normalization, not absolute-depth-anchored; 'anatomically anchored/aligned because same coordinate' overstates it. Part of transfer failure could be relative-normalization misalignment.",
+      "evidence": "exp_ibl01.py:234 (per-animal min-max dn), :373-376 (frozen transfer), :389 (matched within ceiling); honest caveat IBL01_RESULTS.md:92",
+      "stands": true,
+      "correction": "soften 'anatomically anchored/aligned' -> 'relative within-region depth ordering'; add robustness run with SHARED ABSOLUTE-DEPTH bin edges (micrometers) before treating shared transferable component ~0 as settled"
+    },
+    {
+      "id": 4, "name": "shared-vs-individual decomposition", "severity": "OK",
+      "finding": "Three distinct quantities (reproducible effect / transferable decoder / individual gap) computed and reported separately; dissociation stated explicitly; 'cross-animal reproducibility != individual-state preservation' present. Definitional identity gap_full == within_full_ceiling_mean - transfer_mean verified |delta|<1e-6 all regions.",
+      "evidence": "IBL01_RESULTS.md:73-77; result shared_vs_individual blocks; honesty.shared_not_individual"
+    },
+    {
+      "id": 5, "name": "statistics / power", "severity": "MAJOR",
+      "finding": "Fractions/frac-beats-null correct (independently reproduced). NO confidence intervals anywhere despite IBL00 pre-registering animal/session bootstrap CIs; gaps and transfer means are bare point estimates. PO is N=3 (LOAO trains on 2 animals) -> transfer negative rests on 3 points; underpowered.",
+      "evidence": "IBL00_ACCESS.md:49 (preregistered CIs); result has no CI fields; PO per_held_out n_train_animals=2; N flagged IBL01_RESULTS.md:90",
+      "correction": "add animal-bootstrap CIs on within-AUC, transfer mean, and gap; label PO (N=3) exploratory; keep LP (N=5) as primary"
+    },
+    {
+      "id": 6, "name": "frozen transfer no-refit", "severity": "OK",
+      "finding": "Genuine no-refit: serialize w,b,mu,sd; reload; recompute with no refit and no held-out labels; asserts held-out subject not in train_animals; live_auc==frozen_auc bit-identical in all 5 regions. MINOR: in-process reload rather than subprocess (numerically exact).",
+      "evidence": "exp_ibl01.py:397-409; JSON frozen_checkpoint live==frozen all regions; scratch npz removed line 462, not committed"
+    },
+    {
+      "id": 7, "name": "evidence-ceiling honesty", "severity": "MINOR",
+      "finding": "No creep: not_claimed lists causal, memory-state, synaptic-weight, same-neuron-cross-day (data-blocked), depth-bin!=neuron, decoder!=individual-state, mind-upload. MINOR interpretive: 'individual-specific neural STATE' for the transfer gap over-reaches; the gap also absorbs recording/sampling idiosyncrasy (which units isolated, placement, sorting), not only biological individuality.",
+      "evidence": "result honesty.not_claimed; verdict 'NOT memory/synapse/identity'",
+      "correction": "qualify gap as 'individual-and-recording-specific'"
+    },
+    {
+      "id": 8, "name": "provenance", "severity": "OK",
+      "finding": "bulk_download/raw_apcbin/video all false; CC-BY-4.0; streamed spike tables + trials + metadata + wheel only; cache outside repo; mouse IDs = no human PII. Verified no files >500KB and no .cbin/.nwb/.npy/.npz in experiment dir; tests enforce <2MB + no binaries. Public openalyx creds (not a bypass).",
+      "evidence": "result data block; test_no_bulk_data_and_license; filesystem scan clean"
+    }
+  ],
+  "minor_cosmetic": [
+    "wheel-only baseline non-trivial for some animals (LP/ZFM-02368 wheel AUC 0.690) though within-session exceeds it; region median (0.553) understates per-animal movement decodability",
+    "IBL01_RESULTS.md runtime '~3.5 min' vs result runtime_sec 63.9 (cold vs warm cache)",
+    "headline mixes median within-AUC (0.751) with mean-based gap (+0.245); make both mean- or both median-based"
+  ],
+  "recomputed": {
+    "note": "all independently recomputed from committed result_ibl01.json; every value matched",
+    "LP": {"within_median": 0.7514, "within_mean": 0.7296, "frac_beat_pseudo_null": 1.0, "all_flagged_auc_gt_null_p95": true, "transfer_mean": 0.4851, "frac_transfer_beats_null": 0.0, "shared": -0.0149, "gap_depthbin": 0.1054, "gap_full": 0.2445, "def_consistent": true, "frozen_bitexact": true, "n_animals": 5},
+    "PO": {"within_median": 0.6624, "within_mean": 0.7046, "frac_beat_pseudo_null": 1.0, "transfer_mean": 0.4073, "frac_transfer_beats_null": 0.0, "shared": -0.0927, "gap_depthbin": 0.1974, "gap_full": 0.2974, "def_consistent": true, "frozen_bitexact": true, "n_animals": 3, "flag": "underpowered N=3, trains on 2"},
+    "VISa": {"within_median": 0.6303, "frac_beat_pseudo_null": 0.333, "transfer_mean": 0.5724, "frac_transfer_beats_null": 0.333, "shared": 0.0724, "gap_full": 0.1152, "n_animals": 6},
+    "CA1": {"within_median": 0.5767, "frac_beat_pseudo_null": 0.143, "transfer_mean": 0.5189, "frac_transfer_beats_null": 0.143, "shared": 0.0189, "gap_full": 0.0660, "n_animals": 7},
+    "DG": {"within_median": 0.5360, "frac_beat_pseudo_null": 0.286, "transfer_mean": 0.5373, "frac_transfer_beats_null": 0.143, "shared": 0.0373, "gap_full": 0.0215, "n_animals": 7}
+  },
+  "self_verification_log": [
+    "pytest tests/test_ibl01.py -q -> 15/15 pass",
+    "recomputed within median/mean, frac-beats-null, transfer mean, shared, both gaps for all 5 regions -> all match JSON",
+    "verified every beats_null-flagged animal has auc_within > null_p95 (all regions)",
+    "verified null means >=~0.5 (block inflation) in all regions",
+    "verified gap_full == within_full_ceiling_mean - transfer_mean |delta|<1e-6 all regions",
+    "verified frozen live_auc == frozen_auc bit-identical all regions; reload asserts held-out not in train",
+    "verified 8 distinct subjects, LOAO n_train_animals>=2 (PO=2)",
+    "read cv_decode/pseudo_sides/depth_feature/transfer line-by-line for train-only-standardization, label-free feature, no-refit, null-refit",
+    "filesystem scan: no files >500KB, no binary blobs committed in experiment dir; scratch ckpt removed; working tree clean"
+  ],
+  "bottom_line": "Claims STAND with qualification. Within-session positive robust and honestly controlled (correct conservative pseudo-null). Cross-animal transfer negative and individual-specificity conclusion stand at matched resolution (fair comparison) but need: soften 'anatomically anchored' -> relative depth, add absolute-depth-bin robustness, add animal-bootstrap CIs, flag PO N=3 exploratory, qualify 'individual-specific neural state' as individual-and-recording-specific. 0 BLOCKER, 2 MAJOR (qualify, not defects). No causal/memory/synapse/mind-upload overclaim."
+}

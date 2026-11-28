@@ -1,0 +1,889 @@
+{
+  "experiment": "EXP-IBL01",
+  "title": "Cross-individual/session reproducibility of a region-level neural representation + shared-vs-individual decomposition (IBL Brain-Wide Map, repeated site)",
+  "date": "2026-11-17",
+  "prd": "v2.3 Workstream A (EXP-IBL01)",
+  "evidence_class": "cross_session_biological_generalization",
+  "seed": 0,
+  "runtime_sec": 63.9,
+  "honesty": {
+    "scope": "population/representation-level DECODING of stimulus side across INDIVIDUALS at a fixed repeated-site coordinate",
+    "shared_not_individual": "a decoder that generalizes across animals reflects SHARED neural processing; it is NOT preservation/recovery of an individual's neural state. Shared and individual-specific components are reported SEPARATELY.",
+    "not_claimed": [
+      "causal validation (no perturbation)",
+      "individual-specific memory-state preservation",
+      "synaptic-weight recovery",
+      "same-neuron cross-day identity (acute recordings; DATA-BLOCKED on IBL)",
+      "depth-bin features == neurons",
+      "decoder == individual state",
+      "mind-upload"
+    ],
+    "cross_day_same_neuron": "DATA-BLOCKED on IBL BWM (acute insertions, no cross-day unit identity); only cross-ANIMAL same-region reproducibility is testable here."
+  },
+  "data": {
+    "dataset": "IBL Brain-Wide Map (repeated-site insertions)",
+    "tag": "2022_Q2_IBL_et_al_RepeatedSite",
+    "access": "ONE-api public openalyx (documented public credentials; NOT a bypass)",
+    "license": "CC-BY-4.0",
+    "species": "Mus musculus (mouse nicknames are animal IDs, no human PII)",
+    "bulk_download": false,
+    "raw_apcbin": false,
+    "video": false,
+    "streamed": "spikes.times/clusters + clusters.{channels,depths,metrics} + channels.brainLocationIds_ccf_2017 + _ibl_trials.table.pqt + wheel",
+    "publication": "IBL et al., Nature (2025), doi:10.1038/s41586-025-09235-0; repeated-site / reproducible-ephys (eLife 2024)"
+  },
+  "config": {
+    "n_sessions_requested": 8,
+    "n_sessions_loaded": 8,
+    "subjects": [
+      "UCLA037",
+      "ibl_witten_27",
+      "ZFM-02368",
+      "ibl_witten_13",
+      "SWC_058",
+      "SWC_042",
+      "NYU-45",
+      "NYU-12"
+    ],
+    "regions": [
+      "VISa",
+      "CA1",
+      "DG",
+      "LP",
+      "PO"
+    ],
+    "primary_regions_prereg": [
+      "VISa",
+      "LP"
+    ],
+    "window_s": [
+      0.0,
+      0.2
+    ],
+    "qc": "clusters.metrics label>=0.50 & firing_rate>=1.0Hz",
+    "n_pseudo": 200,
+    "n_folds": 5,
+    "depth_bins": 8,
+    "ridge_alpha": 10.0,
+    "decode_target": "stimulus side (L/R), non-zero-contrast trials"
+  },
+  "target_variable": "stimulus_side",
+  "region_results": {
+    "VISa": {
+      "n_sessions": 6,
+      "status": "analyzed",
+      "within_session": {
+        "per_session": [
+          {
+            "subject": "UCLA037",
+            "eid": "2bdf206a-820f-402f-920a-9e86cd5388a4",
+            "n_units": 30,
+            "n_trials": 511,
+            "auc_within": 0.6276907273396296,
+            "null_mean": 0.5767977639715098,
+            "null_p95": 0.628124665157354,
+            "p_value": 0.05970149253731343,
+            "beats_null": false,
+            "auc_mean_rate": 0.5701582239666381,
+            "auc_wheel_only": 0.6596191585919293
+          },
+          {
+            "subject": "ZFM-02368",
+            "eid": "a4a74102-2af5-45dc-9e41-ef7f5aed88be",
+            "n_units": 37,
+            "n_trials": 369,
+            "auc_within": 0.6186043754076006,
+            "null_mean": 0.5829936082356888,
+            "null_p95": 0.642807283906926,
+            "p_value": 0.18407960199004975,
+            "beats_null": false,
+            "auc_mean_rate": 0.44441809450406117,
+            "auc_wheel_only": 0.6895713523448154
+          },
+          {
+            "subject": "ibl_witten_13",
+            "eid": "ebe090af-5922-4fcd-8fc6-17b8ba7bad6d",
+            "n_units": 30,
+            "n_trials": 748,
+            "auc_within": 0.8207711683782213,
+            "null_mean": 0.5805005051992812,
+            "null_p95": 0.6235426281707274,
+            "p_value": 0.004975124378109453,
+            "beats_null": true,
+            "auc_mean_rate": 0.73632012171055,
+            "auc_wheel_only": 0.4752596037230798
+          },
+          {
+            "subject": "SWC_042",
+            "eid": "862ade13-53cd-4221-a3fa-dda8643641f2",
+            "n_units": 11,
+            "n_trials": 488,
+            "auc_within": 0.5526903757958573,
+            "null_mean": 0.5064650034908302,
+            "null_p95": 0.5656591008623959,
+            "p_value": 0.18407960199004975,
+            "beats_null": false,
+            "auc_mean_rate": 0.5691450938229711,
+            "auc_wheel_only": 0.4731802375392679
+          },
+          {
+            "subject": "NYU-45",
+            "eid": "51e53aff-1d5d-4182-a684-aba783d50ae5",
+            "n_units": 13,
+            "n_trials": 454,
+            "auc_within": 0.8728960661556765,
+            "null_mean": 0.6064671979148061,
+            "null_p95": 0.6524970705884383,
+            "p_value": 0.004975124378109453,
+            "beats_null": true,
+            "auc_mean_rate": 0.7898796637606538,
+            "auc_wheel_only": 0.6091900220388898
+          },
+          {
+            "subject": "NYU-12",
+            "eid": "a8a8af78-16de-4841-ab07-fde4b5281a03",
+            "n_units": 22,
+            "n_trials": 484,
+            "auc_within": 0.6328376068376068,
+            "null_mean": 0.5898985274241998,
+            "null_p95": 0.6341036801248635,
+            "p_value": 0.06467661691542288,
+            "beats_null": false,
+            "auc_mean_rate": 0.5152393162393163,
+            "auc_wheel_only": 0.4518119658119658
+          }
+        ],
+        "auc_within_median": 0.6302641670886182,
+        "auc_within_mean": 0.6875817199857653,
+        "frac_animals_beating_pseudo_null": 0.3333333333333333,
+        "mean_rate_baseline_median": 0.5696516588948046,
+        "wheel_only_baseline_median": 0.5422248128809848,
+        "stimulus_only_baseline_auc": 0.5
+      },
+      "cross_animal_repeated_site": {
+        "method": "leave-ONE-animal-out; FROZEN decoder in common normalized-depth-bin space (anatomically anchored, same coordinate); held-out animal NEVER in train, NO refit, NO held-out labels in the fit.",
+        "per_held_out": [
+          {
+            "held_out_subject": "UCLA037",
+            "n_train_animals": 5,
+            "auc_cross_animal_transfer": 0.549092358640991,
+            "transfer_p_value": 0.208955223880597,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.6201934870599779,
+            "individual_gap_depthbin": 0.07110112841898686
+          },
+          {
+            "held_out_subject": "ZFM-02368",
+            "n_train_animals": 5,
+            "auc_cross_animal_transfer": 0.5498013873243611,
+            "transfer_p_value": 0.38308457711442784,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.552943617715065,
+            "individual_gap_depthbin": 0.0031422303907038263
+          },
+          {
+            "held_out_subject": "ibl_witten_13",
+            "n_train_animals": 5,
+            "auc_cross_animal_transfer": 0.581978801122378,
+            "transfer_p_value": 0.004975124378109453,
+            "transfer_beats_null": true,
+            "auc_within_animal_depthbin_ceiling": 0.745907698048756,
+            "individual_gap_depthbin": 0.16392889692637802
+          },
+          {
+            "held_out_subject": "SWC_042",
+            "n_train_animals": 5,
+            "auc_cross_animal_transfer": 0.5178910410402002,
+            "transfer_p_value": 0.48258706467661694,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.5422665345137501,
+            "individual_gap_depthbin": 0.024375493473549836
+          },
+          {
+            "held_out_subject": "NYU-45",
+            "n_train_animals": 5,
+            "auc_cross_animal_transfer": 0.736820548826868,
+            "transfer_p_value": 0.004975124378109453,
+            "transfer_beats_null": true,
+            "auc_within_animal_depthbin_ceiling": 0.8146782907183118,
+            "individual_gap_depthbin": 0.07785774189144379
+          },
+          {
+            "held_out_subject": "NYU-12",
+            "n_train_animals": 5,
+            "auc_cross_animal_transfer": 0.4985811965811966,
+            "transfer_p_value": 0.9502487562189055,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.5576581196581196,
+            "individual_gap_depthbin": 0.05907692307692303
+          }
+        ],
+        "auc_cross_animal_transfer_mean": 0.5723608889226658,
+        "auc_cross_animal_transfer_median": 0.549446872982676,
+        "frac_held_out_animals_transfer_beats_null": 0.3333333333333333,
+        "reproducible_across_animals": false
+      },
+      "shared_vs_individual": {
+        "note": "SHARED (transfers across animals = shared processing) and INDIVIDUAL (the transfer gap = does NOT transfer) are DISTINCT. A cross-animal decoder is NOT recovery of an individual's neural state.",
+        "shared_reproducible_component_auc_above_chance": 0.07236088892266579,
+        "individual_specific_gap_depthbin": 0.06658040236299767,
+        "individual_specific_gap_full_units": 0.11522083106309955,
+        "within_animal_full_ceiling_mean": 0.6875817199857653,
+        "within_animal_depthbin_ceiling_mean": 0.6389412912856635,
+        "cross_animal_transfer_mean": 0.5723608889226658
+      },
+      "frozen_checkpoint": {
+        "held_out_subject": "UCLA037",
+        "live_auc": 0.549092358640991,
+        "frozen_auc": 0.549092358640991,
+        "retained_no_refit": true
+      }
+    },
+    "CA1": {
+      "n_sessions": 7,
+      "status": "analyzed",
+      "within_session": {
+        "per_session": [
+          {
+            "subject": "UCLA037",
+            "eid": "2bdf206a-820f-402f-920a-9e86cd5388a4",
+            "n_units": 26,
+            "n_trials": 511,
+            "auc_within": 0.5766895621243714,
+            "null_mean": 0.5554576415929471,
+            "null_p95": 0.6043110136913337,
+            "p_value": 0.2537313432835821,
+            "beats_null": false,
+            "auc_mean_rate": 0.5920673371764994,
+            "auc_wheel_only": 0.6596191585919293
+          },
+          {
+            "subject": "ibl_witten_27",
+            "eid": "73918ae1-e4fd-4c18-b132-00cb555b1ad2",
+            "n_units": 9,
+            "n_trials": 559,
+            "auc_within": 0.49661519884903915,
+            "null_mean": 0.49723658003704657,
+            "null_p95": 0.5456274230781589,
+            "p_value": 0.9154228855721394,
+            "beats_null": false,
+            "auc_mean_rate": 0.4463570033912239,
+            "auc_wheel_only": 0.5294805261535299
+          },
+          {
+            "subject": "ZFM-02368",
+            "eid": "a4a74102-2af5-45dc-9e41-ef7f5aed88be",
+            "n_units": 19,
+            "n_trials": 369,
+            "auc_within": 0.517875140807494,
+            "null_mean": 0.5270184338728309,
+            "null_p95": 0.585326677697075,
+            "p_value": 0.7213930348258707,
+            "beats_null": false,
+            "auc_mean_rate": 0.5106569040137546,
+            "auc_wheel_only": 0.6895713523448154
+          },
+          {
+            "subject": "ibl_witten_13",
+            "eid": "ebe090af-5922-4fcd-8fc6-17b8ba7bad6d",
+            "n_units": 21,
+            "n_trials": 748,
+            "auc_within": 0.5500584870861949,
+            "null_mean": 0.5411952189571702,
+            "null_p95": 0.5785246979691612,
+            "p_value": 0.38308457711442784,
+            "beats_null": false,
+            "auc_mean_rate": 0.5502343071612593,
+            "auc_wheel_only": 0.4752596037230798
+          },
+          {
+            "subject": "SWC_042",
+            "eid": "862ade13-53cd-4221-a3fa-dda8643641f2",
+            "n_units": 13,
+            "n_trials": 488,
+            "auc_within": 0.581265644161473,
+            "null_mean": 0.5349380388615002,
+            "null_p95": 0.5877318009902048,
+            "p_value": 0.07462686567164178,
+            "beats_null": false,
+            "auc_mean_rate": 0.48804744065718075,
+            "auc_wheel_only": 0.4731802375392679
+          },
+          {
+            "subject": "NYU-45",
+            "eid": "51e53aff-1d5d-4182-a684-aba783d50ae5",
+            "n_units": 21,
+            "n_trials": 454,
+            "auc_within": 0.772979930957814,
+            "null_mean": 0.5946011904364351,
+            "null_p95": 0.64783685783872,
+            "p_value": 0.004975124378109453,
+            "beats_null": true,
+            "auc_mean_rate": 0.5929631579973865,
+            "auc_wheel_only": 0.6091900220388898
+          },
+          {
+            "subject": "NYU-12",
+            "eid": "a8a8af78-16de-4841-ab07-fde4b5281a03",
+            "n_units": 17,
+            "n_trials": 484,
+            "auc_within": 0.5985641025641025,
+            "null_mean": 0.5933224143228634,
+            "null_p95": 0.6417212987263253,
+            "p_value": 0.4626865671641791,
+            "beats_null": false,
+            "auc_mean_rate": 0.5155555555555555,
+            "auc_wheel_only": 0.4518119658119658
+          }
+        ],
+        "auc_within_median": 0.5766895621243714,
+        "auc_within_mean": 0.5848640095072127,
+        "frac_animals_beating_pseudo_null": 0.14285714285714285,
+        "mean_rate_baseline_median": 0.5155555555555555,
+        "wheel_only_baseline_median": 0.5294805261535299,
+        "stimulus_only_baseline_auc": 0.5
+      },
+      "cross_animal_repeated_site": {
+        "method": "leave-ONE-animal-out; FROZEN decoder in common normalized-depth-bin space (anatomically anchored, same coordinate); held-out animal NEVER in train, NO refit, NO held-out labels in the fit.",
+        "per_held_out": [
+          {
+            "held_out_subject": "UCLA037",
+            "n_train_animals": 6,
+            "auc_cross_animal_transfer": 0.5329633263829265,
+            "transfer_p_value": 0.263681592039801,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.5640408438611554,
+            "individual_gap_depthbin": 0.031077517478228844
+          },
+          {
+            "held_out_subject": "ibl_witten_27",
+            "n_train_animals": 6,
+            "auc_cross_animal_transfer": 0.5336810194224643,
+            "transfer_p_value": 0.10945273631840796,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.49641609289898264,
+            "individual_gap_depthbin": -0.03726492652348162
+          },
+          {
+            "held_out_subject": "ZFM-02368",
+            "n_train_animals": 6,
+            "auc_cross_animal_transfer": 0.4718681448983222,
+            "transfer_p_value": 0.3034825870646766,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.5323412580779036,
+            "individual_gap_depthbin": 0.06047311317958137
+          },
+          {
+            "held_out_subject": "ibl_witten_13",
+            "n_train_animals": 6,
+            "auc_cross_animal_transfer": 0.4852992888257372,
+            "transfer_p_value": 0.43781094527363185,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.5375501446030413,
+            "individual_gap_depthbin": 0.052250855777304095
+          },
+          {
+            "held_out_subject": "SWC_042",
+            "n_train_animals": 6,
+            "auc_cross_animal_transfer": 0.5139684512910108,
+            "transfer_p_value": 0.6318407960199005,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.5926890318678919,
+            "individual_gap_depthbin": 0.07872058057688114
+          },
+          {
+            "held_out_subject": "NYU-45",
+            "n_train_animals": 6,
+            "auc_cross_animal_transfer": 0.5498020400600706,
+            "transfer_p_value": 0.1791044776119403,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.7369180660386558,
+            "individual_gap_depthbin": 0.18711602597858523
+          },
+          {
+            "held_out_subject": "NYU-12",
+            "n_train_animals": 6,
+            "auc_cross_animal_transfer": 0.5445128205128205,
+            "transfer_p_value": 0.04975124378109453,
+            "transfer_beats_null": true,
+            "auc_within_animal_depthbin_ceiling": 0.48753846153846153,
+            "individual_gap_depthbin": -0.05697435897435893
+          }
+        ],
+        "auc_cross_animal_transfer_mean": 0.5188707273419074,
+        "auc_cross_animal_transfer_median": 0.5329633263829265,
+        "frac_held_out_animals_transfer_beats_null": 0.14285714285714285,
+        "reproducible_across_animals": false
+      },
+      "shared_vs_individual": {
+        "note": "SHARED (transfers across animals = shared processing) and INDIVIDUAL (the transfer gap = does NOT transfer) are DISTINCT. A cross-animal decoder is NOT recovery of an individual's neural state.",
+        "shared_reproducible_component_auc_above_chance": 0.018870727341907423,
+        "individual_specific_gap_depthbin": 0.0450569724989629,
+        "individual_specific_gap_full_units": 0.06599328216530531,
+        "within_animal_full_ceiling_mean": 0.5848640095072127,
+        "within_animal_depthbin_ceiling_mean": 0.5639276998408703,
+        "cross_animal_transfer_mean": 0.5188707273419074
+      },
+      "frozen_checkpoint": {
+        "held_out_subject": "UCLA037",
+        "live_auc": 0.5329633263829265,
+        "frozen_auc": 0.5329633263829265,
+        "retained_no_refit": true
+      }
+    },
+    "DG": {
+      "n_sessions": 7,
+      "status": "analyzed",
+      "within_session": {
+        "per_session": [
+          {
+            "subject": "UCLA037",
+            "eid": "2bdf206a-820f-402f-920a-9e86cd5388a4",
+            "n_units": 6,
+            "n_trials": 511,
+            "auc_within": 0.5926499448055931,
+            "null_mean": 0.49548030216601974,
+            "null_p95": 0.546391773302054,
+            "p_value": 0.01990049751243781,
+            "beats_null": true,
+            "auc_mean_rate": 0.5855130013491966,
+            "auc_wheel_only": 0.6596191585919293
+          },
+          {
+            "subject": "ZFM-02368",
+            "eid": "a4a74102-2af5-45dc-9e41-ef7f5aed88be",
+            "n_units": 15,
+            "n_trials": 369,
+            "auc_within": 0.5360170747613684,
+            "null_mean": 0.5245408431583161,
+            "null_p95": 0.5810392137088303,
+            "p_value": 0.4577114427860697,
+            "beats_null": false,
+            "auc_mean_rate": 0.550305329934191,
+            "auc_wheel_only": 0.6895713523448154
+          },
+          {
+            "subject": "ibl_witten_13",
+            "eid": "ebe090af-5922-4fcd-8fc6-17b8ba7bad6d",
+            "n_units": 10,
+            "n_trials": 748,
+            "auc_within": 0.5324405979317818,
+            "null_mean": 0.513150335077386,
+            "null_p95": 0.5539348237989543,
+            "p_value": 0.3034825870646766,
+            "beats_null": false,
+            "auc_mean_rate": 0.4587540456558089,
+            "auc_wheel_only": 0.4752596037230798
+          },
+          {
+            "subject": "SWC_058",
+            "eid": "3638d102-e8b6-4230-8742-e548cd87a949",
+            "n_units": 11,
+            "n_trials": 612,
+            "auc_within": 0.4986889707590693,
+            "null_mean": 0.5081459706656274,
+            "null_p95": 0.5618419516358346,
+            "p_value": 0.9601990049751243,
+            "beats_null": false,
+            "auc_mean_rate": 0.5251308263356456,
+            "auc_wheel_only": 0.5530441324526757
+          },
+          {
+            "subject": "SWC_042",
+            "eid": "862ade13-53cd-4221-a3fa-dda8643641f2",
+            "n_units": 21,
+            "n_trials": 488,
+            "auc_within": 0.5618710837099131,
+            "null_mean": 0.5291379292640016,
+            "null_p95": 0.577169870961897,
+            "p_value": 0.14925373134328357,
+            "beats_null": false,
+            "auc_mean_rate": 0.5225527911703932,
+            "auc_wheel_only": 0.4731802375392679
+          },
+          {
+            "subject": "NYU-45",
+            "eid": "51e53aff-1d5d-4182-a684-aba783d50ae5",
+            "n_units": 16,
+            "n_trials": 454,
+            "auc_within": 0.6574415384315332,
+            "null_mean": 0.5649606725819878,
+            "null_p95": 0.6180374433499942,
+            "p_value": 0.004975124378109453,
+            "beats_null": true,
+            "auc_mean_rate": 0.5672576209701012,
+            "auc_wheel_only": 0.6091900220388898
+          },
+          {
+            "subject": "NYU-12",
+            "eid": "a8a8af78-16de-4841-ab07-fde4b5281a03",
+            "n_units": 7,
+            "n_trials": 484,
+            "auc_within": 0.5322735042735043,
+            "null_mean": 0.5311776103608641,
+            "null_p95": 0.5795620621078427,
+            "p_value": 0.5621890547263682,
+            "beats_null": false,
+            "auc_mean_rate": 0.4466068376068376,
+            "auc_wheel_only": 0.4518119658119658
+          }
+        ],
+        "auc_within_median": 0.5360170747613684,
+        "auc_within_mean": 0.5587689592389661,
+        "frac_animals_beating_pseudo_null": 0.2857142857142857,
+        "mean_rate_baseline_median": 0.5251308263356456,
+        "wheel_only_baseline_median": 0.5530441324526757,
+        "stimulus_only_baseline_auc": 0.5
+      },
+      "cross_animal_repeated_site": {
+        "method": "leave-ONE-animal-out; FROZEN decoder in common normalized-depth-bin space (anatomically anchored, same coordinate); held-out animal NEVER in train, NO refit, NO held-out labels in the fit.",
+        "per_held_out": [
+          {
+            "held_out_subject": "UCLA037",
+            "n_train_animals": 6,
+            "auc_cross_animal_transfer": 0.5398089660247761,
+            "transfer_p_value": 0.16417910447761194,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.5825692996443027,
+            "individual_gap_depthbin": 0.04276033361952658
+          },
+          {
+            "held_out_subject": "ZFM-02368",
+            "n_train_animals": 6,
+            "auc_cross_animal_transfer": 0.5685954823027213,
+            "transfer_p_value": 0.208955223880597,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.5593762969111282,
+            "individual_gap_depthbin": -0.009219185391593054
+          },
+          {
+            "held_out_subject": "ibl_witten_13",
+            "n_train_animals": 6,
+            "auc_cross_animal_transfer": 0.52393664736234,
+            "transfer_p_value": 0.21393034825870647,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.4725254221475884,
+            "individual_gap_depthbin": -0.05141122521475161
+          },
+          {
+            "held_out_subject": "SWC_058",
+            "n_train_animals": 6,
+            "auc_cross_animal_transfer": 0.5143438768849503,
+            "transfer_p_value": 0.7014925373134329,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.4872492725723832,
+            "individual_gap_depthbin": -0.027094604312567105
+          },
+          {
+            "held_out_subject": "SWC_042",
+            "n_train_animals": 6,
+            "auc_cross_animal_transfer": 0.4528701261612378,
+            "transfer_p_value": 0.03482587064676617,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.5224435970231995,
+            "individual_gap_depthbin": 0.06957347086196175
+          },
+          {
+            "held_out_subject": "NYU-45",
+            "n_train_animals": 6,
+            "auc_cross_animal_transfer": 0.629980691592066,
+            "transfer_p_value": 0.004975124378109453,
+            "transfer_beats_null": true,
+            "auc_within_animal_depthbin_ceiling": 0.652526670957424,
+            "individual_gap_depthbin": 0.02254597936535796
+          },
+          {
+            "held_out_subject": "NYU-12",
+            "n_train_animals": 6,
+            "auc_cross_animal_transfer": 0.5312820512820513,
+            "transfer_p_value": 0.6069651741293532,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.5416581196581196,
+            "individual_gap_depthbin": 0.010376068376068304
+          }
+        ],
+        "auc_cross_animal_transfer_mean": 0.5372596916585918,
+        "auc_cross_animal_transfer_median": 0.5312820512820513,
+        "frac_held_out_animals_transfer_beats_null": 0.14285714285714285,
+        "reproducible_across_animals": false
+      },
+      "shared_vs_individual": {
+        "note": "SHARED (transfers across animals = shared processing) and INDIVIDUAL (the transfer gap = does NOT transfer) are DISTINCT. A cross-animal decoder is NOT recovery of an individual's neural state.",
+        "shared_reproducible_component_auc_above_chance": 0.037259691658591776,
+        "individual_specific_gap_depthbin": 0.008218691043428983,
+        "individual_specific_gap_full_units": 0.021509267580374303,
+        "within_animal_full_ceiling_mean": 0.5587689592389661,
+        "within_animal_depthbin_ceiling_mean": 0.5454783827020208,
+        "cross_animal_transfer_mean": 0.5372596916585918
+      },
+      "frozen_checkpoint": {
+        "held_out_subject": "UCLA037",
+        "live_auc": 0.5398089660247761,
+        "frozen_auc": 0.5398089660247761,
+        "retained_no_refit": true
+      }
+    },
+    "LP": {
+      "n_sessions": 5,
+      "status": "analyzed",
+      "within_session": {
+        "per_session": [
+          {
+            "subject": "ZFM-02368",
+            "eid": "a4a74102-2af5-45dc-9e41-ef7f5aed88be",
+            "n_units": 121,
+            "n_trials": 369,
+            "auc_within": 0.7663188474536077,
+            "null_mean": 0.5497826800073031,
+            "null_p95": 0.6111417173270302,
+            "p_value": 0.004975124378109453,
+            "beats_null": true,
+            "auc_mean_rate": 0.4969911661824865,
+            "auc_wheel_only": 0.6895713523448154
+          },
+          {
+            "subject": "ibl_witten_13",
+            "eid": "ebe090af-5922-4fcd-8fc6-17b8ba7bad6d",
+            "n_units": 81,
+            "n_trials": 748,
+            "auc_within": 0.7276295865716521,
+            "null_mean": 0.5703793812786712,
+            "null_p95": 0.6126201632156778,
+            "p_value": 0.004975124378109453,
+            "beats_null": true,
+            "auc_mean_rate": 0.47687068971703733,
+            "auc_wheel_only": 0.4752596037230798
+          },
+          {
+            "subject": "SWC_058",
+            "eid": "3638d102-e8b6-4230-8742-e548cd87a949",
+            "n_units": 87,
+            "n_trials": 612,
+            "auc_within": 0.7513912398906922,
+            "null_mean": 0.5663517759110686,
+            "null_p95": 0.613576510564072,
+            "p_value": 0.004975124378109453,
+            "beats_null": true,
+            "auc_mean_rate": 0.468607211214002,
+            "auc_wheel_only": 0.5530441324526757
+          },
+          {
+            "subject": "NYU-45",
+            "eid": "51e53aff-1d5d-4182-a684-aba783d50ae5",
+            "n_units": 53,
+            "n_trials": 454,
+            "auc_within": 0.768338111676711,
+            "null_mean": 0.5630264635677501,
+            "null_p95": 0.6181508317318862,
+            "p_value": 0.004975124378109453,
+            "beats_null": true,
+            "auc_mean_rate": 0.5497045228482828,
+            "auc_wheel_only": 0.6091900220388898
+          },
+          {
+            "subject": "NYU-12",
+            "eid": "a8a8af78-16de-4841-ab07-fde4b5281a03",
+            "n_units": 23,
+            "n_trials": 484,
+            "auc_within": 0.6343760683760684,
+            "null_mean": 0.5635316198445446,
+            "null_p95": 0.6188454911317743,
+            "p_value": 0.014925373134328358,
+            "beats_null": true,
+            "auc_mean_rate": 0.5165299145299145,
+            "auc_wheel_only": 0.4518119658119658
+          }
+        ],
+        "auc_within_median": 0.7513912398906922,
+        "auc_within_mean": 0.7296107707937463,
+        "frac_animals_beating_pseudo_null": 1.0,
+        "mean_rate_baseline_median": 0.4969911661824865,
+        "wheel_only_baseline_median": 0.5530441324526757,
+        "stimulus_only_baseline_auc": 0.5
+      },
+      "cross_animal_repeated_site": {
+        "method": "leave-ONE-animal-out; FROZEN decoder in common normalized-depth-bin space (anatomically anchored, same coordinate); held-out animal NEVER in train, NO refit, NO held-out labels in the fit.",
+        "per_held_out": [
+          {
+            "held_out_subject": "ZFM-02368",
+            "n_train_animals": 4,
+            "auc_cross_animal_transfer": 0.4732910416790182,
+            "transfer_p_value": 0.4079601990049751,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.6183968696270825,
+            "individual_gap_depthbin": 0.14510582794806431
+          },
+          {
+            "held_out_subject": "ibl_witten_13",
+            "n_train_animals": 4,
+            "auc_cross_animal_transfer": 0.4986544382010377,
+            "transfer_p_value": 0.9353233830845771,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.5706832583406891,
+            "individual_gap_depthbin": 0.0720288201396514
+          },
+          {
+            "held_out_subject": "SWC_058",
+            "n_train_animals": 4,
+            "auc_cross_animal_transfer": 0.44584951375750936,
+            "transfer_p_value": 0.13930348258706468,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.5875291800812064,
+            "individual_gap_depthbin": 0.141679666323697
+          },
+          {
+            "held_out_subject": "NYU-45",
+            "n_train_animals": 4,
+            "auc_cross_animal_transfer": 0.47227585668870553,
+            "transfer_p_value": 0.23880597014925373,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.6005890039591988,
+            "individual_gap_depthbin": 0.12831314727049326
+          },
+          {
+            "held_out_subject": "NYU-12",
+            "n_train_animals": 4,
+            "auc_cross_animal_transfer": 0.5352478632478632,
+            "transfer_p_value": 0.34328358208955223,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.5751623931623931,
+            "individual_gap_depthbin": 0.03991452991452993
+          }
+        ],
+        "auc_cross_animal_transfer_mean": 0.4850637427148268,
+        "auc_cross_animal_transfer_median": 0.4732910416790182,
+        "frac_held_out_animals_transfer_beats_null": 0.0,
+        "reproducible_across_animals": false
+      },
+      "shared_vs_individual": {
+        "note": "SHARED (transfers across animals = shared processing) and INDIVIDUAL (the transfer gap = does NOT transfer) are DISTINCT. A cross-animal decoder is NOT recovery of an individual's neural state.",
+        "shared_reproducible_component_auc_above_chance": -0.014936257285173227,
+        "individual_specific_gap_depthbin": 0.10540839831928717,
+        "individual_specific_gap_full_units": 0.24454702807891948,
+        "within_animal_full_ceiling_mean": 0.7296107707937463,
+        "within_animal_depthbin_ceiling_mean": 0.5904721410341139,
+        "cross_animal_transfer_mean": 0.4850637427148268
+      },
+      "frozen_checkpoint": {
+        "held_out_subject": "ZFM-02368",
+        "live_auc": 0.4732910416790182,
+        "frozen_auc": 0.4732910416790182,
+        "retained_no_refit": true
+      }
+    },
+    "PO": {
+      "n_sessions": 3,
+      "status": "analyzed",
+      "within_session": {
+        "per_session": [
+          {
+            "subject": "ZFM-02368",
+            "eid": "a4a74102-2af5-45dc-9e41-ef7f5aed88be",
+            "n_units": 123,
+            "n_trials": 369,
+            "auc_within": 0.6152546392363787,
+            "null_mean": 0.5337310011117862,
+            "null_p95": 0.5983581015212315,
+            "p_value": 0.029850746268656716,
+            "beats_null": true,
+            "auc_mean_rate": 0.4930782000355724,
+            "auc_wheel_only": 0.6895713523448154
+          },
+          {
+            "subject": "ibl_witten_13",
+            "eid": "ebe090af-5922-4fcd-8fc6-17b8ba7bad6d",
+            "n_units": 63,
+            "n_trials": 748,
+            "auc_within": 0.6624469848651209,
+            "null_mean": 0.5564539491951163,
+            "null_p95": 0.6034401504161698,
+            "p_value": 0.004975124378109453,
+            "beats_null": true,
+            "auc_mean_rate": 0.45657602962388855,
+            "auc_wheel_only": 0.4752596037230798
+          },
+          {
+            "subject": "NYU-45",
+            "eid": "51e53aff-1d5d-4182-a684-aba783d50ae5",
+            "n_units": 135,
+            "n_trials": 454,
+            "auc_within": 0.8361710841963607,
+            "null_mean": 0.583905191696466,
+            "null_p95": 0.6399529153710591,
+            "p_value": 0.004975124378109453,
+            "beats_null": true,
+            "auc_mean_rate": 0.5214537865933337,
+            "auc_wheel_only": 0.6091900220388898
+          }
+        ],
+        "auc_within_median": 0.6624469848651209,
+        "auc_within_mean": 0.7046242360992867,
+        "frac_animals_beating_pseudo_null": 1.0,
+        "mean_rate_baseline_median": 0.4930782000355724,
+        "wheel_only_baseline_median": 0.6091900220388898,
+        "stimulus_only_baseline_auc": 0.5
+      },
+      "cross_animal_repeated_site": {
+        "method": "leave-ONE-animal-out; FROZEN decoder in common normalized-depth-bin space (anatomically anchored, same coordinate); held-out animal NEVER in train, NO refit, NO held-out labels in the fit.",
+        "per_held_out": [
+          {
+            "held_out_subject": "ZFM-02368",
+            "n_train_animals": 2,
+            "auc_cross_animal_transfer": 0.4175905614513547,
+            "transfer_p_value": 0.14925373134328357,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.5285468666627142,
+            "individual_gap_depthbin": 0.11095630521135952
+          },
+          {
+            "held_out_subject": "ibl_witten_13",
+            "n_train_animals": 2,
+            "auc_cross_animal_transfer": 0.4371102355989006,
+            "transfer_p_value": 0.014925373134328358,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.5928078824804266,
+            "individual_gap_depthbin": 0.155697646881526
+          },
+          {
+            "held_out_subject": "NYU-45",
+            "n_train_animals": 2,
+            "auc_cross_animal_transfer": 0.36707428861194,
+            "transfer_p_value": 0.004975124378109453,
+            "transfer_beats_null": false,
+            "auc_within_animal_depthbin_ceiling": 0.6927622725411035,
+            "individual_gap_depthbin": 0.3256879839291634
+          }
+        ],
+        "auc_cross_animal_transfer_mean": 0.40725836188739845,
+        "auc_cross_animal_transfer_median": 0.4175905614513547,
+        "frac_held_out_animals_transfer_beats_null": 0.0,
+        "reproducible_across_animals": false
+      },
+      "shared_vs_individual": {
+        "note": "SHARED (transfers across animals = shared processing) and INDIVIDUAL (the transfer gap = does NOT transfer) are DISTINCT. A cross-animal decoder is NOT recovery of an individual's neural state.",
+        "shared_reproducible_component_auc_above_chance": -0.09274163811260155,
+        "individual_specific_gap_depthbin": 0.1974473120073496,
+        "individual_specific_gap_full_units": 0.29736587421188826,
+        "within_animal_full_ceiling_mean": 0.7046242360992867,
+        "within_animal_depthbin_ceiling_mean": 0.604705673894748,
+        "cross_animal_transfer_mean": 0.40725836188739845
+      },
+      "frozen_checkpoint": {
+        "held_out_subject": "ZFM-02368",
+        "live_auc": 0.4175905614513547,
+        "frozen_auc": 0.4175905614513547,
+        "retained_no_refit": true
+      }
+    }
+  },
+  "primary_region": "LP",
+  "leakage_safeguards": [
+    "pseudo-session null re-draws LABELS from the block prior only; the neural data is never altered and ONE recording is NEVER split into fake sessions (PRD NL03).",
+    "leave-ONE-animal-out: the held-out animal's trials are never in the training pool; animal IDs asserted disjoint; distinct subject per insertion.",
+    "within-session CV: held-out trials; z-score + ridge fit on TRAIN trials only.",
+    "cross-animal common space built from normalized DEPTH (anatomy), not from activity; the per-unit z-score for the depth feature is LABEL-FREE (unsupervised).",
+    "region labels from the Allen CCF atlas (iblatlas Beryl), not from responses.",
+    "frozen checkpoint reloaded in a fresh namespace, applied with NO refit."
+  ],
+  "verdict": "Primary region LP: within-session stimulus-side decoding is real (median AUC 0.751; 100% of animals beat the pseudo-session null; mean-rate baseline 0.497, wheel-only 0.553, stimulus-only 0.50). CROSS-ANIMAL repeated-site transfer of a FROZEN shared-space decoder to held-out animals: mean AUC 0.485 (NOT reproducible; 0% of held-out animals beat null). SHARED vs INDIVIDUAL (separate quantities): shared/reproducible component = -0.015 AUC above chance; individual-specific gap (within-animal ceiling minus cross-animal transfer) = +0.245 (full units) / +0.105 (matched depth-bin space). The shared component reflects cross-animal reproducible processing; the gap is individual-specific neural state that does NOT transfer. Evidence ceiling = cross_session_biological_generalization (decoding); NOT memory/synapse/identity."
+}

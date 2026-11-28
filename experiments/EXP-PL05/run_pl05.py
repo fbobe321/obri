@@ -2,7 +2,7 @@
 
 PRD v2.1 §9 (PL05) + §13 safeguards. We take the v2.1 candidate rule
 (``magnitude_dependent`` / receptor-aware three-factor in
-``obri/circuits/plastic_synapse.py`` — reused READ-ONLY, NEVER edited) and ablate
+``projectv/circuits/plastic_synapse.py`` — reused READ-ONLY, NEVER edited) and ablate
 one modeled mechanism at a time, then ask whether the KEY PL02/PL03 RESULTS deteriorate.
 
 A complex model is superior ONLY if evidence shows a meaningful advantage (§9). So this is a
@@ -55,7 +55,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "experiments", "EXP-PL02"))
 sys.path.insert(0, os.path.join(ROOT, "experiments", "EXP-PL03"))
 
-from obri.circuits.plastic_synapse import (  # noqa: E402  (READ-ONLY reuse)
+from projectv.circuits.plastic_synapse import (  # noqa: E402  (READ-ONLY reuse)
     MagnitudeDependentSynapse, PlasticityParams, baseline_gain_weights,
 )
 from synapse_ppr import ReleaseModel, fit_coupling_x  # noqa: E402  (READ-ONLY reuse)
@@ -129,7 +129,7 @@ class AblatedMagnitude(MagnitudeDependentSynapse):
         elig = pre if self.ablate_eligibility else self.a_pre
         rec = np.ones(self.n_post, dtype=np.float64) if self.ablate_receptor else self.receptor_mod
         M = np.outer(elig, d * rec)
-        # --- VALENCE-AWARE soft bound (PL12 mirror; obri/circuits/plastic_synapse.py:336-363).
+        # --- VALENCE-AWARE soft bound (PL12 mirror; projectv/circuits/plastic_synapse.py:336-363).
         # The soft bound follows the EFFECTIVE signed drive u = M * s_eff, so a net-potentiating
         # drive (u>0) self-limits toward g_max and a net-depressing one (u<0) toward g_min for BOTH
         # rec=+1 and rec=-1. For rec=+1 (M>=0): u_pos=M*s_pos, u_neg=M*s_neg -> bit-for-bit the old

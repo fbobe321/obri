@@ -15,7 +15,7 @@ current sink. Only a small set of biophysical DENSITIES is fit:
 e_pas is the measured resting potential; cm is fixed at the biophysical 1.0 so
 the membrane time constant is a *prediction* of (measured area x measured Rin),
 not a fit knob. HH kinetics are the classic squid formulation at 6.3 C (same
-honest limitation as obri/cellular/hh_neuron.py: human channel kinetics are
+honest limitation as projectv/cellular/hh_neuron.py: human channel kinetics are
 INFERRED, not these — this rung tests whether MEASURED MORPHOLOGY + conductance
 based modelling predicts the cell's held-out ephys better than a morphology-free
 point model, NOT that squid kinetics are correct).

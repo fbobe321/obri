@@ -1,0 +1,142 @@
+{
+  "experiment": "EXP-FISH00",
+  "title": "Fish1.5 larval-zebrafish CLEM structure-to-function: data-access qualification",
+  "prd": "PRD_CAUSAL_TWIN Flagship B",
+  "date": "2026-11-18",
+  "agent": "OBRI Agent (recon)",
+  "evidence_class": "data_characterization",
+  "method": "metadata + source-code + bounded sample reads only; no bulk download; no modeling",
+  "dataset": {
+    "name": "Fish1.5 / clem_zfish1",
+    "species": "larval zebrafish (Danio rerio)",
+    "region": "anterior hindbrain",
+    "same_animal": true,
+    "specimen_id": "clem_zfish1",
+    "paper": "Boulanger-Weill et al., Correlative light and electron microscopy reveals synaptic motifs for evidence accumulation in larval zebrafish",
+    "preprint_doi": "10.1101/2025.03.14.643363",
+    "counts": {
+      "em_cell_bodies_whole_volume_claimed": 62745,
+      "functionally_imaged_claimed": 15017,
+      "proofread_reconstructed_neurons_axons_OPEN": 301,
+      "optical_planes": 6,
+      "plane_spacing_um": 12,
+      "visual_stimuli": ["leftward_random_dots_100pct_coherence", "rightward_random_dots", "left_sine_grating", "right_sine_grating"]
+    }
+  },
+  "components": [
+    {
+      "component": "functional_calcium_dff",
+      "contents": "per-neuron trial-resolved and trial-averaged dF/F to 4 visual stimuli + unit_centroid + unit_centroid_ants_registered",
+      "route": "Zenodo record 19231045 file clem_zfish1_functional_data.h5 (mirror: Zenodo 16893093 fish1.5_functional_data.h5)",
+      "url": "https://zenodo.org/api/records/19231045/files/clem_zfish1_functional_data.h5/content",
+      "size_bytes": 589249712,
+      "credential": "none",
+      "auth_status": "OPEN",
+      "license": "CC-BY-4.0",
+      "proof": "HTTP 206 range read bytes 0-2047; HDF5 magic \\x89HDF4F0D0A1A0A confirmed",
+      "hdf5_schema": "groups neuron_{1..N}; datasets average_dff_{left,right}_{dots,sine}, dff_trials_{left,right}_{dots,sine}, unit_centroid, unit_centroid_ants_registered; dt=0.5s; stimulus ON ~20-60s"
+    },
+    {
+      "component": "functional_to_em_identity_table",
+      "contents": "per-proofread-neuron functional_id (functional ROI match or 'not functionally imaged'), functional classifier (e.g. motion_integrator), neurotransmitter (exc/inh), projection (ipsi/contra), hemisphere, nucleus_id/soma_id/axon_id/dendrite_id",
+      "route": "GitHub jboulanger91/Zebrafish_CLEM :: 1. Downloading_neuronal_morphologies_and_metadata/all_reconstructed_neurons.csv",
+      "rows": 301,
+      "credential": "none",
+      "auth_status": "OPEN",
+      "license": "CC-BY (repository)",
+      "proof": "header + first data rows read; functional_id and classifier columns present",
+      "same_cell_link": "explicit, author-assigned (functional_id), not merely spatial"
+    },
+    {
+      "component": "structural_connectivity_proofread_circuit",
+      "contents": "301 reference-mapped neurons/axons: SWC/OBJ morphology + presynapses_mapped.csv + postsynapses_mapped.csv (partner EM root_id + synapse centroid + size)",
+      "route": "Zenodo record 19231045 file traced_axons_neurons.zip",
+      "url": "https://zenodo.org/api/records/19231045/files/traced_axons_neurons.zip/content",
+      "size_bytes": 5594632503,
+      "credential": "none",
+      "auth_status": "OPEN",
+      "license": "CC-BY-4.0",
+      "proof": "HTTP 206; ZIP64 EOCD+central-directory parsed (12960 entries, 5877 real members, 301 presyn + 301 postsyn + 301 swc); single presynapse CSV range-extracted and inflated -> '576460752746252070 311.105 604.650 141.080 0.500'",
+      "synapse_csv_schema": "partner_root_id x y z size (reference-mapped coords); synapses are PREDICTED, size-thresholded (size>44 -> valid)"
+    },
+    {
+      "component": "reference_brain_registration_field",
+      "contents": "ANTs inverse deformation field to warp between functional-imaging space and EM/Z-Brain reference",
+      "route": "Zenodo record 19231045 file ANTs_dfield_inverse.nii.gz",
+      "url": "https://zenodo.org/api/records/19231045/files/ANTs_dfield_inverse.nii.gz/content",
+      "size_bytes": 1750249739,
+      "credential": "none",
+      "auth_status": "OPEN",
+      "license": "CC-BY-4.0",
+      "proof": "HTTP 206 range read; gzip magic 1F8B08 confirmed"
+    },
+    {
+      "component": "full_volume_connectivity_segmentation_meshes",
+      "contents": "live synapse query for ANY segment, complete ~62,745-cell segmentation, arbitrary meshes, ongoing proofreading",
+      "route": "CAVE datastack lichtman_zebrafish_hindbrain @ https://proofreading.zetta.ai; CloudVolume graphene://https://data.proofreading.zetta.ai/segmentation/api/v1/lichtman_zebrafish_hindbrain_001",
+      "credential": "CAVE token AND admin-created account",
+      "auth_status": "AUTH_GATED",
+      "license": "CC-BY (per release site)",
+      "proof": "CAVE_setup notebook: new user must email admin to create account; token via auth.setup_token; neuroglancer state is middleauth+ (Gmail login)",
+      "owner_auth_step": {
+        "1_request_account": "email boulangerweill@fas.harvard.edu for a CAVE account on lichtman_zebrafish_hindbrain @ proofreading.zetta.ai (editing privileges via https://forms.gle/oCB8kjXzkWYQEbYL8)",
+        "2_token": "caveclient.auth.AuthClient(server_address='https://proofreading.zetta.ai').setup_token(make_new=True); auth.save_token(token=..., overwrite=True)",
+        "3_verify": "CAVEclient('lichtman_zebrafish_hindbrain', server_address='https://proofreading.zetta.ai').info.get_datastack_info()['synapse_table']"
+      }
+    }
+  ],
+  "access_verdict": {
+    "bounded_structure_to_function_on_released_circuit": "RUNNABLE_NOW_OPEN",
+    "whole_volume_scaling": "BLOCKED_PENDING_ADMIN_CAVE_ACCOUNT",
+    "notes": "The released 301-neuron evidence-accumulation circuit (functional dF/F + explicit functional_id + proofread synaptic connectivity + ANTs field) needs NO auth. CAVE auth is required only to go beyond the 301 released neurons to the whole ~62,745-cell volume."
+  },
+  "same_vs_same": {
+    "same_animal": true,
+    "same_tissue_volume": true,
+    "same_neuron": "YES_author_assigned_via_functional_id",
+    "same_synapse_functional": false,
+    "connectome_nature": "PREDICTED synapses (size-thresholded) on PROOFREAD skeletons; synapse size != functional weight; calcium != spikes"
+  },
+  "registration_reliability": {
+    "mechanism": "ANTs cross-modal warp of functional centroids into reference frame + author-assigned functional_id (nearest-soma match); NOT ground-truth 1:1",
+    "open_artifacts_to_quantify": ["ANTs_dfield_inverse.nii.gz", "unit_centroid vs unit_centroid_ants_registered", "EM soma coords (SWC/OBJ)"],
+    "gate": "compute per-cell functional-ROI->EM-soma residual distance + match ambiguity (2nd-nearest / local soma density); report unambiguous-match fraction BEFORE any structure->function claim",
+    "published_single_number_found": false,
+    "stop_condition_link": "if matches ambiguous at inter-soma spacing -> under-identified -> PRD stop"
+  },
+  "bounded_circuit": {
+    "name": "anterior-hindbrain visual evidence-accumulation / motion-integration circuit",
+    "functional_classes": "~4 functional/morphological classes incl. motion_integrator; recurrent excitation + interhemispheric & ipsilateral inhibition",
+    "drive": "optic-flow motion-direction discrimination (random dots + sine gratings)"
+  },
+  "reproduce_baseline_plan": {
+    "target": "directional class x class pre->post synaptic connectivity matrix (paper make_connectivity_matrices.py)",
+    "inputs_all_open": ["all_reconstructed_neurons.csv", "*_presynapses_mapped.csv", "*_postsynapses_mapped.csv"],
+    "needs_cave_token": false,
+    "evidence_class": "data_characterization"
+  },
+  "structure_to_function_test": {
+    "design": "HELD_OUT_RESPONSE (observational dataset; NO causal perturbation) -- NOT held-out-intervention (contrast Flagship A C. elegans optogenetics)",
+    "held_out_axes": ["withheld stimulus condition (fit dots -> predict sine gratings)", "withheld matched neurons", "predict neuron response from synaptic-input responses"],
+    "primary_metric": "per-neuron predictive R2 / correlation on withheld responses with bootstrap CIs; network-level predicted vs measured class-pair coupling",
+    "baselines_to_beat": ["stimulus-only", "class-matched generic network (edges shuffled, class+E/I preserved)", "degree/weight-preserving connectivity nulls", "population-average / nearest-functional-neighbor"],
+    "test_condition": "real measured (proofread) connectivity",
+    "falsification": "if real connectivity does not significantly exceed class-matched + null networks on withheld responses (overlapping CIs) -> connectome adds no measurable predictive value (preserved negative)",
+    "identifiability_checks": ["registration-reliability gate", "held-out responses/neurons never touch model selection/normalization/edge-weight tuning (independent reviewer)", "calcium != spikes observation model"],
+    "evidence_ceiling": "held_out_biological_prediction (NOT causal validation; NOT mind-upload; NOT synaptic-weight recovery)"
+  },
+  "blockers": [
+    "whole-volume connectivity (~62,745 cells) + live synapse queries need admin-created CAVE account (email owner; not self-serve) -- released 301-neuron circuit is OPEN",
+    "registration reliability unproven numerically -- must compute per-cell residual + ambiguity from open ANTs field + centroids",
+    "observational dataset -- ceiling is held-out-RESPONSE, not causal validation",
+    "large files (zip 5.59 GB, dfield 1.75 GB) -- per-member ZIP64 range extraction proven; no bulk mirror"
+  ],
+  "guardrails": {
+    "qualification_only": true,
+    "no_bulk_download": true,
+    "no_pii": "fish",
+    "do_not_substitute_generic_connectome_unlabeled": true,
+    "do_not_treat_different_animals_as_same": "independent whole-brain EM (biorxiv 2025.06.12.659365) is a DIFFERENT fish",
+    "credential_not_bypassed": true
+  }
+}

@@ -8,7 +8,7 @@ Yamada — confirmed request-only) or the already-known DANDI sets (000727, 0018
 001850, 001603). Tie each candidate to a specific **open** OBRI question.
 
 **Method:** DANDI REST API sweep (`search`, assets, versions) + bounded NWB **header streaming** via
-HTTP range requests (the `obri/living/fly_nwb.py` pattern; nothing downloaded in bulk) + WebSearch
+HTTP range requests (the `projectv/living/fly_nwb.py` pattern; nothing downloaded in bulk) + WebSearch
 across Zenodo/figshare/GEO/OSF/BioStudies/Dryad. Reproducible verification:
 `experiments/EXP-NEWDATA01/verify_000289.py`.
 

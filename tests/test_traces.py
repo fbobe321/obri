@@ -6,8 +6,8 @@ HH tests skip if NEURON is absent (optional Track-B/neuron-engine dependency).
 import numpy as np
 import pytest
 
-from obri.living.reconstruction import Passive
-from obri.cellular import traces
+from projectv.living.reconstruction import Passive
+from projectv.cellular import traces
 
 
 def _step(amp_pA, dt_s=1e-4, dur_s=0.5, onset_s=0.05):
@@ -110,7 +110,7 @@ neuron = pytest.importorskip("neuron", reason="NEURON optional")
 
 
 def test_hh_trace_fires_on_strong_step():
-    from obri.cellular import hh_neuron
+    from projectv.cellular import hh_neuron
     p = Passive(rin_Mohm=80.0, tau_ms=15.0, vrest_mV=-65.0)
     i, dt = _step(800.0, dur_s=0.3)
     V, idx = hh_neuron.simulate_hh_trace(i, dt, p, gnabar=0.12, gkbar=0.036)

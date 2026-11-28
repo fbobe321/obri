@@ -38,8 +38,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from obri.synapses.chemical import TsodyksMarkram            # noqa: E402
-from obri.experiments import ExperimentRegistry, Scorecard   # noqa: E402
+from projectv.synapses.chemical import TsodyksMarkram            # noqa: E402
+from projectv.experiments import ExperimentRegistry, Scorecard   # noqa: E402
 
 DATA = os.path.join(ROOT, "data", "raw", "aisynphys", "measured_dynamics.json")
 TRAIN_MS = [i * 20.0 for i in range(8)]          # 8 pulses @ 50 Hz

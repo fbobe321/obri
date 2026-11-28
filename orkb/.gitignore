@@ -1,0 +1,9 @@
+# ORKB — NEVER commit DB data or the pinned source snapshot (data lives on .20 local + NAS, not git).
+sources/
+_deploy/
+*.dump
+*.log
+pgdata/
+pgenv/
+__pycache__/
+*.pyc

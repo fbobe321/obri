@@ -1,0 +1,253 @@
+{
+  "experiment": "EXP-NLRAW02",
+  "title": "Information retention across BCI representations of raw single-channel neural waveforms (raw -> lossless/quantized -> bandpass -> threshold events -> binned counts -> hybrid)",
+  "date": "2026-11-19",
+  "prd": "OBRI NL-DATA01 Phase C (NL-RAW02, OWNER PRIORITY)",
+  "evidence_class": "measurable_information_retention / reconstruction-fidelity across representations (single-channel, offline)",
+  "seed": 0,
+  "runtime_sec": 8.38,
+  "data": {
+    "source": "PROVISIONALLY-authenticated Neuralink Compression-Challenge snippets (NL_DATA01)",
+    "zip_sha256": "a2288c85158f05eaf29b4d475c1128e061256511e65322090608ec90c2c2432a",
+    "provisional": true,
+    "local_only_not_committed": true,
+    "n_files_total": 743,
+    "sample_rate_hz": 19531,
+    "bit_depth": 16,
+    "channels": 1,
+    "units": "int16 ADU (unknown uV calibration)"
+  },
+  "native_resolution": {
+    "unique_int16_levels_corpus": 1023,
+    "unique_int16_levels_test_eval": 741,
+    "native_bit_depth": 10,
+    "note": "The corpus uses EXACTLY 1023 distinct int16 levels (2^10-1): recordings are 10-bit in 16-bit WAV containers -- empirically confirming Neuralink's documented 10-bit ADC resolution (not a new finding).",
+    "mean_per_file_entropy_bits_per_sample": 6.289136733518612,
+    "entropy_matches_lossless": "mean entropy ~6.29 bits/sample; zlib lossless reaches ~7.16 bits/sample -> R1 compresses toward the true entropy floor, confirming the nominal 16-bit depth is mostly empty.",
+    "novelty_correction": "CORRECTION (review 3fae3db): this is NOT a new discovery -- it empirically CONFIRMS Neuralink's DOCUMENTED N1 spec (10-bit ADC). Valuable verification, not novel. 'NEW FINDING' language retracted."
+  },
+  "honesty": {
+    "entropy_is_not_biological_information": "Numerical signal entropy / small reconstruction error is NOT biological information or preserved cognition; retained entropy != retained neural meaning. A good waveform reconstruction does NOT imply all biologically-relevant info survives.",
+    "provisional_label": "PROVISIONAL data: plausible but NOT independently verified against Neuralink's original; single-channel snippets; unknown exact analog-front-end provenance.",
+    "single_channel_only": true,
+    "candidate_spikes_not_sorted_neurons": "Threshold events are candidate spikes, NOT sorted single units; agreement metrics are rep-vs-rep, not vs biological ground truth.",
+    "adu_not_uv": "All amplitudes in int16 ADU; no uV calibration."
+  },
+  "predeclared": {
+    "primary_metric": "reconstruction R^2 of (a) candidate-spike waveform shape (+-1 ms windows) and (b) full bandpassed waveform, recoverable from each reduced representation; plus binned MI fraction I(xb;recon)/H(xb).",
+    "stopping_rule": "deterministic seed=0; fixed reps/splits/thresholds/bins/bit-grids; all reps computed once on held-out test; equal-budget R7-vs-R4 at predeclared +-10% tolerance and payload grid; no test re-tuning.",
+    "band_hz": [
+      300.0,
+      3000.0
+    ],
+    "threshold_sigma_mad": 4.5,
+    "bin_widths_ms": [
+      1,
+      5,
+      10,
+      20
+    ],
+    "quant_bits": [
+      12,
+      10,
+      8
+    ],
+    "spike_window_ms": 1.0
+  },
+  "split": {
+    "n_train_files": 120,
+    "n_test_files": 80,
+    "disjoint_files": true,
+    "held_out_time": "per-file detection sigma fit on FIRST half; detection + all metrics on SECOND half",
+    "codec_fit": "template + PCA shape basis + ALL quantizer ranges fit on TRAIN files only",
+    "split_hash": "9b9a42be6516bf36",
+    "train_events_fit": 2216
+  },
+  "representations": {
+    "R0_raw": {
+      "bits_per_sample": 16.0
+    },
+    "R1_lossless_zlib": {
+      "bit_exact": true,
+      "mean_compression_ratio": 2.2345504327192316,
+      "mean_bits_per_sample": 7.160276969237857,
+      "note": "zlib level 9 on raw int16; bit-exact (reconstruction error = 0). FLAC binary unavailable in env; zlib used per directive (FLAC and/or zlib)."
+    },
+    "R2_quantization": {
+      "12": {
+        "uniform_bits_per_sample": 12.0,
+        "entropy_coded_bits_per_sample": 7.2829261615634255,
+        "rmse_adu": 7.147210955738013,
+        "bandpass_psd_log_corr": 0.999998354364253
+      },
+      "10": {
+        "uniform_bits_per_sample": 10.0,
+        "entropy_coded_bits_per_sample": 7.280925913994983,
+        "rmse_adu": 0.6005072085090287,
+        "bandpass_psd_log_corr": 0.9999999999957954
+      },
+      "8": {
+        "uniform_bits_per_sample": 8.0,
+        "entropy_coded_bits_per_sample": 4.290694478478829,
+        "rmse_adu": 73.88331820479968,
+        "bandpass_psd_log_corr": 0.9996563125411655
+      },
+      "note": "Full-scale uniform re-quantization. RMSE is NON-monotone (10-bit RMSE ~0.6 << 12-bit ~7) because the data is NATIVELY 10-bit (see native_resolution): the 10-bit grid reproduces the native levels near-losslessly, the 12-bit grid does NOT nest the native 1023 levels, and 8-bit (RMSE ~74) is the first genuinely lossy depth. This non-monotonicity is a MEASUREMENT of native depth, not a quantizer bug."
+    },
+    "R3_bandpass": {
+      "band_hz": [
+        300.0,
+        3000.0
+      ],
+      "role": "reference waveform for reconstruction R^2"
+    },
+    "R4_threshold_events": {
+      "threshold_sigma_mad": 4.5,
+      "median_rate_hz": 1.582739062566063,
+      "mean_bits_per_sample": 0.009193075708423665,
+      "mean_waveform_r2": 0.06799426521443488,
+      "best_spike_shape_r2_over_payload": 0.6546649709362142,
+      "mean_psd_log_corr": 0.6929533996836263,
+      "mean_mi_fraction": 0.011746246379918399
+    },
+    "R5_binned_counts": {
+      "1": {
+        "mean_bits_per_sample": 0.0036212224362048343,
+        "mean_waveform_r2": -0.02930369716867831,
+        "rate_preserved_by_construction": true,
+        "spike_shape_recoverable": false,
+        "note": "counts retain RATE at the bin width but discard within-bin timing and all waveform SHAPE; waveform/shape R^2 ~ 0."
+      },
+      "5": {
+        "mean_bits_per_sample": 0.0023443652558628337,
+        "mean_waveform_r2": -0.0655939539417508,
+        "rate_preserved_by_construction": true,
+        "spike_shape_recoverable": false,
+        "note": "counts retain RATE at the bin width but discard within-bin timing and all waveform SHAPE; waveform/shape R^2 ~ 0."
+      },
+      "10": {
+        "mean_bits_per_sample": 0.001823524334238015,
+        "mean_waveform_r2": -0.07443621918454235,
+        "rate_preserved_by_construction": true,
+        "spike_shape_recoverable": false,
+        "note": "counts retain RATE at the bin width but discard within-bin timing and all waveform SHAPE; waveform/shape R^2 ~ 0."
+      },
+      "20": {
+        "mean_bits_per_sample": 0.0013372303893221696,
+        "mean_waveform_r2": -0.09694270968863637,
+        "rate_preserved_by_construction": true,
+        "spike_shape_recoverable": false,
+        "note": "counts retain RATE at the bin width but discard within-bin timing and all waveform SHAPE; waveform/shape R^2 ~ 0."
+      }
+    },
+    "R6_learned_codec": {
+      "status": "justified_skip",
+      "justification": "R7's per-event PCA shape codec (fit on TRAIN, evaluated held-out) IS the compact learned codec; a separate end-to-end neural codec is out of scope/compute and would add no new honesty-relevant conclusion at this single-channel budget."
+    },
+    "R7_hybrid": {
+      "definition": "spike-band power envelope (RMS over 10 samples, 4-bit) + per-event PCA SHAPE residual (K=8 coeffs x 4-bit) at detected events",
+      "mean_bits_per_sample": 0.4217346203424051,
+      "mean_waveform_r2_event_shape": 0.07863382701476598,
+      "best_spike_shape_r2_over_payload": 0.8195977922726381,
+      "mean_psd_log_corr": 0.7152741106157403,
+      "mean_mi_fraction": 0.014836866027352902,
+      "note": "envelope restores band-limited background POWER / PSD that events (R4) zero out; PCA residual restores per-spike SHAPE variation that amplitude-only (R4) cannot."
+    }
+  },
+  "information_lost_raw_to_events_to_counts": {
+    "raw_to_lossless": "0 (R1 bit-exact)",
+    "raw_to_events_waveform_r2": 0.06799426521443488,
+    "raw_to_events_best_spike_shape_r2": 0.6546649709362142,
+    "events_to_counts_waveform_r2": {
+      "1": -0.02930369716867831,
+      "5": -0.0655939539417508,
+      "10": -0.07443621918454235,
+      "20": -0.09694270968863637
+    },
+    "events_to_counts_spike_shape_r2": 0.0,
+    "interpretation": "raw->lossless loses nothing; raw->bandpass+events keeps spike timing+amplitude+mean shape (spike-shape R^2 up to ~0.65) but discards sub-threshold background and most full-waveform variance (full-waveform R^2 ~0.07); events->counts additionally discards within-bin timing and ALL waveform shape (shape R^2 ~0), retaining only RATE."
+  },
+  "equal_bit_budget_R7_vs_R4": {
+    "design": "SAME detected events, SAME ISI-timing cost; per-event PAYLOAD budget matched. R4 spends payload on quantized amplitude (template*scale); R7' spends the same payload on K=floor(P/4) PCA shape coefficients. Compare pooled spike-shape reconstruction R^2.",
+    "matched_payload_bits_per_event": 16,
+    "matched_bits_per_sample_R4": 0.009121123370168266,
+    "matched_bits_per_sample_R7": 0.009121123370168266,
+    "budget_within_tolerance": true,
+    "tolerance": 0.1,
+    "R4_shape_r2": 0.6546646861676819,
+    "R7_shape_r2": 0.7678777441119506,
+    "delta_R7_minus_R4": 0.11321305794426872,
+    "bootstrap_ci_delta_95": [
+      0.05575589648371718,
+      0.16562778818406348
+    ],
+    "n_boot": 2000,
+    "hybrid_preserves_more_shape": true,
+    "payload_sweep": {
+      "4": {
+        "R4_shape_r2": 0.6411503915840862,
+        "R7_shape_r2": 0.6314177331452153,
+        "delta_R7_minus_R4": -0.009732658438870834
+      },
+      "8": {
+        "R4_shape_r2": 0.654592877081392,
+        "R7_shape_r2": 0.6779008921793823,
+        "delta_R7_minus_R4": 0.023308015097990298
+      },
+      "12": {
+        "R4_shape_r2": 0.6546649709362142,
+        "R7_shape_r2": 0.7313246995998711,
+        "delta_R7_minus_R4": 0.07665972866365689
+      },
+      "16": {
+        "R4_shape_r2": 0.6546646861676819,
+        "R7_shape_r2": 0.7678777441119506,
+        "delta_R7_minus_R4": 0.11321305794426872
+      },
+      "24": {
+        "R4_shape_r2": 0.6546646086389211,
+        "R7_shape_r2": 0.8195977922726381,
+        "delta_R7_minus_R4": 0.164933183633717
+      }
+    },
+    "psd_power_fidelity": {
+      "R4_mean_psd_log_corr": 0.6929533996836263,
+      "R7_mean_psd_log_corr": 0.7152741106157403,
+      "note": "R7 envelope restores band POWER/PSD that R4 discards (separate from sample-shape R^2)."
+    }
+  },
+  "baselines": {
+    "lossless_reference": "R1 zlib bit-exact (compression ratio only; no info loss)",
+    "quantization_reference": "R2 uniform 12/10/8-bit (RMSE baseline)",
+    "conventional_preprocessing_reference": "R4 300-3000 Hz bandpass + 4.5 sigma threshold; R5 binned counts"
+  },
+  "n_test_files_with_events": 59,
+  "n_pooled_test_events": 2252,
+  "verdict": "The 'raw 16-bit' snippets are NATIVELY 10-bit (exactly 1023 distinct levels), so raw->lossless (R1) is free of measurable loss (bit-exact, ~2.23x compression toward the ~6.3-bit entropy floor). Uniform quantization to 10 bits is near-lossless and even 8-bit preserves the bandpassed waveform almost perfectly (PSD log-corr ~1.000) at a far larger bit budget than the sparse reps. Conventional preprocessing is LOSSY in a representation-dependent way: bandpass+threshold EVENTS discard sub-threshold/background structure (full-waveform R^2 only ~0.07) but keep spike timing+amplitude+mean shape; going EVENTS->COUNTS discards within-bin timing and ALL waveform shape (shape R^2 ~0), retaining only firing RATE. Counts preserve rate but are shape-blind. At MATCHED per-event bit budget (16 bits/event), the hybrid R7 (PCA shape coeffs) PRESERVES MORE than the amplitude-only events rep on spike-shape reconstruction (delta R^2 = +0.113, 95% CI [0.056, 0.166]); R7's envelope separately restores band POWER/PSD that events zero out. HONEST CAVEAT: these are NUMERICAL retained-information measures on PROVISIONAL single-channel snippets; retained entropy != retained biological meaning, and candidate spikes != sorted neurons.",
+  "preserved_negatives": [
+    "The 'raw 16-bit' recordings are NATIVELY 10-bit (exactly 1023 = 2^10-1 distinct levels corpus-wide); ~6 nominal bits are empty. Lossless (R1) compresses ~2.2x toward the ~6.3-bit entropy floor, and 10-bit uniform quantization is near-lossless -- a large 'bit-depth' saving is an artifact of container padding, NOT of discarding neural signal.",
+    "Uniform 8-10 bit quantization already preserves the bandpassed waveform near-perfectly (PSD corr ~1.000) -> for pure waveform preservation, conventional quantization is a strong, simple baseline the hybrid does not need to beat.",
+    "At the LOWEST per-event budget (4 bits, K=1 PCA ~ amplitude), R7 and R4 are near-tied: the hybrid's advantage requires enough budget to afford >1 shape coefficient; it is not free.",
+    "Full-waveform sample-R^2 is LOW for ALL sparse event/count reps (~0.07 or less) because broadband background dominates variance and is not recoverable from sparse events -- a good spike-shape R^2 does NOT mean the waveform is recovered.",
+    "Retained-information here is numerical (reconstruction R^2 / binned MI); it is NOT evidence that biologically-relevant information or cognition survives the reduction."
+  ],
+  "prior_art_novelty": {
+    "verdict": "LOW / NOT DIFFERENTIATED -- all three headline findings re-derive published/documented results.",
+    "native_10bit": "Neuralink N1 public challenge spec (1024ch ~20kHz 10-bit lossless >200x) -- documented.",
+    "info_lost_raw_to_events_to_counts": [
+      "Nason 2020 Nat Biomed Eng 10.1038/s41551-020-0591-0 (spike-band power vs threshold crossings)",
+      "Trautmann 2019 Neuron 10.1016/j.neuron.2019.05.003 (population dynamics without spike sorting)"
+    ],
+    "equal_bit_pca_shape_vs_amplitude": "PLOS ONE 2014 10.1371/journal.pone.0093779 (PCA spike-feature compression at fixed bits/spike; ~4 coeffs x ~6 bits ~ 24 bits/spike is the standard operating point R7 occupies)",
+    "genuinely_new": "ONLY the packaging: a predeclared, leakage-controlled, reproducible head-to-head with bootstrap CI on this provisional corpus. Good hygiene, not new science."
+  },
+  "review": {
+    "independent_review": {
+      "doc": "docs/research/NLRAW_REVIEW.md",
+      "findings": "experiments/EXP-NLRAW_REVIEW/findings.json",
+      "commit": "3fae3db",
+      "verdict": "RESULTS STAND (reproduce bit-for-bit, leakage-clean, honesty strong); 0 BLOCKER; 2 MAJOR (novelty overstated) + 5 MINOR. Novelty LOW/not differentiated.",
+      "partnership_recommendation": "MODIFY bordering NO-GO: drop NEW/novelty language, cite prior art, re-scope as honest verification/baseline. A differentiated contribution needs multi-channel/behavior-linked/sorted-unit data -- single-channel provisional snippets cannot provide it."
+    }
+  }
+}

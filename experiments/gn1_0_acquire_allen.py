@@ -24,9 +24,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from obri.cellular import allen  # noqa: E402
-from obri.provenance import Manifest, Artifact, sha256_file  # noqa: E402
-from obri.uncertainty import Provenance, UncertaintyLedger  # noqa: E402
+from projectv.cellular import allen  # noqa: E402
+from projectv.provenance import Manifest, Artifact, sha256_file  # noqa: E402
+from projectv.uncertainty import Provenance, UncertaintyLedger  # noqa: E402
 
 DEFAULT_SPECIMEN = 508279351
 

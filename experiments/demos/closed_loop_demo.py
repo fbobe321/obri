@@ -24,12 +24,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from obri.connectome import generators
-from obri.connectome.generators import degree_preserving_shuffle
-from obri.embodiment import ClosedLoop, MotorInterface, SensoryInterface, ToyBody
-from obri.experiments import ExperimentRegistry, Scorecard
-from obri.models import get_model
-from obri.simulators import SimulationRuntime
+from projectv.connectome import generators
+from projectv.connectome.generators import degree_preserving_shuffle
+from projectv.embodiment import ClosedLoop, MotorInterface, SensoryInterface, ToyBody
+from projectv.experiments import ExperimentRegistry, Scorecard
+from projectv.models import get_model
+from projectv.simulators import SimulationRuntime
 
 
 def build_loop(connectome, seed: int) -> tuple[ClosedLoop, ToyBody]:

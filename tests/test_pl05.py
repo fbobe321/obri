@@ -18,7 +18,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "experiments", "EXP-PL05"))
 
-from obri.circuits.plastic_synapse import (  # noqa: E402
+from projectv.circuits.plastic_synapse import (  # noqa: E402
     MagnitudeDependentSynapse, PlasticityParams,
 )
 import run_pl05 as P  # noqa: E402

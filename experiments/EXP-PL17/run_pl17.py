@@ -64,7 +64,7 @@ for p in (ROOT,
 # READ-ONLY reuse of the two statistics under test (modules do not run on import).
 import run_pl10 as P10                              # noqa: E402  timing model + lobe_stats (PL10)
 import run_pl16 as P16                              # noqa: E402  partial_spearman + generators (PL16)
-from obri.circuits.plastic_synapse import PlasticityParams  # noqa: E402  READ-ONLY frozen params
+from projectv.circuits.plastic_synapse import PlasticityParams  # noqa: E402  READ-ONLY frozen params
 
 RESULTS = os.path.join(_HERE, "results_pl17.json")
 SEED = 0
@@ -369,7 +369,7 @@ def main():
                        "transfer; e3_biological = not_evaluable.",
         "reused_read_only": ["experiments/EXP-PL10/run_pl10.py",
                              "experiments/EXP-PL16/run_pl16.py",
-                             "obri/circuits/plastic_synapse.py (PlasticityParams)"],
+                             "projectv/circuits/plastic_synapse.py (PlasticityParams)"],
         "timing_axis_PL10_E1": timing,
         "weight_sign_axis_PL16_partialcorr": weight,
     }

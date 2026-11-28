@@ -1,0 +1,98 @@
+{
+  "review": "EXP-SYNPHYS01_REVIEW",
+  "experiment_under_review": "EXP-SYNPHYS01",
+  "reviewer": "OBRI Independent Reviewer (adversarial; Flagship C / H1)",
+  "date": "2026-11-19",
+  "commit_under_review": "8d503ea",
+  "role": "adversarial independent review; did NOT implement; did NOT edit the experiment, result JSON, tests, scoreboard, manifests, PRDs, or any other experiment",
+  "bottom_line": {
+    "verdict": "MIXED RESULT STANDS",
+    "structure_function_dissociation_real": true,
+    "measured_beats_proxy_on_rank_robust_and_leakage_free": true,
+    "residual_92pct_framing_honest": true,
+    "blockers": 0,
+    "majors": 0,
+    "minors": 4,
+    "defect_that_changes_verdict": "none",
+    "pytest": "12 passed (reviewer-run; matches the 12-passed claim in RESULTS.md)",
+    "numbers_reproduced_from_db": true
+  },
+  "what_i_verified_myself": [
+    "Ran .venv/bin/python -m pytest tests/test_synphys01.py -q -> 12 passed (did not trust the claim).",
+    "Re-ran run_function + run_structure from the local DB via module import (no write to result JSON). EVERY committed number reproduced to full float precision at seed=0.",
+    "Confirmed experiment-grouped 5-fold split is genuinely disjoint (in-code asserts pass; grouped_kfold leak-free test passes).",
+    "Correlated each M1 feature with log|psp| to test circular magnitude leakage.",
+    "Diagnostic: within-experiment demeaning of OOF predictions to probe the negative-R2/positive-Spearman mechanism.",
+    "git status clean on experiments/EXP-SYNPHYS01/, tests/test_synphys01.py, docs/research/SYNPHYS01_RESULTS.md, data-manifests/allen_synphys.yaml -> no drift; .sqlite gitignored and untracked."
+  ],
+  "reproduced_numbers": {
+    "clean_rows": 2081,
+    "n_modeled": 2078,
+    "n_dropped_zero_amp": 3,
+    "var_logpsp": 0.5637065148928329,
+    "B1_r2": 0.0750001891407861,
+    "B1_spearman": 0.30517814498964585,
+    "B2_r2": -0.08735411963003914,
+    "M1_r2": -0.017240161285363875,
+    "M1_spearman": 0.5715891716490419,
+    "M1_minus_B2_r2_ci_excludes_zero": false,
+    "M1_minus_B2_spearman_mean": 0.24738361710115714,
+    "M1_minus_B2_spearman_ci": [0.21551816824266018, 0.28205792021160164],
+    "M1_minus_B2_spearman_ci_excludes_zero": true,
+    "M1_minus_B1_spearman_ci_excludes_zero": true,
+    "M1_psc_minus_B2_r2_ci_excludes_zero": true,
+    "structure_auc": 0.7089263310331856,
+    "structure_auc_ci": [0.6939463317125367, 0.723308107487468],
+    "structure_auc_distance_only": 0.6510954129575515,
+    "structure_auc_celltypepair_only": 0.7083904352143194,
+    "all_match_committed_json": true
+  },
+  "checks": {
+    "1_tests": {
+      "severity": "OK",
+      "verdict": "12 passed, reviewer-run. The suite covers estimator primitives (ridge recovers + beats mean, R2/Spearman bounds, AUC known cases, grouped-kfold leak-free, train-only encoder excludes unseen labels) AND committed-result assertions (suitability counts, experiment-level split, bootstrap CIs present, measured-vs-proxy present, psp labeled aggregate-not-single-synapse, persistent-state flagged NOT addressable, no .sqlite committed)."
+    },
+    "2_reproduction": {
+      "severity": "OK",
+      "verdict": "Full reproduction from the DB at seed=0 is exact to float precision for B1 R2 (0.0750), M1 Spearman (0.5716) vs B2 (0.3240), structure AUC (0.7089), and every measured-vs-proxy CI. Determinism confirmed. B0 Spearman is slightly negative (-0.055) as expected for a constant predictor under rank correlation."
+    },
+    "3_leakage_audit": {
+      "severity": "OK",
+      "split_grouped_by_experiment": "YES. grouped_kfold assigns whole experiment_ids to folds; run_function and run_structure both assert train/test group-disjointness and the asserts pass on the real data.",
+      "train_only_fit": "YES. Per fold a fresh Encoder is fit on TRAIN rows only: one-hot vocabularies, numeric impute means + std (scaler), B1 cell-type-pair means, and grand mean are all train-computed. Ridge alpha is chosen by inner 3-fold grouped CV on TRAIN only (refitting the encoder inside each inner fold). Unseen test-only cre_type labels collapse to all-zero one-hots (verified by test and by design).",
+      "circular_psp_leakage_in_M1": "NO. The M1 features are genuinely distinct measured quantities, not re-measures of psp. Empirical signature: paired_pulse_ratio_50hz correlates with log|psp| at Spearman +0.454 but Pearson only +0.047; stp_induction_50hz Spearman -0.525 / Pearson -0.358; latency Spearman -0.190 / Pearson -0.141. High rank + low linear coupling is the fingerprint of a REAL biological relationship (release-probability couples depression/facilitation to strength), NOT arithmetic re-derivation of amplitude. If these were derived from the same psp fit they would inflate held-out R2 (linear); instead they lift only rank (Spearman), exactly the reported result.",
+      "psc_correctly_excluded": "YES. psc_amplitude is the genuinely redundant re-measure (Spearman +0.734 with log|psp|; same synapse measured in voltage- vs current-clamp). It is EXCLUDED from M1 and quarantined as M1_psc_ref, explicitly labeled an upper-reference. Its CI-separated small R2 gain (+0.041) is correctly NOT used as evidence of distinct functional information.",
+      "conclusion": "The measured-beats-proxy-on-RANK claim (M1-B2 Spearman +0.247, CI [0.216,0.282], CI-separated; M1-B1 +0.266 CI-separated) is robust and leakage-free."
+    },
+    "4_residual_92pct_honesty": {
+      "severity": "MINOR",
+      "verdict": "Honest but could be crisper. The 92.5% figure = 1 - B1 R2 on held-out log|psp|, i.e. variance NOT captured by the strongest proxy. The verdict wording ('NOT captured by proxies') is literally correct, and the JSON note calls it an 'upper bound' on the unexplained/measured-function component, and the Spearman gain is cited as evidence SOME residual is real structured signal. What is NOT spelled out in plain language anywhere: the residual also contains measurement noise + biological trial-to-trial variability, so the recoverable individual/connection-specific signal is STRICTLY LESS than 92%. The JSON note's phrase 'irreducible measured-function component' is slightly loose (the residual is an upper bound on, not an estimate of, recoverable function info).",
+      "correction_for_director": "Add one sentence stating the ~92% is an upper bound on unexplained variance that includes measurement + trial-to-trial noise, so recoverable connection-specific signal is < 92%; soften 'irreducible measured-function component'."
+    },
+    "5_negative_r2_positive_spearman": {
+      "severity": "MINOR",
+      "verdict": "The pathology is real and honestly reported, and crucially it is NOT used to rescue any positive magnitude claim (the magnitude conclusion is a cautious negative). Near-zero/negative held-out R2 (M1 -0.017, B2 -0.087) with strongly positive Spearman (M1 0.572) is the textbook 'ranks well, magnitude miscalibrated' signature. The half of the agent's explanation attributing this to B2 being additive-in-type (cannot represent the full pre x post interaction the B1 lookup captures) is SUPPORTED: B1 (full interaction) is the best magnitude model at +0.075 while additive B2 goes negative. The OTHER half -- 'slice/condition batch effects shift the absolute scale across experiments' -- is plausible but NOT demonstrated: within-experiment demeaning of the OOF predictions does not recover positive R2 (M1 -0.18, B2 worse), so the miscalibration is not purely between-experiment offsets. This does not undercut the magnitude CONCLUSION, which survives regardless of cause: the best proxy explains only ~7.5% of magnitude variance, richer models do not help, and measured physiology adds no CI-separated magnitude gain.",
+      "correction_for_director": "Either demonstrate the batch-effect offset claim (e.g. show per-experiment intercept miscalibration) or soften to the robust statement: 'predictions rank strength but do not reduce squared magnitude error (near-zero/negative held-out R2)'."
+    },
+    "6_structure_function_metric_mismatch": {
+      "severity": "MINOR",
+      "verdict": "The dissociation is real and qualitatively sound (proxies predict WHO connects moderately well, AUC 0.709 CI-separated above 0.5; they predict HOW STRONG poorly, B1 R2 0.075). But the headline compares an AUC (binary connectivity) against an R2 (continuous strength) -- two metrics on non-common scales. Each is the natural metric for its task, so the qualitative claim holds, but 'proxies know who connects FAR BETTER than how strong' is a qualitative not quantitative gap.",
+      "correction_for_director": "Keep the one-line caveat that STRUCTURE-AUC and FUNCTION-R2 are different metrics; the comparison is qualitative."
+    },
+    "7_honesty_boundary": {
+      "severity": "OK",
+      "verdict": "All required boundaries present and consistent across code honesty block, result JSON design + NOT_ADDRESSABLE, RESULTS.md, and manifest. psp_amplitude = AGGREGATE paired-connection strength (possibly multi-contact), explicitly NOT a single-synapse weight (enforced by test_psp_labeled_not_single_synapse_weight). Mouse+human cortical SLICE mechanism result, not whole-individual / memory / identity. Persistent individual state across time explicitly NOT addressable (enforced by test). Negatives preserved as the finding; no overstatement observed. No mind-upload / identity creep.",
+      "b2_residual_frac_gt_1_cosmetic": "residual_variance_beyond_proxies.B2_residual_frac = 1.087 (>1) appears because B2 R2 is negative; harmless, and the verdict correctly uses the BEST proxy B1 for the headline residual."
+    },
+    "8_provenance": {
+      "severity": "OK",
+      "verdict": "DB gitignored (.research_data/synphys/...sqlite) and untracked; result JSON declares committed_to_git=false; manifest records source, sha256, license CC-BY, citations; commit 8d503ea is self-contained (5 files, no data blob). Not yet on docs/SCOREBOARD.md (only the prior VF02 aisynphys row exists)."
+    }
+  },
+  "corrections_for_director_do_not_block": [
+    "State the ~92% residual is an UPPER BOUND on unexplained variance (includes measurement + trial-to-trial noise); recoverable connection-specific signal is < 92%. Soften 'irreducible measured-function component' in the JSON note.",
+    "Either demonstrate or soften the 'cross-experiment batch-effect offset' half of the negative-R2 explanation; the B1-interaction-vs-B2-additive half is well supported.",
+    "Note explicitly that STRUCTURE (AUC) and FUNCTION (R2) use different metrics -> the dissociation is qualitative.",
+    "Add SYNPHYS01 to docs/SCOREBOARD.md as reviewed: mixed result STANDS, dissociation real, rank-improvement robust and leakage-free, framing honest; 0 BLOCKER / 0 MAJOR."
+  ]
+}

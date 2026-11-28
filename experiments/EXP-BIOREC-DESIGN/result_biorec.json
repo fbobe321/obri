@@ -1,0 +1,314 @@
+{
+  "meta": {
+    "seed": 20261121,
+    "scaffold": {
+      "sigma": 1.0,
+      "beta": 0.5,
+      "door_norm_scale": 0.20046667272727275,
+      "f_sat": "u/(1+u)"
+    },
+    "lambda_grid": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "beta_grid": [
+      0.0,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "qc_min_finite": 34,
+    "n_boot": 10000,
+    "target_gloms": [
+      "DC2",
+      "DL5",
+      "DM1",
+      "DM2",
+      "DM3"
+    ],
+    "design": "held-out-ODOR; individuality=per-glom ORN->PN gains on shared scaffold",
+    "runtime_sec": 156.9,
+    "verdict": {
+      "C0_rejected": true,
+      "r2_matched": 0.26776632068660544,
+      "d1_ci": [
+        0.19183132960312727,
+        0.2827313360390959
+      ],
+      "d2_ci": [
+        -0.02971363280151017,
+        0.05602170499816823
+      ],
+      "mismatch_rand_ci": [
+        0.18815603864493374,
+        0.276600238604131
+      ],
+      "mismatch_date_ci": [
+        0.181423132817398,
+        0.31117476400680444
+      ],
+      "headline": "C1",
+      "statement": "C1: static per-glomerulus individual fingerprint generalizes; circuit structure NOT load-bearing (d2 CI includes/below 0)."
+    }
+  },
+  "PN": {
+    "n_flies": 117,
+    "n_scored_entries": 6825,
+    "lambda_star": 1.0,
+    "lambda_table": {
+      "0.1": 0.2305624749244474,
+      "1.0": 0.2277292500383719,
+      "10.0": 0.23517264418903902
+    },
+    "r2": {
+      "matched": 0.26776632068660544,
+      "structfree": 0.25378393372576136,
+      "shared": 0.033316813309834714,
+      "mismatch_rand": 0.0378675655789561,
+      "mismatch_date": 0.03889297079032805,
+      "shuffle": -0.4280517193782245
+    },
+    "reliability": {
+      "n_flies": 116,
+      "split_half_r_median": 0.8388341157953437,
+      "split_half_r_iqr": [
+        0.7535370321396876,
+        0.8864412510554933
+      ],
+      "spearman_brown_median": 0.9123543064770414,
+      "r2_ceiling_est": 0.8323903805472032
+    },
+    "deltas": {
+      "d1_matched_minus_shared": {
+        "point": 0.23444950737677073,
+        "ci95": [
+          0.19183132960312727,
+          0.2827313360390959
+        ]
+      },
+      "d2_matched_minus_structfree": {
+        "point": 0.013982386960844084,
+        "ci95": [
+          -0.02971363280151017,
+          0.05602170499816823
+        ]
+      },
+      "matched_minus_mismatch_rand": {
+        "point": 0.22989875510764934,
+        "ci95": [
+          0.18815603864493374,
+          0.276600238604131
+        ]
+      },
+      "matched_minus_mismatch_date": {
+        "point": 0.2435468543713013,
+        "ci95": [
+          0.181423132817398,
+          0.31117476400680444
+        ]
+      },
+      "matched_minus_shuffle": {
+        "point": 0.69581804006483,
+        "ci95": [
+          0.6328452176871986,
+          0.7588565913538909
+        ]
+      }
+    },
+    "deltas_secondary_structfree": {
+      "structfree_minus_shared": {
+        "point": 0.22046712041592664,
+        "ci95": [
+          0.19053912357336616,
+          0.2564895479411876
+        ]
+      },
+      "structfree_minus_mismatch_rand": {
+        "point": 0.21591636814680526,
+        "ci95": [
+          0.18713327238901534,
+          0.2503330130840889
+        ]
+      },
+      "structfree_minus_mismatch_date": {
+        "point": 0.22228929020839328,
+        "ci95": [
+          0.17417766364165782,
+          0.2752984444103486
+        ]
+      }
+    },
+    "r2_ci95": {
+      "matched": [
+        0.19159920091707774,
+        0.3331232624736955
+      ],
+      "structfree": [
+        0.2091677288884918,
+        0.2913583449630886
+      ],
+      "shared": [
+        -0.037928791576906214,
+        0.0926857154679849
+      ],
+      "mismatch_rand": [
+        -0.0322466514149656,
+        0.09493049673581765
+      ],
+      "mismatch_date": [
+        -0.044338993421870525,
+        0.11132939901616529
+      ],
+      "shuffle": [
+        -0.5335604580188936,
+        -0.33657175218973073
+      ]
+    },
+    "n_entries_mismatch_rand": 6825,
+    "n_entries_mismatch_date": 6448
+  },
+  "ORN": {
+    "n_flies": 53,
+    "n_scored_entries": 3094,
+    "lambda_star": 0.1,
+    "lambda_table": {
+      "0.1": 0.13674377085229425,
+      "1.0": 0.15252063196287596,
+      "10.0": 0.18533392361500023
+    },
+    "r2": {
+      "matched": 0.4468328643646772,
+      "structfree": 0.4441092749255672,
+      "shared": 0.16460786419755402,
+      "mismatch_rand": 0.1689522273090115,
+      "mismatch_date": 0.2288127386387263,
+      "shuffle": -0.045401101760176976
+    },
+    "reliability": {
+      "n_flies": 53,
+      "split_half_r_median": 0.8645796087693837,
+      "split_half_r_iqr": [
+        0.7667800647310444,
+        0.8936183416982185
+      ],
+      "spearman_brown_median": 0.9273721590680736,
+      "r2_ceiling_est": 0.8600191214145804
+    },
+    "deltas": {
+      "d1_matched_minus_shared": {
+        "point": 0.28222500016712315,
+        "ci95": [
+          0.22905651108643618,
+          0.37086860713300873
+        ]
+      },
+      "d2_matched_minus_structfree": {
+        "point": 0.002723589439109997,
+        "ci95": [
+          -0.025625250689313088,
+          0.02632224302417903
+        ]
+      },
+      "matched_minus_mismatch_rand": {
+        "point": 0.2778806370556657,
+        "ci95": [
+          0.24279197637472616,
+          0.31815004279944553
+        ]
+      },
+      "matched_minus_mismatch_date": {
+        "point": 0.21996684686080714,
+        "ci95": [
+          0.14945977212426992,
+          0.32140984472228856
+        ]
+      },
+      "matched_minus_shuffle": {
+        "point": 0.49223396612485415,
+        "ci95": [
+          0.44084933083163597,
+          0.5882553739554773
+        ]
+      }
+    },
+    "deltas_secondary_structfree": {
+      "structfree_minus_shared": {
+        "point": 0.27950141072801316,
+        "ci95": [
+          0.225553959810475,
+          0.375968152922043
+        ]
+      },
+      "structfree_minus_mismatch_rand": {
+        "point": 0.2751570476165557,
+        "ci95": [
+          0.2428295546635014,
+          0.3212587608027353
+        ]
+      },
+      "structfree_minus_mismatch_date": {
+        "point": 0.2131013219602892,
+        "ci95": [
+          0.14600507133989774,
+          0.31052395363780083
+        ]
+      }
+    },
+    "r2_ci95": {
+      "matched": [
+        0.39552701290434145,
+        0.4867907589127442
+      ],
+      "structfree": [
+        0.39879804681083453,
+        0.47771693435245566
+      ],
+      "shared": [
+        0.06291243548903698,
+        0.22202961987256317
+      ],
+      "mismatch_rand": [
+        0.09946333268542762,
+        0.21894905897223899
+      ],
+      "mismatch_date": [
+        0.12836696619349217,
+        0.30167648945896935
+      ],
+      "shuffle": [
+        -0.15719183049683175,
+        0.011230532557795152
+      ]
+    },
+    "n_entries_mismatch_rand": 3094,
+    "n_entries_mismatch_date": 2990
+  },
+  "beta_sensitivity_PN": {
+    "beta_0.0": {
+      "r2": 0.3382006013902099,
+      "lambda_sel": 0.1
+    },
+    "beta_0.25": {
+      "r2": 0.30581805414494334,
+      "lambda_sel": 0.1
+    },
+    "beta_0.5": {
+      "r2": 0.26776632068660544,
+      "lambda_sel": 1.0
+    },
+    "beta_1.0": {
+      "r2": 0.21554802510621063,
+      "lambda_sel": 10.0
+    }
+  },
+  "spiking_robustness_PN": {
+    "n_flies": 15,
+    "n_entries": 910,
+    "corr_surrogate_vs_spiking_matched": 0.860058033334506,
+    "corr_surrogate_vs_spiking_structfree": 0.9325647254429689,
+    "d2_surrogate": -0.16426758083281368,
+    "d2_spiking": -1.0284698083319819,
+    "note": "d2<0 under both surrogate and spiking => circuit not load-bearing; sign preserved = surrogate faithful."
+  }
+}

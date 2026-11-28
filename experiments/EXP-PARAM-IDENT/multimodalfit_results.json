@@ -1,0 +1,3159 @@
+{
+  "meta": {
+    "experiment": "EXP-PARAM-IDENT / multimodalfitting measured within-cell degeneracy",
+    "date": "2026-11-28",
+    "source": "alejoe91/multimodalfitting @ 24e8e616 (Apache-2.0), rat HD-MEA in-vitro cultured neurons",
+    "n_cells": 2,
+    "honesty": [
+      "release_* = FITTED values; non-release = optimization BOUNDS (used only to normalize spread).",
+      "variants base/abd/abd_ra/cm_ra are DIFFERENT MODEL CONFIGURATIONS (62/78/79 free params), each fit to the SAME cell's SAME data.",
+      "This is CROSS-CONFIGURATION robustness of shared params, NOT a Monte-Carlo sample of one model's degenerate manifold.",
+      "n=3 fits (3148) / n=4 fits (3436). Tiny finite ensembles; no manifold sampling.",
+      "Rat in-vitro HD-MEA substrate != Allen mouse all-active (pilot). Methods/identifiability demo only; NOT an Allen-cell claim."
+    ]
+  },
+  "cells": {
+    "cell1_211006_3148": {
+      "n_fits": 3,
+      "configs": [
+        "base",
+        "abd",
+        "abd_ra"
+      ],
+      "free_param_counts": {
+        "base": 62,
+        "abd": 78,
+        "abd_ra": 79
+      },
+      "n_shared_numeric_params": 61,
+      "config_specific_param_slots": {
+        "base": 0,
+        "abd": 0,
+        "abd_ra": 2
+      },
+      "config_specific_detail": {
+        "base": [],
+        "abd": [],
+        "abd_ra": [
+          [
+            "Ra",
+            "axon_bearing_dendrite+axon_initial_segment",
+            "-"
+          ],
+          [
+            "Ra",
+            "somatic+basal+axonal",
+            "-"
+          ]
+        ]
+      },
+      "most_pinned_by_search_fraction": [
+        {
+          "param": "-.constant_decay",
+          "frac_range": 0.0,
+          "values": [
+            -0.05,
+            -0.05,
+            -0.05
+          ],
+          "log10_span": null
+        },
+        {
+          "param": "axon_initial_segment.decay_CaDynamics_DC0",
+          "frac_range": 0.0,
+          "values": [
+            160.0,
+            160.0,
+            160.0
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "axonal.decay_CaDynamics_DC0",
+          "frac_range": 0.0,
+          "values": [
+            160.0,
+            160.0,
+            160.0
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "somatic.decay_CaDynamics_DC0",
+          "frac_range": 0.0,
+          "values": [
+            160.0,
+            160.0,
+            160.0
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "all.e_pas",
+          "frac_range": 0.0,
+          "values": [
+            -77.5,
+            -77.5,
+            -77.5
+          ],
+          "log10_span": null
+        },
+        {
+          "param": "axon_initial_segment.gCa_HVAbar_Ca_HVA2",
+          "frac_range": 0.0,
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "axonal.gCa_HVAbar_Ca_HVA2",
+          "frac_range": 0.0,
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "basal.gCa_HVAbar_Ca_HVA2",
+          "frac_range": 0.0,
+          "values": [
+            5e-05,
+            5e-05,
+            5e-05
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "somatic.gCa_HVAbar_Ca_HVA2",
+          "frac_range": 0.0,
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "axon_initial_segment.gCa_LVAstbar_Ca_LVAst",
+          "frac_range": 0.0,
+          "values": [
+            0.005,
+            0.005,
+            0.005
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "axonal.gCa_LVAstbar_Ca_LVAst",
+          "frac_range": 0.0,
+          "values": [
+            0.005,
+            0.005,
+            0.005
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "basal.gCa_LVAstbar_Ca_LVAst",
+          "frac_range": 0.0,
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "log10_span": 0.0
+        }
+      ],
+      "most_degenerate_by_search_fraction": [
+        {
+          "param": "somatic.gSK_E2bar_SK_E2",
+          "frac_range": 0.0,
+          "values": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "axon_initial_segment.gSKv3_1bar_SKv3_1",
+          "frac_range": 0.0,
+          "values": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "axonal.gSKv3_1bar_SKv3_1",
+          "frac_range": 0.0,
+          "values": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "basal.gSKv3_1bar_SKv3_1",
+          "frac_range": 0.0,
+          "values": [
+            0.0015,
+            0.0015,
+            0.0015
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "somatic.gSKv3_1bar_SKv3_1",
+          "frac_range": 0.0,
+          "values": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "all.g_pas",
+          "frac_range": 0.0,
+          "values": [
+            3.5e-05,
+            3.5e-05,
+            3.5e-05
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "axon_initial_segment.gamma_CaDynamics_DC0",
+          "frac_range": 0.0,
+          "values": [
+            0.0275,
+            0.0275,
+            0.0275
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "axonal.gamma_CaDynamics_DC0",
+          "frac_range": 0.0,
+          "values": [
+            0.0275,
+            0.0275,
+            0.0275
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "basal.gamma_CaDynamics_DC0",
+          "frac_range": 0.0,
+          "values": [
+            0.0275,
+            0.0275,
+            0.0275
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "somatic.gamma_CaDynamics_DC0",
+          "frac_range": 0.0,
+          "values": [
+            0.0275,
+            0.0275,
+            0.0275
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "axon_initial_segment.gkbar_KdShu2007",
+          "frac_range": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "axonal.gkbar_KdShu2007",
+          "frac_range": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "log10_span": 0.0
+        }
+      ],
+      "conductances_tightest_first_log10span": [
+        {
+          "param": "axon_initial_segment.gCa_HVAbar_Ca_HVA2",
+          "log10_span": 0.0,
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "axonal.gCa_HVAbar_Ca_HVA2",
+          "log10_span": 0.0,
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "basal.gCa_HVAbar_Ca_HVA2",
+          "log10_span": 0.0,
+          "values": [
+            5e-05,
+            5e-05,
+            5e-05
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "somatic.gCa_HVAbar_Ca_HVA2",
+          "log10_span": 0.0,
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "axon_initial_segment.gCa_LVAstbar_Ca_LVAst",
+          "log10_span": 0.0,
+          "values": [
+            0.005,
+            0.005,
+            0.005
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "axonal.gCa_LVAstbar_Ca_LVAst",
+          "log10_span": 0.0,
+          "values": [
+            0.005,
+            0.005,
+            0.005
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "basal.gCa_LVAstbar_Ca_LVAst",
+          "log10_span": 0.0,
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "somatic.gCa_LVAstbar_Ca_LVAst",
+          "log10_span": 0.0,
+          "values": [
+            0.005,
+            0.005,
+            0.005
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "basal.gIhbar_Ih",
+          "log10_span": 0.0,
+          "values": [
+            0.0001,
+            0.0001,
+            0.0001
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "somatic.gIhbar_Ih",
+          "log10_span": 0.0,
+          "values": [
+            0.0001,
+            0.0001,
+            0.0001
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "axon_initial_segment.gK_Pstbar_K_Pst",
+          "log10_span": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "axonal.gK_Pstbar_K_Pst",
+          "log10_span": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "somatic.gK_Pstbar_K_Pst",
+          "log10_span": 0.0,
+          "values": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "axon_initial_segment.gK_Tstbar_K_Tst",
+          "log10_span": 0.0,
+          "values": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "axonal.gK_Tstbar_K_Tst",
+          "log10_span": 0.0,
+          "values": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "frac_range": 0.0
+        }
+      ],
+      "descriptive_pairs_across_fits": [],
+      "all_rows": [
+        {
+          "param": "celsius",
+          "sectionlist": "-",
+          "mech": "-",
+          "values": [
+            34.0,
+            34.0,
+            34.0
+          ],
+          "min": 34.0,
+          "max": 34.0,
+          "mean": 34.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "cm",
+          "sectionlist": "axon_initial_segment",
+          "mech": "-",
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "cm",
+          "sectionlist": "axonal",
+          "mech": "-",
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "cm",
+          "sectionlist": "basal",
+          "mech": "-",
+          "values": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "min": 2.0,
+          "max": 2.0,
+          "mean": 2.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "cm",
+          "sectionlist": "somatic",
+          "mech": "-",
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "constant_decay",
+          "sectionlist": "-",
+          "mech": "-",
+          "values": [
+            -0.05,
+            -0.05,
+            -0.05
+          ],
+          "min": -0.05,
+          "max": -0.05,
+          "mean": -0.05000000000000001,
+          "cv": 0.0,
+          "log10_span": null,
+          "frac_of_search_range": 0.0,
+          "is_conductance": false,
+          "has_bounds": true
+        },
+        {
+          "param": "decay_CaDynamics_DC0",
+          "sectionlist": "axon_initial_segment",
+          "mech": "CaDynamics_DC0",
+          "values": [
+            160.0,
+            160.0,
+            160.0
+          ],
+          "min": 160.0,
+          "max": 160.0,
+          "mean": 160.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": false,
+          "has_bounds": true
+        },
+        {
+          "param": "decay_CaDynamics_DC0",
+          "sectionlist": "axonal",
+          "mech": "CaDynamics_DC0",
+          "values": [
+            160.0,
+            160.0,
+            160.0
+          ],
+          "min": 160.0,
+          "max": 160.0,
+          "mean": 160.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": false,
+          "has_bounds": true
+        },
+        {
+          "param": "decay_CaDynamics_DC0",
+          "sectionlist": "somatic",
+          "mech": "CaDynamics_DC0",
+          "values": [
+            160.0,
+            160.0,
+            160.0
+          ],
+          "min": 160.0,
+          "max": 160.0,
+          "mean": 160.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": false,
+          "has_bounds": true
+        },
+        {
+          "param": "e_pas",
+          "sectionlist": "all",
+          "mech": "pas",
+          "values": [
+            -77.5,
+            -77.5,
+            -77.5
+          ],
+          "min": -77.5,
+          "max": -77.5,
+          "mean": -77.5,
+          "cv": 0.0,
+          "log10_span": null,
+          "frac_of_search_range": 0.0,
+          "is_conductance": false,
+          "has_bounds": true
+        },
+        {
+          "param": "ek",
+          "sectionlist": "axon_initial_segment",
+          "mech": "-",
+          "values": [
+            -90.0,
+            -90.0,
+            -90.0
+          ],
+          "min": -90.0,
+          "max": -90.0,
+          "mean": -90.0,
+          "cv": 0.0,
+          "log10_span": null,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "ek",
+          "sectionlist": "axonal",
+          "mech": "-",
+          "values": [
+            -90.0,
+            -90.0,
+            -90.0
+          ],
+          "min": -90.0,
+          "max": -90.0,
+          "mean": -90.0,
+          "cv": 0.0,
+          "log10_span": null,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "ek",
+          "sectionlist": "basal",
+          "mech": "-",
+          "values": [
+            -90.0,
+            -90.0,
+            -90.0
+          ],
+          "min": -90.0,
+          "max": -90.0,
+          "mean": -90.0,
+          "cv": 0.0,
+          "log10_span": null,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "ek",
+          "sectionlist": "somatic",
+          "mech": "-",
+          "values": [
+            -90.0,
+            -90.0,
+            -90.0
+          ],
+          "min": -90.0,
+          "max": -90.0,
+          "mean": -90.0,
+          "cv": 0.0,
+          "log10_span": null,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "ena",
+          "sectionlist": "axon_initial_segment",
+          "mech": "-",
+          "values": [
+            50.0,
+            50.0,
+            50.0
+          ],
+          "min": 50.0,
+          "max": 50.0,
+          "mean": 50.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "ena",
+          "sectionlist": "axonal",
+          "mech": "-",
+          "values": [
+            50.0,
+            50.0,
+            50.0
+          ],
+          "min": 50.0,
+          "max": 50.0,
+          "mean": 50.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "ena",
+          "sectionlist": "basal",
+          "mech": "-",
+          "values": [
+            50.0,
+            50.0,
+            50.0
+          ],
+          "min": 50.0,
+          "max": 50.0,
+          "mean": 50.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "ena",
+          "sectionlist": "somatic",
+          "mech": "-",
+          "values": [
+            50.0,
+            50.0,
+            50.0
+          ],
+          "min": 50.0,
+          "max": 50.0,
+          "mean": 50.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "gCa_HVAbar_Ca_HVA2",
+          "sectionlist": "axon_initial_segment",
+          "mech": "Ca_HVA2",
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "min": 0.0005,
+          "max": 0.0005,
+          "mean": 0.0005,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gCa_HVAbar_Ca_HVA2",
+          "sectionlist": "axonal",
+          "mech": "Ca_HVA2",
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "min": 0.0005,
+          "max": 0.0005,
+          "mean": 0.0005,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gCa_HVAbar_Ca_HVA2",
+          "sectionlist": "basal",
+          "mech": "Ca_HVA2",
+          "values": [
+            5e-05,
+            5e-05,
+            5e-05
+          ],
+          "min": 5e-05,
+          "max": 5e-05,
+          "mean": 5e-05,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gCa_HVAbar_Ca_HVA2",
+          "sectionlist": "somatic",
+          "mech": "Ca_HVA2",
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "min": 0.0005,
+          "max": 0.0005,
+          "mean": 0.0005,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gCa_LVAstbar_Ca_LVAst",
+          "sectionlist": "axon_initial_segment",
+          "mech": "Ca_LVAst",
+          "values": [
+            0.005,
+            0.005,
+            0.005
+          ],
+          "min": 0.005,
+          "max": 0.005,
+          "mean": 0.005,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gCa_LVAstbar_Ca_LVAst",
+          "sectionlist": "axonal",
+          "mech": "Ca_LVAst",
+          "values": [
+            0.005,
+            0.005,
+            0.005
+          ],
+          "min": 0.005,
+          "max": 0.005,
+          "mean": 0.005,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gCa_LVAstbar_Ca_LVAst",
+          "sectionlist": "basal",
+          "mech": "Ca_LVAst",
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "min": 0.0005,
+          "max": 0.0005,
+          "mean": 0.0005,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gCa_LVAstbar_Ca_LVAst",
+          "sectionlist": "somatic",
+          "mech": "Ca_LVAst",
+          "values": [
+            0.005,
+            0.005,
+            0.005
+          ],
+          "min": 0.005,
+          "max": 0.005,
+          "mean": 0.005,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gIhbar_Ih",
+          "sectionlist": "basal",
+          "mech": "Ih",
+          "values": [
+            0.0001,
+            0.0001,
+            0.0001
+          ],
+          "min": 0.0001,
+          "max": 0.0001,
+          "mean": 0.0001,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gIhbar_Ih",
+          "sectionlist": "somatic",
+          "mech": "Ih",
+          "values": [
+            0.0001,
+            0.0001,
+            0.0001
+          ],
+          "min": 0.0001,
+          "max": 0.0001,
+          "mean": 0.0001,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gK_Pstbar_K_Pst",
+          "sectionlist": "axon_initial_segment",
+          "mech": "K_Pst",
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gK_Pstbar_K_Pst",
+          "sectionlist": "axonal",
+          "mech": "K_Pst",
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gK_Pstbar_K_Pst",
+          "sectionlist": "somatic",
+          "mech": "K_Pst",
+          "values": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "min": 0.1,
+          "max": 0.1,
+          "mean": 0.10000000000000002,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gK_Tstbar_K_Tst",
+          "sectionlist": "axon_initial_segment",
+          "mech": "K_Tst",
+          "values": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "min": 0.1,
+          "max": 0.1,
+          "mean": 0.10000000000000002,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gK_Tstbar_K_Tst",
+          "sectionlist": "axonal",
+          "mech": "K_Tst",
+          "values": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "min": 0.1,
+          "max": 0.1,
+          "mean": 0.10000000000000002,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gK_Tstbar_K_Tst",
+          "sectionlist": "somatic",
+          "mech": "K_Tst",
+          "values": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "min": 0.05,
+          "max": 0.05,
+          "mean": 0.05000000000000001,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gNa12bar_Na12Hu2009",
+          "sectionlist": "axon_initial_segment",
+          "mech": "Na12Hu2009",
+          "values": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "min": 4.0,
+          "max": 4.0,
+          "mean": 4.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gNa16bar_Na16Hu2009",
+          "sectionlist": "axon_initial_segment",
+          "mech": "Na16Hu2009",
+          "values": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "min": 4.0,
+          "max": 4.0,
+          "mean": 4.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gNa16bar_Na16Hu2009",
+          "sectionlist": "axonal",
+          "mech": "Na16Hu2009",
+          "values": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "min": 4.0,
+          "max": 4.0,
+          "mean": 4.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gNaTgbar_NaTg",
+          "sectionlist": "basal",
+          "mech": "NaTg",
+          "values": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "min": 0.05,
+          "max": 0.05,
+          "mean": 0.05000000000000001,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gNaTgbar_NaTg",
+          "sectionlist": "somatic",
+          "mech": "NaTg",
+          "values": [
+            0.15,
+            0.15,
+            0.15
+          ],
+          "min": 0.15,
+          "max": 0.15,
+          "mean": 0.15,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gNap_Et2bar_Nap_Et2",
+          "sectionlist": "axon_initial_segment",
+          "mech": "Nap_Et2",
+          "values": [
+            0.01,
+            0.01,
+            0.01
+          ],
+          "min": 0.01,
+          "max": 0.01,
+          "mean": 0.01,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gNap_Et2bar_Nap_Et2",
+          "sectionlist": "axonal",
+          "mech": "Nap_Et2",
+          "values": [
+            0.01,
+            0.01,
+            0.01
+          ],
+          "min": 0.01,
+          "max": 0.01,
+          "mean": 0.01,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gSK_E2bar_SK_E2",
+          "sectionlist": "axon_initial_segment",
+          "mech": "SK_E2",
+          "values": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "min": 0.05,
+          "max": 0.05,
+          "mean": 0.05000000000000001,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gSK_E2bar_SK_E2",
+          "sectionlist": "axonal",
+          "mech": "SK_E2",
+          "values": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "min": 0.05,
+          "max": 0.05,
+          "mean": 0.05000000000000001,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gSK_E2bar_SK_E2",
+          "sectionlist": "somatic",
+          "mech": "SK_E2",
+          "values": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "min": 0.05,
+          "max": 0.05,
+          "mean": 0.05000000000000001,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gSKv3_1bar_SKv3_1",
+          "sectionlist": "axon_initial_segment",
+          "mech": "SKv3_1",
+          "values": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "min": 0.5,
+          "max": 0.5,
+          "mean": 0.5,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gSKv3_1bar_SKv3_1",
+          "sectionlist": "axonal",
+          "mech": "SKv3_1",
+          "values": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "min": 0.5,
+          "max": 0.5,
+          "mean": 0.5,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gSKv3_1bar_SKv3_1",
+          "sectionlist": "basal",
+          "mech": "SKv3_1",
+          "values": [
+            0.0015,
+            0.0015,
+            0.0015
+          ],
+          "min": 0.0015,
+          "max": 0.0015,
+          "mean": 0.0015000000000000002,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gSKv3_1bar_SKv3_1",
+          "sectionlist": "somatic",
+          "mech": "SKv3_1",
+          "values": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "min": 0.5,
+          "max": 0.5,
+          "mean": 0.5,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "g_pas",
+          "sectionlist": "all",
+          "mech": "pas",
+          "values": [
+            3.5e-05,
+            3.5e-05,
+            3.5e-05
+          ],
+          "min": 3.5000000000000004e-05,
+          "max": 3.5000000000000004e-05,
+          "mean": 3.5000000000000004e-05,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": false,
+          "has_bounds": true
+        },
+        {
+          "param": "gamma_CaDynamics_DC0",
+          "sectionlist": "axon_initial_segment",
+          "mech": "CaDynamics_DC0",
+          "values": [
+            0.0275,
+            0.0275,
+            0.0275
+          ],
+          "min": 0.0275,
+          "max": 0.0275,
+          "mean": 0.0275,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": false,
+          "has_bounds": true
+        },
+        {
+          "param": "gamma_CaDynamics_DC0",
+          "sectionlist": "axonal",
+          "mech": "CaDynamics_DC0",
+          "values": [
+            0.0275,
+            0.0275,
+            0.0275
+          ],
+          "min": 0.0275,
+          "max": 0.0275,
+          "mean": 0.0275,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": false,
+          "has_bounds": true
+        },
+        {
+          "param": "gamma_CaDynamics_DC0",
+          "sectionlist": "basal",
+          "mech": "CaDynamics_DC0",
+          "values": [
+            0.0275,
+            0.0275,
+            0.0275
+          ],
+          "min": 0.0275,
+          "max": 0.0275,
+          "mean": 0.0275,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": false,
+          "has_bounds": true
+        },
+        {
+          "param": "gamma_CaDynamics_DC0",
+          "sectionlist": "somatic",
+          "mech": "CaDynamics_DC0",
+          "values": [
+            0.0275,
+            0.0275,
+            0.0275
+          ],
+          "min": 0.0275,
+          "max": 0.0275,
+          "mean": 0.0275,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": false,
+          "has_bounds": true
+        },
+        {
+          "param": "gkbar_KdShu2007",
+          "sectionlist": "axon_initial_segment",
+          "mech": "KdShu2007",
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gkbar_KdShu2007",
+          "sectionlist": "axonal",
+          "mech": "KdShu2007",
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "slopem_NaTg",
+          "sectionlist": "somatic",
+          "mech": "NaTg",
+          "values": [
+            7.0,
+            7.0,
+            7.0
+          ],
+          "min": 7.0,
+          "max": 7.0,
+          "mean": 7.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "v_init",
+          "sectionlist": "-",
+          "mech": "-",
+          "values": [
+            -84.0,
+            -84.0,
+            -84.0
+          ],
+          "min": -84.0,
+          "max": -84.0,
+          "mean": -84.0,
+          "cv": 0.0,
+          "log10_span": null,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "vshifth_NaTg",
+          "sectionlist": "basal",
+          "mech": "NaTg",
+          "values": [
+            6.0,
+            6.0,
+            6.0
+          ],
+          "min": 6.0,
+          "max": 6.0,
+          "mean": 6.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "vshifth_NaTg",
+          "sectionlist": "somatic",
+          "mech": "NaTg",
+          "values": [
+            15.0,
+            15.0,
+            15.0
+          ],
+          "min": 15.0,
+          "max": 15.0,
+          "mean": 15.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "vshiftm_NaTg",
+          "sectionlist": "basal",
+          "mech": "NaTg",
+          "values": [
+            6.0,
+            6.0,
+            6.0
+          ],
+          "min": 6.0,
+          "max": 6.0,
+          "mean": 6.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "vshiftm_NaTg",
+          "sectionlist": "somatic",
+          "mech": "NaTg",
+          "values": [
+            13.0,
+            13.0,
+            13.0
+          ],
+          "min": 13.0,
+          "max": 13.0,
+          "mean": 13.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        }
+      ],
+      "NOTE": "Spread/pair tables below are VACUOUS: all shared slots are identical (midpoint templates), so every log10_span=0 and frac_range=0. Retained only as evidence of the midpoint-template structure, NOT as degeneracy measurements."
+    },
+    "cell1_211011_3436": {
+      "n_fits": 4,
+      "configs": [
+        "base",
+        "abd",
+        "abd_ra",
+        "cm_ra"
+      ],
+      "free_param_counts": {
+        "base": 62,
+        "abd": 78,
+        "abd_ra": 79,
+        "cm_ra": 60
+      },
+      "n_shared_numeric_params": 58,
+      "config_specific_param_slots": {
+        "base": 0,
+        "abd": 0,
+        "abd_ra": 2,
+        "cm_ra": 1
+      },
+      "config_specific_detail": {
+        "base": [],
+        "abd": [],
+        "abd_ra": [
+          [
+            "Ra",
+            "axon_bearing_dendrite+axon_initial_segment",
+            "-"
+          ],
+          [
+            "Ra",
+            "somatic+basal+axonal",
+            "-"
+          ]
+        ],
+        "cm_ra": [
+          [
+            "cm",
+            "somatic+axonal+axon_initial_segment",
+            "-"
+          ]
+        ]
+      },
+      "most_pinned_by_search_fraction": [
+        {
+          "param": "basal.cm",
+          "frac_range": 0.0,
+          "values": [
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "-.constant_decay",
+          "frac_range": 0.0,
+          "values": [
+            -0.05,
+            -0.05,
+            -0.05,
+            -0.05
+          ],
+          "log10_span": null
+        },
+        {
+          "param": "axon_initial_segment.decay_CaDynamics_DC0",
+          "frac_range": 0.0,
+          "values": [
+            160.0,
+            160.0,
+            160.0,
+            160.0
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "axonal.decay_CaDynamics_DC0",
+          "frac_range": 0.0,
+          "values": [
+            160.0,
+            160.0,
+            160.0,
+            160.0
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "somatic.decay_CaDynamics_DC0",
+          "frac_range": 0.0,
+          "values": [
+            160.0,
+            160.0,
+            160.0,
+            160.0
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "all.e_pas",
+          "frac_range": 0.0,
+          "values": [
+            -77.5,
+            -77.5,
+            -77.5,
+            -77.5
+          ],
+          "log10_span": null
+        },
+        {
+          "param": "axon_initial_segment.gCa_HVAbar_Ca_HVA2",
+          "frac_range": 0.0,
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "axonal.gCa_HVAbar_Ca_HVA2",
+          "frac_range": 0.0,
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "basal.gCa_HVAbar_Ca_HVA2",
+          "frac_range": 0.0,
+          "values": [
+            5e-05,
+            5e-05,
+            5e-05,
+            5e-05
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "somatic.gCa_HVAbar_Ca_HVA2",
+          "frac_range": 0.0,
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "axon_initial_segment.gCa_LVAstbar_Ca_LVAst",
+          "frac_range": 0.0,
+          "values": [
+            0.005,
+            0.005,
+            0.005,
+            0.005
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "axonal.gCa_LVAstbar_Ca_LVAst",
+          "frac_range": 0.0,
+          "values": [
+            0.005,
+            0.005,
+            0.005,
+            0.005
+          ],
+          "log10_span": 0.0
+        }
+      ],
+      "most_degenerate_by_search_fraction": [
+        {
+          "param": "somatic.gSK_E2bar_SK_E2",
+          "frac_range": 0.0,
+          "values": [
+            0.05,
+            0.05,
+            0.05,
+            0.05
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "axon_initial_segment.gSKv3_1bar_SKv3_1",
+          "frac_range": 0.0,
+          "values": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "axonal.gSKv3_1bar_SKv3_1",
+          "frac_range": 0.0,
+          "values": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "basal.gSKv3_1bar_SKv3_1",
+          "frac_range": 0.0,
+          "values": [
+            0.0015,
+            0.0015,
+            0.0015,
+            0.0015
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "somatic.gSKv3_1bar_SKv3_1",
+          "frac_range": 0.0,
+          "values": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "all.g_pas",
+          "frac_range": 0.0,
+          "values": [
+            3.5e-05,
+            3.5e-05,
+            3.5e-05,
+            3.5e-05
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "axon_initial_segment.gamma_CaDynamics_DC0",
+          "frac_range": 0.0,
+          "values": [
+            0.0275,
+            0.0275,
+            0.0275,
+            0.0275
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "axonal.gamma_CaDynamics_DC0",
+          "frac_range": 0.0,
+          "values": [
+            0.0275,
+            0.0275,
+            0.0275,
+            0.0275
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "basal.gamma_CaDynamics_DC0",
+          "frac_range": 0.0,
+          "values": [
+            0.0275,
+            0.0275,
+            0.0275,
+            0.0275
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "somatic.gamma_CaDynamics_DC0",
+          "frac_range": 0.0,
+          "values": [
+            0.0275,
+            0.0275,
+            0.0275,
+            0.0275
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "axon_initial_segment.gkbar_KdShu2007",
+          "frac_range": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "log10_span": 0.0
+        },
+        {
+          "param": "axonal.gkbar_KdShu2007",
+          "frac_range": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "log10_span": 0.0
+        }
+      ],
+      "conductances_tightest_first_log10span": [
+        {
+          "param": "axon_initial_segment.gCa_HVAbar_Ca_HVA2",
+          "log10_span": 0.0,
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "axonal.gCa_HVAbar_Ca_HVA2",
+          "log10_span": 0.0,
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "basal.gCa_HVAbar_Ca_HVA2",
+          "log10_span": 0.0,
+          "values": [
+            5e-05,
+            5e-05,
+            5e-05,
+            5e-05
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "somatic.gCa_HVAbar_Ca_HVA2",
+          "log10_span": 0.0,
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "axon_initial_segment.gCa_LVAstbar_Ca_LVAst",
+          "log10_span": 0.0,
+          "values": [
+            0.005,
+            0.005,
+            0.005,
+            0.005
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "axonal.gCa_LVAstbar_Ca_LVAst",
+          "log10_span": 0.0,
+          "values": [
+            0.005,
+            0.005,
+            0.005,
+            0.005
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "basal.gCa_LVAstbar_Ca_LVAst",
+          "log10_span": 0.0,
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "somatic.gCa_LVAstbar_Ca_LVAst",
+          "log10_span": 0.0,
+          "values": [
+            0.005,
+            0.005,
+            0.005,
+            0.005
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "basal.gIhbar_Ih",
+          "log10_span": 0.0,
+          "values": [
+            0.0001,
+            0.0001,
+            0.0001,
+            0.0001
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "somatic.gIhbar_Ih",
+          "log10_span": 0.0,
+          "values": [
+            0.0001,
+            0.0001,
+            0.0001,
+            0.0001
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "axon_initial_segment.gK_Pstbar_K_Pst",
+          "log10_span": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "axonal.gK_Pstbar_K_Pst",
+          "log10_span": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "somatic.gK_Pstbar_K_Pst",
+          "log10_span": 0.0,
+          "values": [
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "axon_initial_segment.gK_Tstbar_K_Tst",
+          "log10_span": 0.0,
+          "values": [
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "frac_range": 0.0
+        },
+        {
+          "param": "axonal.gK_Tstbar_K_Tst",
+          "log10_span": 0.0,
+          "values": [
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "frac_range": 0.0
+        }
+      ],
+      "descriptive_pairs_across_fits": [],
+      "all_rows": [
+        {
+          "param": "celsius",
+          "sectionlist": "-",
+          "mech": "-",
+          "values": [
+            34.0,
+            34.0,
+            34.0,
+            34.0
+          ],
+          "min": 34.0,
+          "max": 34.0,
+          "mean": 34.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "cm",
+          "sectionlist": "basal",
+          "mech": "-",
+          "values": [
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          "min": 2.0,
+          "max": 2.0,
+          "mean": 2.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": false,
+          "has_bounds": true
+        },
+        {
+          "param": "constant_decay",
+          "sectionlist": "-",
+          "mech": "-",
+          "values": [
+            -0.05,
+            -0.05,
+            -0.05,
+            -0.05
+          ],
+          "min": -0.05,
+          "max": -0.05,
+          "mean": -0.05,
+          "cv": 0.0,
+          "log10_span": null,
+          "frac_of_search_range": 0.0,
+          "is_conductance": false,
+          "has_bounds": true
+        },
+        {
+          "param": "decay_CaDynamics_DC0",
+          "sectionlist": "axon_initial_segment",
+          "mech": "CaDynamics_DC0",
+          "values": [
+            160.0,
+            160.0,
+            160.0,
+            160.0
+          ],
+          "min": 160.0,
+          "max": 160.0,
+          "mean": 160.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": false,
+          "has_bounds": true
+        },
+        {
+          "param": "decay_CaDynamics_DC0",
+          "sectionlist": "axonal",
+          "mech": "CaDynamics_DC0",
+          "values": [
+            160.0,
+            160.0,
+            160.0,
+            160.0
+          ],
+          "min": 160.0,
+          "max": 160.0,
+          "mean": 160.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": false,
+          "has_bounds": true
+        },
+        {
+          "param": "decay_CaDynamics_DC0",
+          "sectionlist": "somatic",
+          "mech": "CaDynamics_DC0",
+          "values": [
+            160.0,
+            160.0,
+            160.0,
+            160.0
+          ],
+          "min": 160.0,
+          "max": 160.0,
+          "mean": 160.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": false,
+          "has_bounds": true
+        },
+        {
+          "param": "e_pas",
+          "sectionlist": "all",
+          "mech": "pas",
+          "values": [
+            -77.5,
+            -77.5,
+            -77.5,
+            -77.5
+          ],
+          "min": -77.5,
+          "max": -77.5,
+          "mean": -77.5,
+          "cv": 0.0,
+          "log10_span": null,
+          "frac_of_search_range": 0.0,
+          "is_conductance": false,
+          "has_bounds": true
+        },
+        {
+          "param": "ek",
+          "sectionlist": "axon_initial_segment",
+          "mech": "-",
+          "values": [
+            -90.0,
+            -90.0,
+            -90.0,
+            -90.0
+          ],
+          "min": -90.0,
+          "max": -90.0,
+          "mean": -90.0,
+          "cv": 0.0,
+          "log10_span": null,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "ek",
+          "sectionlist": "axonal",
+          "mech": "-",
+          "values": [
+            -90.0,
+            -90.0,
+            -90.0,
+            -90.0
+          ],
+          "min": -90.0,
+          "max": -90.0,
+          "mean": -90.0,
+          "cv": 0.0,
+          "log10_span": null,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "ek",
+          "sectionlist": "basal",
+          "mech": "-",
+          "values": [
+            -90.0,
+            -90.0,
+            -90.0,
+            -90.0
+          ],
+          "min": -90.0,
+          "max": -90.0,
+          "mean": -90.0,
+          "cv": 0.0,
+          "log10_span": null,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "ek",
+          "sectionlist": "somatic",
+          "mech": "-",
+          "values": [
+            -90.0,
+            -90.0,
+            -90.0,
+            -90.0
+          ],
+          "min": -90.0,
+          "max": -90.0,
+          "mean": -90.0,
+          "cv": 0.0,
+          "log10_span": null,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "ena",
+          "sectionlist": "axon_initial_segment",
+          "mech": "-",
+          "values": [
+            50.0,
+            50.0,
+            50.0,
+            50.0
+          ],
+          "min": 50.0,
+          "max": 50.0,
+          "mean": 50.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "ena",
+          "sectionlist": "axonal",
+          "mech": "-",
+          "values": [
+            50.0,
+            50.0,
+            50.0,
+            50.0
+          ],
+          "min": 50.0,
+          "max": 50.0,
+          "mean": 50.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "ena",
+          "sectionlist": "basal",
+          "mech": "-",
+          "values": [
+            50.0,
+            50.0,
+            50.0,
+            50.0
+          ],
+          "min": 50.0,
+          "max": 50.0,
+          "mean": 50.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "ena",
+          "sectionlist": "somatic",
+          "mech": "-",
+          "values": [
+            50.0,
+            50.0,
+            50.0,
+            50.0
+          ],
+          "min": 50.0,
+          "max": 50.0,
+          "mean": 50.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "gCa_HVAbar_Ca_HVA2",
+          "sectionlist": "axon_initial_segment",
+          "mech": "Ca_HVA2",
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "min": 0.0005,
+          "max": 0.0005,
+          "mean": 0.0005,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gCa_HVAbar_Ca_HVA2",
+          "sectionlist": "axonal",
+          "mech": "Ca_HVA2",
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "min": 0.0005,
+          "max": 0.0005,
+          "mean": 0.0005,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gCa_HVAbar_Ca_HVA2",
+          "sectionlist": "basal",
+          "mech": "Ca_HVA2",
+          "values": [
+            5e-05,
+            5e-05,
+            5e-05,
+            5e-05
+          ],
+          "min": 5e-05,
+          "max": 5e-05,
+          "mean": 5e-05,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gCa_HVAbar_Ca_HVA2",
+          "sectionlist": "somatic",
+          "mech": "Ca_HVA2",
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "min": 0.0005,
+          "max": 0.0005,
+          "mean": 0.0005,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gCa_LVAstbar_Ca_LVAst",
+          "sectionlist": "axon_initial_segment",
+          "mech": "Ca_LVAst",
+          "values": [
+            0.005,
+            0.005,
+            0.005,
+            0.005
+          ],
+          "min": 0.005,
+          "max": 0.005,
+          "mean": 0.005,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gCa_LVAstbar_Ca_LVAst",
+          "sectionlist": "axonal",
+          "mech": "Ca_LVAst",
+          "values": [
+            0.005,
+            0.005,
+            0.005,
+            0.005
+          ],
+          "min": 0.005,
+          "max": 0.005,
+          "mean": 0.005,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gCa_LVAstbar_Ca_LVAst",
+          "sectionlist": "basal",
+          "mech": "Ca_LVAst",
+          "values": [
+            0.0005,
+            0.0005,
+            0.0005,
+            0.0005
+          ],
+          "min": 0.0005,
+          "max": 0.0005,
+          "mean": 0.0005,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gCa_LVAstbar_Ca_LVAst",
+          "sectionlist": "somatic",
+          "mech": "Ca_LVAst",
+          "values": [
+            0.005,
+            0.005,
+            0.005,
+            0.005
+          ],
+          "min": 0.005,
+          "max": 0.005,
+          "mean": 0.005,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gIhbar_Ih",
+          "sectionlist": "basal",
+          "mech": "Ih",
+          "values": [
+            0.0001,
+            0.0001,
+            0.0001,
+            0.0001
+          ],
+          "min": 0.0001,
+          "max": 0.0001,
+          "mean": 0.0001,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gIhbar_Ih",
+          "sectionlist": "somatic",
+          "mech": "Ih",
+          "values": [
+            0.0001,
+            0.0001,
+            0.0001,
+            0.0001
+          ],
+          "min": 0.0001,
+          "max": 0.0001,
+          "mean": 0.0001,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gK_Pstbar_K_Pst",
+          "sectionlist": "axon_initial_segment",
+          "mech": "K_Pst",
+          "values": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gK_Pstbar_K_Pst",
+          "sectionlist": "axonal",
+          "mech": "K_Pst",
+          "values": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gK_Pstbar_K_Pst",
+          "sectionlist": "somatic",
+          "mech": "K_Pst",
+          "values": [
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "min": 0.1,
+          "max": 0.1,
+          "mean": 0.1,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gK_Tstbar_K_Tst",
+          "sectionlist": "axon_initial_segment",
+          "mech": "K_Tst",
+          "values": [
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "min": 0.1,
+          "max": 0.1,
+          "mean": 0.1,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gK_Tstbar_K_Tst",
+          "sectionlist": "axonal",
+          "mech": "K_Tst",
+          "values": [
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "min": 0.1,
+          "max": 0.1,
+          "mean": 0.1,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gK_Tstbar_K_Tst",
+          "sectionlist": "somatic",
+          "mech": "K_Tst",
+          "values": [
+            0.05,
+            0.05,
+            0.05,
+            0.05
+          ],
+          "min": 0.05,
+          "max": 0.05,
+          "mean": 0.05,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gNa12bar_Na12Hu2009",
+          "sectionlist": "axon_initial_segment",
+          "mech": "Na12Hu2009",
+          "values": [
+            4.0,
+            4.0,
+            4.0,
+            4.0
+          ],
+          "min": 4.0,
+          "max": 4.0,
+          "mean": 4.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gNa16bar_Na16Hu2009",
+          "sectionlist": "axon_initial_segment",
+          "mech": "Na16Hu2009",
+          "values": [
+            4.0,
+            4.0,
+            4.0,
+            4.0
+          ],
+          "min": 4.0,
+          "max": 4.0,
+          "mean": 4.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gNa16bar_Na16Hu2009",
+          "sectionlist": "axonal",
+          "mech": "Na16Hu2009",
+          "values": [
+            4.0,
+            4.0,
+            4.0,
+            4.0
+          ],
+          "min": 4.0,
+          "max": 4.0,
+          "mean": 4.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gNaTgbar_NaTg",
+          "sectionlist": "basal",
+          "mech": "NaTg",
+          "values": [
+            0.05,
+            0.05,
+            0.05,
+            0.05
+          ],
+          "min": 0.05,
+          "max": 0.05,
+          "mean": 0.05,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gNaTgbar_NaTg",
+          "sectionlist": "somatic",
+          "mech": "NaTg",
+          "values": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "min": 0.15,
+          "max": 0.15,
+          "mean": 0.15,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gNap_Et2bar_Nap_Et2",
+          "sectionlist": "axon_initial_segment",
+          "mech": "Nap_Et2",
+          "values": [
+            0.01,
+            0.01,
+            0.01,
+            0.01
+          ],
+          "min": 0.01,
+          "max": 0.01,
+          "mean": 0.01,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gNap_Et2bar_Nap_Et2",
+          "sectionlist": "axonal",
+          "mech": "Nap_Et2",
+          "values": [
+            0.01,
+            0.01,
+            0.01,
+            0.01
+          ],
+          "min": 0.01,
+          "max": 0.01,
+          "mean": 0.01,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gSK_E2bar_SK_E2",
+          "sectionlist": "axon_initial_segment",
+          "mech": "SK_E2",
+          "values": [
+            0.05,
+            0.05,
+            0.05,
+            0.05
+          ],
+          "min": 0.05,
+          "max": 0.05,
+          "mean": 0.05,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gSK_E2bar_SK_E2",
+          "sectionlist": "axonal",
+          "mech": "SK_E2",
+          "values": [
+            0.05,
+            0.05,
+            0.05,
+            0.05
+          ],
+          "min": 0.05,
+          "max": 0.05,
+          "mean": 0.05,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gSK_E2bar_SK_E2",
+          "sectionlist": "somatic",
+          "mech": "SK_E2",
+          "values": [
+            0.05,
+            0.05,
+            0.05,
+            0.05
+          ],
+          "min": 0.05,
+          "max": 0.05,
+          "mean": 0.05,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gSKv3_1bar_SKv3_1",
+          "sectionlist": "axon_initial_segment",
+          "mech": "SKv3_1",
+          "values": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "min": 0.5,
+          "max": 0.5,
+          "mean": 0.5,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gSKv3_1bar_SKv3_1",
+          "sectionlist": "axonal",
+          "mech": "SKv3_1",
+          "values": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "min": 0.5,
+          "max": 0.5,
+          "mean": 0.5,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gSKv3_1bar_SKv3_1",
+          "sectionlist": "basal",
+          "mech": "SKv3_1",
+          "values": [
+            0.0015,
+            0.0015,
+            0.0015,
+            0.0015
+          ],
+          "min": 0.0015,
+          "max": 0.0015,
+          "mean": 0.0015,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gSKv3_1bar_SKv3_1",
+          "sectionlist": "somatic",
+          "mech": "SKv3_1",
+          "values": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "min": 0.5,
+          "max": 0.5,
+          "mean": 0.5,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "g_pas",
+          "sectionlist": "all",
+          "mech": "pas",
+          "values": [
+            3.5e-05,
+            3.5e-05,
+            3.5e-05,
+            3.5e-05
+          ],
+          "min": 3.5000000000000004e-05,
+          "max": 3.5000000000000004e-05,
+          "mean": 3.5000000000000004e-05,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": false,
+          "has_bounds": true
+        },
+        {
+          "param": "gamma_CaDynamics_DC0",
+          "sectionlist": "axon_initial_segment",
+          "mech": "CaDynamics_DC0",
+          "values": [
+            0.0275,
+            0.0275,
+            0.0275,
+            0.0275
+          ],
+          "min": 0.0275,
+          "max": 0.0275,
+          "mean": 0.0275,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": false,
+          "has_bounds": true
+        },
+        {
+          "param": "gamma_CaDynamics_DC0",
+          "sectionlist": "axonal",
+          "mech": "CaDynamics_DC0",
+          "values": [
+            0.0275,
+            0.0275,
+            0.0275,
+            0.0275
+          ],
+          "min": 0.0275,
+          "max": 0.0275,
+          "mean": 0.0275,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": false,
+          "has_bounds": true
+        },
+        {
+          "param": "gamma_CaDynamics_DC0",
+          "sectionlist": "basal",
+          "mech": "CaDynamics_DC0",
+          "values": [
+            0.0275,
+            0.0275,
+            0.0275,
+            0.0275
+          ],
+          "min": 0.0275,
+          "max": 0.0275,
+          "mean": 0.0275,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": false,
+          "has_bounds": true
+        },
+        {
+          "param": "gamma_CaDynamics_DC0",
+          "sectionlist": "somatic",
+          "mech": "CaDynamics_DC0",
+          "values": [
+            0.0275,
+            0.0275,
+            0.0275,
+            0.0275
+          ],
+          "min": 0.0275,
+          "max": 0.0275,
+          "mean": 0.0275,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": false,
+          "has_bounds": true
+        },
+        {
+          "param": "gkbar_KdShu2007",
+          "sectionlist": "axon_initial_segment",
+          "mech": "KdShu2007",
+          "values": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "gkbar_KdShu2007",
+          "sectionlist": "axonal",
+          "mech": "KdShu2007",
+          "values": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": 0.0,
+          "is_conductance": true,
+          "has_bounds": true
+        },
+        {
+          "param": "slopem_NaTg",
+          "sectionlist": "somatic",
+          "mech": "NaTg",
+          "values": [
+            7.0,
+            7.0,
+            7.0,
+            7.0
+          ],
+          "min": 7.0,
+          "max": 7.0,
+          "mean": 7.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "v_init",
+          "sectionlist": "-",
+          "mech": "-",
+          "values": [
+            -84.0,
+            -84.0,
+            -84.0,
+            -84.0
+          ],
+          "min": -84.0,
+          "max": -84.0,
+          "mean": -84.0,
+          "cv": 0.0,
+          "log10_span": null,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "vshifth_NaTg",
+          "sectionlist": "basal",
+          "mech": "NaTg",
+          "values": [
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "min": 6.0,
+          "max": 6.0,
+          "mean": 6.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "vshifth_NaTg",
+          "sectionlist": "somatic",
+          "mech": "NaTg",
+          "values": [
+            15.0,
+            15.0,
+            15.0,
+            15.0
+          ],
+          "min": 15.0,
+          "max": 15.0,
+          "mean": 15.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "vshiftm_NaTg",
+          "sectionlist": "basal",
+          "mech": "NaTg",
+          "values": [
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "min": 6.0,
+          "max": 6.0,
+          "mean": 6.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        },
+        {
+          "param": "vshiftm_NaTg",
+          "sectionlist": "somatic",
+          "mech": "NaTg",
+          "values": [
+            13.0,
+            13.0,
+            13.0,
+            13.0
+          ],
+          "min": 13.0,
+          "max": 13.0,
+          "mean": 13.0,
+          "cv": 0.0,
+          "log10_span": 0.0,
+          "frac_of_search_range": null,
+          "is_conductance": false,
+          "has_bounds": false
+        }
+      ],
+      "NOTE": "Spread/pair tables below are VACUOUS: all shared slots are identical (midpoint templates), so every log10_span=0 and frac_range=0. Retained only as evidence of the midpoint-template structure, NOT as degeneracy measurements."
+    }
+  },
+  "DECISIVE_FINDING": {
+    "headline": "The shipped parameters_release*.json files are NOT fitted/degenerate parameter sets. Every optimized (bounded) slot equals EXACTLY the bound midpoint (lo+hi)/2. They are frozen reference/initialization TEMPLATES, confirmed by the repo's own model.py docstring ('If True, the frozen release parameters are returned').",
+    "evidence": {
+      "cell1_211006_3148": {
+        "parameters_release.json": "42/42 optimized slots == exact bound midpoint",
+        "parameters_release_abd.json": "32/32 == midpoint",
+        "parameters_release_abd_ra.json": "32/33 == midpoint (1 off: Ra clamp)"
+      },
+      "cell1_211011_3436": {
+        "parameters_release.json": "42/42 == midpoint",
+        "parameters_release_abd.json": "32/32 == midpoint",
+        "parameters_release_abd_ra.json": "32/33 == midpoint",
+        "parameters_release_cm_ra.json": "42/44 == midpoint (2 off: Ra/cm clamps)"
+      },
+      "cross_variant_diff": "On the 61 (3148) / 58 (3436) shared slots, the release variants are BYTE-IDENTICAL (log10_span=0 for all). Variants differ ONLY by added axon_bearing_dendrite sections (abd) or freed Ra/cm (abd_ra/cm_ra) \u2014 i.e. different MODEL CONFIGURATIONS, not degenerate solutions.",
+      "repo_code": "multimodalfitting/models/model.py:169 and evaluator.py:452 get_release_params confirm 'release' = frozen reference params used to BUILD a ground-truth/initial model, not an optimization output.",
+      "efeatures_are_real": "fitting/efeatures/*.json hold genuine measured same-cell targets (e.g. IDrest_150 soma mean_frequency 6.90+/-1.15 Hz, n=10 repeats). The TARGET data is real; the fitted PARAMETERS are not shipped."
+    },
+    "what_is_actually_shipped": "model definition (morphology_corrected.swc, mechanisms, parameter BOUNDS) + real same-cell intra/extracellular measured efeatures/protocols + bound-midpoint reference templates. NO hall-of-fame / checkpoint / optimized parameter ensembles (none found; notebook 2-create-runs-pkl-from-checkpoints.ipynb builds them by RUNNING the optimization).",
+    "verdict_on_unblock": "NEGATIVE. These real files do NOT contain measured degeneracy and do NOT unblock the per-cell identifiability leg. There is no fitted ensemble to characterize. Producing per-cell degeneracy still requires running the BluePyOpt/NEURON optimization (the deferred ~300-400 CPU-hr sample-gen). The repo is a genuine SUBSTRATE to generate such fits (real model + real target data), but not a shortcut around the sample-gen.",
+    "correction_to_acquisition_catalog": "The acquisition note ('fitted all-active models + MULTIPLE DEGENERATE parameter sets per cell') over-interpreted file names. 'parameters_release' != a fit; the abd/abd_ra/cm_ra suffixes are model-structure variants, not degenerate fits. Catalog should be annotated.",
+    "pilot_hypothesis_comparison": "Cannot be tested here. The pilot's hypotheses (soma gbar_NaV tightest-pinned; specific compensatory pairs) require an ensemble of equally-good fits. No such ensemble exists in the shipped data, so neither pinned-vs-degenerate structure nor compensatory pairs can be measured from these files. Pilot hypotheses remain DEFERRED, unchanged."
+  }
+}

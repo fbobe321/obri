@@ -1,0 +1,286 @@
+{
+  "_about": "ORKB PRIMARY-SOURCE extraction for the #5 P0 target (Wave 5): the two molecular cell-identity + expression substrates OBRI's receptor-sign work rests on. (1) CeNGEN -- Taylor, Santpere, Weinreb, ... Hobert, Miller 2021, 'Molecular topography of an entire nervous system' (Cell 184(16):4329-4347.e23): single-cell RNA-seq expression profiles of all 302 C. elegans neurons, including per-neuron NEUROTRANSMITTER and RECEPTOR expression, binarized at four detection thresholds (1-4). (2) NeuroPAL -- Yemini, Lin, Nejatbakhsh, ... Hobert 2021, 'NeuroPAL: a multicolor atlas for whole-brain neuronal identification in C. elegans' (Cell 184(1):272-288.e11): a multicolor landmark transgene that deterministically resolves ALL neuron identities whole-brain -- the identity method underpinning the Randi/000776/000981 recordings OBRI predicts into. Produced by the reusable 10-step primary-source pipeline (orkb/ingest_cengen2021.py -> orkb/ingest_shiu2024.py, proven on Shiu 2024 + Randi 2023 + Creamer 2024 + neuropeptide 2023; see docs/ORKB_PRIMARY_SOURCE_CENGEN_NEUROPAL.md). EXTRACTED FACTS ONLY (no bulk expression matrices, no imaging data). BOTH TARGETS ALREADY EXIST AS STUBS (CeNGEN pub + RESOURCE:cengen linked by the neuropeptide wave; NeuroPAL pub + RESOURCE:neuropal seeded by the Randi wave) -- this wave ENRICHES them in place and ADDS the extracted claims, the measured-expression-vs-inferred-sign dependency trace, and the OBRI links. CRITICAL DEPENDENCY-TRACE / HONESTY (the root of OBRI's receptor-sign provenance): CeNGEN MEASURES single-neuron transcript expression of receptors at a detection threshold; the postsynaptic SIGN OBRI assigns to an edge is INFERRED (expression + the Fenyves 2020 receptor->sign literature rule), NOT a measured functional polarity -- this grounds why receptor-sign is [INFERRED] not [MEASURED].",
+  "_provenance": {
+    "fulltext_source": "BOTH papers are NIH author manuscripts lawfully accessible in PMC under the NIH Public Access Policy. Europe PMC reports isOpenAccess=N, authMan=Y, inPMC=Y for both -- i.e. the published Cell versions are subscription (Elsevier/Cell Press) and the author-accepted manuscripts are the lawfully-readable copies. The author-manuscript full text was fetched this wave via the SANCTIONED NCBI E-utilities efetch API (db=pmc): PMC8710130 (CeNGEN, 301 KB) + PMC10494711 (NeuroPAL, 220 KB), each carrying the NIH-manuscript 'available for text mining ... fair use' copyright line. NO paywall / access-control bypassed; the Europe PMC fullTextXML endpoint returns HTTP 500 for these author manuscripts (author-MS restriction), so NO CC-BY full text exists -- recorded honestly.",
+    "cengen_fulltext_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8710130/",
+    "cengen_efetch_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8710130&rettype=xml",
+    "neuropal_fulltext_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10494711/",
+    "neuropal_efetch_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10494711&rettype=xml",
+    "fulltext_content_hash": null,
+    "fulltext_content_hash_note": "Not snapshot-hashed this wave (fetched via NCBI efetch author-manuscript render + Crossref/Europe-PMC REST metadata, not a pinned snapshot). The author-manuscript full text is re-fetchable from the PMCIDs above; recorded honestly as null, not faked (same stance as the Randi/Creamer/neuropeptide waves).",
+    "cengen_pmid": "34237253",
+    "cengen_pmcid": "PMC8710130",
+    "cengen_doi": "10.1016/j.cell.2021.06.023",
+    "cengen_venue": "Cell 184(16):4329-4347.e23 (2021), Cell Press/Elsevier; 23 authors (Taylor ... Miller); Crossref-verified. NIH author manuscript PMC8710130 (isOpenAccess=N, authMan=Y).",
+    "neuropal_pmid": "33378642",
+    "neuropal_pmcid": "PMC10494711",
+    "neuropal_doi": "10.1016/j.cell.2020.12.012",
+    "neuropal_venue": "Cell 184(1):272-288.e11 (2021), Cell Press/Elsevier; 10 authors (Yemini ... Hobert); Crossref-verified. NIH author manuscript PMC10494711 (isOpenAccess=N, authMan=Y).",
+    "license_honesty": "NEITHER paper is CC-BY. Both are subscription Cell articles with NIH author manuscripts in PMC (text-mining permitted under fair use; NIH Public Access Policy). The earlier RESOURCE:cengen stub (seeded by the neuropeptide wave) carried license 'CC-BY-4.0 (per the primary publication)', which is INACCURATE for the paper -- this wave CORRECTS the license note to the honest value (data open via cengen.org/GEO; paper = NIH author manuscript, isOpenAccess=N).",
+    "data_access": "CeNGEN DATA: GEO single-cell GSE136049 + bulk GSE169137; cengen.org / CengenApp web app; code at github.com/cengenproject (metadata only, 0 bytes bulk-ingested). NeuroPAL DATA/RESOURCES: all NeuroPAL integrant STRAINS at the Caenorhabditis Genetics Center (CGC); imaging + whole-brain calcium datasets at Zenodo record 3906530; software at github.com/amin-nejat/CELL_ID + github.com/Eviatar/Optimal_Coloring + github.com/venkatachalamlab/NeuroPAL-traces + hobertlab.org (metadata only).",
+    "fenyves_rule_pub": "Fenyves B.G., Szilagyi G.S., Vassy Z., Soti C., Csermely P. 2020, 'Synaptic polarity and sign-balance prediction using gene expression data in the C. elegans chemical synapse connectome', PLoS Comput Biol 16(12):e1007974, doi 10.1371/journal.pcbi.1007974. The LITERATURE receptor->sign rule (NT + R) OBRI applies to CeNGEN expression. Already in ORKB as publication 10.1371/journal.pcbi.1007974.",
+    "retrieved_at": "2026-11-25",
+    "paywall_bypass": "NONE. Both papers read as NIH author manuscripts via the sanctioned NCBI E-utilities efetch API (db=pmc); no access-control bypassed. Metadata from Crossref + Europe PMC public REST APIs. CeNGEN GEO/cengen.org data + NeuroPAL CGC strains / Zenodo data / GitHub software recorded as METADATA ONLY (0 bytes bulk-fetched).",
+    "extraction_locator_convention": "'PMC8710130 <SECTION>' / 'PMC10494711 <SECTION>' anchors a fact into the author-manuscript full text by section (Summary / Results / STAR Methods / Data and Code Availability, verified by title in the fetched efetch XML); repo locators pin an OBRI doc path + section/line @ its committed state; DOI/GEO/Zenodo/GitHub ids pin external artifacts (metadata only). Consequential interpretations (all 302 neurons profiled; 128 transcriptionally distinct neuron types across the 118 canonical classes; ~23 neuropeptide + ~36 neuropeptide-receptor genes per class; avg 20 ionotropic neurotransmitter receptors per neuron; four detection thresholds 1-4 with threshold 4 = stringent, 112/128 vs 44/128 single-neuron coverage; GEO GSE136049/GSE169137; NeuroPAL resolving ALL identities, leaving green/cyan/yellow free for GCaMP, strains at CGC, the brainwide metabotropic ACh/GABA/Glu receptor map) were independently verified against the PMC author-manuscript primary sources in addition to OBRI's committed derived docs (docs/ri/CELEGANS_ATLAS.md; experiments/EXP-WORM/gpu/build_receptor_sign_table.py)."
+  },
+
+  "publications": [
+    {
+      "id": "10.1016/j.cell.2021.06.023",
+      "type": "paper",
+      "doi": "10.1016/j.cell.2021.06.023",
+      "title": "Molecular topography of an entire nervous system (Taylor, Santpere, Weinreb, ... Hobert, Miller) - the CeNGEN single-cell expression atlas (all 302 C. elegans neurons; neurotransmitter + receptor expression)",
+      "year": "2021",
+      "venue": "Cell 184(16):4329-4347.e23 (PMID 34237253; PMC8710130; NIH author manuscript, isOpenAccess=N)",
+      "license": "Subscription (Elsevier/Cell Press); NIH author manuscript PMC8710130 (text-mining permitted, fair use; NIH Public Access Policy). NOT CC-BY.",
+      "source_api": "crossref+europepmc+ncbi-efetch",
+      "retrieved_at": "2026-11-25",
+      "authors": ["Taylor, Seth R.", "Santpere, Gabriel", "Weinreb, Alexis", "Barrett, Alec", "Reilly, Molly B.", "Xu, Chuan", "Varol, Erdem", "Oikonomou, Panos", "Glenwinkel, Lori", "McWhirter, Rebecca", "Poff, Abigail", "Basavaraju, Manasa", "Rafi, Ibnul", "Yemini, Eviatar", "Cook, Steven J.", "Abrams, Alexander", "Vidal, Berta", "Cros, Cyril", "Tavazoie, Saeed", "Sestan, Nenad", "Hammarlund, Marc", "Hobert, Oliver", "Miller, David M."],
+      "citing_files": [
+        "docs/ri/CELEGANS_ATLAS.md",
+        "experiments/EXP-WORM/gpu/build_receptor_sign_table.py",
+        "orkb/seed/neuropeptide2023_primary_source.json"
+      ],
+      "_dedup_note": "ENRICH-IN-PLACE. Already present (seeded as a provenance pub by the neuropeptide wave; title/year/venue only). This wave corrects the license to the honest NIH-author-manuscript value, adds the full author list + the exact venue/PMC ids, and attaches all CeNGEN claims. UPSERT-by-canonical-DOI; content-hash gated."
+    },
+    {
+      "id": "10.1016/j.cell.2020.12.012",
+      "type": "paper",
+      "doi": "10.1016/j.cell.2020.12.012",
+      "title": "NeuroPAL: A Multicolor Atlas for Whole-Brain Neuronal Identification in C. elegans (Yemini, Lin, Nejatbakhsh, Varol, ... Venkatachalam, Hobert) - the deterministic landmark identity method underpinning the DANDI functional recordings",
+      "year": "2021",
+      "venue": "Cell 184(1):272-288.e11 (PMID 33378642; PMC10494711; NIH author manuscript, isOpenAccess=N)",
+      "license": "Subscription (Elsevier/Cell Press); NIH author manuscript PMC10494711 (text-mining permitted, fair use; NIH Public Access Policy). NOT CC-BY.",
+      "source_api": "crossref+europepmc+ncbi-efetch",
+      "retrieved_at": "2026-11-25",
+      "authors": ["Yemini, Eviatar", "Lin, Albert", "Nejatbakhsh, Amin", "Varol, Erdem", "Sun, Ruoxi", "Mena, Gonzalo E.", "Samuel, Aravinthan D. T.", "Paninski, Liam", "Venkatachalam, Vivek", "Hobert, Oliver"],
+      "citing_files": [
+        "docs/ri/CELEGANS_ATLAS.md",
+        "orkb/seed/cengen2021_primary_source.json"
+      ],
+      "_dedup_note": "ENRICH-IN-PLACE. Already present (seeded by the Randi wave; title/year/venue only). This wave corrects the license to the honest NIH-author-manuscript value, adds the full author list + exact venue/PMC ids, and attaches the NeuroPAL identity claims + RESOURCE:neuropal link. UPSERT-by-canonical-DOI; content-hash gated."
+    }
+  ],
+
+  "datasets": [
+    {
+      "id": "RESOURCE:cengen",
+      "name": "CeNGEN - single-cell gene-expression atlas of the entire C. elegans nervous system (Taylor et al. 2021); per-neuron neurotransmitter + RECEPTOR expression at four detection thresholds",
+      "repo_url": "https://www.cengen.org/",
+      "species_strain": "Caenorhabditis elegans (hermaphrodite; all 302 neurons / 118 canonical classes resolved to 128 transcriptionally distinct neuron types; single-cell RNA-seq, L4/young adult)",
+      "modality": "Single-neuron transcriptome (scRNA-seq) binarized at four detection thresholds (1-4; threshold 4 = stringent/highest-confidence, covering 112/128 neuron types for single-neuron-exclusive genes vs 44/128 at threshold 1). Captures per-neuron NEUROTRANSMITTER and RECEPTOR expression: each neuron expresses on average ~20 ionotropic neurotransmitter receptors (a distinct combination per type) and each class ~23 neuropeptide + ~36 neuropeptide-receptor genes ('wireless' network). This per-neuron receptor-presence call (at threshold 4, via wormneuroatlas.Cengen / cengen.h5) is the MEASURED substrate OBRI's receptor-sign table reads AND the expression source for the Ripoll-Sanchez neuropeptide connectome. Transcript presence/absence -- NOT protein, surface localization, or functional current.",
+      "availability": "downloadable",
+      "access_conditions": "Open. Raw data at GEO (single-cell GSE136049, bulk GSE169137); explorable at cengen.org / CengenApp; code at github.com/cengenproject. METADATA ONLY in ORKB (0 bytes bulk-ingested); delivered to OBRI via wormneuroatlas.Cengen (cengen.h5).",
+      "license": "Data open (GEO GSE136049/GSE169137 + cengen.org). The primary publication (Taylor 2021) is a subscription Cell article with an NIH author manuscript in PMC8710130 (isOpenAccess=N) -- NOT CC-BY. [License note CORRECTED from the earlier 'CC-BY-4.0 (per the primary publication)' stub, which was inaccurate for the paper.]",
+      "primary_pub_doi": "10.1016/j.cell.2021.06.023"
+    },
+    {
+      "id": "RESOURCE:neuropal",
+      "name": "NeuroPAL - multicolor landmark transgene + atlas for deterministic whole-brain neuronal identification in C. elegans (Yemini et al. 2021); the identity method underpinning the DANDI functional recordings",
+      "repo_url": "https://github.com/amin-nejat/CELL_ID",
+      "species_strain": "Caenorhabditis elegans (hermaphrodite; whole nervous system; NeuroPAL integrant strains e.g. otIs669/otIs672, panneuronal GCaMP6s lines)",
+      "modality": "A multicolor (polychromatic) landmark transgene producing a stereotyped, deterministic fluorescence map that resolves ALL neuronal identities in the whole brain; leaves the green/cyan/yellow emission channels free so it can be combined with GCaMP activity reporters and gene-expression reporters. In this wave used to (i) map brainwide expression of all metabotropic ACh/GABA/glutamate receptors, (ii) reveal transcription-factor-mutant cell-fate changes, (iii) record brainwide chemosensory responses. IDENTITY is MEASURED (a landmark map); it carries NO synaptic sign, weight, or functional polarity.",
+      "availability": "described",
+      "access_conditions": "Open. All NeuroPAL integrant STRAINS at the Caenorhabditis Genetics Center (CGC); imaging + whole-brain calcium datasets at Zenodo record 3906530; software (NeuroPAL ID / CELL_ID, Optimal_Coloring, NeuroPAL-traces) on GitHub + hobertlab.org. METADATA ONLY in ORKB (0 bytes bulk-ingested).",
+      "license": "Software open (GitHub); strains via CGC. The primary publication (Yemini 2021) is a subscription Cell article with an NIH author manuscript in PMC10494711 (isOpenAccess=N) -- NOT CC-BY.",
+      "primary_pub_doi": "10.1016/j.cell.2020.12.012"
+    }
+  ],
+
+  "models": [
+    {
+      "id": "model:obri-receptor-sign-from-cengen",
+      "description": "The INFERENCE BRIDGE at the root of OBRI's receptor-sign provenance (implemented in experiments/EXP-WORM/gpu/build_receptor_sign_table.py). It assigns a per-edge postsynaptic synaptic SIGN s_ij in {+1,-1} on the wired chemical connectome by combining (a) the MEASURED presynaptic neurotransmitter identity (Hobert/Fenyves NT atlas), (b) the MEASURED postsynaptic ionotropic-receptor-subunit expression (CeNGEN, Taylor 2021, at threshold 4), and (c) the LITERATURE receptor->sign pharmacology rule (Fenyves et al. 2020, NT+R). The resulting per-edge sign is INFERRED, NOT a measured functional polarity: CeNGEN measures that a neuron expresses a receptor transcript; the rule asserts that receptor's sign; the edge sign is deduced. This model exists to make the measured-expression-vs-inferred-sign dependency trace a first-class, queryable ORKB record.",
+      "core_equations": "For a chemical edge i->j: look up presynaptic NT(i) (Fenyves NT atlas); test whether postsynaptic neuron j expresses matching ionotropic receptor subunits at CeNGEN threshold 4 (via wormneuroatlas.Cengen); apply the Fenyves NT+R rule (e.g. glutamate -> cation receptor glr-*/nmr-* = excitatory (+1); glutamate -> glutamate-gated chloride avr-*/glc-* = inhibitory (-1); GABA -> GABA-A unc-49 = inhibitory (-1); ACh -> nicotinic = excitatory (+1)). COVERED iff the rule yields a confident, non-conflicting sign; otherwise UNCOVERED and falls back to the presynaptic default (-1 if presyn GABAergic, else +1). s_ij is a DEDUCED sign, never a measured postsynaptic current.",
+      "param_provenance": "MEASURED inputs: (1) CeNGEN single-neuron receptor-subunit expression (Taylor 2021, GEO GSE136049; binarized at threshold 4; delivered via wormneuroatlas.Cengen / cengen.h5). (2) Presynaptic NT identity (Hobert/Fenyves NT atlas). LITERATURE input: the Fenyves 2020 NT+R receptor->sign rule (10.1371/journal.pcbi.1007974). INFERRED/DEDUCED: every per-edge sign s_ij, the coverage/fallback decisions, and any downstream use. LEAKAGE GUARD: the builder RAISES if anything opens funatlas.h5 (the Randi functional atlas) -- only cengen.h5 (expression) is read -- so the sign table is DANDI:001075 held-out-safe. The table is FROZEN for the running (gated) EXP-WORM-RECEPTORSIGN experiment; this ingest does NOT touch that run or its held-out split."
+    }
+  ],
+
+  "experiments": [],
+
+  "reviews": [],
+
+  "claims": [
+    {
+      "id": "CLM-CENGEN-CORE",
+      "statement": "CeNGEN (Taylor et al. 2021) produced single-cell-RNA-seq expression profiles of ALL 302 neurons of the C. elegans nervous system, matched to the single-cell resolution of its anatomy and wiring diagram, and revealed 128 transcriptionally distinct neuron types (including subtypes within 10 of the 118 canonical neuron classes). Individual neuron classes are identifiable by combinatorial expression of specific gene families. It is a MEASURED molecular cell-identity + expression atlas (not a model): the single-neuron ground truth for 'which neuron expresses which gene', available at cengen.org / CengenApp and GEO (single-cell GSE136049, bulk GSE169137).",
+      "publication_id": "10.1016/j.cell.2021.06.023",
+      "provenance_type": "MEASURED",
+      "evidence_class": "causal",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC8710130", "locator": "Summary ('expression profiles of all 302 neurons of the C. elegans nervous system that match the single cell resolution of its anatomy and wiring diagram'); Results ('128 transcriptionally distinct neuron types, including subtypes within 10 of the 118 canonical neuron classes'); Data and Code Availability (GEO GSE136049 single-cell, GSE169137 bulk; cengen.org)"},
+        {"path": "docs/ri/CELEGANS_ATLAS.md", "locator": "line 67 ([PR] CeNGEN - Taylor SR ... 'single-neuron-resolution gene-expression atlas; the expression substrate the neuropeptide connectome is built on')"}
+      ]
+    },
+    {
+      "id": "CLM-CENGEN-RECEPTOR-EXPRESSION",
+      "statement": "MEASURED per-neuron RECEPTOR expression (the substrate OBRI's receptor-sign work rests on): CeNGEN measured neurotransmitter-receptor expression across the whole nervous system -- each neuron expresses on average ~20 ionotropic neurotransmitter receptors, each neuron type a distinct combination; and each neuron class expresses ~36 neuropeptide-receptor genes alongside ~23 neuropeptide genes, delineating an expansive metabotropic 'wireless' signaling network. This single-neuron receptor-presence call (at a CeNGEN detection threshold) is a MEASURED transcript-expression fact -- it is NOT protein abundance, surface localization, subunit stoichiometry, or a functional current.",
+      "publication_id": "10.1016/j.cell.2021.06.023",
+      "provenance_type": "MEASURED",
+      "evidence_class": "causal",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC8710130", "locator": "Summary ('each neuron class expresses distinct codes of ~23 neuropeptide genes and ~36 neuropeptide receptors, delineating a complex and expansive wireless signaling network'); Results ('Signaling complexity ... is also determined by diverse ionotropic neurotransmitter receptor expression. Each neuron expresses on average 20 ionotropic neurotransmitter receptors, and each individual neuron type expresses a distinct combination')"},
+        {"path": "experiments/EXP-WORM/gpu/build_receptor_sign_table.py", "locator": "lines 11-24 (postsynaptic receptor subunit expression (CeNGEN, Taylor 2021) via wormneuroatlas.Cengen; accession GEO GSE136049)"}
+      ]
+    },
+    {
+      "id": "CLM-CENGEN-THRESHOLDS",
+      "statement": "METHODOLOGICAL QUALIFICATION on every expression call: CeNGEN reports expression as a presence/absence call at one of FOUR detection thresholds (1-4). The threshold is a sensitivity/specificity choice, not a property of the biology: between 160 genes (threshold 1, covering 44/128 neuron types) and 1348 genes (threshold 4, covering 112/128 neuron types) are exclusively detected in a single neuron type. Threshold 4 is the most stringent (highest-confidence, fewest false positives); OBRI's receptor-sign table uses threshold 4 (wormneuroatlas default) to minimize opposing-receptor conflicts. Which receptors a neuron is called to 'express' -- and therefore any downstream inferred sign -- depends on the chosen threshold.",
+      "publication_id": "10.1016/j.cell.2021.06.023",
+      "provenance_type": "MEASURED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC8710130", "locator": "Results 'Single neuron-expressed genes' ('Between 160 (threshold 1, covering 44/128 neuron types) to 1348 (threshold 4, covering 112/128 neuron types) genes are exclusively detected in a single neuron type'); Methods (four thresholds; AW designed thresholding strategy)"},
+        {"path": "experiments/EXP-WORM/gpu/build_receptor_sign_table.py", "locator": "lines 64-69 + 236-237 (CENGEN_THRESHOLD=4; '4 = stringent (wormneuroatlas default); highest-confidence per-edge sign assignments')"}
+      ]
+    },
+    {
+      "id": "CLM-CENGEN-RECEPTORSIGN-INFERRED",
+      "statement": "THE DEPENDENCY TRACE (the root of OBRI's receptor-sign provenance, grounding receptor-sign=[INFERRED] not [MEASURED]): CeNGEN MEASURES that a postsynaptic neuron expresses a given receptor transcript at threshold 4 (MEASURED); the Fenyves 2020 NT+R pharmacology rule asserts that that receptor type is excitatory or inhibitory (LITERATURE rule); therefore the postsynaptic SIGN OBRI assigns to an edge into that neuron is INFERRED, NOT an observed functional polarity. Worked example: a GABAergic presynaptic neuron projects to neuron X; CeNGEN MEASURES that X expresses the GABA-A chloride channel unc-49 at threshold 4; the Fenyves LITERATURE rule says unc-49 is an inhibitory ionotropic receptor; THEREFORE OBRI assigns that edge sign = inhibitory (-1) = INFERRED -- no postsynaptic current was ever measured on that edge. A measured receptor transcript is molecular biology; a per-edge synaptic sign is a deduction built on top of it under a literature rule.",
+      "publication_id": "10.1016/j.cell.2021.06.023",
+      "provenance_type": "INFERRED",
+      "evidence_class": "qualification",
+      "review_status": "in_review",
+      "maturity": "awaiting_review",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "experiments/EXP-WORM/gpu/build_receptor_sign_table.py", "locator": "module docstring lines 8-38 (presynaptic NT x postsynaptic receptor expression (CeNGEN Taylor 2021) -> Fenyves 2020 NT+R rule -> per-edge sign; 'derived PURELY from CeNGEN expression + the Fenyves NT atlas + the Fenyves rule'; leakage guard raises on funatlas.h5, only cengen.h5 read)"},
+        {"path": "PMC8710130", "locator": "Results (per-neuron ionotropic receptor expression is MEASURED; the paper reports receptor EXPRESSION, assigns NO per-synapse functional sign)"},
+        {"path": "docs/ri/CELEGANS_ATLAS.md", "locator": "2.1 (neuron-level expression is measured (CeNGEN); the per-edge sign is computationally inferred)"}
+      ]
+    },
+    {
+      "id": "CLM-CENGEN-LIMITATIONS",
+      "statement": "SCOPE / limitations OBRI inherits from using CeNGEN as its receptor-presence substrate: (1) it measures TRANSCRIPT (mRNA) presence/absence, not protein level, membrane localization, or functional channel current -- transcript detection does not guarantee a functional surface receptor; (2) every call is threshold-dependent (1-4), trading sensitivity against specificity; (3) it does not provide subunit stoichiometry, receptor density, or signed postsynaptic effect; (4) the atlas is population/consensus per neuron type (L4/young-adult), not per-animal or developmental-stage-resolved. CeNGEN is the single-neuron expression ground truth, but any synaptic SIGN, weight, or dynamic drawn from it is inferred, not measured.",
+      "publication_id": "10.1016/j.cell.2021.06.023",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "sources": [
+        {"path": "PMC8710130", "locator": "Results/Discussion (scRNA-seq transcript detection at thresholds; expression is presence/absence by neuron type, not protein/current); Methods 'thresholding strategy'"},
+        {"path": "experiments/EXP-WORM/gpu/build_receptor_sign_table.py", "locator": "lines 26-38 (coverage/fallback: an edge is COVERED only with a confident non-conflicting receptor sign; else falls back to the presynaptic default -- expression does not always yield a functional sign)"}
+      ]
+    },
+    {
+      "id": "CLM-NEUROPAL-CORE",
+      "statement": "NeuroPAL (Yemini et al. 2021) is a multicolor (polychromatic) landmark TRANSGENE that gives every NeuroPAL worm a stereotyped, deterministic whole-brain fluorescence map resolving ALL neuronal identities in the hermaphrodite nervous system. Because the landmarks avoid the green/cyan/yellow emission channels, NeuroPAL can be combined with GCaMP activity reporters and gene-expression reporters. It is a MEASURED identity method (an engineered atlas of landmarks), demonstrated on three applications: mapping brainwide metabotropic ACh/GABA/glutamate receptor expression, revealing transcription-factor-mutant cell-fate changes, and recording brainwide chemosensory responses.",
+      "publication_id": "10.1016/j.cell.2020.12.012",
+      "provenance_type": "MEASURED",
+      "evidence_class": "causal",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC10494711", "locator": "Summary ('we engineer a multicolor transgene called NeuroPAL (a neuronal polychromatic atlas of landmarks) ... share a stereotypical multicolor fluorescence map for the entire hermaphrodite nervous system that resolves all neuronal identities ... do not exhibit fluorescence in the green, cyan, or yellow emission channels, allowing the transgene to be used with numerous reporters of gene expression or neuronal dynamics')"},
+        {"path": "PMC10494711", "locator": "Data and Code Availability (all NeuroPAL integrants at the Caenorhabditis Genetics Center (CGC); imaging + whole-brain calcium at Zenodo record 3906530; software at github.com/amin-nejat/CELL_ID + Optimal_Coloring + NeuroPAL-traces)"}
+      ]
+    },
+    {
+      "id": "CLM-NEUROPAL-IDENTITY-UNDERPINS-RECORDINGS",
+      "statement": "OBRI-RELEVANCE of NeuroPAL: it is the deterministic multicolor landmark method that enables per-neuron IDENTITY in the whole-brain functional recordings OBRI predicts into -- the Randi/Leifer signal-propagation atlas (DANDI:001075 / 000776) and related NWB sets are built on NeuroPAL-identified neurons. The neuron IDENTITY assigned to each recorded cell is MEASURED (the stereotyped landmark map); the downstream functional interpretation (signal propagation, weights, dynamics) is a SEPARATE, non-identity inference layer. Thus NeuroPAL grounds the row/column labels of OBRI's functional-atlas targets without itself supplying any functional weight or sign.",
+      "publication_id": "10.1016/j.cell.2020.12.012",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "docs/ri/CELEGANS_ATLAS.md", "locator": "line 66 ([PR] NeuroPAL - Yemini E ... 'the deterministic multicolor landmark strain enabling per-neuron identity in both DANDI 001075 and 000776'); line 20 (the functional atlas uses NeuroPAL identity)"},
+        {"path": "PMC10494711", "locator": "Summary + Results (brainwide activity recordings with NeuroPAL identification; neuron identity resolved, activity recorded in the freed channels)"}
+      ]
+    },
+    {
+      "id": "CLM-NEUROPAL-RECEPTOR-MAP",
+      "statement": "COMPLEMENT to CeNGEN's ionotropic receptor expression: as one of its three showcase applications, NeuroPAL was used to determine the brainwide expression patterns of ALL metabotropic receptors for acetylcholine, GABA, and glutamate, completing a map of that (metabotropic/slow) communication network. This is MEASURED reporter-based expression at single-neuron identity resolution; combined with CeNGEN's ionotropic-receptor expression it strengthens the per-neuron receptor-presence substrate, but like CeNGEN it reports receptor EXPRESSION, not any assigned synaptic sign.",
+      "publication_id": "10.1016/j.cell.2020.12.012",
+      "provenance_type": "MEASURED",
+      "evidence_class": "causal",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC10494711", "locator": "Summary ('First, we determine the brainwide expression patterns of all metabotropic receptors for acetylcholine, GABA, and glutamate, completing a map of this communication network')"}
+      ]
+    },
+    {
+      "id": "CLM-NEUROPAL-LIMITATIONS",
+      "statement": "SCOPE / limitations: NeuroPAL is an IDENTITY + expression-reporter method (a measurement tool), NOT a functional-connectivity, synaptic-sign, or synaptic-weight measurement. It resolves which neuron is which and can carry reporters, but it assigns no polarity, strength, or dynamics to any connection. Its receptor maps (metabotropic ACh/GABA/Glu) are expression, not signed effect. It is an engineered transgene (requires the landmark strain / co-expression); identity accuracy is per the stereotyped map. Any synaptic sign or weight OBRI attaches to NeuroPAL-identified neurons is inferred elsewhere (e.g. the CeNGEN x Fenyves receptor-sign bridge), not measured by NeuroPAL.",
+      "publication_id": "10.1016/j.cell.2020.12.012",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC10494711", "locator": "Summary + Results (NeuroPAL resolves identity and carries reporters of gene expression / neuronal dynamics; it does not measure synaptic sign or weight)"},
+        {"path": "docs/ri/CELEGANS_ATLAS.md", "locator": "line 66 (NeuroPAL = per-neuron identity method; distinct from the functional/weight layer)"}
+      ]
+    },
+    {
+      "id": "CLM-CENGEN-NEUROPAL-OBRI-LINK",
+      "statement": "OBRI LINK (how both substrates ground OBRI): CeNGEN supplies the MEASURED per-neuron RECEPTOR expression that OBRI's receptor-sign table reads (postsynaptic ionotropic subunit presence at threshold 4) and that the Ripoll-Sanchez neuropeptide connectome reads (NPP/GPCR presence) -- it is the molecular substrate under biofidelity rows for receptor-grounded sign (the wired chemical connectome) and F2 (wireless). NeuroPAL supplies the MEASURED neuron IDENTITY that labels the whole-brain functional recordings (DANDI:001075/000776) OBRI predicts into. Both are measurement substrates; neither supplies a synaptic sign or weight -- the sign/weight layers OBRI builds on top of them are INFERRED (receptor-sign) or held-out targets (functional atlas). Preserving that measured-substrate-vs-inferred-layer boundary is the point of ingesting these sources.",
+      "publication_id": "10.1016/j.cell.2021.06.023",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "in_review",
+      "maturity": "awaiting_review",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "experiments/EXP-WORM/gpu/build_receptor_sign_table.py", "locator": "module docstring (CeNGEN expression + Fenyves NT atlas + Fenyves rule -> inferred per-edge sign; leakage-guarded against the DANDI functional atlas)"},
+        {"path": "docs/ri/CELEGANS_ATLAS.md", "locator": "2.1 + lines 66-67 (NeuroPAL = identity for the functional atlas; CeNGEN = measured expression substrate; edges/signs computationally inferred)"}
+      ]
+    },
+    {
+      "id": "CLM-CENGEN-NEUROPAL-VS-OBRI-DISCREP",
+      "statement": "DISCREPANCY / honesty vs OBRI's current assumptions: OBRI's receptor-sign work treats CeNGEN threshold-4 expression as reliable ground truth for receptor PRESENCE, but the postsynaptic SIGN it derives is INFERRED (expression + the Fenyves rule), and whether receptor-specific signs actually improve held-out C. elegans functional prediction is an OPEN question -- EXP-WORM-RECEPTORSIGN is in-progress with NO verdict (CLM-WORM-RECEPTORSIGN-INPROGRESS). So the measured-vs-inferred boundary must be preserved: CeNGEN/NeuroPAL are solid MEASURED substrates, but neither validates OBRI's inferred sign layer, and the running experiment (frozen, held-out-protected) has not yet resolved it. No result here promotes the receptor-sign hypothesis beyond its in-progress status.",
+      "publication_id": "10.1016/j.cell.2021.06.023",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "experiments/EXP-WORM/gpu/build_receptor_sign_table.py", "locator": "lines 38-43 (table FROZEN; leakage guard; only cengen.h5 read, funatlas.h5 blocked)"},
+        {"path": "docs/ri/CELEGANS_ATLAS.md", "locator": "2.1 (anatomy weakly predicts measured function; receptor sign is an inferred candidate, not validated)"}
+      ]
+    }
+  ],
+
+  "relationships": [
+    {"from_type": "claim", "from_id": "CLM-CENGEN-CORE", "to_type": "publication", "to_id": "10.1016/j.cell.2021.06.023", "relation": "depends_on", "evidence_ref": "Source of the CeNGEN atlas: Taylor et al. 2021 (NIH author manuscript PMC8710130), verified against the PMC author-manuscript primary source via NCBI efetch."},
+    {"from_type": "claim", "from_id": "CLM-CENGEN-CORE", "to_type": "claim", "to_id": "CLM-CENGEN-RECEPTOR-EXPRESSION", "relation": "depends_on", "evidence_ref": "The receptor-expression measurement is part of the CeNGEN whole-nervous-system atlas; the core atlas claim subsumes it."},
+    {"from_type": "claim", "from_id": "CLM-CENGEN-RECEPTOR-EXPRESSION", "to_type": "claim", "to_id": "CLM-CENGEN-THRESHOLDS", "relation": "depends_on", "evidence_ref": "Every per-neuron receptor-presence call is made at a CeNGEN detection threshold (1-4); the receptor-expression fact is threshold-qualified."},
+    {"from_type": "claim", "from_id": "CLM-CENGEN-RECEPTORSIGN-INFERRED", "to_type": "claim", "to_id": "CLM-CENGEN-RECEPTOR-EXPRESSION", "relation": "depends_on", "evidence_ref": "MEASURED arm of the trace: the inferred sign requires CeNGEN's MEASURED postsynaptic receptor-transcript expression as its substrate (neuron X expresses receptor R = MEASURED)."},
+    {"from_type": "claim", "from_id": "CLM-CENGEN-RECEPTORSIGN-INFERRED", "to_type": "publication", "to_id": "10.1371/journal.pcbi.1007974", "relation": "depends_on", "evidence_ref": "LITERATURE-RULE arm of the trace: 'receptor R is inhibitory/excitatory-type' is the Fenyves et al. 2020 NT+R pharmacology rule, not a measured fact about this circuit."},
+    {"from_type": "claim", "from_id": "CLM-CENGEN-RECEPTORSIGN-INFERRED", "to_type": "experiment", "to_id": "EXP-WORM-RECEPTORSIGN", "relation": "supports", "evidence_ref": "This measured-expression->inferred-sign trace is exactly the construction the running (gated) receptor-sign experiment tests; it grounds why that experiment's sign input is [INFERRED]."},
+    {"from_type": "claim", "from_id": "CLM-CENGEN-RECEPTORSIGN-INFERRED", "to_type": "claim", "to_id": "CLM-WORM-RECEPTORSIGN-INPROGRESS", "relation": "supports", "evidence_ref": "Provides the provenance backbone (measured expression vs inferred sign) for the pre-existing in-progress receptor-sign claim; whether the inferred sign helps held-out prediction is still open (no verdict)."},
+    {"from_type": "claim", "from_id": "CLM-CENGEN-RECEPTORSIGN-INFERRED", "to_type": "claim", "to_id": "CLM-NPCONN-RECEPTOR-SIGN-LINK", "relation": "supports", "evidence_ref": "Shares the CeNGEN measured-expression substrate with the neuropeptide-wave receptor-sign link; both read CeNGEN expression + a pharmacology rule and are INFERRED, DANDI-leakage-safe."},
+    {"from_type": "claim", "from_id": "CLM-CENGEN-LIMITATIONS", "to_type": "claim", "to_id": "CLM-CENGEN-RECEPTOR-EXPRESSION", "relation": "depends_on", "evidence_ref": "The limitations (transcript != protein != current; threshold-dependence; no sign/stoichiometry) are scope bounds on the measured receptor-expression claim."},
+    {"from_type": "claim", "from_id": "CLM-CENGEN-CORE", "to_type": "publication", "to_id": "10.1016/j.cell.2021.06.023", "relation": "reproduces", "evidence_ref": "Consequential interpretations (302 neurons; 128 types across 118 classes; ~23 NPP + ~36 NPP-receptor genes/class; ~20 ionotropic receptors/neuron; thresholds 1-4; GSE136049/GSE169137) independently verified against the author-manuscript primary source, not only OBRI's derived docs."},
+    {"from_type": "claim", "from_id": "CLM-NEUROPAL-CORE", "to_type": "publication", "to_id": "10.1016/j.cell.2020.12.012", "relation": "depends_on", "evidence_ref": "Source of the NeuroPAL identity method: Yemini et al. 2021 (NIH author manuscript PMC10494711), verified against the PMC author-manuscript primary source via NCBI efetch."},
+    {"from_type": "claim", "from_id": "CLM-NEUROPAL-IDENTITY-UNDERPINS-RECORDINGS", "to_type": "claim", "to_id": "CLM-NEUROPAL-CORE", "relation": "depends_on", "evidence_ref": "The OBRI-relevance claim (NeuroPAL underpins the DANDI recordings' identities) rests on the core NeuroPAL identity method."},
+    {"from_type": "claim", "from_id": "CLM-NEUROPAL-IDENTITY-UNDERPINS-RECORDINGS", "to_type": "experiment", "to_id": "EXP-WORM", "relation": "supports", "evidence_ref": "NeuroPAL supplies the MEASURED neuron identity labeling the whole-brain functional recordings the EXP-WORM program predicts into; identity measured, functional weights not."},
+    {"from_type": "claim", "from_id": "CLM-NEUROPAL-RECEPTOR-MAP", "to_type": "claim", "to_id": "CLM-NEUROPAL-CORE", "relation": "depends_on", "evidence_ref": "The brainwide metabotropic ACh/GABA/Glu receptor map is one of NeuroPAL's three showcase applications; depends on the core method."},
+    {"from_type": "claim", "from_id": "CLM-NEUROPAL-RECEPTOR-MAP", "to_type": "claim", "to_id": "CLM-CENGEN-RECEPTOR-EXPRESSION", "relation": "supports", "evidence_ref": "NeuroPAL's measured metabotropic-receptor map complements CeNGEN's ionotropic-receptor expression, strengthening the per-neuron receptor-presence substrate (both expression, neither a sign)."},
+    {"from_type": "claim", "from_id": "CLM-NEUROPAL-LIMITATIONS", "to_type": "claim", "to_id": "CLM-NEUROPAL-CORE", "relation": "depends_on", "evidence_ref": "The limitations (identity/expression tool only; no sign/weight) bound the core NeuroPAL claim."},
+    {"from_type": "claim", "from_id": "CLM-CENGEN-NEUROPAL-OBRI-LINK", "to_type": "claim", "to_id": "CLM-CENGEN-RECEPTOR-EXPRESSION", "relation": "depends_on", "evidence_ref": "The OBRI link rests on CeNGEN's measured receptor expression as the substrate for receptor-sign + the neuropeptide connectome."},
+    {"from_type": "claim", "from_id": "CLM-CENGEN-NEUROPAL-OBRI-LINK", "to_type": "claim", "to_id": "CLM-NEUROPAL-IDENTITY-UNDERPINS-RECORDINGS", "relation": "depends_on", "evidence_ref": "The OBRI link also rests on NeuroPAL's measured identity labeling the functional-atlas targets."},
+    {"from_type": "claim", "from_id": "CLM-CENGEN-NEUROPAL-OBRI-LINK", "to_type": "dataset", "to_id": "RESOURCE:cengen", "relation": "depends_on", "evidence_ref": "Links the enriched CeNGEN dataset record (GEO GSE136049; receptor expression at threshold 4) into the OBRI receptor-sign + neuropeptide provenance."},
+    {"from_type": "claim", "from_id": "CLM-CENGEN-NEUROPAL-OBRI-LINK", "to_type": "dataset", "to_id": "RESOURCE:neuropal", "relation": "depends_on", "evidence_ref": "Links the enriched NeuroPAL dataset record (identity method; CGC strains; Zenodo data) into the functional-atlas identity provenance."},
+    {"from_type": "claim", "from_id": "CLM-CENGEN-NEUROPAL-VS-OBRI-DISCREP", "to_type": "experiment", "to_id": "EXP-WORM-RECEPTORSIGN", "relation": "supports", "evidence_ref": "Records the honest open status: CeNGEN/NeuroPAL are measured substrates, but the inferred receptor-sign layer is not validated -- EXP-WORM-RECEPTORSIGN is running with no verdict; the frozen run + held-out split are untouched."},
+    {"from_type": "claim", "from_id": "CLM-CENGEN-NEUROPAL-VS-OBRI-DISCREP", "to_type": "claim", "to_id": "CLM-CENGEN-RECEPTORSIGN-INFERRED", "relation": "depends_on", "evidence_ref": "The discrepancy is a direct consequence of the receptor-sign being INFERRED (not measured): the measured substrate does not validate the inferred sign."},
+    {"from_type": "dataset", "from_id": "RESOURCE:cengen", "to_type": "publication", "to_id": "10.1016/j.cell.2021.06.023", "relation": "depends_on", "evidence_ref": "RESOURCE:cengen is the data artifact of Taylor et al. 2021 (GEO GSE136049/GSE169137; cengen.org); enriched in place with its primary publication."},
+    {"from_type": "dataset", "from_id": "RESOURCE:neuropal", "to_type": "publication", "to_id": "10.1016/j.cell.2020.12.012", "relation": "depends_on", "evidence_ref": "RESOURCE:neuropal is the resource artifact of Yemini et al. 2021 (CGC strains; Zenodo 3906530; GitHub software); enriched in place with its primary publication."}
+  ]
+}

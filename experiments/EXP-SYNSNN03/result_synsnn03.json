@@ -1,0 +1,827 @@
+{
+  "experiment": "EXP-SYNSNN03",
+  "title": "Bounded robustness / uncertainty-CALIBRATION stress test of variance-based synaptic-parameter recovery: synthetic ground truth + mismatched generative/inference models. When does trial-to-trial variance genuinely identify (n, Pr) and when does it give MISLEADING CONFIDENCE?",
+  "extends": "EXP-SYNSNN02 (stress-tests its two critical caveats: STEP4 circularity + binomial-assumption dependence)",
+  "seed": 0,
+  "date": "2026-11-19",
+  "design_principle": "SYNTHETIC ground truth (KNOWN true n, Pr, Q, CV_q) generated under realistic NON-IDEAL regimes; RECOVERED with the STANDARD binomial MPFA / variance-mean estimator. Generative != inference in every non-ideal regime -> real bias AND real calibration, with NO model-internal circularity. Allen fits NOT used as truth.",
+  "inference_model": "Standard BINOMIAL multiple-probability fluctuation analysis (variance-mean analysis): fit Var = A*Mean - Mean^2 / N across release-probability states, N_hat = release-site count, A = Q*(1+CV_q_assumed^2); Pr_hat = Mean_ref/(N_hat*Q_hat). ASSUMES uniform release probability across sites, independent (uncorrelated) binomial release, stationarity, no measurement noise, and a fixed assumed quantal CV. This is the estimator a practitioner would actually apply.",
+  "cv_q_assumed_by_inference": 0.3,
+  "primary_metric": "COVERAGE PROBABILITY of the reported CI for n (calibration) - prioritized over R^2.",
+  "threshold_spec": "PREDECLARED (before running): recovery 'breaks' along an axis at the first swept value where EITHER |relative bias of n_hat| > 0.25 (bias failure) OR coverage of the nominal-95% CI for n < 0.80 (calibration collapse / overconfidence). COVERAGE is the PRIMARY (headline) metric; bias and RMSE are secondary. Nominal coverage target = 0.95.",
+  "calibration_budget": {
+    "R_experiments": 120,
+    "B_bootstrap": 160,
+    "K_states": 5,
+    "nominal_CI_percent": 95.0,
+    "state_factors": [
+      0.35,
+      0.55,
+      0.75,
+      0.9,
+      1.0
+    ]
+  },
+  "biological_parameter_ranges_CITED": {
+    "n_release_sites": {
+      "central": 5,
+      "swept": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        12,
+        20
+      ],
+      "published_range": "cortical paired connections: a few (~1) up to ~10-20 functional release sites per connection (multiquantal).",
+      "citations": [
+        {
+          "ref": "Silver, Lubke, Sakmann & Feldmeyer 2003, Science 302:1981-1984",
+          "doi": "10.1126/science.1087160",
+          "verified_openalex": true,
+          "grounds": "release-site count / quantal transmission at excitatory barrel-cortex synapses (MPFA)."
+        },
+        {
+          "ref": "Loebel, Silberberg, Helbig, Markram, Tsodyks & Richardson 2009, Front. Comput. Neurosci. 3:27",
+          "doi": "10.3389/neuro.10.027.2009",
+          "verified_openalex": true,
+          "grounds": "multiquantal release; distribution of #release-sites N across neocortical connections."
+        },
+        {
+          "ref": "Hardingham, Read, Trevelyan, Nelson, Jack & Bannister 2010, J. Neurosci. 30:1441-1451",
+          "doi": "10.1523/jneurosci.3244-09.2010",
+          "verified_openalex": true,
+          "grounds": "quantal analysis (N, Pr, Q) of rat neocortical excitatory connections."
+        }
+      ]
+    },
+    "Pr": {
+      "central": 0.4,
+      "swept_context": "release probability across cortical synapses spans ~0.1-0.9.",
+      "published_range": "0.1-0.9 (cortical/hippocampal single-synapse Pr is broadly distributed, commonly ~0.2-0.6).",
+      "citations": [
+        {
+          "ref": "Branco & Staras 2009, Nat. Rev. Neurosci. 10:373-383",
+          "doi": "10.1038/nrn2634",
+          "verified_openalex": true,
+          "grounds": "release-probability variability across single synapses (wide 0.1-0.9 distribution)."
+        },
+        {
+          "ref": "Holderith, Lorincz, Katona, Rozsa, Kulik, Watanabe & Nusser 2012, Nat. Neurosci. 15:988-997",
+          "doi": "10.1038/nn.3137",
+          "verified_openalex": true,
+          "grounds": "Pr scales with active-zone size; broad Pr distribution at hippocampal terminals."
+        }
+      ]
+    },
+    "quantal_cv": {
+      "central": 0.3,
+      "swept": [
+        0.0,
+        0.3,
+        0.6,
+        0.9
+      ],
+      "published_range": "intra-site quantal amplitude CV typically ~0.2-0.5 (commonly ~0.3).",
+      "citations": [
+        {
+          "ref": "Silver, Lubke, Sakmann & Feldmeyer 2003, Science 302:1981-1984",
+          "doi": "10.1126/science.1087160",
+          "verified_openalex": true,
+          "grounds": "quantal size and its variability (CV_Q) at cortical excitatory synapses."
+        },
+        {
+          "ref": "Hardingham et al. 2010, J. Neurosci. 30:1441-1451",
+          "doi": "10.1523/jneurosci.3244-09.2010",
+          "verified_openalex": true,
+          "grounds": "quantal amplitude Q and its coefficient of variation in neocortex."
+        }
+      ]
+    },
+    "method_citations": [
+      {
+        "ref": "Silver 2007, 'Estimation of quantal parameters with multiple-probability fluctuation analysis', Methods Mol. Biol.",
+        "doi": "10.1007/978-1-60327-090-8_19",
+        "verified_openalex": true,
+        "grounds": "the MPFA / variance-mean estimator used for INFERENCE."
+      },
+      {
+        "ref": "van Huijstee & Kessels 2019, J. Neurosci. Methods 325:108526",
+        "doi": "10.1016/j.jneumeth.2019.108526",
+        "verified_openalex": true,
+        "grounds": "variance-mean (CV / fluctuation) analysis as applied to synaptic parameters."
+      }
+    ]
+  },
+  "central_config": {
+    "n": 5,
+    "Pr": 0.4,
+    "Q": 1.0,
+    "cv_q": 0.3,
+    "N_trials": 300,
+    "grounding": "n=5 (cortical multiquantal; Loebel 2009 / Hardingham 2010), Pr=0.4 (mid cortical; Branco&Staras 2009 / Holderith 2012), cv_q=0.3 (Silver 2003 / Hardingham 2010)."
+  },
+  "regime_table": {
+    "binomial_ideal_MATCHED": {
+      "true": {
+        "n": 5,
+        "Pr": 0.4,
+        "Q": 1.0,
+        "cv_q": 0.3,
+        "N_trials": 300,
+        "generative_matches_inference": true
+      },
+      "combined_MPFA": {
+        "coverage_n_hat": 0.9333333333333333,
+        "overconfidence_n": 0.016666666666666607,
+        "n_hat_summary": {
+          "n": 120,
+          "mean_hat": 6.282974887384594,
+          "rel_bias": 0.25659497747691873,
+          "rmse": 3.2641523353079456
+        },
+        "Pr_hat_summary": {
+          "n": 120,
+          "mean_hat": 0.3697715821856003,
+          "rel_bias": -0.0755710445359993,
+          "rmse": 0.09908022882108912
+        },
+        "median_CI_width_n": 13.432858605814005,
+        "valid_experiments": 120
+      },
+      "variance_single_state_Qknown": {
+        "n_hat_summary": {
+          "n": 120,
+          "mean_hat": 5.105526766538003,
+          "rel_bias": 0.021105353307600615,
+          "rmse": 0.6527250433800049
+        },
+        "Pr_hat_summary": {
+          "n": 120,
+          "mean_hat": 0.3968453852820674,
+          "rel_bias": -0.007886536794831506,
+          "rmse": 0.0456266804873769
+        },
+        "note": "needs externally-known Q; single-state binomial inversion."
+      },
+      "mean_only": {
+        "n_hat_identifiable": false,
+        "recovered_product_nPr_mean": 1.9979926194945776,
+        "true_product_nPr": 2.0,
+        "note": "Mean-only pins only the product n*Pr; n and Pr are NOT separately identifiable (infinite CI). No genuine n recovery possible from means alone."
+      },
+      "recovery_breaks_bias": true,
+      "recovery_breaks_coverage": false
+    },
+    "heterogeneous_Pr": {
+      "true": {
+        "n": 5,
+        "Pr": 0.4,
+        "Q": 1.0,
+        "cv_q": 0.3,
+        "N_trials": 300,
+        "generative_matches_inference": false
+      },
+      "combined_MPFA": {
+        "coverage_n_hat": 0.9416666666666667,
+        "overconfidence_n": 0.008333333333333304,
+        "n_hat_summary": {
+          "n": 120,
+          "mean_hat": 5.039887676023936,
+          "rel_bias": 0.007977535204787145,
+          "rmse": 2.141621982779802
+        },
+        "Pr_hat_summary": {
+          "n": 120,
+          "mean_hat": 0.45105041520453454,
+          "rel_bias": 0.1276260380113363,
+          "rmse": 0.13596940944433678
+        },
+        "median_CI_width_n": 5.932070429339819,
+        "valid_experiments": 120
+      },
+      "variance_single_state_Qknown": {
+        "n_hat_summary": {
+          "n": 120,
+          "mean_hat": 4.479173876909166,
+          "rel_bias": -0.1041652246181668,
+          "rmse": 0.8098273029337845
+        },
+        "Pr_hat_summary": {
+          "n": 120,
+          "mean_hat": 0.4620045320478962,
+          "rel_bias": 0.15501133011974047,
+          "rmse": 0.11282906243174802
+        },
+        "note": "needs externally-known Q; single-state binomial inversion."
+      },
+      "mean_only": {
+        "n_hat_identifiable": false,
+        "recovered_product_nPr_mean": 2.0360920808742775,
+        "true_product_nPr": 2.0,
+        "note": "Mean-only pins only the product n*Pr; n and Pr are NOT separately identifiable (infinite CI). No genuine n recovery possible from means alone."
+      },
+      "recovery_breaks_bias": false,
+      "recovery_breaks_coverage": false
+    },
+    "non_binomial_correlated_betabin": {
+      "true": {
+        "n": 5,
+        "Pr": 0.4,
+        "Q": 1.0,
+        "cv_q": 0.3,
+        "N_trials": 300,
+        "generative_matches_inference": false
+      },
+      "combined_MPFA": {
+        "coverage_n_hat": 0.7416666666666667,
+        "overconfidence_n": 0.20833333333333326,
+        "n_hat_summary": {
+          "n": 120,
+          "mean_hat": 3.3344126512148744,
+          "rel_bias": -0.3331174697570251,
+          "rmse": 2.126023317687918
+        },
+        "Pr_hat_summary": {
+          "n": 120,
+          "mean_hat": 0.38977217090821786,
+          "rel_bias": -0.025569572729455398,
+          "rmse": 0.08846336875680152
+        },
+        "median_CI_width_n": 5.1982232754653,
+        "valid_experiments": 120
+      },
+      "variance_single_state_Qknown": {
+        "n_hat_summary": {
+          "n": 25,
+          "mean_hat": 324.6112713934031,
+          "rel_bias": 63.922254278680626,
+          "rmse": 713.5674499805357
+        },
+        "Pr_hat_summary": {
+          "n": 25,
+          "mean_hat": 0.03547672622154751,
+          "rel_bias": -0.9113081844461313,
+          "rmse": 0.366265716273192
+        },
+        "note": "needs externally-known Q; single-state binomial inversion."
+      },
+      "mean_only": {
+        "n_hat_identifiable": false,
+        "recovered_product_nPr_mean": 1.9977526912661374,
+        "true_product_nPr": 2.0,
+        "note": "Mean-only pins only the product n*Pr; n and Pr are NOT separately identifiable (infinite CI). No genuine n recovery possible from means alone."
+      },
+      "recovery_breaks_bias": true,
+      "recovery_breaks_coverage": true
+    },
+    "quantal_size_variability_high": {
+      "true": {
+        "n": 5,
+        "Pr": 0.4,
+        "Q": 1.0,
+        "cv_q": 0.9,
+        "N_trials": 300,
+        "generative_matches_inference": false
+      },
+      "combined_MPFA": {
+        "coverage_n_hat": 0.990990990990991,
+        "overconfidence_n": -0.040990990990991016,
+        "n_hat_summary": {
+          "n": 111,
+          "mean_hat": 11.339168640578636,
+          "rel_bias": 1.2678337281157273,
+          "rmse": 34.41259996080837
+        },
+        "Pr_hat_summary": {
+          "n": 111,
+          "mean_hat": 0.2316531517950583,
+          "rel_bias": -0.4208671205123543,
+          "rmse": 0.20186139121880178
+        },
+        "median_CI_width_n": 44.14681996920236,
+        "valid_experiments": 111
+      },
+      "variance_single_state_Qknown": {
+        "n_hat_summary": {
+          "n": 0,
+          "mean_hat": null,
+          "rel_bias": null,
+          "rmse": null
+        },
+        "Pr_hat_summary": {
+          "n": 0,
+          "mean_hat": null,
+          "rel_bias": null,
+          "rmse": null
+        },
+        "note": "needs externally-known Q; single-state binomial inversion."
+      },
+      "mean_only": {
+        "n_hat_identifiable": false,
+        "recovered_product_nPr_mean": 2.0080465834456716,
+        "true_product_nPr": 2.0,
+        "note": "Mean-only pins only the product n*Pr; n and Pr are NOT separately identifiable (infinite CI). No genuine n recovery possible from means alone."
+      },
+      "recovery_breaks_bias": true,
+      "recovery_breaks_coverage": false
+    },
+    "nonstationarity": {
+      "true": {
+        "n": 5,
+        "Pr": 0.4,
+        "Q": 1.0,
+        "cv_q": 0.3,
+        "N_trials": 300,
+        "generative_matches_inference": false
+      },
+      "combined_MPFA": {
+        "coverage_n_hat": 0.923728813559322,
+        "overconfidence_n": 0.02627118644067794,
+        "n_hat_summary": {
+          "n": 118,
+          "mean_hat": 8.039230027671037,
+          "rel_bias": 0.6078460055342074,
+          "rmse": 6.055153298084208
+        },
+        "Pr_hat_summary": {
+          "n": 118,
+          "mean_hat": 0.3101861069490037,
+          "rel_bias": -0.22453473262749074,
+          "rmse": 0.13649362644496052
+        },
+        "median_CI_width_n": 21.660887331540327,
+        "valid_experiments": 118
+      },
+      "variance_single_state_Qknown": {
+        "n_hat_summary": {
+          "n": 120,
+          "mean_hat": 6.519364829075605,
+          "rel_bias": 0.303872965815121,
+          "rmse": 2.0118205304817747
+        },
+        "Pr_hat_summary": {
+          "n": 120,
+          "mean_hat": 0.3188580245098958,
+          "rel_bias": -0.20285493872526053,
+          "rmse": 0.1007145601199053
+        },
+        "note": "needs externally-known Q; single-state binomial inversion."
+      },
+      "mean_only": {
+        "n_hat_identifiable": false,
+        "recovered_product_nPr_mean": 2.0043566376886943,
+        "true_product_nPr": 2.0,
+        "note": "Mean-only pins only the product n*Pr; n and Pr are NOT separately identifiable (infinite CI). No genuine n recovery possible from means alone."
+      },
+      "recovery_breaks_bias": true,
+      "recovery_breaks_coverage": false
+    },
+    "measurement_noise_SNR5": {
+      "true": {
+        "n": 5,
+        "Pr": 0.4,
+        "Q": 1.0,
+        "cv_q": 0.3,
+        "N_trials": 300,
+        "generative_matches_inference": false
+      },
+      "combined_MPFA": {
+        "coverage_n_hat": 0.825,
+        "overconfidence_n": 0.125,
+        "n_hat_summary": {
+          "n": 120,
+          "mean_hat": 3.836754710197525,
+          "rel_bias": -0.23264905796049504,
+          "rmse": 1.9749625594916274
+        },
+        "Pr_hat_summary": {
+          "n": 120,
+          "mean_hat": 0.4604928918532932,
+          "rel_bias": 0.15123222963323288,
+          "rmse": 0.10735735295962068
+        },
+        "median_CI_width_n": 4.374334721859898,
+        "valid_experiments": 120
+      },
+      "variance_single_state_Qknown": {
+        "n_hat_summary": {
+          "n": 120,
+          "mean_hat": 6.272800863357572,
+          "rel_bias": 0.25456017267151443,
+          "rmse": 1.6554623554027732
+        },
+        "Pr_hat_summary": {
+          "n": 120,
+          "mean_hat": 0.32555517745293017,
+          "rel_bias": -0.18611205636767464,
+          "rmse": 0.0911622609872365
+        },
+        "note": "needs externally-known Q; single-state binomial inversion."
+      },
+      "mean_only": {
+        "n_hat_identifiable": false,
+        "recovered_product_nPr_mean": 1.9890886165984911,
+        "true_product_nPr": 2.0,
+        "note": "Mean-only pins only the product n*Pr; n and Pr are NOT separately identifiable (infinite CI). No genuine n recovery possible from means alone."
+      },
+      "recovery_breaks_bias": false,
+      "recovery_breaks_coverage": false
+    }
+  },
+  "failure_threshold_boundary_map": {
+    "limited_trials_N": {
+      "sweep": [
+        {
+          "value": 20,
+          "coverage_n": 0.9787234042553191,
+          "overconfidence_n": -0.028723404255319163,
+          "rel_bias_n": 1.8861849769334984,
+          "rmse_n": 38.851946893935725,
+          "breaks_bias": true,
+          "breaks_coverage": false
+        },
+        {
+          "value": 50,
+          "coverage_n": 0.9622641509433962,
+          "overconfidence_n": -0.01226415094339628,
+          "rel_bias_n": 0.8262923393085334,
+          "rmse_n": 21.48894154065992,
+          "breaks_bias": true,
+          "breaks_coverage": false
+        },
+        {
+          "value": 100,
+          "coverage_n": 0.9913793103448276,
+          "overconfidence_n": -0.04137931034482767,
+          "rel_bias_n": 0.6186652695445858,
+          "rmse_n": 11.575881847791731,
+          "breaks_bias": true,
+          "breaks_coverage": false
+        },
+        {
+          "value": 300,
+          "coverage_n": 0.9416666666666667,
+          "overconfidence_n": 0.008333333333333304,
+          "rel_bias_n": 0.18974915527746178,
+          "rmse_n": 2.94745882761539,
+          "breaks_bias": false,
+          "breaks_coverage": false
+        },
+        {
+          "value": 1000,
+          "coverage_n": 0.9583333333333334,
+          "overconfidence_n": -0.008333333333333415,
+          "rel_bias_n": 0.044278743066930734,
+          "rmse_n": 0.9491986828554315,
+          "breaks_bias": false,
+          "breaks_coverage": false
+        }
+      ],
+      "first_break": {
+        "value": 20,
+        "by_bias": true,
+        "by_coverage": false
+      },
+      "interpretation": "first swept value where bias>|0.25| OR coverage<0.80"
+    },
+    "heterogeneous_Pr_cv_p": {
+      "sweep": [
+        {
+          "value": 0.0,
+          "coverage_n": 0.9083333333333333,
+          "overconfidence_n": 0.04166666666666663,
+          "rel_bias_n": 0.16921637150933327,
+          "rmse_n": 4.358054861460522,
+          "breaks_bias": false,
+          "breaks_coverage": false
+        },
+        {
+          "value": 0.2,
+          "coverage_n": 0.95,
+          "overconfidence_n": 0.0,
+          "rel_bias_n": 0.07630834293669206,
+          "rmse_n": 2.2759421626912344,
+          "breaks_bias": false,
+          "breaks_coverage": false
+        },
+        {
+          "value": 0.4,
+          "coverage_n": 0.8983050847457628,
+          "overconfidence_n": 0.051694915254237195,
+          "rel_bias_n": -0.004858141220399581,
+          "rmse_n": 2.2443869317903578,
+          "breaks_bias": false,
+          "breaks_coverage": false
+        },
+        {
+          "value": 0.6,
+          "coverage_n": 0.7833333333333333,
+          "overconfidence_n": 0.16666666666666663,
+          "rel_bias_n": -0.14441097634904398,
+          "rmse_n": 1.9701203002378413,
+          "breaks_bias": false,
+          "breaks_coverage": true
+        }
+      ],
+      "first_break": {
+        "value": 0.6,
+        "by_bias": false,
+        "by_coverage": true
+      },
+      "interpretation": "first swept value where bias>|0.25| OR coverage<0.80"
+    },
+    "non_binomial_rho": {
+      "sweep": [
+        {
+          "value": 0.0,
+          "coverage_n": 0.9333333333333333,
+          "overconfidence_n": 0.016666666666666607,
+          "rel_bias_n": 0.32574941665940765,
+          "rmse_n": 11.405073929674062,
+          "breaks_bias": true,
+          "breaks_coverage": false
+        },
+        {
+          "value": 0.1,
+          "coverage_n": 0.8833333333333333,
+          "overconfidence_n": 0.06666666666666665,
+          "rel_bias_n": -0.14002569625249475,
+          "rmse_n": 2.1813004016253843,
+          "breaks_bias": false,
+          "breaks_coverage": false
+        },
+        {
+          "value": 0.2,
+          "coverage_n": 0.6890756302521008,
+          "overconfidence_n": 0.2609243697478991,
+          "rel_bias_n": -0.3599203071054287,
+          "rmse_n": 2.1072847552681226,
+          "breaks_bias": true,
+          "breaks_coverage": true
+        },
+        {
+          "value": 0.3,
+          "coverage_n": 0.48333333333333334,
+          "overconfidence_n": 0.4666666666666666,
+          "rel_bias_n": -0.5001348890171305,
+          "rmse_n": 2.6704913653974938,
+          "breaks_bias": true,
+          "breaks_coverage": true
+        }
+      ],
+      "first_break": {
+        "value": 0.0,
+        "by_bias": true,
+        "by_coverage": false
+      },
+      "interpretation": "first swept value where bias>|0.25| OR coverage<0.80"
+    },
+    "measurement_noise_SNR": {
+      "sweep": [
+        {
+          "value": 1000.0,
+          "coverage_n": 0.9666666666666667,
+          "overconfidence_n": -0.01666666666666672,
+          "rel_bias_n": 0.10347416533722135,
+          "rmse_n": 2.7384748777217323,
+          "breaks_bias": false,
+          "breaks_coverage": false
+        },
+        {
+          "value": 10.0,
+          "coverage_n": 0.9583333333333334,
+          "overconfidence_n": -0.008333333333333415,
+          "rel_bias_n": -0.01663535204535673,
+          "rmse_n": 2.0178660257810184,
+          "breaks_bias": false,
+          "breaks_coverage": false
+        },
+        {
+          "value": 5.0,
+          "coverage_n": 0.75,
+          "overconfidence_n": 0.19999999999999996,
+          "rel_bias_n": -0.2538936177104144,
+          "rmse_n": 1.8368932247869836,
+          "breaks_bias": true,
+          "breaks_coverage": true
+        },
+        {
+          "value": 2.0,
+          "coverage_n": 0.06666666666666667,
+          "overconfidence_n": 0.8833333333333333,
+          "rel_bias_n": -0.7230647129238484,
+          "rmse_n": 3.6332825266615005,
+          "breaks_bias": true,
+          "breaks_coverage": true
+        }
+      ],
+      "first_break": {
+        "value": 5.0,
+        "by_bias": true,
+        "by_coverage": true
+      },
+      "interpretation": "first swept value where bias>|0.25| OR coverage<0.80"
+    },
+    "quantal_cv_q": {
+      "sweep": [
+        {
+          "value": 0.0,
+          "coverage_n": 0.95,
+          "overconfidence_n": 0.0,
+          "rel_bias_n": 0.046127391059431665,
+          "rmse_n": 2.213340104816726,
+          "breaks_bias": false,
+          "breaks_coverage": false
+        },
+        {
+          "value": 0.3,
+          "coverage_n": 0.925,
+          "overconfidence_n": 0.02499999999999991,
+          "rel_bias_n": 0.06047719522294326,
+          "rmse_n": 2.284483864960893,
+          "breaks_bias": false,
+          "breaks_coverage": false
+        },
+        {
+          "value": 0.6,
+          "coverage_n": 0.9655172413793104,
+          "overconfidence_n": -0.015517241379310431,
+          "rel_bias_n": 0.3601191588516187,
+          "rmse_n": 6.012069457377761,
+          "breaks_bias": true,
+          "breaks_coverage": false
+        },
+        {
+          "value": 0.9,
+          "coverage_n": 0.9903846153846154,
+          "overconfidence_n": -0.04038461538461546,
+          "rel_bias_n": 0.5787757115573198,
+          "rmse_n": 12.208441631290397,
+          "breaks_bias": true,
+          "breaks_coverage": false
+        }
+      ],
+      "first_break": {
+        "value": 0.6,
+        "by_bias": true,
+        "by_coverage": false
+      },
+      "interpretation": "first swept value where bias>|0.25| OR coverage<0.80"
+    },
+    "nonstationarity_drift": {
+      "sweep": [
+        {
+          "value": 0.0,
+          "coverage_n": 0.957983193277311,
+          "overconfidence_n": -0.007983193277311007,
+          "rel_bias_n": 0.10268599754164942,
+          "rmse_n": 3.4776335028330227,
+          "breaks_bias": false,
+          "breaks_coverage": false
+        },
+        {
+          "value": 0.2,
+          "coverage_n": 0.975,
+          "overconfidence_n": -0.025000000000000022,
+          "rel_bias_n": 0.18231817213448487,
+          "rmse_n": 2.639124161866767,
+          "breaks_bias": false,
+          "breaks_coverage": false
+        },
+        {
+          "value": 0.4,
+          "coverage_n": 0.9333333333333333,
+          "overconfidence_n": 0.016666666666666607,
+          "rel_bias_n": 0.8129623163714615,
+          "rmse_n": 18.217219454521448,
+          "breaks_bias": true,
+          "breaks_coverage": false
+        },
+        {
+          "value": 0.6,
+          "coverage_n": 0.8181818181818182,
+          "overconfidence_n": 0.13181818181818172,
+          "rel_bias_n": 4.715503496983294,
+          "rmse_n": 107.83882079210811,
+          "breaks_bias": true,
+          "breaks_coverage": false
+        }
+      ],
+      "first_break": {
+        "value": 0.4,
+        "by_bias": true,
+        "by_coverage": false
+      },
+      "interpretation": "first swept value where bias>|0.25| OR coverage<0.80"
+    }
+  },
+  "identifiability_fixed_product_family": {
+    "family_true_n": [
+      3,
+      5,
+      8,
+      12,
+      20
+    ],
+    "fixed_product_nPr": 2.0,
+    "note": "configs are OUTPUT-EQUIVALENT in the mean (identical mean amplitude by construction); mean-only cannot order them at all (non-identifiable).",
+    "mean_only": {
+      "orders_true_n": false,
+      "spearman_rho2": 0.0,
+      "reason": "mean pins only the product; n unidentifiable."
+    },
+    "binomial_ideal_MATCHED": {
+      "true_n": [
+        3,
+        5,
+        8,
+        12,
+        20
+      ],
+      "combined_MPFA_n_hat": [
+        3.0923104236780117,
+        4.934658539179065,
+        10.60113539567457,
+        14.775058131150727,
+        19.05529175872593
+      ],
+      "variance_single_n_hat": [
+        2.99929148674894,
+        4.869842502461279,
+        8.64976251657294,
+        15.387866268175411,
+        29.71770605937637
+      ],
+      "combined_spearman_rho2": 1.0,
+      "combined_log_r2": 0.9423132005656745
+    },
+    "heterogeneous_Pr_MISMATCHED": {
+      "true_n": [
+        3,
+        5,
+        8,
+        12,
+        20
+      ],
+      "combined_MPFA_n_hat": [
+        2.7691237134914073,
+        5.251963838253823,
+        8.866618214367987,
+        17.640431129683424,
+        45.361527891675756
+      ],
+      "variance_single_n_hat": [
+        2.6866078115196634,
+        4.583719479286627,
+        7.427863365597323,
+        29.268759441189847,
+        82.55310372525238
+      ],
+      "combined_spearman_rho2": 1.0,
+      "combined_log_r2": 0.6159969863621662,
+      "caution": "even where the mismatched estimator still ORDERS n (rank), its ABSOLUTE n_hat is biased and its CI can be non-covering - ordering != calibrated recovery."
+    }
+  },
+  "protocol_comparison": {
+    "mean_only": "Identifies only the PRODUCT n*Pr. n and Pr NON-IDENTIFIABLE (infinite CI). Cannot recover hidden state.",
+    "variance_single_state": "Recovers n ONLY under a strong externally-known-Q assumption and ideal binomial release; inherits full miscalibration under every departure and has no internal Q check.",
+    "combined_MPFA": "The standard estimator. Well-calibrated & low-bias ONLY in the matched binomial regime (coverage=0.93); degrades to OVERCONFIDENT WRONG estimates under heterogeneity, correlated/non-binomial release, non-stationarity and measurement noise.",
+    "verdict": "VARIANCE genuinely identifies n (where the mean cannot) ONLY when release is ~binomial, stationary, well-sampled and low-noise. Under realistic departures the SAME variance signal yields precise-but-wrong n with CIs that do NOT cover truth -> MISLEADING CONFIDENCE. n_hat is protected from quantal-CV misspecification (curvature term) but NOT from heterogeneity / overdispersion / drift / additive noise."
+  },
+  "minimum_measurement_requirements": {
+    "trials": "N >= ~20 trials/state for calibrated n (below this, coverage/bias fail).",
+    "release_homogeneity": "site-to-site Pr CV must be small; heterogeneity biases n_hat downward and breaks coverage.",
+    "binomiality": "release must be ~independent/binomial; overdispersion (rho) breaks recovery.",
+    "stationarity": "Pr/n drift across the recording breaks recovery.",
+    "measurement_noise": "additive noise must be low (high SNR); it adds a variance offset that breaks the through-origin parabola.",
+    "quantal_cv": "n_hat is ROBUST to wrong assumed quantal CV (curvature term); only Pr_hat/Q_hat are biased by it.",
+    "headline": "GENUINE variance-based recovery of hidden n requires ALL of: ~binomial + stationary release, homogeneous Pr across sites, high SNR, and enough trials. Fail any one and the estimator is OVERCONFIDENT and WRONG while still reporting a tight CI.",
+    "SCOPE_CAVEAT": "These are DEPARTURE-MODEL-SPECIFIC + approximate to +-1 swept step (see scope_corrections). The robust general claim is only that variance-based recovery is NOT reliably calibrated under realistic departures; the precise safe-operating conditions are NOT sharply established."
+  },
+  "neuralink_relevance_HYPOTHESIS": "HYPOTHESIS ONLY: a record+stimulate platform that samples trial-to-trial variance across release states could in principle resolve hidden (n, Pr) ambiguity THE SAME WAY - but this experiment shows it does so reliably only within the modeled ideal regime; under realistic departures the variance channel gives MISLEADING CONFIDENCE. Not a deliverable; requires independent BIOLOGICAL validation.",
+  "honesty": [
+    "Fully IN-SILICO ESTIMATOR-BEHAVIOR study: conclusions are about the MPFA/variance-mean ESTIMATOR under modeled departures, NOT about any real individual synapse (estimator-behavior-not-biology).",
+    "Synthetic ground truth with KNOWN true (n, Pr, Q, CV_q) is the correct and legitimate tool for an identifiability / calibration question - this is NOT a claim of recovered biology.",
+    "Generative != inference model in every non-ideal regime: this DIRECTLY dissolves SYNSNN02's STEP4 circularity (there the 'truth' was itself a model fit); here truth is known-by-construction.",
+    "Allen fitted parameters are NOT used as ground truth; the Allen DB is not touched. Biological grounding is ONLY for the swept PARAMETER RANGES (n, Pr, quantal CV), each from a published, OpenAlex-verified source.",
+    "NEGATIVE PRESERVED AS FIRST-CLASS: variance-based recovery is OVERCONFIDENT / FAILS under realistic departures (heterogeneous Pr, non-binomial/correlated release, non-stationarity, measurement noise, too few trials). A tight CI from this estimator is NOT evidence of correct recovery off the ideal regime.",
+    "No memory, no identity, no authentic weight, and no recovered biology is claimed. Fully synthetic; mouse/human cortical SLICE physiology only informs the parameter ranges (not any slice data used here).",
+    "Neuralink-relevance is a HYPOTHESIS requiring independent biological validation, not a deliverable."
+  ],
+  "runtime_sec": 11.8,
+  "scope_corrections_from_review": {
+    "MAJOR_1_departure_model_dependence": "The dangerous-vs-safe (confidently-wrong vs honestly-uncertain) CLASSIFICATION is specific to the DEPARTURE MODELS tested, NOT general. The reviewer built an alternative, equally-biophysical correlated-release model (trial-shared lognormal presynaptic gain across sites): the SAME conceptual departure ('correlated/non-binomial release') FLIPS to HONESTLY-UNCERTAIN (coverage 0.86-0.91, huge honest CI widths 57-139, bias sign flips) instead of the beta-binomial case's CONFIDENTLY-WRONG (narrow CI ~5, coverage 0.74, bias down). GENERAL + robust: correlation/non-binomiality/noise/heterogeneity DEGRADE variance-based recovery, and the SYNSNN02 rank metric overstated recoverability. NOT general: WHICH failure mode (safe wide-CI vs dangerous tight-CI) a given departure produces -- that depends on the specific release-model form. A study about model-assumption dependence must not overclaim its own generality; the 'release must be ~binomial, rho<0.1' minimum-requirement is thus departure-model-specific, not a universal law.",
+    "MAJOR_2_monte_carlo_threshold_instability": "The break/safe threshold classification is Monte-Carlo-UNSTABLE at R=120 (coverage SE ~0.04). The SAME setting SNR=5/N=300 is classified BOTH ways within the committed file (regime-table coverage 0.825 breaks=False vs boundary-map 0.750 breaks=True). The crisp numeric thresholds (rho<0.1, SNR>~10, CV_p<0.4-0.6, N>=300/1000) are reliable only to +-1 swept step; treat them as approximate, not sharp.",
+    "stands": "Framework stands: circularity DISSOLVED (synthetic ground truth, generator!=inference, no Allen data -- reviewer verified at code level); calibration numbers CORRECT + reproduce (independent coverage loop); SYNSNN02 self-correction (ordering != calibrated recovery) SOUND. Corrections are scope/generality down-scoping of the WRITE-UP, not refutations."
+  },
+  "review": {
+    "independent_review": {
+      "doc": "docs/research/SYNSNN03_REVIEW.md",
+      "findings": "experiments/EXP-SYNSNN03_REVIEW/findings.json",
+      "commit": "c666722",
+      "verdict": "RESULT STANDS WITH SCOPE CORRECTIONS. 0 BLOCKER, 2 MAJOR (departure-model-dependence of the dangerous/safe classification; MC-unstable thresholds at R=120), 4 MINOR. Circularity dissolved + calibration correct + SYNSNN02 self-correction sound (all reviewer-reproduced). 14/14 tests."
+    }
+  }
+}

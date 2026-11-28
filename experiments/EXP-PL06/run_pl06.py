@@ -28,7 +28,7 @@ REUSE (read-only, never edited here):
     spiking_readout(), similar_pn(), jaccard(), reachable_mask(), mean_ci(), and the FROZEN operating
     point (PN_KC_SCALE/K_APL/MODEL, ODOR_STEPS=6 so the Ca proxy is near steady-state before DA, so
     the magnitude-dependent sign-split is set by bouton strength -- the PL04 reuse note).
-  * experiments/EXP-PL01/baseline.py, obri/circuits/plastic_synapse.py (PL02 rules).
+  * experiments/EXP-PL01/baseline.py, projectv/circuits/plastic_synapse.py (PL02 rules).
 
 The "no-stabilization" (_nostab) rules below are LOCAL subclasses defined ONLY in this file: they
 strip the weight-dependent soft-bound term AND the hard clip from the PL02 rules to test whether the
@@ -59,7 +59,7 @@ import run_pl04 as P  # noqa: E402  (read-only reuse of the PL04 learning harnes
 from baseline import (  # noqa: E402  (read-only reuse: PL01 fixed-weight compartment)
     build_compartment, FixedWeightMBCompartment, SimConfig, make_odor_pn,
 )
-from obri.circuits.plastic_synapse import (  # noqa: E402  (read-only reuse: PL02 rules)
+from projectv.circuits.plastic_synapse import (  # noqa: E402  (read-only reuse: PL02 rules)
     PlasticityParams, baseline_gain_weights, make_rule,
     ThreeFactorSynapse, MagnitudeDependentSynapse, HebbianSynapse,
 )

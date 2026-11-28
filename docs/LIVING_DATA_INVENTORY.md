@@ -41,7 +41,7 @@ CC-BY-4.0, species Human, intracellular electrophysiology. 318 NWB files
 (11–107 MB each). Downloaded a representative 9-cell subset (~381 MB) for
 EXP-D05; files verified by size. Each cell is current-clamp sweeps at 50 kHz
 (membrane voltage vs injected current), with subthreshold and long-square
-suprathreshold steps. Loader: `obri/living/nwb_loader.py`.
+suprathreshold steps. Loader: `projectv/living/nwb_loader.py`.
 
 ### 2.2 NSD — acquired (bounded subset), agreement completed
 
@@ -49,7 +49,7 @@ The **NSD Data Access Agreement was completed by the owner (2026-11-05)**; a
 bounded subset was then downloaded (`data-manifests/nsd.yaml`): **subj01, 8
 sessions** of single-trial betas (`func1pt8mm`, `fithrf_GLMdenoise_RR`, ~490 MB
 each), the **nsdgeneral** visual ROI mask, and `nsd_expdesign.mat` (trial→image
-ordering) — **3.7 GB total** on disk. Loader: `obri/living/nsd.py`. Used by
+ordering) — **3.7 GB total** on disk. Loader: `projectv/living/nsd.py`. Used by
 **EXP-D01** (repeated-recording signal recovery) and **EXP-TB01** (Track-B
 top-down prediction, `docs/TOPDOWN_FMRI.md`). The full single-subject betas
 (~65 GB) are **not** mirrored (storage budget).

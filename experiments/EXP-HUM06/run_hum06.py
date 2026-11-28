@@ -66,7 +66,7 @@ def _sub_mask(v_bio, rate, bio_idx, mask_ms=3.0):
 
 
 def eval_metrics(V_model, v_bio, rate, bio_idx, model_idx):
-    from obri.cellular import traces
+    from projectv.cellular import traces
     n = min(len(V_model), len(v_bio))
     vm, vb = V_model[:n], v_bio[:n]
     mask = _sub_mask(vb, rate, bio_idx)[:n]
@@ -90,8 +90,8 @@ def _agg(rows, key):
 
 
 def run_one(specimen):
-    from obri.cellular import traces
-    from obri.living import reconstruction as rec
+    from projectv.cellular import traces
+    from projectv.living import reconstruction as rec
     from scipy.optimize import least_squares
     sys.path.insert(0, HERE)
     from morph_model import MorphologyConstrainedModel

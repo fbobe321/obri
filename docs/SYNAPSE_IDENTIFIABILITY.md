@@ -235,7 +235,7 @@ of the synapse's molecular state.
 V-042(a) confirmed the 100 Hz residual is mechanistic. V-042(b)
 (`experiments/biological_neuron/exp_vf042b_combined.py`) tests whether a
 **combined / better-constrained** depression-increasing mechanism explains it.
-Two new nested models (`obri/synapses/stp_models.py`):
+Two new nested models (`projectv/synapses/stp_models.py`):
 `rel_combined` (5p — TM release × a desensitization factor D driven down *in
 proportion to transmitter released*, D ← D·(1−d·r), recovering with τ_des) and
 `rel_combined_tied` (4p — τ_des tied to τ_d, removing the redundancy low-freq data
@@ -270,7 +270,7 @@ recovery of the synapse's molecular state.
 V-045 (`experiments/biological_neuron/exp_vf045_fast_depression.py`) tests two
 mechanism classes *different* from desensitization, since the residual is that
 amplitudes don't drop enough at HIGH frequency. New nested models
-(`obri/synapses/stp_models.py`): `rel_fast_refractory` (a FAST multiplicative
+(`projectv/synapses/stp_models.py`): `rel_fast_refractory` (a FAST multiplicative
 release-site refractoriness y, τ_r ≈ 10–50 ms — distinct from two_pool's additive
 SLOW timescale; bites when ISI < τ_r) and `rel_use_dependent` (release probability
 U itself declines with use, recovering with τ_u). Both reduce to single-TM at the

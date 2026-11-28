@@ -1,0 +1,146 @@
+{
+  "PN": {
+    "is_primary": true,
+    "n_post_qc": 117,
+    "partnered": 111,
+    "dropped": [
+      [
+        29,
+        52
+      ],
+      [
+        111,
+        52
+      ],
+      [
+        114,
+        39
+      ],
+      [
+        116,
+        52
+      ],
+      [
+        122,
+        39
+      ]
+    ],
+    "R2": {
+      "matched": 0.2627378667348267,
+      "population_mean": 0.0,
+      "within_date_mismatched": 0.21671529397746536,
+      "date_mean": 0.0,
+      "signal_quality": -0.04214277956075785,
+      "matched_partnered": 0.30144911551692377
+    },
+    "n_per_metric": {
+      "matched": 117,
+      "matched_partnered": 111,
+      "within_date_mismatched": 111,
+      "population_mean": 117,
+      "date_mean": 117,
+      "signal_quality": 117
+    },
+    "pearson_r": {
+      "matched": 0.48390585536178227
+    },
+    "bootstrap": {
+      "matched_r2_ci": [
+        0.1553108292658179,
+        0.35470073083351306
+      ],
+      "matched_minus_mismatched_ci": [
+        -0.010709338092889757,
+        0.18636579418676613
+      ],
+      "n_boot": 10000,
+      "seed": 0
+    }
+  },
+  "ORN": {
+    "is_primary": false,
+    "n_post_qc": 53,
+    "partnered": 51,
+    "dropped": [
+      [
+        1,
+        39
+      ],
+      [
+        8,
+        39
+      ],
+      [
+        20,
+        39
+      ],
+      [
+        21,
+        39
+      ],
+      [
+        26,
+        39
+      ],
+      [
+        32,
+        39
+      ],
+      [
+        45,
+        39
+      ],
+      [
+        50,
+        39
+      ],
+      [
+        51,
+        52
+      ],
+      [
+        59,
+        52
+      ],
+      [
+        60,
+        52
+      ],
+      [
+        64,
+        52
+      ]
+    ],
+    "R2": {
+      "matched": -0.026294696313082122,
+      "population_mean": 0.0,
+      "within_date_mismatched": 0.0013174860519481468,
+      "date_mean": 0.0,
+      "signal_quality": -0.017957902770893375,
+      "matched_partnered": -0.016072882251267462
+    },
+    "n_per_metric": {
+      "matched": 53,
+      "matched_partnered": 51,
+      "within_date_mismatched": 51,
+      "population_mean": 53,
+      "date_mean": 53,
+      "signal_quality": 53
+    },
+    "pearson_r": {
+      "matched": -0.2885890840502861
+    },
+    "bootstrap": {
+      "matched_r2_ci": [
+        -0.08567731385112812,
+        0.04183757333651793
+      ],
+      "matched_minus_mismatched_ci": [
+        -0.055597221154917366,
+        0.037463041229829075
+      ],
+      "n_boot": 10000,
+      "seed": 0
+    }
+  }
+}

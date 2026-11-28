@@ -1,9 +1,9 @@
 import numpy as np
 
-from obri.connectome import generators
-from obri.embodiment import ClosedLoop, MotorInterface, SensoryInterface, ToyBody
-from obri.models import get_model
-from obri.simulators import SimulationRuntime
+from projectv.connectome import generators
+from projectv.embodiment import ClosedLoop, MotorInterface, SensoryInterface, ToyBody
+from projectv.models import get_model
+from projectv.simulators import SimulationRuntime
 
 
 def test_toy_body_greedy_controller_reaches_target():

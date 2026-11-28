@@ -1,0 +1,312 @@
+{
+  "experiment": "EXP-CELEGANS02",
+  "title": "C. elegans extrasynaptic-augmented causal twin \u2014 does the Bentley 2016 wireless (monoamine+neuropeptide) connectome close the gap to stimulus-only on held-out amplitude-rank?",
+  "date": "2026-11-18",
+  "prd": "docs/PRD_CAUSAL_TWIN.md (Flagship A follow-up)",
+  "parent_experiment": "EXP-CELEGANS01",
+  "evidence_class": "held_out_causal_biological_prediction",
+  "seed": 0,
+  "runtime_sec": 623.3,
+  "reuse": {
+    "pooled_cache": "experiments/EXP-CELEGANS01/cache/trials.npz (READ-ONLY)",
+    "held_split": "EXACT committed held_identities from result_celegans01.json (not redrawn)",
+    "n_held_identities": 29,
+    "held_identities": [
+      "ADLL",
+      "AIYL",
+      "ALA",
+      "AVDR",
+      "AVER",
+      "AVHR",
+      "AWAR",
+      "AWBR",
+      "BAGR",
+      "CEPDL",
+      "I3",
+      "IL1DR",
+      "MCL",
+      "PHCR",
+      "PLMR",
+      "PQR",
+      "RIGR",
+      "RIMR",
+      "RIVL",
+      "RMDDR",
+      "RMDR",
+      "RMDVL",
+      "SAADL",
+      "SABD",
+      "SMDVL",
+      "URADL",
+      "URBL",
+      "URXL",
+      "VB1"
+    ],
+    "n_train_identities": 145,
+    "held_train_disjoint": true,
+    "same_metric_and_observation_model_as_celegans01": true
+  },
+  "extrasynaptic_prior": {
+    "source": "https://github.com/openworm/ConnectomeToolbox (cect, MIT): cect/data/edgelist_MA.csv, edgelist_NP.csv",
+    "bentley_2016_doi": "10.1371/journal.pcbi.1005283",
+    "nature_of_prior": "EXPRESSION-PREDICTED wireless extrasynaptic connectome (receptor+ligand gene coexpression); BINARY directed; NOT measured connectivity, NOT measured weights",
+    "monoamine": {
+      "raw_edges": 2626,
+      "nodes": 237,
+      "edges_dropped_off_cook": 0,
+      "nodes_in_cook": 237,
+      "amines": [
+        "dopamine",
+        "octopamine",
+        "serotonin",
+        "tyramine"
+      ],
+      "edges_raw_edgelist_rows": 2626,
+      "unique_directed_pairs": 1952,
+      "self_loops": 12
+    },
+    "neuropeptide": {
+      "raw_edges": 8931,
+      "nodes": 239,
+      "edges_dropped_off_cook": 0,
+      "nodes_in_cook": 239,
+      "edges_raw_edgelist_rows": 8931,
+      "unique_directed_pairs": 7078,
+      "self_loops": 43
+    },
+    "name_convention": "C. elegans canonical neuron names (NeuroPAL/Cook convention) \u2014 SAME as Cook 2019 & DANDI 001075",
+    "edge_count_note": "edges_raw_edgelist_rows = raw cect edgelist rows (duplicates incl); unique_directed_pairs = distinct (pre,post) in the matrix. Self-loops are immaterial at w=0 but must be handled in the signed/weighted follow-up."
+  },
+  "extrasynaptic_coverage": {
+    "held": {
+      "n": 29,
+      "in_monoamine_any_role": 19,
+      "in_neuropeptide_any_role": 19,
+      "in_either_layer_any_role": 28,
+      "as_extrasynaptic_source": 14,
+      "missing_from_both_layers": [
+        "URBL"
+      ]
+    },
+    "train": {
+      "n": 145,
+      "in_monoamine_any_role": 108,
+      "in_neuropeptide_any_role": 115,
+      "in_either_layer_any_role": 138,
+      "as_extrasynaptic_source": 79,
+      "missing_from_both_layers": [
+        "AINL",
+        "AINR",
+        "MI",
+        "RIH",
+        "RIR",
+        "SMBVL",
+        "URBR"
+      ]
+    }
+  },
+  "frozen_model": {
+    "alpha": 0.95,
+    "w_gj": 2.0,
+    "w_ma": 0.0,
+    "w_np": 0.0,
+    "sign_threshold": 0.002009170688240387,
+    "serialized": "cache/frozen_augmented_twin.pkl",
+    "reloaded_no_refit": true,
+    "frozen_bytes": 2921044,
+    "synaptic_only_twin": {
+      "alpha": 0.95,
+      "w_gj": 2.0,
+      "w_ma": 0.0,
+      "w_np": 0.0
+    }
+  },
+  "scores": {
+    "augmented_twin": {
+      "sign_acc_mean": 0.7853355885916646,
+      "sign_acc_ci": [
+        0.7661013286333663,
+        0.802370032575433
+      ],
+      "amp_spearman_mean": 0.07373175616361942,
+      "amp_spearman_ci": [
+        0.03272356287478045,
+        0.11067352760746665
+      ],
+      "n_scored": 29
+    },
+    "synaptic_only_twin": {
+      "sign_acc_mean": 0.7853355885916646,
+      "sign_acc_ci": [
+        0.766723697230768,
+        0.8023836934256245
+      ],
+      "amp_spearman_mean": 0.07373175616361942,
+      "amp_spearman_ci": [
+        0.03406740147320251,
+        0.11155786636614666
+      ],
+      "n_scored": 29
+    },
+    "stimulus_only": {
+      "sign_acc_mean": 0.8003901773220482,
+      "sign_acc_ci": [
+        0.7837640810611515,
+        0.815432946198396
+      ],
+      "amp_spearman_mean": 0.12908822415497884,
+      "amp_spearman_ci": [
+        0.09726894445912924,
+        0.1597533945226629
+      ],
+      "n_scored": 29
+    },
+    "synaptic_degree_null": {
+      "sign_acc_mean": 0.7867828108887088,
+      "sign_acc_ci": [
+        0.7565269407541839,
+        0.8134699750332759
+      ],
+      "amp_spearman_mean": 0.020631666430410433,
+      "amp_spearman_ci": [
+        -0.01828838611801747,
+        0.05656603044503914
+      ],
+      "n_scored": 28
+    }
+  },
+  "decisive_comparisons": {
+    "augmented_vs_synaptic_only_amp": {
+      "delta_mean": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "beats": false
+    },
+    "augmented_vs_synaptic_only_sign": {
+      "delta_mean": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "beats": false
+    },
+    "augmented_vs_stimulus_only_amp": {
+      "delta_mean": -0.05535646799135939,
+      "ci": [
+        -0.11560503994458649,
+        0.006116055593862831
+      ],
+      "beats": false
+    },
+    "augmented_vs_stimulus_only_sign": {
+      "delta_mean": -0.015054588730383633,
+      "ci": [
+        -0.02995257985053196,
+        -0.002023637038160011
+      ],
+      "beats": false
+    },
+    "augmented_vs_synaptic_degree_null_amp": {
+      "delta_mean": 0.04821975026831398,
+      "ci": [
+        0.014688927844600018,
+        0.08519002154751448
+      ],
+      "beats": true
+    }
+  },
+  "extrasynaptic_null_ensemble": {
+    "n_shuffles": 50,
+    "shuffle": "degree-preserving directed double-edge swap of BOTH monoamine & neuropeptide layers; synaptic backbone fixed; full (alpha,w_gj,w_ma,w_np,thr) refit on TRAIN each draw",
+    "augmented_amp_spearman": 0.07373175616361942,
+    "null_amp_max": 0.07373175616361942,
+    "null_amp_mean": 0.07373175616361942,
+    "nulls_ge_augmented": 50,
+    "p_approx": 1.0,
+    "extrasynaptic_beats_null_ensemble": false
+  },
+  "holdout": {
+    "unit": "whole stimulated-neuron IDENTITY",
+    "n_held_identities": 29,
+    "n_scored": 29,
+    "scored_identities": [
+      "ADLL",
+      "AIYL",
+      "ALA",
+      "AVDR",
+      "AVER",
+      "AVHR",
+      "AWAR",
+      "AWBR",
+      "BAGR",
+      "CEPDL",
+      "I3",
+      "IL1DR",
+      "MCL",
+      "PHCR",
+      "PLMR",
+      "PQR",
+      "RIGR",
+      "RIMR",
+      "RIVL",
+      "RMDDR",
+      "RMDR",
+      "RMDVL",
+      "SAADL",
+      "SABD",
+      "SMDVL",
+      "URADL",
+      "URBL",
+      "URXL",
+      "VB1"
+    ],
+    "min_resp_per_stim": 5
+  },
+  "verdicts": {
+    "augmented_beats_synaptic_only_amp": false,
+    "augmented_beats_extrasynaptic_null_ensemble": false,
+    "extrasynaptic_adds_causal_info": false,
+    "augmented_reaches_or_exceeds_stimulus_only": false,
+    "augmented_loses_to_stimulus_only_ci_separated": false,
+    "closes_gap_to_stimulus_only": false,
+    "interpretation": "Augmented (syn+extrasynaptic) twin amp-Spearman=0.074 CI[0.033, 0.111] (n=29). Synaptic-only twin amp=0.074; stimulus-only amp=0.129. adds_over_synaptic=False, beats_extrasyn_null_ensemble=False (vacuous: 50/50 identical models, p~1.000); extrasynaptic_adds_causal_info=False; does NOT reach stimulus-only (delta=-0.055 [-0.116,+0.006]); closes_gap_to_stimulus_only=False. Stronger than a tie: extrasynaptic structure ACTIVELY WORSENS the training objective (best obj using any extrasyn weight 0.40120 < 0.40676 at w=0), so the fit prices it to exactly zero.",
+    "reaches_semantics_note": "'reaches_or_exceeds_stimulus_only' is judged on the PAIRED decisive difference (delta_mean>=0 or beats), NOT marginal-CI overlap; corrected per independent review 98d2d41."
+  },
+  "honesty": {
+    "evidence_ceiling": "held-out CAUSAL biological prediction of calcium responses to stims of WITHHELD neuron identities",
+    "extrasynaptic_prior_is": "EXPRESSION-PREDICTED wireless connectome (Bentley 2016; receptor+ligand gene coexpression) \u2014 a LABELED structural prior, NOT measured connectivity, NOT measured weights, NOT recovered wiring",
+    "extrasynaptic_signs": "monoamine/neuropeptide signs are NOT measured; treated as UNSIGNED positive modulatory magnitude (honest default)",
+    "not": [
+      "mind-upload",
+      "memory/identity recovery",
+      "single-synapse-weight recovery",
+      "recovered biological wiring (a fitted model != biological wiring)"
+    ],
+    "caveats": [
+      "calcium != spikes (GCaMP observation model; fine timing blurred)",
+      "across-animal pooling by identity != same individual",
+      "Cook 2019 + Bentley 2016 = generic cross-individual references (LABELED substitution)",
+      "Bentley 2016 is expression-predicted, not measured connectivity",
+      "small-sample power: decisive test on n=29 withheld identities"
+    ]
+  },
+  "leakage_guards": {
+    "held_identities_excluded_from_training": true,
+    "held_identities_excluded_from_layer_weight_selection": true,
+    "held_identities_excluded_from_normalization_and_thresholds": true,
+    "frozen_serialized_and_reloaded_no_refit": true,
+    "reused_committed_split_not_redrawn": true,
+    "no_bulk_data_committed": true,
+    "extrasynaptic_expression_predicted_not_measured": true
+  },
+  "review": {
+    "independent_review": {
+      "doc": "docs/research/CELEGANS02_REVIEW.md",
+      "findings": "experiments/EXP-CELEGANS02_REVIEW/findings.json",
+      "commit": "98d2d41",
+      "verdict": "NEGATIVE STANDS (stronger than a tie: extrasynaptic actively worsens the fit, priced to 0); zero-weight confirmed REAL from cache (layers wired in, w=0 strict global optimum); vacuous-null explanation correct; framing correct; 12/12 tests reviewer-run. 1 MAJOR (closes_gap JSON bookkeeping) + MINORs applied by director."
+    }
+  }
+}

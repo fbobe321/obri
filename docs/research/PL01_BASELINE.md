@@ -53,7 +53,7 @@ caveat is load-bearing.
 ## 2. Method — fixed-weight spiking dynamics
 
 **Reuse, read-only:** the real connectome extraction is
-`obri.circuits.mushroom_body.extract_circuit` (never edited). The neuron dynamics reuse the
+`projectv.circuits.mushroom_body.extract_circuit` (never edited). The neuron dynamics reuse the
 project's Brian2-faithful **voltage LIF** (EXP-FLY04b/`torch_lif.py`) with the optional **AdEx**
 adaptation of EXP-FLY21/`torch_adex.py`. The same constants and update equations are re-implemented
 in an explicitly-stepped, **checkpointable** circuit (`experiments/EXP-PL01/baseline.py`), the same
@@ -63,7 +63,7 @@ re-implementation pattern FLY21 used on FLY04b.
   `ref` per KC and MBON layer, plus the APL integrator and step index.
 - **Spike timing / propagation:** exact exponential integration; hard threshold; 1-step
   feed-forward synaptic delay; Brian2-faithful blocking of synaptic input to refractory neurons.
-- **Checkpoint/restore:** dict convention (as `obri/generative/spiking.py`).
+- **Checkpoint/restore:** dict convention (as `projectv/generative/spiking.py`).
 - **APL sparse coding:** the extracted subcircuit has no explicit APL neuron, so APL's biological
   role (enforcing sparse KC coding; Lin 2014, Amin 2020) is a **modelled** global subtractive
   inhibition `k_apl`. Its gain is a **free modelling parameter**, calibrated to the biological

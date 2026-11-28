@@ -1,0 +1,788 @@
+{
+  "experiment": "EXP-BWSI02",
+  "title": "Causal necessity != correlation -- ablate/restore the candidate store + a planted correlated-but-non-causal decoy (BWSI milestone B2, the user's Experiment C)",
+  "project": "OBRI Biological Weight & State Identification (BWSI), milestone B2",
+  "evidence_class": "synthetic_validation / in-silico causal identification in a MODELLED circuit",
+  "question": "Question B (minimum representation / causal identifiability in silico), NOT Question A (where REAL biological memories live -- DATA-BLOCKED)",
+  "e3_biological": "not_evaluable (synthetic; biological validity data-blocked)",
+  "honesty": "CAUSAL IDENTIFICATION in a MODELLED circuit with known ground truth. Does NOT establish where real biological memories are stored. NO mind-upload / captured-a-mind / biological-reconstruction claim. The decoy X is a FAIR, documented construction (a real, measurable, co-varying presynaptic signal), not a strawman; negatives and per-seed values preserved. Behaviour read on held-out UNSEEN odors for generalization. Frozen CHKPT01/PL01/PL04/PL18 + plastic_synapse reused READ-ONLY; no refit/leakage; no external data.",
+  "frozen_reused_readonly": [
+    "experiments/EXP-CHKPT01/chkpt.py",
+    "experiments/EXP-CHKPT01/run_chkpt01.py",
+    "experiments/EXP-PL01/baseline.py",
+    "experiments/EXP-PL04/run_pl04.py",
+    "experiments/EXP-PL18/generic_mb.py",
+    "projectv/circuits/plastic_synapse.py"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "rule": "three_factor",
+  "n_trials": 12,
+  "candidate_store": "the learned KC->MBON gain deltas g (g_naive == 1)",
+  "circuit_counts": {
+    "PN": 263,
+    "KC": 4032,
+    "MBON": 2,
+    "DAN": 2,
+    "edges_PN_KC": 16083,
+    "edges_KC_MBON": 4214,
+    "edges_DAN_MBON": 4
+  },
+  "T1_candidate_store_necessity_and_sufficiency": {
+    "csplus_pct_trained": {
+      "mean": -70.449089,
+      "ci95_halfwidth": 0.061117,
+      "ci95": [
+        -70.510205,
+        -70.387972
+      ],
+      "per_seed": [
+        -70.349318,
+        -70.539961,
+        -70.480413,
+        -70.436966,
+        -70.438785
+      ]
+    },
+    "csplus_pct_ablated": {
+      "mean": 0.0,
+      "ci95_halfwidth": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "csplus_pct_restored": {
+      "mean": -70.449089,
+      "ci95_halfwidth": 0.061117,
+      "ci95": [
+        -70.510205,
+        -70.387972
+      ],
+      "per_seed": [
+        -70.349318,
+        -70.539961,
+        -70.480413,
+        -70.436966,
+        -70.438785
+      ]
+    },
+    "discrimination_trained": {
+      "mean": 0.047914,
+      "ci95_halfwidth": 0.008277,
+      "ci95": [
+        0.039637,
+        0.056191
+      ],
+      "per_seed": [
+        0.03647,
+        0.061624,
+        0.046122,
+        0.043528,
+        0.051824
+      ]
+    },
+    "discrimination_ablated": {
+      "mean": 0.001635,
+      "ci95_halfwidth": 0.013228,
+      "ci95": [
+        -0.011593,
+        0.014864
+      ],
+      "per_seed": [
+        -0.012274,
+        0.022551,
+        -0.005032,
+        -0.009387,
+        0.012319
+      ]
+    },
+    "discrimination_restored": {
+      "mean": 0.047914,
+      "ci95_halfwidth": 0.008277,
+      "ci95": [
+        0.039637,
+        0.056191
+      ],
+      "per_seed": [
+        0.03647,
+        0.061624,
+        0.046122,
+        0.043528,
+        0.051824
+      ]
+    },
+    "learned_depression_D": {
+      "mean": 0.055192,
+      "ci95_halfwidth": 0.003625,
+      "ci95": [
+        0.051568,
+        0.058817
+      ],
+      "per_seed": [
+        0.052556,
+        0.055067,
+        0.055094,
+        0.061977,
+        0.051268
+      ]
+    },
+    "frac_behaviour_remaining_after_ablation": {
+      "mean": 0.0,
+      "ci95_halfwidth": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "frac_behaviour_recovered_after_restore": {
+      "mean": 1.0,
+      "ci95_halfwidth": 0.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "per_seed": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "sufficiency_reconstruction_readout_bitexact_all_seeds": true,
+    "sufficiency_generalization_frac": {
+      "mean": 0.496758,
+      "ci95_halfwidth": 0.080829,
+      "ci95": [
+        0.415929,
+        0.577587
+      ],
+      "per_seed": [
+        0.616926,
+        0.398878,
+        0.540384,
+        0.518194,
+        0.409408
+      ]
+    },
+    "generalization_frac_trained": {
+      "mean": 0.496758,
+      "ci95_halfwidth": 0.080829,
+      "ci95": [
+        0.415929,
+        0.577587
+      ],
+      "per_seed": [
+        0.616926,
+        0.398878,
+        0.540384,
+        0.518194,
+        0.409408
+      ]
+    },
+    "verdict": "g is NECESSARY and SUFFICIENT: storing only g reproduces the learned CS+/CS- + generalization (bit-exact reconstruction); ablating g (reset to naive) ABOLISHES the learned depression (CS+ returns to baseline, discrimination -> ~0); restoring g RECOVERS it. This establishes the causal perturb-and-measure protocol."
+  },
+  "T2_correlated_but_noncausal_decoy": {
+    "decoy_construction": "X = persistent presynaptic consolidation marker on the KC->MBON synapses, accumulated once per reinforced CS+ trial on the CS+-active, DA-bathed synapses (a presynaptic Ca / release-site potentiation marker -- the quantity OBSERVED by calcium imaging and cautioned about in PL02 ObservationModel, Davidson 2023 Ca != weight). It lives on the SAME synapses as the real memory g and is driven by the SAME CS+/DA events, but the valence readout is kc @ (g*w0) and NEVER reads X -> causally inert.",
+    "n_changed_g": {
+      "mean": 571.6,
+      "ci95_halfwidth": 45.738186,
+      "ci95": [
+        525.861814,
+        617.338186
+      ],
+      "per_seed": [
+        560.0,
+        592.0,
+        542.0,
+        650.0,
+        514.0
+      ]
+    },
+    "n_changed_X": {
+      "mean": 571.6,
+      "ci95_halfwidth": 45.738186,
+      "ci95": [
+        525.861814,
+        617.338186
+      ],
+      "per_seed": [
+        560.0,
+        592.0,
+        542.0,
+        650.0,
+        514.0
+      ]
+    },
+    "temporal_corr_X_vs_learning_signal": {
+      "mean": 0.988305,
+      "ci95_halfwidth": 3.8e-05,
+      "ci95": [
+        0.988267,
+        0.988344
+      ],
+      "per_seed": [
+        0.988368,
+        0.988248,
+        0.988286,
+        0.988313,
+        0.988312
+      ]
+    },
+    "spatial_corr_absdg_vs_decoy": {
+      "mean": 0.999993,
+      "ci95_halfwidth": 0.0,
+      "ci95": [
+        0.999993,
+        0.999993
+      ],
+      "per_seed": [
+        0.999993,
+        0.999993,
+        0.999993,
+        0.999993,
+        0.999993
+      ]
+    },
+    "changed_support_overlap_jaccard": {
+      "mean": 1.0,
+      "ci95_halfwidth": 0.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "per_seed": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "decoy_observable_df_on_cs_synapses": {
+      "mean": 0.991567,
+      "ci95_halfwidth": 0.0,
+      "ci95": [
+        0.991567,
+        0.991567
+      ],
+      "per_seed": [
+        0.991567,
+        0.991567,
+        0.991567,
+        0.991567,
+        0.991567
+      ]
+    },
+    "decoy_observable_df_off_cs_synapses": {
+      "mean": 0.0,
+      "ci95_halfwidth": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "discrimination_with_X": {
+      "mean": 0.047914,
+      "ci95_halfwidth": 0.008277,
+      "ci95": [
+        0.039637,
+        0.056191
+      ],
+      "per_seed": [
+        0.03647,
+        0.061624,
+        0.046122,
+        0.043528,
+        0.051824
+      ]
+    },
+    "discrimination_X_ablated": {
+      "mean": 0.047914,
+      "ci95_halfwidth": 0.008277,
+      "ci95": [
+        0.039637,
+        0.056191
+      ],
+      "per_seed": [
+        0.03647,
+        0.061624,
+        0.046122,
+        0.043528,
+        0.051824
+      ]
+    },
+    "X_ablation_leaves_readout_identical_all_seeds": true,
+    "naive_storesX_discrimination": {
+      "mean": 0.001635,
+      "ci95_halfwidth": 0.013228,
+      "ci95": [
+        -0.011593,
+        0.014864
+      ],
+      "per_seed": [
+        -0.012274,
+        0.022551,
+        -0.005032,
+        -0.009387,
+        0.012319
+      ]
+    },
+    "naive_storesX_generalization": {
+      "mean": 0.0,
+      "ci95_halfwidth": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "wasted_bits_storing_decoy": {
+      "mean": 44013.2,
+      "ci95_halfwidth": 3521.840354,
+      "ci95": [
+        40491.359646,
+        47535.040354
+      ],
+      "per_seed": [
+        43120.0,
+        45584.0,
+        41734.0,
+        50050.0,
+        39578.0
+      ]
+    },
+    "two_by_two_classification": {
+      "g": {
+        "changed_during_learning": true,
+        "ablation_abolishes_behaviour": true,
+        "verdict": "THE STORE (causal: changed AND ablation abolishes behaviour)"
+      },
+      "X": {
+        "changed_during_learning": true,
+        "ablation_abolishes_behaviour": false,
+        "verdict": "EPIPHENOMENON (correlated-but-inert: changed YES, ablation abolishes NO)"
+      }
+    },
+    "naive_detector_fooled": "A 'store-everything-that-changed-during-learning' detector FLAGS BOTH g and X (overlapping changed-synapse support), so it cannot distinguish them: it either WASTES bits storing the inert decoy, or -- if it misattributes the salient CS+-specific calcium change to X and stores X as the memory while dropping g -- it produces a BROKEN reconstruction (discrimination -> 0). The causal perturb-and-measure test resolves it correctly."
+  },
+  "T3_sufficiency_vs_causal": {
+    "redundant_copy": "two parallel copies g_A=g_B=learned gain; effective gain = 0.5 g_A + 0.5 g_B",
+    "discrimination_both_copies": {
+      "mean": 0.047914,
+      "ci95": [
+        0.039637,
+        0.056191
+      ],
+      "per_seed": [
+        0.03647,
+        0.061624,
+        0.046122,
+        0.043528,
+        0.051824
+      ]
+    },
+    "discrimination_ablate_copyA_only": {
+      "mean": 0.024775,
+      "ci95": [
+        0.014121,
+        0.035428
+      ],
+      "per_seed": [
+        0.012098,
+        0.042088,
+        0.020545,
+        0.01707,
+        0.032071
+      ]
+    },
+    "discrimination_ablate_copyB_only": {
+      "mean": 0.024775,
+      "ci95": [
+        0.014121,
+        0.035428
+      ],
+      "per_seed": [
+        0.012098,
+        0.042088,
+        0.020545,
+        0.01707,
+        0.032071
+      ]
+    },
+    "discrimination_ablate_both": {
+      "mean": 0.001635,
+      "ci95": [
+        -0.011593,
+        0.014864
+      ],
+      "per_seed": [
+        -0.012274,
+        0.022551,
+        -0.005032,
+        -0.009387,
+        0.012319
+      ]
+    },
+    "frac_retained_single_ablation_A": {
+      "mean": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "per_seed": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "frac_retained_single_ablation_B": {
+      "mean": 0.5,
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "per_seed": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "frac_retained_ablate_both": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "single_ablation_misses_a_real_store_all_seeds": true,
+    "combined_ablation_abolishes_all_seeds": true,
+    "relationship_agree_case": "SUFFICIENCY-minimization and CAUSAL-necessity AGREE on the decoy X (T2): dropping X still reconstructs (X inert) -> a sufficiency-only pipeline drops X too; the causal test also rejects X. Neither is fooled into STORING X.",
+    "relationship_diverge_case": "They DIVERGE under a CONSTRUCTED redundant second store (T3): each copy alone is sufficient (sufficiency-minimization would drop one) and single-ablation leaves behaviour partially retained (necessity would call each copy 'not necessary' -- a false negative). Only COMBINATORIAL causal perturbation (ablate both) reveals both are real, jointly-causal stores. HONEST: the redundancy is CONSTRUCTED here to exhibit the logical structure; this does NOT claim real memories are redundantly stored (Question A, data-blocked)."
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "rule": "three_factor",
+      "T1": {
+        "csplus_pct_trained": -70.34931825226322,
+        "csplus_pct_ablated": 0.0,
+        "csplus_pct_restored": -70.34931825226322,
+        "csplus_readout_naive": 0.074707203624608,
+        "csplus_readout_trained": 0.022151195189366195,
+        "csplus_readout_ablated": 0.074707203624608,
+        "csplus_readout_restored": 0.022151195189366195,
+        "learned_depression_D": 0.05255600843524181,
+        "discrimination_trained": 0.036469522617303345,
+        "discrimination_ablated": -0.012273992962400726,
+        "discrimination_restored": 0.036469522617303345,
+        "frac_behaviour_remaining_after_ablation": 0.0,
+        "frac_behaviour_recovered_after_restore": 1.0,
+        "sufficiency_reconstruction_readout_bitexact": true,
+        "sufficiency_generalization_frac": 0.6169259979552417,
+        "generalization_frac_trained": 0.6169259979552417
+      },
+      "T2": {
+        "n_changed_g": 560,
+        "n_changed_X": 560,
+        "temporal_corr_X_vs_learning_signal": 0.9883682023573302,
+        "spatial_corr_absdg_vs_decoy": 0.9999929806146282,
+        "changed_support_overlap_jaccard": 1.0,
+        "decoy_observable_df_on_cs_synapses": 0.9915665551867238,
+        "decoy_observable_df_off_cs_synapses": 0.0,
+        "discrimination_with_X": 0.036469522617303345,
+        "discrimination_X_ablated": 0.036469522617303345,
+        "X_ablation_leaves_readout_identical": true,
+        "naive_storesX_discrimination": -0.012273992962400726,
+        "naive_storesX_generalization": 0.0,
+        "wasted_bits_storing_decoy": 43120,
+        "g_changed_during_learning": true,
+        "g_ablation_abolishes_behaviour": true,
+        "X_changed_during_learning": true,
+        "X_ablation_abolishes_behaviour": false
+      }
+    },
+    {
+      "seed": 1,
+      "rule": "three_factor",
+      "T1": {
+        "csplus_pct_trained": -70.53996091941715,
+        "csplus_pct_ablated": 0.0,
+        "csplus_pct_restored": -70.53996091941715,
+        "csplus_readout_naive": 0.07806452124752208,
+        "csplus_readout_trained": 0.022997838467589907,
+        "csplus_readout_ablated": 0.07806452124752208,
+        "csplus_readout_restored": 0.022997838467589907,
+        "learned_depression_D": 0.05506668277993218,
+        "discrimination_trained": 0.06162432847208543,
+        "discrimination_ablated": 0.022551401734682314,
+        "discrimination_restored": 0.06162432847208543,
+        "frac_behaviour_remaining_after_ablation": 0.0,
+        "frac_behaviour_recovered_after_restore": 1.0,
+        "sufficiency_reconstruction_readout_bitexact": true,
+        "sufficiency_generalization_frac": 0.3988779616192338,
+        "generalization_frac_trained": 0.3988779616192338
+      },
+      "T2": {
+        "n_changed_g": 592,
+        "n_changed_X": 592,
+        "temporal_corr_X_vs_learning_signal": 0.9882481939128901,
+        "spatial_corr_absdg_vs_decoy": 0.999992950553325,
+        "changed_support_overlap_jaccard": 1.0,
+        "decoy_observable_df_on_cs_synapses": 0.9915665551867237,
+        "decoy_observable_df_off_cs_synapses": 0.0,
+        "discrimination_with_X": 0.06162432847208543,
+        "discrimination_X_ablated": 0.06162432847208543,
+        "X_ablation_leaves_readout_identical": true,
+        "naive_storesX_discrimination": 0.022551401734682314,
+        "naive_storesX_generalization": 0.0,
+        "wasted_bits_storing_decoy": 45584,
+        "g_changed_during_learning": true,
+        "g_ablation_abolishes_behaviour": true,
+        "X_changed_during_learning": true,
+        "X_ablation_abolishes_behaviour": false
+      }
+    },
+    {
+      "seed": 2,
+      "rule": "three_factor",
+      "T1": {
+        "csplus_pct_trained": -70.48041343660954,
+        "csplus_pct_ablated": 0.0,
+        "csplus_pct_restored": -70.48041343660954,
+        "csplus_readout_naive": 0.07816929729067014,
+        "csplus_readout_trained": 0.023075253379713404,
+        "csplus_readout_ablated": 0.07816929729067014,
+        "csplus_readout_restored": 0.023075253379713404,
+        "learned_depression_D": 0.055094043910956736,
+        "discrimination_trained": 0.04612234344570841,
+        "discrimination_ablated": -0.005031966487040712,
+        "discrimination_restored": 0.04612234344570841,
+        "frac_behaviour_remaining_after_ablation": 0.0,
+        "frac_behaviour_recovered_after_restore": 1.0,
+        "sufficiency_reconstruction_readout_bitexact": true,
+        "sufficiency_generalization_frac": 0.5403838405645205,
+        "generalization_frac_trained": 0.5403838405645205
+      },
+      "T2": {
+        "n_changed_g": 542,
+        "n_changed_X": 542,
+        "temporal_corr_X_vs_learning_signal": 0.9882856857217461,
+        "spatial_corr_absdg_vs_decoy": 0.9999929974116902,
+        "changed_support_overlap_jaccard": 1.0,
+        "decoy_observable_df_on_cs_synapses": 0.9915665551867237,
+        "decoy_observable_df_off_cs_synapses": 0.0,
+        "discrimination_with_X": 0.04612234344570841,
+        "discrimination_X_ablated": 0.04612234344570841,
+        "X_ablation_leaves_readout_identical": true,
+        "naive_storesX_discrimination": -0.005031966487040712,
+        "naive_storesX_generalization": 0.0,
+        "wasted_bits_storing_decoy": 41734,
+        "g_changed_during_learning": true,
+        "g_ablation_abolishes_behaviour": true,
+        "X_changed_during_learning": true,
+        "X_ablation_abolishes_behaviour": false
+      }
+    },
+    {
+      "seed": 3,
+      "rule": "three_factor",
+      "T1": {
+        "csplus_pct_trained": -70.43696550388711,
+        "csplus_pct_ablated": 0.0,
+        "csplus_pct_restored": -70.43696550388711,
+        "csplus_readout_naive": 0.08798868507433294,
+        "csplus_readout_trained": 0.02601212532120118,
+        "csplus_readout_ablated": 0.08798868507433294,
+        "csplus_readout_restored": 0.02601212532120118,
+        "learned_depression_D": 0.06197655975313176,
+        "discrimination_trained": 0.043528365138362855,
+        "discrimination_ablated": -0.00938740373416147,
+        "discrimination_restored": 0.043528365138362855,
+        "frac_behaviour_remaining_after_ablation": 0.0,
+        "frac_behaviour_recovered_after_restore": 1.0,
+        "sufficiency_reconstruction_readout_bitexact": true,
+        "sufficiency_generalization_frac": 0.518194483899549,
+        "generalization_frac_trained": 0.518194483899549
+      },
+      "T2": {
+        "n_changed_g": 650,
+        "n_changed_X": 650,
+        "temporal_corr_X_vs_learning_signal": 0.9883130370854277,
+        "spatial_corr_absdg_vs_decoy": 0.9999928954058287,
+        "changed_support_overlap_jaccard": 1.0,
+        "decoy_observable_df_on_cs_synapses": 0.9915665551867235,
+        "decoy_observable_df_off_cs_synapses": 0.0,
+        "discrimination_with_X": 0.043528365138362855,
+        "discrimination_X_ablated": 0.043528365138362855,
+        "X_ablation_leaves_readout_identical": true,
+        "naive_storesX_discrimination": -0.00938740373416147,
+        "naive_storesX_generalization": 0.0,
+        "wasted_bits_storing_decoy": 50050,
+        "g_changed_during_learning": true,
+        "g_ablation_abolishes_behaviour": true,
+        "X_changed_during_learning": true,
+        "X_ablation_abolishes_behaviour": false
+      }
+    },
+    {
+      "seed": 4,
+      "rule": "three_factor",
+      "T1": {
+        "csplus_pct_trained": -70.43878462223955,
+        "csplus_pct_ablated": 0.0,
+        "csplus_pct_restored": -70.43878462223955,
+        "csplus_readout_naive": 0.07278415361456535,
+        "csplus_readout_trained": 0.021515880410881677,
+        "csplus_readout_ablated": 0.07278415361456535,
+        "csplus_readout_restored": 0.021515880410881677,
+        "learned_depression_D": 0.05126827320368367,
+        "discrimination_trained": 0.051823822149326196,
+        "discrimination_ablated": 0.012318755308406384,
+        "discrimination_restored": 0.051823822149326196,
+        "frac_behaviour_remaining_after_ablation": 0.0,
+        "frac_behaviour_recovered_after_restore": 1.0,
+        "sufficiency_reconstruction_readout_bitexact": true,
+        "sufficiency_generalization_frac": 0.4094080339821256,
+        "generalization_frac_trained": 0.4094080339821256
+      },
+      "T2": {
+        "n_changed_g": 514,
+        "n_changed_X": 514,
+        "temporal_corr_X_vs_learning_signal": 0.9883118919813461,
+        "spatial_corr_absdg_vs_decoy": 0.9999930233812885,
+        "changed_support_overlap_jaccard": 1.0,
+        "decoy_observable_df_on_cs_synapses": 0.9915665551867238,
+        "decoy_observable_df_off_cs_synapses": 0.0,
+        "discrimination_with_X": 0.051823822149326196,
+        "discrimination_X_ablated": 0.051823822149326196,
+        "X_ablation_leaves_readout_identical": true,
+        "naive_storesX_discrimination": 0.012318755308406384,
+        "naive_storesX_generalization": 0.0,
+        "wasted_bits_storing_decoy": 39578,
+        "g_changed_during_learning": true,
+        "g_ablation_abolishes_behaviour": true,
+        "X_changed_during_learning": true,
+        "X_ablation_abolishes_behaviour": false
+      }
+    }
+  ],
+  "per_seed_T3": [
+    {
+      "construction": "two parallel copies g_A=g_B=learned gain; effective gain = 0.5 g_A + 0.5 g_B",
+      "discrimination_single_store_full": 0.036469522617303345,
+      "discrimination_both_copies": 0.036469522617303345,
+      "discrimination_ablate_copyB_only": 0.01209776482745132,
+      "discrimination_ablate_copyA_only": 0.01209776482745132,
+      "discrimination_ablate_both": -0.012273992962400726,
+      "frac_retained_single_ablation_B": 0.5000000000000002,
+      "frac_retained_single_ablation_A": 0.5000000000000002,
+      "frac_retained_ablate_both": 0.0,
+      "sufficiency_one_copy_reconstructs": 0.036469522617303345,
+      "single_ablation_misses_a_real_store": true,
+      "combined_ablation_abolishes": true
+    },
+    {
+      "construction": "two parallel copies g_A=g_B=learned gain; effective gain = 0.5 g_A + 0.5 g_B",
+      "discrimination_single_store_full": 0.06162432847208543,
+      "discrimination_both_copies": 0.06162432847208543,
+      "discrimination_ablate_copyB_only": 0.04208786510338387,
+      "discrimination_ablate_copyA_only": 0.04208786510338387,
+      "discrimination_ablate_both": 0.022551401734682314,
+      "frac_retained_single_ablation_B": 0.5,
+      "frac_retained_single_ablation_A": 0.5,
+      "frac_retained_ablate_both": 0.0,
+      "sufficiency_one_copy_reconstructs": 0.06162432847208543,
+      "single_ablation_misses_a_real_store": true,
+      "combined_ablation_abolishes": true
+    },
+    {
+      "construction": "two parallel copies g_A=g_B=learned gain; effective gain = 0.5 g_A + 0.5 g_B",
+      "discrimination_single_store_full": 0.04612234344570841,
+      "discrimination_both_copies": 0.04612234344570841,
+      "discrimination_ablate_copyB_only": 0.020545188479333856,
+      "discrimination_ablate_copyA_only": 0.020545188479333856,
+      "discrimination_ablate_both": -0.005031966487040712,
+      "frac_retained_single_ablation_B": 0.5000000000000001,
+      "frac_retained_single_ablation_A": 0.5000000000000001,
+      "frac_retained_ablate_both": 0.0,
+      "sufficiency_one_copy_reconstructs": 0.04612234344570841,
+      "single_ablation_misses_a_real_store": true,
+      "combined_ablation_abolishes": true
+    },
+    {
+      "construction": "two parallel copies g_A=g_B=learned gain; effective gain = 0.5 g_A + 0.5 g_B",
+      "discrimination_single_store_full": 0.043528365138362855,
+      "discrimination_both_copies": 0.043528365138362855,
+      "discrimination_ablate_copyB_only": 0.017070480702100675,
+      "discrimination_ablate_copyA_only": 0.017070480702100675,
+      "discrimination_ablate_both": -0.00938740373416147,
+      "frac_retained_single_ablation_B": 0.49999999999999967,
+      "frac_retained_single_ablation_A": 0.49999999999999967,
+      "frac_retained_ablate_both": 0.0,
+      "sufficiency_one_copy_reconstructs": 0.043528365138362855,
+      "single_ablation_misses_a_real_store": true,
+      "combined_ablation_abolishes": true
+    },
+    {
+      "construction": "two parallel copies g_A=g_B=learned gain; effective gain = 0.5 g_A + 0.5 g_B",
+      "discrimination_single_store_full": 0.051823822149326196,
+      "discrimination_both_copies": 0.051823822149326196,
+      "discrimination_ablate_copyB_only": 0.03207128872886633,
+      "discrimination_ablate_copyA_only": 0.03207128872886633,
+      "discrimination_ablate_both": 0.012318755308406384,
+      "frac_retained_single_ablation_B": 0.500000000000001,
+      "frac_retained_single_ablation_A": 0.500000000000001,
+      "frac_retained_ablate_both": 0.0,
+      "sufficiency_one_copy_reconstructs": 0.051823822149326196,
+      "single_ablation_misses_a_real_store": true,
+      "combined_ablation_abolishes": true
+    }
+  ],
+  "runtime_s": 26.6,
+  "status": "completed"
+}

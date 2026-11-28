@@ -25,7 +25,7 @@ realism.
 
 1. **Reference.** A small biologically-grounded circuit from Track A with KNOWN internal
    state and mechanisms — e.g. 2–8 AdEx neurons (fit to human cell 676839274) connected
-   by Tsodyks–Markram synapses (`obri/circuits/network.py`, `obri/synapses/`),
+   by Tsodyks–Markram synapses (`projectv/circuits/network.py`, `projectv/synapses/`),
    including at least one mechanism we KNOW is hard to identify (the accommodation
    mechanism from EXP-NI02; a short-term-plasticity state; an adaptation state).
 2. **Degrade.** Generate observations along an explicit resolution ladder that brackets

@@ -23,7 +23,7 @@ for p in (ROOT, os.path.join(ROOT, "experiments", "EXP-PL03"),
     if p not in sys.path:
         sys.path.insert(0, p)
 
-from obri.circuits.plastic_synapse import PlasticityParams, make_rule  # noqa: E402
+from projectv.circuits.plastic_synapse import PlasticityParams, make_rule  # noqa: E402
 import unified_rule as U  # noqa: E402
 import run_pl08 as pl08  # noqa: E402
 import run_pl09 as pl09  # noqa: E402
@@ -138,7 +138,7 @@ def test_unified_reduces_to_candidate_sign_at_forward_pairing():
 def test_plastic_synapse_module_not_edited():
     """The unified rule must be a SUBCLASS reuse; the base module stays intact (no new rule
     registered in plastic_synapse.RULES, and the unified class derives from the candidate)."""
-    from obri.circuits import plastic_synapse as ps
+    from projectv.circuits import plastic_synapse as ps
     assert "unified" not in ps.RULES                        # not injected into the base module
     assert issubclass(U.UnifiedPlasticityRule, ps.MagnitudeDependentSynapse)
 

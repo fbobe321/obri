@@ -1,0 +1,70 @@
+{
+  "review": "EXP-CKPT-MIN01_REVIEW",
+  "target_experiment": "EXP-CKPT-MIN01",
+  "target_commit": "b266978",
+  "reviewer": "independent adversarial reviewer (did not run the experiment)",
+  "date": "2026-11-19",
+  "verdict": "STANDS, with ONE MAJOR scoping gap (regime- vs family-conditionality). No blockers.",
+  "reproduction": {
+    "pytest": "12 passed",
+    "result_json": "byte-identical to committed artifact except runtime_sec (deterministic SEED=0)",
+    "all_decisive_numbers_confirmed": true
+  },
+  "reproduced_numbers": {
+    "checkpoint_byte_sizes": {"C0": 35, "C1": 80, "C2": 124, "C3": 198, "C4": 222},
+    "functional_fingerprint": {"C0_err": 2.398, "C0_pass": false, "C1_err": 0.0, "C1_pass": true, "C2_err": 0.084, "smallest_passing": "C1"},
+    "functional_continuation": {"C2_err": 2.822, "C2_pass": false, "C3_err": 0.286, "C3_pass": true, "smallest_passing": "C3"},
+    "calcium_heldout_LTD": {"gt": 0.204, "floor": 0.00128, "C0_rec": -0.354, "C0_pass": false, "C1_rec": 0.0, "C1_pass": false, "C2_rec": 1.013, "C2_CI": [0.929, 1.100], "C2_pass": true},
+    "calcium_train_LTP": {"gt": 0.277, "C0_rec": 0.485, "C0_pass": false, "C1_rec": 0.0, "C1_pass": false, "C2_rec": 1.011, "C2_pass": true},
+    "release_dep_heldout_LTD": {"gt": 0.607, "C0_rec": 0.0, "C1_rec": 0.0, "C2_rec": 0.999, "C2_pass": true},
+    "release_dep_train_LTP": {"gt": 0.408, "C0_rec": 0.0, "C1_rec": 0.0, "C2_rec": 0.999, "C2_pass": true},
+    "timing_families": {"state_independent": true, "smallest_passing": "C0"},
+    "midlearning_continuation": {"C2_err": 0.09902, "C3_err": 0.09902, "C4_err": 1.06e-05, "C4_required": true},
+    "minimum_per_family": {"timing": "C1", "calcium": "C2", "release_dep": "C2"}
+  },
+  "calcium_regime_used": {
+    "CA_HP": {"theta_p": 1.8, "C_pre_unit": 1.0},
+    "note": "Single supralinear/tail regime; SYNSNN04's sweep identifies this as the MAXIMAL variance-divergence regime. No theta_p sweep in CKPT-MIN01."
+  },
+  "blockers": [],
+  "majors": [
+    {
+      "id": "MAJOR-1",
+      "type": "scoping/framing (honesty)",
+      "summary": "The family-conditional framing under-states the SYNSNN04 regime-conditionality it relies on. The C2 requirement is demonstrated only at the single most variance-sensitive calcium regime (theta_p=1.8, supralinear tail); theta_p is not swept, and the doc/headline/commit never restate that a near-linear or saturating regime of the SAME calcium family collapses the effect to the floor and reverts the minimum to C1. SYNSNN04's own calcium_regime_note and conclusion establish exactly this. The label 'C2 for Ca/release-sensitive rules' / 'family-conditional' risks being read as 'any calcium synapse needs C2', which contradicts SYNSNN04.",
+      "evidence": "CA_HP theta_p=1.8 (== SYNSNN04 GB default, the tail regime); SYNSNN04 exp_synsnn04.py lines 248-252, 525-560, 640-642 document monotonic divergence with theta_p and scope the result as conditional on 'operating in its nonlinear regime -- not universal'. CKPT-MIN01 runs one regime point.",
+      "factual_error": false,
+      "numbers_change": false,
+      "recommended_fix": "Add one sentence to the headline + honesty: the C2 requirement holds specifically because the Ca/release rule operates in its nonlinear, variance-sensitive (supralinear theta_p=1.8) regime; per SYNSNN04's theta_p sweep a near-linear/saturating regime reverts the minimum to C1; the conditioning variable is nonlinear variance-sensitivity, not family membership per se."
+    }
+  ],
+  "minors": [
+    {
+      "id": "MINOR-1",
+      "type": "terminology",
+      "summary": "'Held-out' is used in the weak sense of 'distinct eval protocol'. No parameters are fit anywhere (GT is fixed constants), so there is no estimation set for a held-out split to leak from. Claim not violated, but over-promising."
+    },
+    {
+      "id": "MINOR-2",
+      "type": "design-inelegance",
+      "summary": "Functional 'full = C4' anchor is noisier than C1: C4 draws release variance so its finite-seed mean trace carries MC noise (fingerprint err 0.129) while C1 is deterministic (err 0.000). Functional recovery exceeds 1.0 for C1-C3 and the 'full' reference is worse on the mean than the smaller rep. >=0.80 pass logic is robust; conclusions unaffected."
+    },
+    {
+      "id": "MINOR-3",
+      "type": "framing",
+      "summary": "Adaptive baseline = C1, so 'C1 FAILS adaptive' is near-definitional (recovery identically 0). Substantive evidence that C1 genuinely fails is err_vs_gt (0.042 calcium) >> 3x floor and CI-separation from C2, which holds. Worth stating plainly rather than leaving as a baseline artifact."
+    }
+  ],
+  "adversarial_judgments": {
+    "variance_blind_construction_fair": true,
+    "variance_blind_rationale": "Feeding the mean to <C2 is the honest consequence of discarding release stats: a checkpoint lacking (n,Pr) cannot regenerate per-trial variance on restore, so under a convex-threshold plasticity rule (Jensen) the mean-fed restore is biased, while C2 regenerates matched variance. No alternative reconstruction is available to a variance-blind checkpoint; the failure is definitional of 'release stats absent', which is exactly the quantity under test. Not rigging.",
+    "conditionality_overclaimed_as_universal": false,
+    "conditionality_correctly_scoped_as_regime_dependent": false,
+    "thresholds_predeclared_and_frozen": true,
+    "noise_floor_legitimate": true,
+    "held_out_genuine": true,
+    "honesty_boundaries_stated_and_not_violated": true,
+    "negatives_preserved": true
+  },
+  "disposition": "Result and tests reproduce exactly; family-conditional minimum and variance-blind construction are sound and fair; publishable once MAJOR-1's regime caveat is stated explicitly alongside the headline claim."
+}

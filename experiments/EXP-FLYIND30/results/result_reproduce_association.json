@@ -1,0 +1,66 @@
+{
+  "experiment": "EXP-FLYIND30 reproduce published association (dev data)",
+  "scope": "Full-sample descriptive reproduction of eLife 90511 figure data; NOT the held-out blind test. Validates data parsing + measures reliability ceiling.",
+  "data_doi": "10.5281/zenodo.14252278",
+  "license": "CC-BY-4.0",
+  "analyses": {
+    "PN_PC2_Fig1M_vs_behavior": {
+      "n": 69,
+      "r": 0.45004853660667044,
+      "r2": 0.20254368530180558,
+      "r_ci95": [
+        0.25241530126001516,
+        0.6122688152986666
+      ],
+      "r2_ci95": [
+        0.06371348431018421,
+        0.37487310218723274
+      ]
+    },
+    "PN_PC2_Fig2C_vs_behavior": {
+      "n": 69,
+      "r": 0.3464990348457497,
+      "r2": 0.12006158114903605,
+      "r_ci95": [
+        0.1353967147912142,
+        0.522310664416392
+      ],
+      "r2_ci95": [
+        0.018332270376253405,
+        0.2728084301630928
+      ]
+    },
+    "ORN_Brp_PC2_vs_behavior": {
+      "n": 53,
+      "r": 0.29678112125276673,
+      "r2": 0.08807903393204942,
+      "r_ci95": [
+        0.08741602659543705,
+        0.4905399280167219
+      ],
+      "r2_ci95": [
+        0.0076415617057341585,
+        0.24062942097865073
+      ]
+    },
+    "behavior_persistence_0h_vs_3h": {
+      "n": 51,
+      "r": 0.35337612162116566,
+      "r2": 0.12487468333201687,
+      "r_ci95": [
+        0.11723607173882898,
+        0.5728780477767375
+      ],
+      "r2_ci95": [
+        0.013744296516751856,
+        0.32818925762448586
+      ]
+    }
+  },
+  "interpretation": {
+    "reliability_ceiling_r2": 0.12487468333201687,
+    "PN_predictive_r2": 0.20254368530180558,
+    "fraction_of_reliable_variance_captured": 1.6219755670032998,
+    "note": "Behavior is a noisy individual trait; persistence r2 is the max any predictor can reach. Report predictive r2 BOTH absolutely and as a fraction of this ceiling. This is a correlate (L1), not a reconstructed mechanism."
+  }
+}

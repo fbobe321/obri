@@ -18,7 +18,7 @@ biophysics (channels, morphology, kinetics) is unknown.
 
 The scored task, the amplitude-disjoint train / E1-interpolation / E2-extrapolation split, the
 candidates (LIF, AdEx, resting-null), the measured passive core, the trace simulators, and the
-held-out leakage check are all imported from `obri_rc.tasks_human` / `obri.*` — **not
+held-out leakage check are all imported from `obri_rc.tasks_human` / `projectv.*` — **not
 re-implemented**. The multi-cell runner (`experiments/EXP-HUM02b/run_multicell.py`) points
 `tasks_human.pick_cell` at a one-file directory per cell, so each cell is scored by the *same*
 task used in EXP-HUM02.
@@ -28,7 +28,7 @@ task used in EXP-HUM02.
   strictly *above* every training amplitude — a genuinely novel drive).
 - **Fit objective:** passive core measured from subthreshold sweeps; spiking params fit to the
   **spike counts** of suprathreshold *training* sweeps. Candidates never see held-out voltage.
-- **Added N2 candidate — HH:** a conductance-based Hodgkin-Huxley rung (`obri.cellular.
+- **Added N2 candidate — HH:** a conductance-based Hodgkin-Huxley rung (`projectv.cellular.
   hh_neuron`, NEURON backend), same spike-count objective. See §4 — it is **documented-unstable**
   on these high-Rin human cells and does **not** provide a competitive comparison.
 

@@ -3,7 +3,7 @@ import io
 
 import numpy as np
 
-from obri.living.fly_nwb import HTTPRangeFile
+from projectv.living.fly_nwb import HTTPRangeFile
 
 
 class _MockRangeFile(HTTPRangeFile):

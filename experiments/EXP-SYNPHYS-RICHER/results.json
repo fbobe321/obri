@@ -1,0 +1,297 @@
+{
+  "excitatory": {
+    "n": 958,
+    "n_experiments": 607,
+    "models": {
+      "M0_null": {
+        "heldout_R2": -0.0035,
+        "incremental": -0.0035,
+        "ci95": [
+          -0.0104,
+          -0.0014
+        ]
+      },
+      "M1_identity": {
+        "heldout_R2": 0.1111,
+        "incremental": 0.1146,
+        "ci95": [
+          0.0764,
+          0.1423
+        ],
+        "incremental_paired_ci": [
+          0.081,
+          0.1472
+        ]
+      },
+      "M2_+layer_dist_anat": {
+        "heldout_R2": 0.1362,
+        "incremental": 0.0252,
+        "ci95": [
+          0.097,
+          0.176
+        ],
+        "incremental_paired_ci": [
+          0.0001,
+          0.0489
+        ]
+      },
+      "M3_+intrinsic": {
+        "heldout_R2": 0.1222,
+        "incremental": -0.014,
+        "ci95": [
+          0.0713,
+          0.1716
+        ],
+        "incremental_paired_ci": [
+          -0.0446,
+          0.0128
+        ]
+      },
+      "M4_+net_proto": {
+        "heldout_R2": 0.1147,
+        "incremental": -0.0075,
+        "ci95": [
+          0.0698,
+          0.1567
+        ],
+        "incremental_paired_ci": [
+          -0.0376,
+          0.0222
+        ]
+      },
+      "M5_gbt_nonlinear": {
+        "heldout_R2": 0.1206,
+        "incremental_vs_M4": 0.0059,
+        "ci95": [
+          0.061,
+          0.1775
+        ]
+      }
+    },
+    "ranked_blocks": [
+      {
+        "block": "identity",
+        "delta_R2_added_when_included": 0.0812,
+        "delta_ci95": [
+          0.0464,
+          0.116
+        ],
+        "real_signal": true
+      },
+      {
+        "block": "layer",
+        "delta_R2_added_when_included": 0.0122,
+        "delta_ci95": [
+          -0.0084,
+          0.0315
+        ],
+        "real_signal": false
+      },
+      {
+        "block": "net",
+        "delta_R2_added_when_included": 0.0116,
+        "delta_ci95": [
+          -0.0035,
+          0.0275
+        ],
+        "real_signal": false
+      },
+      {
+        "block": "anatomy",
+        "delta_R2_added_when_included": 0.009,
+        "delta_ci95": [
+          -0.0047,
+          0.0212
+        ],
+        "real_signal": false
+      },
+      {
+        "block": "distance",
+        "delta_R2_added_when_included": 0.0037,
+        "delta_ci95": [
+          -0.0059,
+          0.0134
+        ],
+        "real_signal": false
+      },
+      {
+        "block": "proto",
+        "delta_R2_added_when_included": -0.0255,
+        "delta_ci95": [
+          -0.0506,
+          0.0001
+        ],
+        "real_signal": false
+      },
+      {
+        "block": "intrinsic",
+        "delta_R2_added_when_included": -0.0284,
+        "delta_ci95": [
+          -0.055,
+          -0.0044
+        ],
+        "real_signal": false
+      }
+    ],
+    "best_heldout_R2": 0.1362,
+    "residual_fraction_unexplained": 0.8638
+  },
+  "inhibitory": {
+    "n": 1100,
+    "n_experiments": 645,
+    "models": {
+      "M0_null": {
+        "heldout_R2": -0.0028,
+        "incremental": -0.0028,
+        "ci95": [
+          -0.0089,
+          -0.0008
+        ]
+      },
+      "M1_identity": {
+        "heldout_R2": 0.1211,
+        "incremental": 0.1239,
+        "ci95": [
+          0.0889,
+          0.1526
+        ],
+        "incremental_paired_ci": [
+          0.0921,
+          0.1562
+        ]
+      },
+      "M2_+layer_dist_anat": {
+        "heldout_R2": 0.1135,
+        "incremental": -0.0076,
+        "ci95": [
+          0.0574,
+          0.1565
+        ],
+        "incremental_paired_ci": [
+          -0.05,
+          0.0249
+        ]
+      },
+      "M3_+intrinsic": {
+        "heldout_R2": 0.0971,
+        "incremental": -0.0164,
+        "ci95": [
+          0.0408,
+          0.1415
+        ],
+        "incremental_paired_ci": [
+          -0.0426,
+          0.0063
+        ]
+      },
+      "M4_+net_proto": {
+        "heldout_R2": 0.1216,
+        "incremental": 0.0245,
+        "ci95": [
+          0.0628,
+          0.1714
+        ],
+        "incremental_paired_ci": [
+          0.0079,
+          0.043
+        ]
+      },
+      "M5_gbt_nonlinear": {
+        "heldout_R2": 0.1129,
+        "incremental_vs_M4": -0.0087,
+        "ci95": [
+          0.0479,
+          0.1679
+        ]
+      }
+    },
+    "ranked_blocks": [
+      {
+        "block": "identity",
+        "delta_R2_added_when_included": 0.1021,
+        "delta_ci95": [
+          0.0686,
+          0.1356
+        ],
+        "real_signal": true
+      },
+      {
+        "block": "proto",
+        "delta_R2_added_when_included": 0.0165,
+        "delta_ci95": [
+          0.0015,
+          0.0325
+        ],
+        "real_signal": true
+      },
+      {
+        "block": "distance",
+        "delta_R2_added_when_included": 0.0084,
+        "delta_ci95": [
+          -0.0048,
+          0.0205
+        ],
+        "real_signal": false
+      },
+      {
+        "block": "net",
+        "delta_R2_added_when_included": 0.008,
+        "delta_ci95": [
+          -0.002,
+          0.0193
+        ],
+        "real_signal": false
+      },
+      {
+        "block": "anatomy",
+        "delta_R2_added_when_included": -0.0023,
+        "delta_ci95": [
+          -0.0211,
+          0.0247
+        ],
+        "real_signal": false
+      },
+      {
+        "block": "layer",
+        "delta_R2_added_when_included": -0.0089,
+        "delta_ci95": [
+          -0.0163,
+          -0.0017
+        ],
+        "real_signal": false
+      },
+      {
+        "block": "intrinsic",
+        "delta_R2_added_when_included": -0.0158,
+        "delta_ci95": [
+          -0.0429,
+          0.0076
+        ],
+        "real_signal": false
+      }
+    ],
+    "best_heldout_R2": 0.1216,
+    "residual_fraction_unexplained": 0.8784
+  },
+  "latency_sidecheck": {
+    "excitatory": {
+      "M4_R2": 0.1147,
+      "M4+latency_R2": 0.1312,
+      "note": "latency is co-measured (borderline leakage); reported as flagged side-check only"
+    },
+    "inhibitory": {
+      "M4_R2": 0.1216,
+      "M4+latency_R2": 0.1253,
+      "note": "latency is co-measured (borderline leakage); reported as flagged side-check only"
+    }
+  },
+  "db": "${OBRI_DATA_DIR}/synphys/synphys_r2.0_medium.sqlite",
+  "notes": [
+    "leave-experiments-out K=5 primary CV (cells never cross experiments); same SEED/K as reviewed EXP-SYNPHYS-WEIGHTS",
+    "log(|psp_amplitude|) target, current-clamp; detectable connections only (lower bound on the gap)",
+    "inner-CV ridge lambda (reviewed select_lam); M5 = from-scratch gradient-boosted trees, inner-grouped early stopping",
+    "NO target-derived predictors (no psp/psc amplitude, no resting_state_fit, no synapse_model/quantal, no STP). latency = flagged side-check only",
+    "ranked blocks: delta R2 added over the identity (cell-type) baseline, paired group-bootstrap CI; CI>0 => real out-of-sample signal",
+    "reference: reviewed EXP-SYNPHYS-WEIGHTS excitatory best held-out R2 ~0.071 (cell type)"
+  ]
+}

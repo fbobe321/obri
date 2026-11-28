@@ -1,0 +1,58 @@
+# Data provenance manifest — EXP-ALLEN01 (PRD v2.3 §9 data-acquisition record)
+# Streaming-only (remfile+h5py S3 range reads). NO bulk download. NO recordings redistributed.
+dataset:
+  id: DANDI:000021
+  name: Allen Institute — Visual Coding — Neuropixels (Brain Observatory 1.1 Stimulus Set)
+  source: Allen Institute for Brain Science — Visual Coding Neuropixels
+  publication: "Siegle et al., Survey of spiking in the mouse visual system reveals functional hierarchy, Nature 592:86-92 (2021)"
+  doi: "10.1038/s41586-020-03171-x (paper); DANDI:000021 (dataset; record doi field is null)"
+  version: "DANDI draft (streamed 2026-11-17)"
+  license: "CC-BY-4.0 (spdx:CC-BY-4.0) — VERIFIED in DANDI metadata"
+  access_restrictions: "none — anonymous DANDI REST + anonymous S3 range reads; no token"
+  n_participants: "32 mice (one session per subject; up to 6 Neuropixels 1.0 probes/session)"
+  modality: "extracellular electrophysiology (Neuropixels 1.0); spike-sorted spike times + QC + LFP (processed, not raw AP)"
+  channels_rate: "~384 sites/probe; AP 30 kHz -> spike-sorted; LFP downsampled"
+  total_size: "214 files, 477.6 GB (NONE downloaded in bulk)"
+  species: "Mus musculus (House mouse) — no PII"
+  known_limitations:
+    - "ONE session per subject -> cross-session generalization DATA-BLOCKED (do not fabricate sessions)"
+    - "spike-sorting/QC noise -> gate on quality=good, presence_ratio, isi_violations"
+    - "a neuron's private trial-to-trial variability is physically unrecoverable from co-recorded neurons"
+    - "no EM/structural coregistration (that is Program C / MICrONS)"
+
+session_used:
+  asset: "sub-699733573/sub-699733573_ses-715093703.nwb"
+  asset_id: "58703c97-c0a9-4736-b684-73c85c1a444a"
+  size_bytes: 2856232912
+  sha256: "8bf172c54eba23835c3780ff91463177d959badb87034a784f024bceb429406a"
+  dandi_etag: "ce0058d591aa3806f100287f3c65174e-43"
+  content_url_s3: "https://dandiarchive.s3.amazonaws.com/blobs/f5f/175/f5f1752f-5227-47d5-8f75-cd71937878aa"
+  access_proof: "OPEN / anonymous S3 range reads (streamed bounded slices; no credentials, no full download)"
+
+subset_acquired:
+  acquisition: "streamed metadata + bounded per-unit spike slices + stimulus interval tables ONLY"
+  bulk_download: false
+  units_total_in_session: 2779
+  units_selected: 55
+  unit_selection: "quality=good AND presence_ratio>0.9 AND isi_violations<0.5 AND 1<=firing_rate<=25 Hz AND area in {VISp,VISl,VISrl,VISam,VISpm}; top-55 by presence_ratio"
+  areas_selected: {VISrl: 29, VISpm: 26}
+  spikes_read_total: 2653335
+  stimulus: "natural_scenes_presentations (118 distinct images, ~50 repeats, 250 ms)"
+  presentations_used: 5900   # non-blank (frame>=0)
+  behavioral_covariates_available_not_used: [running_speed, eye_tracking, optotagging]
+
+ceiling_cross_check:
+  dataset: "DANDI:000022 (Allen Visual Coding Neuropixels — Functional Connectivity; CC-BY-4.0)"
+  asset: "sub-744912845/sub-744912845_ses-766640955.nwb"
+  resolved_at_runtime: "DANDI API get_content_url (metadata only)"
+  stimulus: "drifting_gratings_75_repeats (high-repeat -> reliable signal/noise variance split)"
+  units_used: 30
+  purpose: "independent high-repeat estimate of the per-neuron predictability ceiling"
+
+usage_in_experiment:
+  experiment: EXP-ALLEN01
+  evidence_class: held_out_biological_prediction
+  scope: "same-session reconstruction of a withheld UNIT from the co-recorded population + stimulus structure"
+  not_claimed: [cross_session_generalization, synaptic_weight_inference, memory_preservation, mind_upload, causal_validation]
+  data_committed: "NONE (no NWB/raw blobs committed; only code + result JSON + manifest + docs)"
+  reproduce: ".venv/bin/python experiments/EXP-ALLEN01/exp_allen01.py  # deterministic seed=0, ~20s"

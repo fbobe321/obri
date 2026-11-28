@@ -29,7 +29,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, HERE)
 
-from obri.circuits.mushroom_body import extract_circuit, make_odor  # noqa: E402
+from projectv.circuits.mushroom_body import extract_circuit, make_odor  # noqa: E402
 import torch_adex as ta  # noqa: E402
 
 RESULTS = os.path.join(HERE, "results", "fly21_lif_vs_adex.json")

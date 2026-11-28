@@ -25,8 +25,8 @@ for p in (ROOT, os.path.join(ROOT, "experiments", "EXP-PL09"),
         sys.path.insert(0, p)
 
 import run_pl11 as P  # noqa: E402
-from obri.circuits.mushroom_body import MBModel, MBParams, extract_circuit, make_odor  # noqa: E402
-from obri.circuits.plastic_synapse import PlasticityParams  # noqa: E402
+from projectv.circuits.mushroom_body import MBModel, MBParams, extract_circuit, make_odor  # noqa: E402
+from projectv.circuits.plastic_synapse import PlasticityParams  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -96,7 +96,7 @@ def test_retention_drift_free_at_scale(mb_and_codes):
 
 def test_modules_not_edited_read_only():
     import unified_rule as U
-    from obri.circuits import plastic_synapse as ps
+    from projectv.circuits import plastic_synapse as ps
     # the unified rule remains a subclass of the PL02 candidate; base RULES has no 'unified'
     assert issubclass(U.UnifiedPlasticityRule, ps.MagnitudeDependentSynapse)
     assert "unified" not in ps.RULES

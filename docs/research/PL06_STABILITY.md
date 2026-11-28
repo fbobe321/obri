@@ -17,7 +17,7 @@ prediction claim) · **e3_biological = not_evaluable**
   FlyWire/Shiu 630 via `build_compartment("gamma1pedc")` (EXP-PL01, **read-only**). Compartmental
   dopamine comes from the **real** DAN→MBON wiring.
 - **DYNAMICS are a biologically-motivated MODEL**, not fit to any biological learning/continual-
-  learning recording. The rules are PL02's (`obri/circuits/plastic_synapse.py`, read-only) and
+  learning recording. The rules are PL02's (`projectv/circuits/plastic_synapse.py`, read-only) and
   PL04's learning harness (`run_pl04.py`, read-only). → `e3_biological = not_evaluable`.
 - This is a **stability characterisation**, not a claim about what real flies do over repeated
   conditioning. **No human→fly transfer.** Dopamine is a **gating** third factor (not universal
@@ -168,7 +168,7 @@ only for the **soft-bounded, DA-gated** rules.
 ```
 Runner: `experiments/EXP-PL06/run_pl06.py` · results: `experiments/EXP-PL06/results_pl06.json` ·
 tests: `tests/test_pl06.py`. Reuses (read-only) `experiments/EXP-PL04/run_pl04.py`,
-`experiments/EXP-PL01/baseline.py`, `obri/circuits/plastic_synapse.py`.
+`experiments/EXP-PL01/baseline.py`, `projectv/circuits/plastic_synapse.py`.
 
 *All ± values are mean ± 95% CI across 3 seeds (`cross_seed`/`*_summary` + `*_per_seed` in
 `results_pl06.json`). Evidence class `synthetic_validation`; this characterises the stability of a

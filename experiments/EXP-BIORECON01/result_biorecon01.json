@@ -1,0 +1,98 @@
+{
+  "experiment": "EXP-BIORECON01",
+  "title": "Is MMCOMBO01's residual synaptic-release miscalibration a REPAIRABLE DISPERSION problem or an IRREDUCIBLE STRUCTURAL BIAS?  Split-conformal decomposition on REAL held-out observations.",
+  "status": "OK",
+  "seed": 0,
+  "nominal_coverage": 0.95,
+  "question": "MMCOMBO01 combined a within-synapse Pr-lever with the variance channel and got SUB-NOMINAL held-out coverage (Durst 0.81, Allen 0.75).  Is that residual repairable dispersion (intervals too narrow -> honest wider intervals from the SAME measurements calibrate) or structural bias (needs an orthogonal measurement)?",
+  "method": "Grouped (by-synapse) split-conformal.  For each held-out observation: mu=binomial variance-mean POINT prediction from the other states (INFERRED), s=predictive SD; V_obs MEASURED.  Repair A = symmetric rescale centered on mu (dispersion only).  Repair B = global recenter (median residual) + rescale.  Conformal multiplier learned on TRAIN synapses, coverage tested on DISJOINT held-out synapses.  Cluster-bootstrap CIs over synapses.  Calibration learned ONLY from MEASURED residuals; NO parameter recovery claimed.",
+  "durst_optical_plus_Ca": {
+    "n_obs": 54,
+    "n_synapses": 27,
+    "n_tested": 54,
+    "raw_coverage": 0.8148148148148148,
+    "diagnostics": {
+      "median_standardized_residual": 0.14891830776570342,
+      "median_std_resid_cluster_ci": [
+        -0.11430868929939947,
+        0.4097202558589441
+      ],
+      "bias_significant_ci_excludes_0": false,
+      "relative_bias_measured": 0.022789209506227346,
+      "dispersion_of_standardized_residual": 0.8554382815175875,
+      "dispersion_gt_1_means_intervals_too_narrow": false
+    },
+    "repair_A_dispersion_only": {
+      "coverage": 0.9629629629629629,
+      "coverage_cluster_ci": [
+        0.9074074074074074,
+        1.0
+      ],
+      "median_width_vs_raw": 1.3710616774997118
+    },
+    "repair_B_recenter_plus_rescale": {
+      "coverage": 0.9629629629629629,
+      "coverage_cluster_ci": [
+        0.9074074074074074,
+        1.0
+      ],
+      "median_width_vs_raw": 1.1094805843061692
+    },
+    "verdict": "REPAIRABLE_DISPERSION",
+    "meaning": "Residual miscalibration is DISPERSION (intervals too narrow): a scalar overdispersion correction learned on held-out REAL residuals and cross-validated ACROSS synapses restores ~nominal coverage WITHOUT recentering.  Calibrated intervals ARE achievable from the SAME already-combined measurements (cost: wider intervals).  An orthogonal channel is NOT required for CALIBRATION (it would still NARROW the intervals / pin n)."
+  },
+  "allen_electrical_plus_STP": {
+    "n_obs": 2611,
+    "n_synapses": 745,
+    "n_tested": 2611,
+    "raw_coverage": 0.7453083109919572,
+    "diagnostics": {
+      "median_standardized_residual": -0.043953033325647706,
+      "median_std_resid_cluster_ci": [
+        -0.06412198191473698,
+        -0.025345328423040655
+      ],
+      "bias_significant_ci_excludes_0": true,
+      "relative_bias_measured": -0.021428012401323075,
+      "dispersion_of_standardized_residual": 1.1415930706591262,
+      "dispersion_gt_1_means_intervals_too_narrow": true
+    },
+    "repair_A_dispersion_only": {
+      "coverage": 0.9505936422826503,
+      "coverage_cluster_ci": [
+        0.9424315817880043,
+        0.9591214972576977
+      ],
+      "median_width_vs_raw": 3.050177528405697
+    },
+    "repair_B_recenter_plus_rescale": {
+      "coverage": 0.9505936422826503,
+      "coverage_cluster_ci": [
+        0.9422994172937473,
+        0.9586868742964265
+      ],
+      "median_width_vs_raw": 3.224436935257649
+    },
+    "verdict": "REPAIRABLE_DISPERSION",
+    "meaning": "Residual miscalibration is DISPERSION (intervals too narrow): a scalar overdispersion correction learned on held-out REAL residuals and cross-validated ACROSS synapses restores ~nominal coverage WITHOUT recentering.  Calibrated intervals ARE achievable from the SAME already-combined measurements (cost: wider intervals).  An orthogonal channel is NOT required for CALIBRATION (it would still NARROW the intervals / pin n)."
+  },
+  "measured_vs_inferred": {
+    "measured": [
+      "per-state mean amplitude M",
+      "noise-corrected release-variance V",
+      "held-out observation V_obs (the calibration target)"
+    ],
+    "inferred": [
+      "binomial variance-mean point prediction V_pred (predictor being calibrated)",
+      "predictive SD s from bootstrap"
+    ],
+    "calibration_source": "MEASURED held-out residuals (V_obs - V_pred) on TRAIN synapses only",
+    "no_circularity": "conformal correction uses MEASURED residuals and is tested on DISJOINT held-out synapses; no model parameter is ever treated as ground truth; no biological parameter recovery is claimed."
+  },
+  "provenance": {
+    "durst": "Durst et al. 2022 Nat Commun 10.1038/s41467-022-33565-6; Zenodo 10.5281/zenodo.6997651 (CC-BY-4.0); .research_data/durst/ (gitignored)",
+    "allen": "Campagnola et al. 2022 Science 10.1126/science.abj5861; Allen Institute Synaptic Physiology synphys_r2.1_small.sqlite (CC-BY); .research_data/synphys/ (gitignored)",
+    "reuses": "EXP-MMCOMBO01 loaders + multimodal held-out protocol (identical measured observations); only the post-hoc calibration decomposition is new."
+  },
+  "honesty": "Re-analysis grade (Durst figure-level per-trial arrays; Allen small-tier summary mean/std/n).  In-silico-free: no simulation here, only REAL held-out observations.  The binomial point prediction is a model predictor, never biological ground truth.  Claim is about CALIBRATION PROPERTIES (bias vs dispersion) of predictive intervals, NOT parameter recovery.  Preserved: absolute n stays weakly pinned (MMCOMBO01)."
+}

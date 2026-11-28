@@ -39,6 +39,13 @@ results/*.log
 # Track B raw cell downloads (SWC, NWB) — large/binary; provenance in data-manifests/
 cell_data/
 
+# ORKB service — SECRETS + runtime logs are NEVER committed (code/docs only).
+# The real auth config holds bearer tokens; only the .example is tracked.
+orkb/service/orkb_service.config
+orkb/service/*.token
+orkb/service/logs/
+orkb/service/clients/__pycache__/
+
 # EXP-HUM06 Allen Cell Types raw downloads (SWC morphology + ephys NWB) — raw
 # data NOT committed; provenance in data-manifests/allen_celltypes_subset.json
 data/raw/allen_celltypes/
@@ -55,3 +62,87 @@ results/**/runs/
 # Distributed/parallel runner outputs (logs, summaries, resume markers) — regenerable
 results/distributed/
 results/fly/
+
+# EXP-ANAT01/02: token-free MICrONS cache (bounded slices; never commit raw data)
+.anat_data/
+
+# EXP-WORM / C-GPU: batched-sim outputs, benchmark JSON, exported connectome arrays,
+# node scratch — all regenerable from committed code (export_connectome.py + the npz).
+experiments/EXP-WORM/gpu/outputs/
+
+# EXP-WORM / WP-F validation harness: run artifacts + review-request markers (regenerable).
+experiments/EXP-WORM/validation/outputs/
+experiments/EXP-WORM/validation/**/__pycache__/
+
+# EXP-CELEGANS01: bounded-stream cache of per-trial responses (never commit; provenance in data-manifests/)
+experiments/EXP-CELEGANS01/cache/
+
+# EXP-CELEGANS02: frozen augmented-twin pickle + null-ensemble cache (never commit; reuses CELEGANS01 cache read-only)
+experiments/EXP-CELEGANS02/cache/
+
+# EXP-SNSR-01: frozen functional-connectivity twin + any bounded re-extraction (never commit; reuses CELEGANS01 cache read-only)
+experiments/EXP-SNSR/cache/
+
+# Research Ledger build artifact (regenerated from ledger/data)
+ledger/dist/
+ledger/dist_public/
+
+# Raw research data (kept out of git)
+.research_data/
+
+# node GPU-run operational logs (transient)
+/ssc_n8_*.log
+/shd_copy_*.log
+/b4_repl_*.log
+
+# R2 per-fly held-out predictions (per-fly data — never commit) + transient dl log
+experiments/EXP-FLYIND30/results/**/*.npz
+/zenodo_dl.log
+experiments/EXP-SNSR/external/
+
+# EXP-MAMM-NEURON01: Allen SDK/NEURON venv + downloaded Allen models/sweeps (foreign code/data, large/binary; provenance in REPRODUCE.md)
+experiments/EXP-MAMM-NEURON01/external/
+
+# EON-FLYBRAIN feasibility sprint: external read-only clone + build artifacts (never committed)
+experiments/EON-FLYBRAIN/external/
+
+# EXP-WORM digital-worm campaign: external clones (OpenWorm/c302/Sibernetic/BAAIWorm), venvs, sim data/outputs (never committed; provenance in A1_FOUNDATION_EVAL.md)
+experiments/EXP-WORM/external/
+experiments/EXP-WORM/**/*.nml
+experiments/EXP-WORM/**/sim_out/
+experiments/EXP-WORM/data/
+
+# EXP-WORM-H1 power-sim + run-once result (data; code+md committed, JSON/log are not)
+experiments/EXP-WORM-H1/POWER_SIM_RESULT.json
+experiments/EXP-WORM-H1/RESULT.json
+experiments/EXP-WORM-H1/run_once.log
+experiments/EXP-WORM-H1/__pycache__/
+
+# WP-F search benchmark result data (not code)
+experiments/search/**/*_result.json
+experiments/search/benchmark/*.json
+
+# WP-G search pilot: DATA bundle + run outputs (regenerable; keep code + doc, not data)
+experiments/search/pilot/worm_pilot_data.npz
+experiments/search/pilot/worm_pilot_data.npz.meta.json
+experiments/search/pilot/outputs/
+experiments/search/pilot/_selftest_*
+
+# EXP-NEURON-RECON all-active (RECON-B1b): NEURON working dirs (symlink raw data + compiled mech)
+# and per-cell checkpoints; raw data already gitignored. Keep code + results_allactive.json + md.
+experiments/EXP-NEURON-RECON/allactive/work_*/
+experiments/EXP-NEURON-RECON/allactive/mech/
+experiments/EXP-NEURON-RECON/allactive/ckpt/
+
+# Refit-matched control (RECON-B1b): per-cell LS-AdEx fit checkpoints (regenerable)
+experiments/EXP-NEURON-RECON/allactive/ckpt_ls_control/
+
+# INDIV all-active individual-specificity: per-donor scored checkpoints + prep +
+# run logs (bulky/regenerable; scored gamma/counts only, no raw ephys). Keep code +
+# manifest + md + the final results_indiv.json summary (committed for provenance).
+experiments/EXP-NEURON-RECON/allactive/indiv/
+experiments/EXP-NEURON-RECON/allactive/_indiv_prep.json
+experiments/EXP-NEURON-RECON/allactive/logs/
+experiments/EXP-NEURON-RECON/allactive/*.log
+experiments/EXP-CIRCUIT-RECON/ckpt_ramp/
+experiments/EXP-CIRCUIT-RECON/logs_ramp/

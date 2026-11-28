@@ -6,7 +6,7 @@ Learning/memory is the sharpest fidelity test (TC04: a model can match stationar
 yet fail when the system learns).
 
 Setup: a reference plastic rate network (graded Hebbian potentiation + forgetting timescale;
-obri/generative/plastic.py). We observe it (pooled BOLD) during a few TRAINING learning
+projectv/generative/plastic.py). We observe it (pooled BOLD) during a few TRAINING learning
 experiences, then reconstruct the plastic network BLIND — no access to hidden params/state,
 not via init, model selection, or test tuning (blind random init; model selection on TRAIN
 loss only). Three fits:
@@ -35,8 +35,8 @@ from scipy.optimize import minimize
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
-from obri.generative import reconstruct as rc  # noqa: E402
-from obri.generative.plastic import (  # noqa: E402
+from projectv.generative import reconstruct as rc  # noqa: E402
+from projectv.generative.plastic import (  # noqa: E402
     PlasticParams, make_plastic_reference, simulate_plastic)
 
 K = 3
@@ -55,7 +55,7 @@ def tc06_reference():
     """Controlled all-excitatory plastic reference (calcium adaptation for stability, no
     inhibition to mask the learned pathway). TC06 isolates the LEARNING question; observation
     loss is TC03's domain. Hidden learning rule: eta, tau_forget."""
-    from obri.generative.plastic import PlasticParams
+    from projectv.generative.plastic import PlasticParams
     W0 = np.zeros((3, 3))
     W0[1, 0] = 0.45          # pop0 -> pop1 (input propagation, baseline)
     W0[0, 1] = 0.25          # mild recurrence

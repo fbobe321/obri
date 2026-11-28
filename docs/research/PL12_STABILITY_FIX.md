@@ -56,7 +56,7 @@ approaches** changes, and the **net per-synapse direction of `Δg` is identical*
 update is **bit-for-bit identical** to the pre-fix rule — every rec=+1 result is untouched.
 
 **Files changed (soft-bound bracket only, documented inline):**
-- `obri/circuits/plastic_synapse.py` — `MagnitudeDependentSynapse.step`
+- `projectv/circuits/plastic_synapse.py` — `MagnitudeDependentSynapse.step`
 - `experiments/EXP-PL09/unified_rule.py` — `UnifiedPlasticityRule.step` (overrides the bracket, so
   the fix is mirrored there)
 

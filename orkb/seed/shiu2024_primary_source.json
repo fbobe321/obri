@@ -1,0 +1,367 @@
+{
+  "_about": "ORKB PRIMARY-SOURCE extraction for the #1 P0 paper: Shiu et al. 2024, 'A Drosophila computational brain model reveals sensorimotor processing' (Nature 634:210-219). Produced by the reusable 10-step primary-source ingestion pipeline (orkb/ingest_shiu2024.py; see docs/ORKB_PRIMARY_SOURCE_SHIU2024.md). EXTRACTED FACTS ONLY (metadata + claims + equations + methods + exact source locations). No bulk data, no copied paper PDF. Lawful open-access source: PMC11446845 (CC-BY-4.0) + the author code repo (MIT) already cloned at external/shiu @ 91bdd1e.",
+  "_provenance": {
+    "fulltext_source": "PMC11446845 BioC-JSON open-access full text (CC-BY-4.0)",
+    "fulltext_content_hash": "sha256:2343b373401ee4c9",
+    "fulltext_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11446845/",
+    "fulltext_api": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC11446845/unicode",
+    "code_repo": "https://github.com/philshiu/Drosophila_brain_model",
+    "code_commit": "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "code_license": "MIT (Copyright 2023 Philip Shiu and Nico Spiller)",
+    "model_py_content_hash": "sha256:fc45837d7122c6ce",
+    "flywire_parquet_content_hash": "sha256:94db8c650533bc36",
+    "flywire_completeness_content_hash": "sha256:e6b71e17671a9bdb",
+    "retrieved_at": "2026-11-25",
+    "extraction_locator_convention": "PMC locators are 'PMC11446845 <SECTION> off=<char-offset-in-BioC>' = a stable anchor into the open-access full text; repo locators pin a file @ commit; OBRI locators pin a repo-relative doc @ commit 766e036."
+  },
+
+  "publications": [
+    {
+      "id": "shiu2024-drosophila-brain-model",
+      "type": "paper",
+      "doi": "10.1038/s41586-024-07763-9",
+      "title": "A Drosophila computational brain model reveals sensorimotor processing (Shiu et al.)",
+      "year": "2024",
+      "venue": "Nature 634:210-219 (open access PMC11446845)",
+      "license": "CC-BY-4.0",
+      "source_api": "crossref+pmc",
+      "retrieved_at": "2026-11-25",
+      "authors": ["Shiu, Philip K.", "Sterne, Gabriella R.", "Spiller, Nico", "Franconville, Romain", "Sandoval, Andrea", "Zhou, Jinseop", "Simha, Neha", "Kang, Chan Hyuk", "Yu, Seongbong", "Kim, Jinseop S.", "Dorkenwald, Sven", "Matsliah, Arie", "Schlegel, Philipp", "Jefferis, Gregory S. X. E.", "Murthy, Mala", "Baker, Chris E.", "Brady, Shelby", "Eckstein, Nils", "Funke, Jan", "Hampel, Stefanie", "Seeds, Andrew M.", "Scott, Kristin"],
+      "citing_files": [
+        "experiments/EXP-WORM/SHIU2024_PRIOR_ART_AND_L1_BENCHMARK.md",
+        "experiments/EXP-WORM/SHIU_REPRODUCTION_REPORT.md",
+        "docs/OBRI_DIRECTOR_DECISION_2026-11-24_SHIU2024_CIRCUIT_LEVEL.md"
+      ],
+      "_doi_correction": "The prior ORKB seed record carried doi 10.1101/2023.10.30.564738, which Crossref resolves to an UNRELATED kinetochore paper (Pleuger et al.). Corrected here to the canonical Nature DOI 10.1038/s41586-024-07763-9 (verified via Crossref: Nature 634:210-219, 2024, 27 authors, CC-BY-4.0)."
+    },
+    {
+      "id": "10.1101/2023.05.02.539144",
+      "type": "preprint",
+      "doi": "10.1101/2023.05.02.539144",
+      "title": "A leaky integrate-and-fire computational model based on the connectome of the entire adult Drosophila brain reveals insights into sensorimotor processing (bioRxiv preprint of the Nature paper)",
+      "year": "2023",
+      "venue": "bioRxiv (is-preprint-of 10.1038/s41586-024-07763-9)",
+      "source_api": "crossref",
+      "authors": ["Shiu, Philip K.", "Sterne, Gabriella R.", "Spiller, Nico", "Franconville, Romain"],
+      "citing_files": ["experiments/EXP-WORM/SHIU2024_PRIOR_ART_AND_L1_BENCHMARK.md"]
+    },
+    {
+      "id": "10.1016/j.cell.2024.03.016",
+      "type": "paper",
+      "doi": "10.1016/j.cell.2024.03.016",
+      "title": "Neurotransmitter classification from electron microscopy images at synaptic sites in Drosophila melanogaster (Eckstein et al.)",
+      "year": "2024",
+      "venue": "Cell 187:2574",
+      "source_api": "pmc-ref",
+      "authors": ["Eckstein, Nils", "Funke, Jan"],
+      "citing_files": ["orkb/seed/shiu2024_primary_source.json"]
+    },
+    {
+      "id": "10.1073/pnas.1220560110",
+      "type": "paper",
+      "doi": "10.1073/pnas.1220560110",
+      "title": "Glutamate is an inhibitory neurotransmitter in the Drosophila olfactory system (Liu & Wilson)",
+      "year": "2013",
+      "venue": "Proc. Natl Acad. Sci. USA 110:10294",
+      "source_api": "pmc-ref",
+      "authors": ["Liu, Wendy W.", "Wilson, Rachel I."],
+      "citing_files": ["orkb/seed/shiu2024_primary_source.json"]
+    },
+    {
+      "id": "10.7554/eLife.47314",
+      "type": "paper",
+      "doi": "10.7554/eLife.47314",
+      "title": "Brian 2, an intuitive and efficient neural simulator (Stimberg et al.)",
+      "year": "2019",
+      "venue": "eLife 8:e47314",
+      "source_api": "pmc-ref",
+      "citing_files": ["orkb/seed/shiu2024_primary_source.json"]
+    },
+    {
+      "id": "10.1038/s41592-021-01330-0",
+      "type": "paper",
+      "doi": "10.1038/s41592-021-01330-0",
+      "title": "FlyWire: online community for whole-brain connectomics (Dorkenwald et al.)",
+      "year": "2022",
+      "venue": "Nat. Methods 19:119",
+      "source_api": "pmc-ref",
+      "citing_files": ["orkb/seed/shiu2024_primary_source.json"]
+    }
+  ],
+
+  "datasets": [
+    {
+      "id": "connectome:Shiu630",
+      "name": "FlyWire adult Drosophila central-brain connectome, materialization v630 (as used by Shiu et al. 2024; shipped in author repo)",
+      "repo_url": "https://github.com/philshiu/Drosophila_brain_model",
+      "species_strain": "Drosophila melanogaster (adult central brain)",
+      "modality": "EM connectome; 127,401 proofread neurons; 14,687,178 directed weighted edges (edge weight = synapse count x predicted-NT sign, column 'Excitatory x Connectivity')",
+      "availability": "locally_verified",
+      "access_conditions": "Author code MIT; FlyWire connectome data under FlyWire/Codex terms (CC-BY-NC-style, citation + non-commercial). Index metadata only; parquet (86 MB) NOT committed, stays in external/shiu.",
+      "license": "code MIT; data: FlyWire Codex terms",
+      "primary_pub_doi": "10.1038/s41586-024-07763-9",
+      "content_hash": "sha256:94db8c650533bc36"
+    },
+    {
+      "id": "10.17617/3.czodiw",
+      "name": "Drosophila Brain Model raw model output (Edmond/MPDL archive; multi-GB full-model spike output)",
+      "repo_url": "https://doi.org/10.17617/3.CZODIW",
+      "species_strain": "Drosophila melanogaster",
+      "modality": "simulated spike-time parquet (raw model output, several GB)",
+      "availability": "described",
+      "access_conditions": "Public archive; multi-GB, NOT ingested (metadata index only per ORKB rule).",
+      "primary_pub_doi": "10.1038/s41586-024-07763-9"
+    }
+  ],
+
+  "models": [
+    {
+      "id": "model:shiu2024-lif-brian2",
+      "description": "Brainwide leaky-integrate-and-fire (LIF) spiking model of the entire adult Drosophila brain (Brian2), wired by the FlyWire v630 connectome with predicted-NT sign. Every neuron treated identically; ONE global free parameter (Wsyn). Scored endpoint = circuit PARTICIPATION classification (who fires >0 Hz; silencing necessity), NOT time-resolved dynamics, NOT emulation.",
+      "core_equations": "alpha-synapse LIF (model.py @ 91bdd1e; Methods PMC11446845 off=43093-45200): dv/dt = (v_0 - v + g)/t_mbr  [volt, unless refractory];  dg/dt = -g/tau  [volt];  spike when v > v_th (= -45 mV); on spike reset v = v_rst (= -52 mV), g = 0. On presynaptic spike: g += w_j,i. Connection weight w_j,i = FlyWire synapse count x (+1 if presyn excitatory, -1 if inhibitory) x Wsyn.",
+      "param_provenance": "v_0 = v_rst = -52 mV (Kakaria & de Bivort 2017); v_th = -45 mV; R_mbr = 10 kOhm.cm2; C_mbr = 2 uF.cm-2; T_mbr = R_mbr.C_mbr = 20 ms; tau = 5 ms (Juergensen et al.); T_refractory = 2.2 ms (Lazar et al.); T_dly = 1.8 ms (Paul et al. 2015); f_poi = 250 (Poisson synapse scaling). Wsyn = 0.275 mV = THE SINGLE FREE PARAMETER, calibrated so sugar GRNs @100 Hz drive ~80% maximal MN9 firing. No per-edge weight fitting, no behavior training. Robustness: +/-30% Wsyn and +/-50% inhib:excit ratio leave 88-96% of the 164 predictions unchanged (Methods off=47663, off=49451)."
+    }
+  ],
+
+  "experiments": [
+    {
+      "id": "EXP-WORM-WPC-SHIUREPRO",
+      "title": "OBRI WP-C: independent reproduction of the Shiu 2024 B0-SHIU LIF model on the authors' FlyWire v630 data (CPU)",
+      "question": "Does the published Shiu B0-SHIU feeding-circuit readout (sugar GRN -> MN9) reproduce from the public code + data?",
+      "hypothesis": "The sugar@100Hz -> MN9 participation + rate readout re-executes within trial-to-trial variability.",
+      "method_summary": "Re-ran model.run_exp unmodified on the authors' committed FlyWire v630 parquet; compared participation set + MN9 rate vs the authors' committed reference outputs. CPU-only, project .venv, brian2 2.10.1.",
+      "program": "EXP-WORM / WP-C (Published Model Reproduction)",
+      "status": "done",
+      "verdict": "positive",
+      "commit_hash": "766e036",
+      "key_limitation": "Reproducibility verification (ENGINEERING), NOT biological validation. Jaccard 0.921 is reproduction-vs-reference CODE agreement, NOT the paper's 91% model-vs-biology consistency; the two must never be conflated. L1 participation only; not L2 dynamics, not L3 emulation.",
+      "source_dataset": "connectome:Shiu630 (FlyWire v630; metadata only)",
+      "sources": [
+        {"path": "experiments/EXP-WORM/SHIU_REPRODUCTION_REPORT.md", "locator": "Sec 0 bottom line + Sec 4 verification table", "commit_hash": "766e036"},
+        {"path": "experiments/EXP-WORM/biofidelity_benchmark.py", "locator": "mn9_readout / participation_set / shiu_fly_record", "commit_hash": "766e036"}
+      ]
+    }
+  ],
+
+  "reviews": [],
+
+  "claims": [
+    {
+      "id": "CLM-SHIU-CORE-RESULT",
+      "statement": "A brainwide LIF model wired ONLY from synapse-level connectivity (FlyWire v630) + predicted neurotransmitter identity, with a single global free parameter, predicts which neurons participate in feeding/grooming sensorimotor pathways and which are required for motor output; many predictions were validated by optogenetics, calcium imaging and behaviour.",
+      "publication_id": "shiu2024-drosophila-brain-model",
+      "provenance_type": "MEASURED",
+      "evidence_class": "held_out_biological_prediction",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC11446845", "locator": "ABSTRACT off=71; INTRO off=4290/off=5560"},
+        {"path": "experiments/EXP-WORM/SHIU2024_PRIOR_ART_AND_L1_BENCHMARK.md", "locator": "Sec 1 What Shiu did", "commit_hash": "766e036"}
+      ]
+    },
+    {
+      "id": "CLM-SHIU-91PCT-164",
+      "statement": "Across 164 empirically-testable predictions, 91% were consistent with experiment; 84% when the optogenetic split-GAL4 panel is excluded (in which the vast majority of cell types correctly did NOT elicit MN9 - i.e. the headline is partly carried by true negatives). This is circuit/behavioural CLASSIFICATION consistency, NOT neural-dynamics (amplitude/time-course) accuracy and NOT whole-brain emulation.",
+      "publication_id": "shiu2024-drosophila-brain-model",
+      "provenance_type": "MEASURED",
+      "evidence_class": "held_out_biological_prediction",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC11446845", "locator": "Discussion/limitations off=41391 (Supplementary Tables 9 and 10)"}
+      ]
+    },
+    {
+      "id": "CLM-SHIU-SHUFFLE-CONNECTOME",
+      "statement": "Sugar-GRN activation drove robust MN9 activation in 100% of correct-connectome simulations but in only 1 of 100 shuffled-connectome simulations (weights shuffled while preserving the global weight distribution) - demonstrating the predictions require the actual connectivity. NO shuffled-neurotransmitter / shuffled-sign control was run (the authors had no measured per-edge sign).",
+      "publication_id": "shiu2024-drosophila-brain-model",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "causal",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC11446845", "locator": "INTRO off=10220 (Supplementary Table 1d)"}
+      ]
+    },
+    {
+      "id": "CLM-SHIU-OPTO-SCREEN",
+      "statement": "In an unbiased SEZ split-GAL4 screen (106 of 138 cell types found in FlyWire), at 50 Hz activation 10 of 11 cell types predicted to activate MN9 (>0 Hz) did elicit rostrum extension, and only 4 of 95 predicted-negative did - >90% classification accuracy (participation call, not amplitude).",
+      "publication_id": "shiu2024-drosophila-brain-model",
+      "provenance_type": "MEASURED",
+      "evidence_class": "held_out_biological_prediction",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC11446845", "locator": "Results off=17255; Fig 2a-c (Supplementary Table 3)"}
+      ]
+    },
+    {
+      "id": "CLM-SHIU-IR94E-AVERSIVE",
+      "statement": "The model predicted (and optogenetics confirmed) that Ir94e GRNs - previously thought attractive - INHIBIT proboscis extension, though they fail to fully suppress PER to strong (1 M) sucrose; a previously-unknown circuit function discovered via the model.",
+      "publication_id": "shiu2024-drosophila-brain-model",
+      "provenance_type": "MEASURED",
+      "evidence_class": "held_out_biological_prediction",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC11446845", "locator": "Results off=21032; Fig 3c-e"}
+      ]
+    },
+    {
+      "id": "CLM-SHIU-SINGLE-WSYN",
+      "statement": "The model has exactly ONE global free parameter: Wsyn = 0.275 mV (per-synapse weight), calibrated so sugar GRNs @100 Hz drive ~80% of maximal MN9 firing. There is no per-edge weight fitting and no behaviour training; all other parameters are taken from prior Drosophila electrophysiology/modelling. [Verified directly in model.py @ 91bdd1e and Methods.]",
+      "publication_id": "shiu2024-drosophila-brain-model",
+      "provenance_type": "MEASURED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "unknown",
+      "sources": [
+        {"path": "PMC11446845", "locator": "Methods off=43802 (Wsyn), off=44379 (calibration)"},
+        {"path": "external/shiu/model.py", "locator": "default_params: 'w_syn': .275*mV; create_model: syn.w = 'Excitatory x Connectivity' * w_syn", "commit_hash": "91bdd1e"}
+      ]
+    },
+    {
+      "id": "CLM-SHIU-SIGN-PREDICTED-NT",
+      "statement": "Per-edge excitatory/inhibitory SIGN is set by PREDICTED presynaptic neurotransmitter identity (Eckstein et al. 2024 EM classifier): each neuron is forced mono-polar (exclusively excitatory or inhibitory), GABAergic+glutamatergic assumed inhibitory, dopaminergic/octopaminergic/serotonergic assumed excitatory. Sign is a connectome-wide PREDICTION, NOT a per-edge functional measurement.",
+      "publication_id": "shiu2024-drosophila-brain-model",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "unknown",
+      "sources": [
+        {"path": "PMC11446845", "locator": "Methods 'Neurotransmitter predictions' off=46380; sign rule off=44892"}
+      ]
+    },
+    {
+      "id": "CLM-SHIU-GLUT-INHIB-ASSUMPTION",
+      "statement": "Shiu assumes glutamate is INHIBITORY brainwide, explicitly stating 'it is not feasible to predict whether a particular glutamatergic connection is excitatory or inhibitory at a brainwide scale'. This is an INHERITED ASSUMPTION, not a per-edge measurement: assuming glutamate EXCITATORY instead eliminates the bitter/Ir94e-inhibitory result and raises the optogenetic false-positive rate from 1% to 16%. The assumption rests on Liu & Wilson 2013, which MEASURED glutamate-inhibition in the Drosophila OLFACTORY system only.",
+      "publication_id": "shiu2024-drosophila-brain-model",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC11446845", "locator": "Methods off=50150 (glutamate-inhibitory robustness test)"}
+      ]
+    },
+    {
+      "id": "CLM-SHIU-BASAL-ZERO-BREAKS-INHIB",
+      "statement": "The model assumes basal firing = 0 Hz for every neuron. Acknowledged consequence: inhibitory connections onto an inactive neuron have NO effect, so the model systematically breaks inhibitory-circuit predictions (e.g. it fails to predict Phantom/Tentacular activating MN9). [Verified in model.py: neurons initialised at v_0 with no basal drive.]",
+      "publication_id": "shiu2024-drosophila-brain-model",
+      "provenance_type": "MEASURED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "sources": [
+        {"path": "PMC11446845", "locator": "Methods limitations off=51105; Results off=13577 (Phantom); Discussion off=39481"},
+        {"path": "external/shiu/model.py", "locator": "create_model: neu.v=v_0, no basal input; silence(): sets outgoing w=0", "commit_hash": "91bdd1e"}
+      ]
+    },
+    {
+      "id": "CLM-SHIU-LIMITATIONS",
+      "statement": "Authors' acknowledged scope (verbatim): the model treats every neuron identically as a spiking LIF unit; ignores neural morphology and neurotransmitter-receptor-specific dynamics; does not account for gap junctions, non-spiking neurons, internal state or long-range neuropeptides; assumes basal firing 0; and absolute firing rates 'are unlikely to be accurate'. Connectivity constrains but does not dictate circuit mechanism (cf. C. elegans, stomatogastric ganglion).",
+      "publication_id": "shiu2024-drosophila-brain-model",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "sources": [
+        {"path": "PMC11446845", "locator": "Methods 'Computational modelling limitations' off=51105; Discussion off=41391"}
+      ]
+    },
+    {
+      "id": "CLM-SHIU-L1-NOT-L2",
+      "statement": "The scored endpoint of Shiu 2024 is circuit PARTICIPATION classification (which neurons fire >0 Hz under stimulation; whether silencing drops MN9 to <=80% control), which is categorically distinct from time-resolved neural-dynamics/amplitude reconstruction (L2) and from whole-brain emulation (L3). The authors state absolute firing-rate predictions are unlikely to be accurate and prefer broad between-condition differences.",
+      "publication_id": "shiu2024-drosophila-brain-model",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "unknown",
+      "sources": [
+        {"path": "PMC11446845", "locator": "Results off=10949 (absolute rates unlikely accurate); Methods off=51105"},
+        {"path": "experiments/EXP-WORM/SHIU2024_PRIOR_ART_AND_L1_BENCHMARK.md", "locator": "Sec 2 three-level framing", "commit_hash": "766e036"}
+      ]
+    },
+    {
+      "id": "CLM-SHIU-OBRI-REPRO",
+      "statement": "OBRI independently re-executed the published B0-SHIU LIF model on the authors' own FlyWire v630 data (CPU): the sugar-GRN->MN9 feeding readout reproduced - participation Jaccard 0.921 vs the authors' committed reference (373/404 participants; MN9 a participant in both), and MN9 rate 68.9+/-6.1 Hz (12 trials) vs reference 67.0+/-6.6 Hz (within one std). This is reproduction-vs-reference CODE agreement (engineering), NOT model-vs-biology consistency and NOT L2 dynamics.",
+      "experiment_id": "EXP-WORM-WPC-SHIUREPRO",
+      "publication_id": "shiu2024-drosophila-brain-model",
+      "provenance_type": "MEASURED",
+      "evidence_class": "synthetic_validation",
+      "review_status": "not_reviewed",
+      "maturity": "awaiting_review",
+      "polarity": "positive",
+      "sources": [
+        {"path": "experiments/EXP-WORM/SHIU_REPRODUCTION_REPORT.md", "locator": "Sec 4.1 rate table + Sec 4.2 Jaccard 0.921", "commit_hash": "766e036"}
+      ]
+    },
+    {
+      "id": "CLM-DISCREP-SIGN-VS-OBRI",
+      "statement": "DISCREPANCY vs OBRI: Shiu assigns sign from PREDICTED PRESYNAPTIC NT identity with a zero-baseline (which breaks inhibitory predictions). OBRI's C. elegans worm instead uses a receptor-grounded POSTSYNAPTIC sign (receptor_sign_table.npz: CeNGEN receptor expression x Fenyves NT+R rule; postsynaptic receptor sets the sign, e.g. glutamate->GluCl inhibitory vs glutamate->GLR excitatory). The receptor-grounded scheme is measurement-grounded and strictly better; owner BINDING rule: do NOT transplant the fly presynaptic-NT/zero-baseline scheme to the worm.",
+      "publication_id": "shiu2024-drosophila-brain-model",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "in_review",
+      "maturity": "awaiting_review",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "experiments/EXP-WORM/SHIU_REPRODUCTION_REPORT.md", "locator": "Sec 6 MUST NOT transfer (receptor-grounded postsynaptic sign)", "commit_hash": "766e036"},
+        {"path": "experiments/EXP-WORM/SHIU2024_PRIOR_ART_AND_L1_BENCHMARK.md", "locator": "Sec 6 caution (binding)", "commit_hash": "766e036"}
+      ]
+    },
+    {
+      "id": "CLM-DISCREP-SCALE-VS-OBRI",
+      "statement": "DISCREPANCY vs OBRI: Shiu uses ONE global synaptic scale (Wsyn) across the whole brain with no per-edge weights; OBRI's worm twin fits per-edge graded weights. Shiu's single-scalar model is therefore not a weight-reconstruction and makes no per-edge strength claim - consistent with OBRI's finding that count-based connectome weight alone is insufficient for dynamics (the binding gap).",
+      "publication_id": "shiu2024-drosophila-brain-model",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "preliminary",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC11446845", "locator": "Methods off=44379 (single free parameter)"},
+        {"path": "experiments/EXP-WORM/SHIU_REPRODUCTION_REPORT.md", "locator": "Sec 2.1 ONE global free parameter", "commit_hash": "766e036"}
+      ]
+    },
+    {
+      "id": "CLM-DISCREP-91-IS-CLASSIFICATION",
+      "statement": "DISCREPANCY-guard vs OBRI assumptions: Shiu's 91%/164 is CLASSIFICATION consistency inflated by true negatives (drops to 84% without the all-negative split-GAL4 group). It must NOT be read as dynamics-reconstruction accuracy, and must NOT be compared head-to-head with OBRI's L2 amp-Spearman (the worm's amplitude metric) nor with the OBRI reproduction's Jaccard 0.921 (code agreement) - three different quantities.",
+      "publication_id": "shiu2024-drosophila-brain-model",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC11446845", "locator": "Discussion off=41391 (91% / 84% without opto panel)"},
+        {"path": "experiments/EXP-WORM/SHIU2024_PRIOR_ART_AND_L1_BENCHMARK.md", "locator": "Sec 0 + Sec 2 L1 vs L2", "commit_hash": "766e036"}
+      ]
+    }
+  ],
+
+  "relationships": [
+    {"from_type": "claim", "from_id": "CLM-SHIU-SIGN-PREDICTED-NT", "to_type": "publication", "to_id": "10.1016/j.cell.2024.03.016", "relation": "depends_on", "evidence_ref": "INHERITED-ASSUMPTION: per-synapse NT identity (hence per-edge sign) is the Eckstein et al. 2024 EM-image CLASSIFIER PREDICTION (MODEL-PREDICTED), not a per-edge functional measurement by Shiu."},
+    {"from_type": "claim", "from_id": "CLM-SHIU-GLUT-INHIB-ASSUMPTION", "to_type": "publication", "to_id": "10.1073/pnas.1220560110", "relation": "depends_on", "evidence_ref": "MEASURED SOURCE at the bottom of the trace: Liu & Wilson 2013 (PNAS) MEASURED glutamate inhibition in the Drosophila OLFACTORY system (antennal lobe iGluR/GluCl). Shiu INHERITS this and GENERALIZES it brainwide as an assumption."},
+    {"from_type": "claim", "from_id": "CLM-SHIU-GLUT-INHIB-ASSUMPTION", "to_type": "claim", "to_id": "CLM-SHIU-SIGN-PREDICTED-NT", "relation": "depends_on", "evidence_ref": "The brainwide glutamate=inhibitory assumption is one rule inside the predicted-NT sign assignment; distinguishes measured-in-one-system (Liu&Wilson) from inherited-brainwide (Shiu)."},
+    {"from_type": "claim", "from_id": "CLM-SHIU-CORE-RESULT", "to_type": "claim", "to_id": "CLM-SHIU-SIGN-PREDICTED-NT", "relation": "depends_on", "evidence_ref": "The core predictive result rests on the predicted-NT sign assignment (an inherited assumption), not on measured per-edge signs."},
+    {"from_type": "claim", "from_id": "CLM-SHIU-BASAL-ZERO-BREAKS-INHIB", "to_type": "claim", "to_id": "CLM-SHIU-91PCT-164", "relation": "contradicts", "evidence_ref": "Zero-baseline breaks inhibitory predictions (Phantom/Tentacular failures) - a bounded failure mode qualifying the 91% headline."},
+    {"from_type": "claim", "from_id": "CLM-SHIU-OBRI-REPRO", "to_type": "publication", "to_id": "shiu2024-drosophila-brain-model", "relation": "reproduces", "evidence_ref": "OBRI WP-C re-executed the published model on the authors' FlyWire v630 data; Jaccard 0.921 participation agreement, MN9 68.9 vs 67.0 Hz (SHIU_REPRODUCTION_REPORT.md)."},
+    {"from_type": "claim", "from_id": "CLM-DISCREP-SIGN-VS-OBRI", "to_type": "claim", "to_id": "CLM-SHIU-SIGN-PREDICTED-NT", "relation": "contradicts", "evidence_ref": "OBRI receptor-grounded POSTSYNAPTIC sign vs Shiu predicted PRESYNAPTIC-NT sign + zero-baseline; the fly scheme must not be ported to the worm (owner binding)."},
+    {"from_type": "claim", "from_id": "CLM-DISCREP-SIGN-VS-OBRI", "to_type": "experiment", "to_id": "EXP-WORM-RECEPTORSIGN", "relation": "depends_on", "evidence_ref": "The receptor-grounded postsynaptic sign is the controlled quantity in the EXP-WORM-RECEPTORSIGN held-out attribution test."},
+    {"from_type": "claim", "from_id": "CLM-DISCREP-91-IS-CLASSIFICATION", "to_type": "experiment", "to_id": "EXP-CELEGANS01", "relation": "contradicts", "evidence_ref": "Shiu's L1 classification-consistency must not be conflated with the EXP-CELEGANS01 L2 amplitude (amp-Spearman) negative - different endpoints."},
+    {"from_type": "claim", "from_id": "CLM-SHIU-CORE-RESULT", "to_type": "experiment", "to_id": "EXP-WORM-WPC-SHIUREPRO", "relation": "reproduces", "evidence_ref": "The WP-C reproduction experiment is the OBRI-side grounding of the core result (participation reproducibility)."},
+    {"from_type": "claim", "from_id": "CLM-SHIU-SHUFFLE-CONNECTOME", "to_type": "claim", "to_id": "CLM-DISCREP-SIGN-VS-OBRI", "relation": "supports", "evidence_ref": "Shiu ran a shuffled-WIRING null (1/100) but NO shuffled-SIGN null; OBRI's worm adds the shuffled-sign necessity control Shiu could not - a genuine OBRI value-add."}
+  ]
+}

@@ -376,5 +376,5 @@
     "alpha_not_fit": "alpha is NOT fit to Davidson; the reference alpha=0.25 is PL14's Stahl-representing capacity value. The adjudication does not depend on alpha's value -- only on whether the measured partial rho is distinguishable from 0.",
     "synthetic_validation": "the separation + power are MODELING claims about what the datum would show under each hypothesis; the biological adjudication awaits the paired per-bouton data."
   },
-  "runtime_s": 10.51
+  "runtime_s": 11.84
 }

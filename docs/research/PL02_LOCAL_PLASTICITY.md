@@ -14,7 +14,7 @@
 ## Honesty / scope (PRD §6, §13)
 - Connectome **STRUCTURE is real/measured** (which neurons are KC/MBON/DAN/PN and how they
   wire; FlyWire/Shiu 630). `extract_circuit` is reused **read-only** — `mushroom_body.py`
-  is not edited; the rules live in a **new** module `obri/circuits/plastic_synapse.py`.
+  is not edited; the rules live in a **new** module `projectv/circuits/plastic_synapse.py`.
 - The learning **DYNAMICS are biologically-MOTIVATED MODELS**, **not fit to any biological
   data** (fitting + held-out biological prediction is **PL03**, gated on the data audit).
 - This demonstrates **computational learning** with local rules. It does **not** establish
@@ -30,7 +30,7 @@
   in-circuit learning.
 
 ## 1. The interface — one generic form, five interchangeable rules
-`LocalPlasticityRule` (in `obri/circuits/plastic_synapse.py`) learns a per-synapse
+`LocalPlasticityRule` (in `projectv/circuits/plastic_synapse.py`) learns a per-synapse
 **gain** `g` on the baseline KC→MBON efficacy `w0` (naive `g=1`, efficacy `w = g·w0`,
 `g ∈ [g_min, g_max] = [0, 2]`). FLY16 restricted `g∈[0,1]` (depression only); allowing
 `g>1` is what makes **potentiation** representable. One `step(pre, post, da)` consumes a
@@ -139,5 +139,5 @@ compartment-graded plasticity, Stahl 2022).
 .venv/bin/python experiments/EXP-PL02/run_pl02.py
 .venv/bin/python -m pytest tests/test_plastic_synapse.py -q
 ```
-Module: `obri/circuits/plastic_synapse.py` · runner: `experiments/EXP-PL02/run_pl02.py`
+Module: `projectv/circuits/plastic_synapse.py` · runner: `experiments/EXP-PL02/run_pl02.py`
 · results: `experiments/EXP-PL02/results_pl02.json` · tests: `tests/test_plastic_synapse.py`.

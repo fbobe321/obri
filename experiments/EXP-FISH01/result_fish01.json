@@ -1,0 +1,196 @@
+{
+  "experiment": "EXP-FISH01",
+  "prd": "PRD_CAUSAL_TWIN Flagship B",
+  "design_axis": "HELD-OUT RESPONSES/neurons (OBSERVATIONAL) - NOT held-out causal interventions",
+  "counts": {
+    "identity_rows": 301,
+    "matched_imaged": 97,
+    "em_somata": 301,
+    "dff_cells": 97,
+    "functional_centroids_read": 10
+  },
+  "STEP0_registration_gate": {
+    "n_centroids_measured": 10,
+    "scale": 0.8357444828667843,
+    "aligned_residual_um_median": 5.328154217389975,
+    "aligned_residual_um": [
+      3.796,
+      5.603,
+      3.982,
+      4.61,
+      5.23,
+      9.553,
+      5.426,
+      6.217,
+      3.24,
+      8.229
+    ],
+    "inter_soma_NN_spacing_um_median": 6.514101972622084,
+    "residual_over_spacing": 0.8179414813866145,
+    "nearest_equals_assigned": "8/10",
+    "unambiguous_fraction_strict": 0.4,
+    "unambiguous_criterion": "assigned soma spatially-nearest AND residual < 0.5 x next-soma distance",
+    "per_cell": [
+      [
+        476,
+        3.8,
+        2.07,
+        false,
+        false
+      ],
+      [
+        615,
+        5.6,
+        3.77,
+        false,
+        false
+      ],
+      [
+        665,
+        3.98,
+        8.44,
+        true,
+        true
+      ],
+      [
+        785,
+        4.61,
+        5.64,
+        true,
+        false
+      ],
+      [
+        1234,
+        5.23,
+        15.14,
+        true,
+        true
+      ],
+      [
+        1252,
+        9.55,
+        25.78,
+        true,
+        true
+      ],
+      [
+        1308,
+        5.43,
+        11.15,
+        true,
+        true
+      ],
+      [
+        1556,
+        6.22,
+        9.19,
+        true,
+        false
+      ],
+      [
+        1587,
+        3.24,
+        3.76,
+        true,
+        false
+      ],
+      [
+        1799,
+        8.23,
+        11.88,
+        true,
+        false
+      ]
+    ],
+    "gate_passed": false,
+    "verdict": "BORDERLINE/UNDER-IDENTIFIED - residual ~ inter-soma spacing and/or subsample < 20; single-cell structure->function NOT independently verifiable-as-unambiguous within the bounded budget -> prediction test is EXPLORATORY/gate-blocked, not an accepted claim.",
+    "pass_rule": "(n_centroids>=20) AND (unambiguous_fraction_strict>=0.6); FAILS on both arms independently (n=10<20; 0.40<0.6)",
+    "subsample_selection": "the 10 LOWEST functional_ids (deterministic ascending prefix, blind to residual => not cherry-picked; not spatially random)",
+    "residual_is_upper_bound": "Umeyama similarity (scale 0.836) is a crude surrogate for the nonlinear ANTs warp; 5.33um is an UPPER BOUND -> pessimistic; can only WITHHOLD a claim, never manufacture one. (Similarity fit in-sample on the same 10 pairs => mild optimistic bias, noted.)"
+  },
+  "STEP1_gate4_reproduction": {
+    "directed_in_circuit_edges": 709,
+    "total_synapses_on_edges": 990,
+    "classes": [
+      "motion_integrator",
+      "slow_motion_integrator",
+      "motion_onset",
+      "off-response"
+    ],
+    "class_x_class_count": [
+      [
+        79,
+        16,
+        44,
+        3
+      ],
+      [
+        7,
+        1,
+        4,
+        0
+      ],
+      [
+        32,
+        5,
+        6,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "into_MI_excitatory": 48,
+    "into_MI_inhibitory": 152,
+    "inhibitory_contralateral": 410,
+    "inhibitory_ipsilateral": 106,
+    "recurrent_excitation_MI_MI": 21
+  },
+  "STEP1_prediction_test": {
+    "n_imaged": 97,
+    "n_testable_with_imaged_input": 70,
+    "metric": "pooled Pearson r across (neuron x stimulus), bootstrap 95% CI over neurons",
+    "real_connectivity_r": 0.025426673604089355,
+    "real_ci": [
+      -0.15572851382685635,
+      0.1833403430567659
+    ],
+    "population_average_r": 0.010897879679555385,
+    "class_matched_null_r_median": -0.001062751461668843,
+    "class_matched_null_95ci": [
+      -0.16927453582120697,
+      0.17732162638006227
+    ],
+    "weight_shuffle_null_r_median": 0.028444333011451356,
+    "p_class_null_ge_real": 0.3566666666666667,
+    "beats_baselines": false,
+    "status": "EXPLORATORY_GATE_BLOCKED",
+    "claim_accepted": false,
+    "weight_shuffle_note": "weight-shuffle null median 0.028 > real 0.025 -> strengthens the negative (real connectivity has no advantage even over its own weight-shuffle)"
+  },
+  "honesty": {
+    "evidence_ceiling": "held_out_biological_prediction (same-animal); NOT reached if gate-blocked",
+    "not": "NOT causal (observational); NOT memory/identity; NOT synaptic-weight recovery (synapses PREDICTED, size!=weight); NOT mind-upload; calcium!=spikes; fit!=function",
+    "same_animal": "clem_zfish1; class-matched shuffle is the LABELED generic comparison; no generic connectome substituted as real",
+    "different_fish": "independent whole-brain EM (biorxiv 2025.06.12.659365) is a DIFFERENT fish"
+  },
+  "provenance": {
+    "zenodo": "10.5281/zenodo.19231045",
+    "license": "CC-BY-4.0",
+    "no_bulk_download": true,
+    "no_large_data_committed": true,
+    "cave_auth_volume_used": false,
+    "no_pii": "fish"
+  },
+  "review": {
+    "independent_review": {
+      "doc": "docs/research/FISH01_REVIEW.md",
+      "findings": "experiments/EXP-FISH01_REVIEW/findings.json",
+      "commit": "d9d2a70",
+      "verdict": "STOP STANDS; exploratory negative STANDS as labeled (claim_accepted=False); no BLOCKER/MAJOR; 4 MINOR clarifications applied; reviewer reproduced every committed number to full precision from cache; 8/8 tests reviewer-run"
+    }
+  }
+}

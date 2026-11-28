@@ -1,0 +1,257 @@
+{
+  "_about": "ORKB PRIMARY-SOURCE extraction for the #3 P0 paper (Wave 3): Creamer, Leifer & Pillow 2024, 'Bridging the gap between the connectome and whole-brain activity in C. elegans' — a connectome-constrained latent LINEAR dynamical-system (LDS) model of C. elegans (bioRxiv PREPRINT, DOI 10.1101/2024.09.22.614271; v3 2025-09-26; PMID 41040343; PMC12485687). Produced by the reusable 10-step primary-source pipeline (orkb/ingest_creamer2024.py -> orkb/ingest_shiu2024.py, proven on Shiu 2024 + Randi 2023; see docs/ORKB_PRIMARY_SOURCE_CREAMER2024.md). EXTRACTED FACTS ONLY (model equations + trained-parameter provenance + experimental comparisons + code/dataset METADATA + exact source locations). No bulk data. The Creamer publication is ALREADY SEEDED (Wave-2 randi2023 seed) — this wave ENRICHES that record, it does NOT duplicate it. CRITICAL HONESTY: the Creamer LDS is a NON-PEER-REVIEWED PREPRINT; its silencing/causal readings are OBRI EXTRAPOLATIONS beyond what the authors validated — ingested as MODEL-PREDICTED / LITERATURE-INTERPRETED, NOT measured biology.",
+  "_provenance": {
+    "fulltext_source": "PMC12485687 open-access bioRxiv full text (reachable 2026-11-25; independently verified — see fulltext_verification). bioRxiv is open; NO access-control was bypassed.",
+    "fulltext_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12485687/",
+    "fulltext_biorxiv": "https://www.biorxiv.org/content/10.1101/2024.09.22.614271v3",
+    "fulltext_content_hash": null,
+    "fulltext_content_hash_note": "Not snapshot-hashed this wave (fetched via the PMC HTML render + NCBI eutils metadata, not a pinned BioC-JSON snapshot). The open-access full text is re-fetchable from PMC12485687; recorded honestly as null, not faked (same stance as the Randi wave).",
+    "fulltext_verification": "Step-9 independent verification PASSED against the primary source PMC12485687 (not only OBRI's derived docs). Verbatim-confirmed this wave: (1) the LDS equation 'x_i^t = w_i^T x^(t-1) + h_i * u_i^t + eps_i^t'; (2) 'we set the elements of the weight vector w_i to zero for all neurons that do not form an electrical or chemical synapse onto neuron i. The resulting sparsified model weights contained only 9.4% of all possible pairwise connections.'; (3) 'the model STAMs had a relative correlation of 0.92 to the measured STAMs'; (4) held-out masked-neuron 'mean correlation of 0.30' and 'held-out neuron AVER the best of all neurons with a correlation of 0.92'; (5) 'trained the model on an 80-animal training set and evaluated it on a 30-animal held-out test set' (of 110 animals); (6) fully-connected 'performed no better' / shuffled 'performed poorly'; (7) 'bioRxiv [Preprint]. 2025 Sep 26 ... Version 3 doi: 10.1101/2024.09.22.614271'.",
+    "pmid": "41040343",
+    "pmcid": "PMC12485687",
+    "canonical_doi": "10.1101/2024.09.22.614271",
+    "version": "bioRxiv v3, 2025-09-26 (NOT peer-reviewed)",
+    "code_repo": "https://github.com/Nondairy-Creamer/Creamer_LDS_2024 (MIT; OBRI clone @bba43302 is GITIGNORED and NOT committed — metadata only). Learned weight matrix released as a supplemental CSV.",
+    "training_data_osf": "OSF osf.io/qxhjd (Randi-2023 preprocessed per-animal whole-brain calcium time-series; same underlying data as DANDI:001075). METADATA only; 0 bytes fetched this wave.",
+    "upstream_dataset_dandi": "DANDI:001075 (Randi 2023; already seeded Wave-2; HELD-OUT, metadata-only, never bulk-ingested) — the measured data the LDS is fit on.",
+    "obri_reproduction": "experiments/EXP-SNSR/CREAMER_LDS_REPRO.md (@b93f375), experiments/EXP-CAUSAL2HOP/CREAMER_LDS_PREDICTIONS.md (@c9611cf), experiments/EXP-CAUSAL2HOP/TWIN_VS_LDS_DIVERGENCE.md (@f541373). OBRI reproduced the LDS from the repo's shipped pretrained models (0 bytes DANDI/OSF downloaded) and validated the silencing/STAM operator BITWISE against the repo's own lgssm_utilities.calculate_stams (max|diff|=0). The external clone + shipped models/data remain gitignored and are NOT committed.",
+    "retrieved_at": "2026-11-25",
+    "paywall_bypass": "NONE. bioRxiv/PMC12485687 is open access; no access-control was bypassed. External metadata from NCBI eutils / Europe PMC / Crossref public endpoints.",
+    "dedup": "UPSERT-by-canonical-DOI + content-hash. The Creamer publication 10.1101/2024.09.22.614271 PRE-EXISTS (seeded in the Wave-2 randi2023 seed as a provenance publication) and is ENRICHED here (PMID/PMCID, version/date, full venue, extra citing_files) across stable fields — NOT duplicated. The pre-existing Randi publication (10.1038/s41586-023-06683-4), the DANDI:001075 dataset, the EXP-CAUSAL2HOP / EXP-SNSR-* experiment rows, and the CLM-RANDI-* claims (incl. CLM-RANDI-CREAMER-LDS) are PRESERVED untouched (referenced by id in relationships, never re-upserted with thinner data).",
+    "extraction_locator_convention": "'PMC12485687 <SECTION>' anchors a fact into the open-access preprint full text (independently verified this wave); repo locators pin an OBRI doc path + section/line @ its committed state; DOI/OSF/GitHub ids pin external artifacts (metadata only). Consequential interpretations (the model equation, the 9.4% connectome-sparsity, the 0.92 relative-STAM, the 0.30/0.92 held-neuron reconstruction, the 80/30 split, fully-connected-no-better / shuffled-poorly) were independently verified against the PMC primary source in addition to OBRI's committed derived docs."
+  },
+
+  "publications": [
+    {
+      "id": "10.1101/2024.09.22.614271",
+      "type": "preprint",
+      "doi": "10.1101/2024.09.22.614271",
+      "title": "Bridging the gap between the connectome and whole-brain activity in C. elegans (Creamer, Leifer & Pillow) — connectome-constrained latent linear dynamical system",
+      "year": "2024",
+      "venue": "bioRxiv (NOT peer-reviewed; v3 dated 2025-09-26; PMID 41040343; PMC12485687)",
+      "license": "preprint (bioRxiv); public code MIT (github.com/Nondairy-Creamer/Creamer_LDS_2024)",
+      "source_api": "crossref+ncbi-eutils+europepmc+pmc",
+      "retrieved_at": "2026-11-25",
+      "authors": ["Creamer, Matthew S.", "Leifer, Andrew M.", "Pillow, Jonathan W."],
+      "citing_files": [
+        "experiments/EXP-SNSR/SNSR_PRIOR_ART.md",
+        "experiments/EXP-SNSR/CREAMER_LDS_REPRO.md",
+        "experiments/EXP-CAUSAL2HOP/CREAMER_LDS_PREDICTIONS.md",
+        "experiments/EXP-CAUSAL2HOP/TWIN_VS_LDS_DIVERGENCE.md",
+        "experiments/EXP-CAUSAL2HOP/PROPOSAL.md"
+      ],
+      "_dedup_note": "ENRICH-in-place of the PRE-EXISTING Creamer record (seeded Wave-2). Content-hash gated UPSERT: adds PMID/PMCID, bioRxiv version/date, full venue string, and the full set of OBRI citing_files. Non-destructive superset enrichment; never a thinner overwrite. All Creamer claims attach to this canonical bioRxiv-DOI id."
+    }
+  ],
+
+  "datasets": [],
+
+  "models": [
+    {
+      "id": "model:creamer2024-connectome-lds",
+      "description": "Creamer, Leifer & Pillow (bioRxiv PREPRINT, NOT peer-reviewed) connectome-constrained latent LINEAR dynamical system (LDS) fit on the Randi 2023 whole-brain calcium dataset (DANDI:001075 source; 110 separately-recorded animals; 156 head neurons in the paper; the shipped fitted model has dynamics_dim=154). A latent linear-Gaussian state-space model whose recurrent weight matrix W is MASKED to the connectome: W is forced to zero for neuron pairs lacking an electrical OR chemical synapse, so only 9.4% of all possible pairwise connections are non-zero (the shipped mask has 2165 nonzero entries of a 154x154 matrix). Per-neuron diagonal opto-stim input gain H; emissions = identity (readout = latent). Fit by EM with a Kalman filter-smoother. Evaluated held out by ANIMAL (80 train / 30 test) + a within-animal masked-neuron reconstruction. This is a MODEL-DERIVED inference layer ON the measured Randi atlas, NOT a new measurement; its node-silencing / causal readings are OBRI EXTRAPOLATIONS beyond what the authors validated.",
+      "core_equations": "x_i^t = w_i^T x^(t-1) + h_i * u_i^t + eps_i^t  (per-neuron latent linear dynamics; verified verbatim in PMC12485687). Vectorized: latents[t] = W @ latents[t-1] + H @ u[t] + noise, convention W[post,pre]. W is a 154x154 fitted matrix with a binary CONNECTOME MASK — nonzero only on chemical/gap synapses (connectome = sum of synapse counts across three adult + one L4 connectome); 'only 9.4% of all possible pairwise connections' (2165 nonzero entries in the shipped model). H is diagonal per-neuron opto-stim gain spread over 45 input lags (the stim temporal kernel); sample_rate 2 Hz; emissions_weights = Identity so emissions = latents (no readout confound). STAM (stimulus-triggered-average magnitude) = integrate neuron C's A-impulse response over the STAM window; OBRI's STAM integrator matches the repo's own lgssm_utilities.calculate_stams EXACTLY (max|diff|=0). Node-silencing operator (OBRI extrapolation): set W[B,:]=0, W[:,B]=0, H[B,:]=0 => B's latent is clamped to 0 for all t (verified max|latent_B|=0 under A-stim); fractional silencing f = (R - R_{B silenced}) / R.",
+      "param_provenance": "W and H are EM/Kalman-fit (INFERRED) on Randi 2023's MEASURED per-animal whole-brain GCaMP calcium time-series (OSF osf.io/qxhjd preprocessed traces; same underlying data as DANDI:001075). The connectome CONSTRAINT (which pairs may be non-zero) is MEASURED anatomy (EM connectome, chem+gap synapse presence, thresholded); the WEIGHT on each allowed edge is INFERRED by EM. Public code github.com/Nondairy-Creamer/Creamer_LDS_2024 (MIT; OBRI clone @bba43302 is GITIGNORED, NOT committed); learned weight matrix released as a supplemental CSV. Shipped pretrained models connectome_constrained / fully_connected / shuffled_constrained .pkl (= paper Fig-3 comparison). OBRI independent reproduction (0 bytes DANDI/OSF downloaded, from shipped models): STAM relative-corr 0.81 (paper 0.92 — a ceiling-normalization mismatch, not a model discrepancy; abs corr 0.14 ~= paper ~0.15), shuffled 0.23 (poor — reproduced), fully-connected 0.69 (no better than constrained on the STAM/causal metric — reproduced; it DOES exceed on the correlation matrix), masked held-neuron AVER reconstruction 0.9203 (paper best AVER 0.92 — EXACT). bioRxiv v3 2025-09-26; PMID 41040343 / PMC12485687."
+    }
+  ],
+
+  "experiments": [],
+
+  "reviews": [],
+
+  "claims": [
+    {
+      "id": "CLM-CREAMER-LDS-MODEL",
+      "statement": "Creamer, Leifer & Pillow (bioRxiv PREPRINT, NOT peer-reviewed) fit a CONNECTOME-CONSTRAINED latent LINEAR dynamical system to C. elegans whole-brain activity: x_i^t = w_i^T x^(t-1) + h_i*u_i^t + eps_i^t, where the recurrent weight w_i is set to ZERO for every neuron pair that does not form an electrical or chemical synapse, so the sparsified model contains 'only 9.4% of all possible pairwise connections'. It is a latent linear-Gaussian state-space model with a diagonal per-neuron opto-stim input gain H and identity emissions, fit by EM with a Kalman filter-smoother; the connectome is the sum of synapse counts from three adult + one L4 connectome. The shipped fitted model is 154-dimensional with 2165 nonzero mask entries. This is a MODEL-DERIVED inference layer on the measured Randi atlas, not a new measurement.",
+      "publication_id": "10.1101/2024.09.22.614271",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "synthetic_validation",
+      "review_status": "not_reviewed",
+      "maturity": "preliminary",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC12485687", "locator": "Methods/Model — eq. 'x_i^t = w_i^T x^(t-1) + h_i u_i^t + eps_i^t'; 'we set the elements of the weight vector w_i to zero for all neurons that do not form an electrical or chemical synapse... only 9.4% of all possible pairwise connections' (independently verified 2026-11-25)"},
+        {"path": "experiments/EXP-SNSR/SNSR_PRIOR_ART.md", "locator": "Sec 1A lines 63-70 (LDS equation; weights zero without synapse; 9.4%; Kalman smoother + EM; connectome = 3 adult + 1 L4; 110 animals, 156 head neurons)", "commit_hash": "06990ce"},
+        {"path": "experiments/EXP-CAUSAL2HOP/CREAMER_LDS_PREDICTIONS.md", "locator": "Sec 1 lines 48-58 (verified from the shipped connectome_constrained.pkl: dynamics_dim=154, lags=1, mask 2165 nonzero, diagonal H over 45 input lags, emissions=Identity)", "commit_hash": "c9611cf"}
+      ]
+    },
+    {
+      "id": "CLM-CREAMER-CONNECTOME-HELPS",
+      "statement": "HEADLINE RESULT: the connectome-constrained LDS predicts measured stimulus-triggered-average magnitudes (STAMs) well — 'the model STAMs had a relative correlation of 0.92 to the measured STAMs' — while a SHUFFLED-identity connectome 'performed poorly'. The SPECIFIC connectome structure, not mere sparsity, carries the gain. OBRI independently reproduced the ordering (connectome-constrained STAM relative-corr 0.81 vs shuffled 0.23; absolute corr 0.14 ~= paper ~0.15); the 0.81-vs-0.92 gap is a ceiling-normalization definition mismatch, not a model discrepancy.",
+      "publication_id": "10.1101/2024.09.22.614271",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "synthetic_validation",
+      "review_status": "not_reviewed",
+      "maturity": "preliminary",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC12485687", "locator": "Results/Fig 3 — 'the model STAMs had a relative correlation of 0.92 to the measured STAMs'; shuffled 'performed poorly' (independently verified 2026-11-25)"},
+        {"path": "experiments/EXP-SNSR/CREAMER_LDS_REPRO.md", "locator": "Sec 2A (connectome STAM rel-corr 0.809 vs shuffled 0.233; abs 0.14; ceiling-normalization mismatch explains 0.81 vs 0.92)", "commit_hash": "b93f375"}
+      ]
+    },
+    {
+      "id": "CLM-CREAMER-FULLYCONN-NO-BETTER",
+      "statement": "A FULLY-CONNECTED (unconstrained) LDS 'performed no better at predicting the measured STAMs than the connectome-constrained model' — extra, unconstrained capacity does not beat the connectome constraint on the causal/perturbation (STAM) metric. OBRI reproduced this directionally (fully-connected STAM 0.69 < constrained 0.81). HONEST CAVEAT (OBRI): this holds on the STAM metric but NOT on the correlation-matrix metric, where the fully-connected model (0.91) exceeds the constrained one (0.79); the paper's claim is scoped to the STAM/perturbation metric.",
+      "publication_id": "10.1101/2024.09.22.614271",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "synthetic_validation",
+      "review_status": "not_reviewed",
+      "maturity": "preliminary",
+      "polarity": "negative",
+      "sources": [
+        {"path": "PMC12485687", "locator": "Results/Fig 3 — fully-connected model 'performed no better at predicting the measured STAMs than the connectome-constrained model' (independently verified 2026-11-25)"},
+        {"path": "experiments/EXP-SNSR/CREAMER_LDS_REPRO.md", "locator": "Sec 2A (fully-connected STAM 0.69 < constrained 0.81 — no better on STAMs; caveat: exceeds on the correlation matrix 0.91 vs 0.79)", "commit_hash": "b93f375"}
+      ]
+    },
+    {
+      "id": "CLM-CREAMER-HELDNEURON-RECON",
+      "statement": "The fitted LDS can INFER a masked / held-out neuron's whole time series from all other neurons via the Kalman smoother: 'the model's prediction of the held-out neuron's time series achieved a mean correlation of 0.30 to the true activity', and 'The model predicted the held-out neuron AVER the best of all neurons with a correlation of 0.92'. OBRI reproduced the AVER figure EXACTLY (corr 0.9203 over 3690 timepoints) from the shipped example recording; the population mean 0.30 needs the 30 held-out animals (not in the shipped artifacts) so was not reproduced.",
+      "publication_id": "10.1101/2024.09.22.614271",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "synthetic_validation",
+      "review_status": "not_reviewed",
+      "maturity": "preliminary",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC12485687", "locator": "Results/masked-neuron — 'mean correlation of 0.30'; 'held-out neuron AVER the best of all neurons with a correlation of 0.92' (independently verified 2026-11-25)"},
+        {"path": "experiments/EXP-SNSR/CREAMER_LDS_REPRO.md", "locator": "Sec 2B (corr(true AVER, inferred AVER) = 0.9203, n=3690; matches paper best AVER 0.92 EXACTLY; mean 0.30 needs 30 held-out animals, not shipped)", "commit_hash": "b93f375"}
+      ]
+    },
+    {
+      "id": "CLM-CREAMER-OBRI-REPRO",
+      "statement": "OBRI INDEPENDENTLY REPRODUCED the Creamer LDS from the repo's own shipped pretrained models + shipped measured data, downloading 0 bytes of DANDI/OSF data and running no 40-hour fit: connectome-constrained STAM relative-corr 0.81 (paper 0.92 — ceiling-normalization mismatch; absolute 0.14 ~= paper ~0.15), shuffled 0.23 (poor), fully-connected 0.69 (no better on STAMs), masked held-neuron AVER reconstruction 0.9203 (paper best AVER 0.92 — exact). The qualitative scientific ordering and conclusions reproduce; the exact ceiling-normalized 0.92 scalar does not (0.81), reported honestly. The external clone (@bba43302, MIT) + shipped models remain gitignored and are NOT committed.",
+      "publication_id": "10.1101/2024.09.22.614271",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "synthetic_validation",
+      "review_status": "in_review",
+      "maturity": "awaiting_review",
+      "polarity": "positive",
+      "sources": [
+        {"path": "experiments/EXP-SNSR/CREAMER_LDS_REPRO.md", "locator": "Sec 0 + Sec 2 (reproduction headline; 0 bytes downloaded; 0.81/0.23/0.69/0.9203; 0.81-vs-0.92 ceiling mismatch reported honestly)", "commit_hash": "b93f375"}
+      ]
+    },
+    {
+      "id": "CLM-CREAMER-SILENCING-OPERATOR",
+      "statement": "OBRI validated that the REAL fitted Creamer LDS can express a single-node SILENCING intervention cleanly and exactly (resolving EXP-CAUSAL2HOP blocker B-1): silencing neuron B = zero B's row+column of the fitted dynamics matrix W and zero B's stim-input row, which clamps B's latent to 0 for all t (verified max|latent_B|=0 under A-stim). The stimulus-triggered response integrator used for the endpoint matches the repo's own lgssm_utilities.calculate_stams BITWISE (max|diff|=0). So the LDS makes a well-defined fractional-silencing prediction f=(R - R_{B silenced})/R and CAN discriminate hypotheses — but f is an [INFERRED] property of a PREPRINT EM-fit model, an extrapolation beyond the authors' validated analyses.",
+      "publication_id": "10.1101/2024.09.22.614271",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "synthetic_validation",
+      "review_status": "in_review",
+      "maturity": "awaiting_review",
+      "polarity": "positive",
+      "sources": [
+        {"path": "experiments/EXP-CAUSAL2HOP/CREAMER_LDS_PREDICTIONS.md", "locator": "Sec 0 + Sec 1 (silencing operator = node removal on W; latent_B clamped to 0; STAM integrator == calculate_stams exactly, max|diff|=0)", "commit_hash": "c9611cf"}
+      ]
+    },
+    {
+      "id": "CLM-CREAMER-PROXY-ARTIFACT",
+      "statement": "FIRST-CLASS OBRI FINDING (must be preserved): the twin-vs-LDS silencing DISAGREEMENT, in the FORM the alpha=0.95 masked-linear-anatomy PROXY predicted, is a PROXY ARTIFACT that VANISHES on the real fitted LDS. The proxy systematically overstated the silencing effect and manufactured a sign-flip the EM-fit state-space model does not reproduce: the headline FAMILY-2 'maximally clean discriminator' motif RMEL->OLLR->RMER went from proxy f=-0.270 (sign-flip vs null +0.375) to real-LDS f=+0.009 (no flip, ~0); FAMILY-1's near-universal large drop (proxy median +0.896, 87% with f>0.5) collapsed to real-LDS median +0.036 (only 24% f>0.5; 46% with |f|<0.1, i.e. twin-like on ~half the stratum). Any FAMILY-2 / sign-flip claim built on the proxy must be dropped.",
+      "publication_id": "10.1101/2024.09.22.614271",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "qualification",
+      "review_status": "in_review",
+      "maturity": "awaiting_review",
+      "polarity": "negative",
+      "sources": [
+        {"path": "experiments/EXP-CAUSAL2HOP/CREAMER_LDS_PREDICTIONS.md", "locator": "Sec 0 + Sec 3 (motif #10 RMEL->OLLR->RMER proxy -0.270 -> real +0.009) + Sec 4-5 (FAMILY-1 proxy +0.896/87% -> real +0.036/24%, 46% |f|<0.1) + Sec 6 (every proxy FAMILY-2/sign-flip claim must be dropped)", "commit_hash": "c9611cf"}
+      ]
+    },
+    {
+      "id": "CLM-CREAMER-TWIN-LDS-DIVERGE-OWNCONN",
+      "statement": "REFINEMENT (honest both ways): although the PROXY-form disagreement vanishes, when motifs are RESELECTED on the LDS's OWN connectome mask (both motif edges present) with a ratio-robust endpoint, the real fitted Creamer LDS and the SNSR twin DO make genuinely different single-node-silencing predictions — corr(f_twin,f_LDS) ~= +0.05 over n=3,049 stable motifs; the twin is pinned at f~=0 (98.7% |f|<0.1) while the LDS is spread (22.5% |f|>0.5), yielding 59 feedforward-only, >=6-animal discriminators with |f_LDS|>0.5 vs f_twin~=0 (incl. signed disinhibition the dense-W twin structurally cannot produce). The two functional models are NOT observationally equivalent under silencing. HONEST BOUND: this is an ASYMMETRIC twin-FALSIFICATION existence test (large f => not-the-twin; f~=0 only fails to falsify), it is MODEL DISCRIMINATION on the polysynaptic stratum, NOT reconstruction, and f_LDS is an [INFERRED] property of a PREPRINT model on across-animal calcium.",
+      "publication_id": "10.1101/2024.09.22.614271",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "qualification",
+      "review_status": "in_review",
+      "maturity": "awaiting_review",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "experiments/EXP-CAUSAL2HOP/TWIN_VS_LDS_DIVERGENCE.md", "locator": "Sec 0 + Sec 2 (corr(f_twin,f_LDS)=+0.05, n=3,049; twin 98.7% |f|<0.1 vs LDS 22.5% |f|>0.5) + Sec 3 (59 feedforward >=6-animal discriminators) + Sec 4 (asymmetric twin-falsification existence test, not reconstruction)", "commit_hash": "f541373"}
+      ]
+    },
+    {
+      "id": "CLM-CREAMER-EDGESET-MISMATCH",
+      "statement": "REPORTED DISCREPANCY / blocker: the LDS carries its OWN anatomical mask (EM-connectome-derived but a different thresholded edge set, 2165 nonzero entries) than the Cook/frozen_twin connectome OBRI enumerated motifs on. Only 47% (4,185 of 8,857 mapped) of Cook-ported 2-hop motifs have BOTH the A->B and B->C edges present in the LDS's own mask — so a [MEASURED] '2-hop motif' per one connectome is often NOT a 2-hop route in Creamer's fitted connectome, and silencing the intermediate does little there (a real reason, alongside the EM dynamics, that f_LDS falls below the proxy on ported motifs). Motif selection for any twin-vs-LDS comparison must be done on the LDS's OWN connectome.",
+      "publication_id": "10.1101/2024.09.22.614271",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "qualification",
+      "review_status": "in_review",
+      "maturity": "awaiting_review",
+      "polarity": "negative",
+      "sources": [
+        {"path": "experiments/EXP-CAUSAL2HOP/CREAMER_LDS_PREDICTIONS.md", "locator": "Sec 2 (edge-set mismatch: 4,185/8,857 = 47% have both LDS edges; A->B absent in 2,660; B->C absent in 3,039)", "commit_hash": "c9611cf"},
+        {"path": "experiments/EXP-CAUSAL2HOP/TWIN_VS_LDS_DIVERGENCE.md", "locator": "Sec 1 (select on the LDS's own mask: 4,185/8,857 survive; do not port Cook/frozen_twin motifs)", "commit_hash": "f541373"}
+      ]
+    },
+    {
+      "id": "CLM-CREAMER-PREPRINT-CAVEAT",
+      "statement": "CRITICAL HONESTY (binding, the owner's recurring line): the Creamer LDS is a NON-PEER-REVIEWED bioRxiv PREPRINT (v3, 2025-09-26; PMID 41040343 / PMC12485687). The authors VALIDATED held-out-ANIMAL STAM/correlation prediction (relative-STAM 0.92) and within-animal masked-neuron reconstruction (mean 0.30; best AVER 0.92). They did NOT run node-silencing interventions, hop-stratified held-identity tests, or any wet causal perturbation. All of OBRI's node-silencing / causal readings (the f_LDS fractional-silencing predictions, the FAMILY-1/2 discriminators, the twin-vs-LDS divergence) are EXTRAPOLATIONS beyond the authors' validated analyses and are ingested as MODEL-PREDICTED / LITERATURE-INTERPRETED, NOT measured biology. calcium != spikes; an across-animal fit != a reconstructed individual; prediction != reconstruction.",
+      "publication_id": "10.1101/2024.09.22.614271",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "unknown",
+      "sources": [
+        {"path": "PMC12485687", "locator": "Venue — 'bioRxiv [Preprint]. 2025 Sep 26 ... Version 3 doi: 10.1101/2024.09.22.614271' (NOT peer-reviewed; verified 2026-11-25)"},
+        {"path": "experiments/EXP-SNSR/CREAMER_LDS_REPRO.md", "locator": "Header + Sec 0 (PREPRINT, NOT peer-reviewed; preprint status preserved throughout)", "commit_hash": "b93f375"},
+        {"path": "experiments/EXP-CAUSAL2HOP/CREAMER_LDS_PREDICTIONS.md", "locator": "Sec 6 (model discrimination not reconstruction; f_LDS is [INFERRED] from a PREPRINT EM-fit model on across-animal calcium; prediction != reconstruction)", "commit_hash": "c9611cf"}
+      ]
+    },
+    {
+      "id": "CLM-CREAMER-MEASURED-VS-INFERRED",
+      "statement": "DEPENDENCY-TRACE (measured vs inferred): in the Creamer LDS the MEASURED inputs are (i) Randi 2023's per-animal whole-brain GCaMP calcium responses (dF/F) and stimulus identities, and (ii) the EM-connectome's synapse PRESENCE/ABSENCE (the binary mask: which pairs MAY be non-zero). The INFERRED layer is the entire fitted dynamics: the weight ON each allowed edge (W, 154x154), the opto-gain H, the latent state trajectory, and every downstream silencing f. Thus the connectome CONSTRAINT is measured anatomy while the edge WEIGHTS are EM-inferred; the model is FIT ON Randi's measured responses (what is MEASURED = Randi's responses + synapse topology; what is INFERRED = the latent LDS structure + parameters). Worked example: 'the 9.4%-sparse MASK is measured anatomy; the number on each surviving edge, and any f from silencing it, is inferred by EM — not measured'.",
+      "publication_id": "10.1101/2024.09.22.614271",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "in_review",
+      "maturity": "awaiting_review",
+      "polarity": "unknown",
+      "sources": [
+        {"path": "experiments/EXP-SNSR/CREAMER_LDS_REPRO.md", "locator": "Sec 1 (model class: W nonzero only where a chem/gap synapse exists = connectome constraint; H diagonal opto gain; fit by EM+Kalman on Randi preprocessed time-series OSF qxhjd)", "commit_hash": "b93f375"},
+        {"path": "experiments/EXP-CAUSAL2HOP/CREAMER_LDS_PREDICTIONS.md", "locator": "Sec 0 + Sec 1 ([MEASURED] = Cook topology / NeuroPAL identity / stim identity; [INFERRED] = the LDS's EM-fit W, opto-gain H, and the silencing effect f)", "commit_hash": "c9611cf"}
+      ]
+    },
+    {
+      "id": "CLM-CREAMER-HELDOUT-AXIS",
+      "statement": "DISCREPANCY vs OBRI (held-out hygiene, do not conflate): Creamer's LDS holds out whole ANIMALS (80 train / 30 test) and quantifies multi-hop as an IN-MODEL decomposition (full model vs a direct-connection-only variant), NOT a held-out hop-stratified generalization test. OBRI's SNSR twins instead hold out stimulated neuron IDENTITIES and stratify accuracy by HOP distance (a strictly harder, different generalization axis). Scores under the two axes are NOT head-to-head comparable. The Creamer repo supports only hold_out='worm'; a held-out-IDENTITY LDS re-fit is feasible-in-principle but OUT OF SCOPE (needs continuous per-animal traces + opto-input masking + held-neuron H-imputation + ~4-40h EM per split; a 145-identity LOO = infeasible).",
+      "publication_id": "10.1101/2024.09.22.614271",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC12485687", "locator": "Methods — 'trained the model on an 80-animal training set and evaluated it on a 30-animal held-out test set'; multi-hop shown via a direct-STA in-model decomposition (verified 2026-11-25)"},
+        {"path": "experiments/EXP-SNSR/SNSR_PRIOR_ART.md", "locator": "Sec 1A lines 73-89 (in-model multi-hop decomposition not a held-out hop-stratified test; held out by ANIMAL 80/30; does NOT hold out stimulated identity or stratify by hop)", "commit_hash": "06990ce"},
+        {"path": "experiments/EXP-SNSR/CREAMER_LDS_REPRO.md", "locator": "Sec 1 + Sec 4 (repo supports only hold_out='worm'; held-out-identity re-fit feasible-in-principle but out of scope: input-masking + H-imputation + ~4-40h EM/split; 145-identity LOO infeasible)", "commit_hash": "b93f375"}
+      ]
+    }
+  ],
+
+  "relationships": [
+    {"from_type": "claim", "from_id": "CLM-CREAMER-LDS-MODEL", "to_type": "publication", "to_id": "10.1101/2024.09.22.614271", "relation": "depends_on", "evidence_ref": "Source of the model: the Creamer/Leifer/Pillow bioRxiv PREPRINT (NOT peer-reviewed); the equation + 9.4% constraint are its own, verified against PMC12485687."},
+    {"from_type": "claim", "from_id": "CLM-CREAMER-LDS-MODEL", "to_type": "publication", "to_id": "10.1038/s41586-023-06683-4", "relation": "depends_on", "evidence_ref": "The LDS is FIT ON Randi 2023's measured whole-brain calcium data (OSF qxhjd / DANDI:001075 source). MEASURED data provenance of the fitted model."},
+    {"from_type": "claim", "from_id": "CLM-CREAMER-LDS-MODEL", "to_type": "claim", "to_id": "CLM-RANDI-CORE-ATLAS", "relation": "depends_on", "evidence_ref": "The LDS (MODEL-PREDICTED) is trained on the MEASURED Randi atlas responses; an inference layer above the measurement."},
+    {"from_type": "claim", "from_id": "CLM-CREAMER-CONNECTOME-HELPS", "to_type": "claim", "to_id": "CLM-CREAMER-LDS-MODEL", "relation": "depends_on", "evidence_ref": "The connectome-helps headline is a property of the fitted connectome-constrained model (vs shuffled)."},
+    {"from_type": "claim", "from_id": "CLM-CREAMER-FULLYCONN-NO-BETTER", "to_type": "claim", "to_id": "CLM-CREAMER-LDS-MODEL", "relation": "depends_on", "evidence_ref": "The fully-connected-no-better comparison is against the same fitted LDS family on the STAM metric."},
+    {"from_type": "claim", "from_id": "CLM-CREAMER-HELDNEURON-RECON", "to_type": "claim", "to_id": "CLM-CREAMER-LDS-MODEL", "relation": "depends_on", "evidence_ref": "Masked-neuron reconstruction is the LDS's Kalman-smoother posterior over a held-out neuron."},
+    {"from_type": "claim", "from_id": "CLM-CREAMER-OBRI-REPRO", "to_type": "publication", "to_id": "10.1101/2024.09.22.614271", "relation": "reproduces", "evidence_ref": "OBRI independently reproduced the preprint's headline from its shipped pretrained models (0 bytes DANDI/OSF); 0.81 vs paper 0.92 reported honestly (ceiling mismatch)."},
+    {"from_type": "claim", "from_id": "CLM-CREAMER-OBRI-REPRO", "to_type": "claim", "to_id": "CLM-CREAMER-CONNECTOME-HELPS", "relation": "supports", "evidence_ref": "OBRI's reproduction grounds the connectome-helps / shuffled-poorly ordering (0.81 vs 0.23)."},
+    {"from_type": "claim", "from_id": "CLM-CREAMER-OBRI-REPRO", "to_type": "claim", "to_id": "CLM-RANDI-CREAMER-LDS", "relation": "supports", "evidence_ref": "Wave-3 ground for the Wave-2 Randi-seed Creamer claim (CLM-RANDI-CREAMER-LDS): OBRI's bounded reproduction (STAM 0.81 vs 0.92; AVER 0.9203 exact; shuffled 0.23; fully-connected no better)."},
+    {"from_type": "claim", "from_id": "CLM-CREAMER-SILENCING-OPERATOR", "to_type": "claim", "to_id": "CLM-CREAMER-LDS-MODEL", "relation": "depends_on", "evidence_ref": "The silencing operator is node removal on the fitted W; the STAM endpoint is the model's own integrator (== calculate_stams exactly)."},
+    {"from_type": "claim", "from_id": "CLM-CREAMER-SILENCING-OPERATOR", "to_type": "experiment", "to_id": "EXP-CAUSAL2HOP", "relation": "supports", "evidence_ref": "Resolves EXP-CAUSAL2HOP blocker B-1: the real fitted LDS CAN express node-silencing and makes a well-defined f prediction (method validated bitwise vs the repo's STAM code)."},
+    {"from_type": "claim", "from_id": "CLM-CREAMER-PROXY-ARTIFACT", "to_type": "claim", "to_id": "CLM-CREAMER-SILENCING-OPERATOR", "relation": "depends_on", "evidence_ref": "The proxy-artifact finding rests on running the REAL fitted-LDS silencing operator and comparing it to the alpha=0.95 masked-linear proxy."},
+    {"from_type": "claim", "from_id": "CLM-CREAMER-PROXY-ARTIFACT", "to_type": "claim", "to_id": "CLM-CREAMER-PREPRINT-CAVEAT", "relation": "depends_on", "evidence_ref": "The proxy-artifact result is an extrapolation on a PREPRINT model; its honesty frame is the preprint caveat (prediction != reconstruction)."},
+    {"from_type": "claim", "from_id": "CLM-CREAMER-PROXY-ARTIFACT", "to_type": "experiment", "to_id": "EXP-CAUSAL2HOP", "relation": "supports", "evidence_ref": "Corrects EXP-CAUSAL2HOP's proxy-based FAMILY-2/sign-flip predictions: the named discriminators are proxy artifacts and must be dropped / re-derived from the real LDS."},
+    {"from_type": "claim", "from_id": "CLM-CREAMER-TWIN-LDS-DIVERGE-OWNCONN", "to_type": "claim", "to_id": "CLM-CREAMER-PROXY-ARTIFACT", "relation": "depends_on", "evidence_ref": "Refines the proxy-artifact result: the PROXY-form disagreement vanishes, yet a genuine twin-vs-LDS discriminating set exists once motifs are selected on the LDS's OWN connectome."},
+    {"from_type": "claim", "from_id": "CLM-CREAMER-TWIN-LDS-DIVERGE-OWNCONN", "to_type": "claim", "to_id": "CLM-CREAMER-EDGESET-MISMATCH", "relation": "depends_on", "evidence_ref": "The own-connectome reselection is the fix for the edge-set mismatch (only 47% of ported motifs are 2-hop in the LDS's own mask)."},
+    {"from_type": "claim", "from_id": "CLM-CREAMER-TWIN-LDS-DIVERGE-OWNCONN", "to_type": "experiment", "to_id": "EXP-CAUSAL2HOP", "relation": "supports", "evidence_ref": "Supplies EXP-CAUSAL2HOP's revised FAMILY-2 motif list (59 feedforward >=6-animal discriminators on the LDS's own connectome)."},
+    {"from_type": "claim", "from_id": "CLM-CREAMER-EDGESET-MISMATCH", "to_type": "claim", "to_id": "CLM-CREAMER-LDS-MODEL", "relation": "depends_on", "evidence_ref": "The mismatch is between the LDS's own fitted mask (2165 nonzero) and the Cook/frozen_twin connectome OBRI enumerated motifs on."},
+    {"from_type": "claim", "from_id": "CLM-CREAMER-MEASURED-VS-INFERRED", "to_type": "claim", "to_id": "CLM-CREAMER-LDS-MODEL", "relation": "depends_on", "evidence_ref": "The measured-vs-inferred trace decomposes exactly this model: measured mask + Randi responses vs EM-inferred weights/gain/latents/f."},
+    {"from_type": "claim", "from_id": "CLM-CREAMER-MEASURED-VS-INFERRED", "to_type": "claim", "to_id": "CLM-RANDI-CORE-ATLAS", "relation": "depends_on", "evidence_ref": "The MEASURED input the LDS is fit on is Randi's measured atlas responses (CLM-RANDI-CORE-ATLAS)."},
+    {"from_type": "claim", "from_id": "CLM-CREAMER-HELDOUT-AXIS", "to_type": "claim", "to_id": "CLM-CREAMER-LDS-MODEL", "relation": "depends_on", "evidence_ref": "The held-out-axis discrepancy is about the LDS's hold_out='worm' (animal) regime + in-model multi-hop decomposition."},
+    {"from_type": "claim", "from_id": "CLM-CREAMER-HELDOUT-AXIS", "to_type": "experiment", "to_id": "EXP-SNSR-02", "relation": "supports", "evidence_ref": "Frames why SNSR-02's held-out-IDENTITY + hop-stratified axis is strictly harder than and not comparable to Creamer's held-out-ANIMAL regime."},
+    {"from_type": "claim", "from_id": "CLM-CREAMER-PREPRINT-CAVEAT", "to_type": "publication", "to_id": "10.1101/2024.09.22.614271", "relation": "depends_on", "evidence_ref": "The caveat pins the venue/status of the source: bioRxiv v3 2025-09-26, NOT peer-reviewed (PMID 41040343 / PMC12485687)."}
+  ]
+}

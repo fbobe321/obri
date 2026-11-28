@@ -19,7 +19,7 @@
 
 ## Method (`experiments/EXP-HUM03/`)
 - `acquire.py` — resumable HTTP-Range download of the 7 amplitude files (reuses the organism-agnostic
-  `obri.living.fly_nwb` streaming loader / DANDI asset resolution).
+  `projectv.living.fly_nwb` streaming loader / DANDI asset resolution).
 - `analyze.py` — pulse detection + evoked-response measurement; writes `results.json`.
   - **Pulse detection:** threshold the stim-current monitor at 0.5·|max| across the FULL recording and
     group crossings. The stim monitor **scales linearly with amplitude** (0.001 V/µA: 5 µA→0.005 V …

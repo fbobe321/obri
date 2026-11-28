@@ -50,10 +50,10 @@ import run_pl07 as P          # noqa: E402  READ-ONLY: build_subcompartment, _an
 import run_bv01 as B          # noqa: E402  READ-ONLY: assert_frozen, gradient, AXIS, _slope, _sign
 import run_pl14 as PL         # noqa: E402  READ-ONLY: score_mapping (decoupled-sign)
 import mappings as M          # noqa: E402  READ-ONLY: map_decoupled_sign
-from obri.circuits.mushroom_body import (  # noqa: E402  READ-ONLY
+from projectv.circuits.mushroom_body import (  # noqa: E402  READ-ONLY
     MBModel, MBParams, extract_circuit, make_odor,
 )
-from obri.circuits.plastic_synapse import PlasticityParams, baseline_gain_weights  # noqa: E402
+from projectv.circuits.plastic_synapse import PlasticityParams, baseline_gain_weights  # noqa: E402
 
 from obri_rc import VERSION  # noqa: E402
 from obri_rc import tasks_stahl_gradient as T  # noqa: E402
@@ -212,7 +212,7 @@ def main():
             "experiments/EXP-BV01/{run_bv01,stahl_target,stahl_summary_target,results_bv01}",
             "experiments/EXP-PL14/{run_pl14,mappings}",
             "experiments/EXP-PL07/run_pl07", "experiments/EXP-PL09/unified_rule",
-            "obri/circuits/{mushroom_body,plastic_synapse}",
+            "projectv/circuits/{mushroom_body,plastic_synapse}",
         ],
         "leakage_check": {"passed": ok_leak, "detail": leak_detail},
         "generated": datetime.now(timezone.utc).isoformat(),

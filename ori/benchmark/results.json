@@ -1,0 +1,839 @@
+{
+  "corpus_size": 84,
+  "n_questions": 14,
+  "n_duplicate_detection": 4,
+  "retrievers": {
+    "bm25_keyword": {
+      "overall": {
+        "1": {
+          "hit_rate": 0.786,
+          "recall": 0.315
+        },
+        "3": {
+          "hit_rate": 0.857,
+          "recall": 0.744
+        },
+        "5": {
+          "hit_rate": 0.929,
+          "recall": 0.821
+        },
+        "mrr": 0.844,
+        "n": 14
+      },
+      "duplicate_detection": {
+        "1": {
+          "hit_rate": 1.0,
+          "recall": 0.375
+        },
+        "3": {
+          "hit_rate": 1.0,
+          "recall": 0.75
+        },
+        "5": {
+          "hit_rate": 1.0,
+          "recall": 0.833
+        },
+        "mrr": 1.0,
+        "n": 4
+      },
+      "lookup": {
+        "1": {
+          "hit_rate": 0.7,
+          "recall": 0.292
+        },
+        "3": {
+          "hit_rate": 0.8,
+          "recall": 0.742
+        },
+        "5": {
+          "hit_rate": 0.9,
+          "recall": 0.817
+        },
+        "mrr": 0.782,
+        "n": 10
+      },
+      "per_question": [
+        {
+          "qid": "Q01",
+          "type": "lookup",
+          "first_gt_rank": 2,
+          "by_k": {
+            "1": {
+              "hit": false,
+              "recall": 0.0
+            },
+            "3": {
+              "hit": true,
+              "recall": 1.0
+            },
+            "5": {
+              "hit": true,
+              "recall": 1.0
+            }
+          },
+          "top5": [
+            "EXP-CELEGANS00",
+            "F-CELEGANS01-FALSIFIED",
+            "EXP-CELEGANS01",
+            "F-AXIS-C",
+            "F-CELEGANS01-MARGINAL"
+          ]
+        },
+        {
+          "qid": "Q02",
+          "type": "lookup",
+          "first_gt_rank": 14,
+          "by_k": {
+            "1": {
+              "hit": false,
+              "recall": 0.0
+            },
+            "3": {
+              "hit": false,
+              "recall": 0.0
+            },
+            "5": {
+              "hit": false,
+              "recall": 0.0
+            }
+          },
+          "top5": [
+            "EXP-ALLEN01",
+            "EXP-HUM10",
+            "F-NO-HUMAN-BRAIN",
+            "EXP-IBL00",
+            "EXP-ALLEN00"
+          ]
+        },
+        {
+          "qid": "Q03",
+          "type": "lookup",
+          "first_gt_rank": 1,
+          "by_k": {
+            "1": {
+              "hit": true,
+              "recall": 0.5
+            },
+            "3": {
+              "hit": true,
+              "recall": 1.0
+            },
+            "5": {
+              "hit": true,
+              "recall": 1.0
+            }
+          },
+          "top5": [
+            "F-FISH-OPEN-ACCESS",
+            "EXP-FISH00",
+            "EXP-ANAT00",
+            "EXP-ANAT01-ANAT02",
+            "EXP-ALLEN00"
+          ]
+        },
+        {
+          "qid": "Q04",
+          "type": "lookup",
+          "first_gt_rank": 1,
+          "by_k": {
+            "1": {
+              "hit": true,
+              "recall": 0.3333333333333333
+            },
+            "3": {
+              "hit": true,
+              "recall": 1.0
+            },
+            "5": {
+              "hit": true,
+              "recall": 1.0
+            }
+          },
+          "top5": [
+            "EXP-PL18",
+            "F-AXIS-C",
+            "EXP-SYNTH-EPG3",
+            "EXP-CHKPT01",
+            "EXP-FLY12"
+          ]
+        },
+        {
+          "qid": "Q05",
+          "type": "lookup",
+          "first_gt_rank": 1,
+          "by_k": {
+            "1": {
+              "hit": true,
+              "recall": 0.25
+            },
+            "3": {
+              "hit": true,
+              "recall": 0.75
+            },
+            "5": {
+              "hit": true,
+              "recall": 1.0
+            }
+          },
+          "top5": [
+            "F-PRESERVATION-GAP",
+            "EXP-BWSI05",
+            "EXP-BWSI04",
+            "F-STRUCTURE-INSUFFICIENT",
+            "EXP-ALLEN01"
+          ]
+        },
+        {
+          "qid": "Q06",
+          "type": "lookup",
+          "first_gt_rank": 1,
+          "by_k": {
+            "1": {
+              "hit": true,
+              "recall": 0.3333333333333333
+            },
+            "3": {
+              "hit": true,
+              "recall": 0.6666666666666666
+            },
+            "5": {
+              "hit": true,
+              "recall": 0.6666666666666666
+            }
+          },
+          "top5": [
+            "F-CROSS-DAY-FAILS",
+            "EXP-AJILE12",
+            "EXP-NL04",
+            "EXP-IBL01",
+            "EXP-CHKPT-REAL"
+          ]
+        },
+        {
+          "qid": "Q07",
+          "type": "lookup",
+          "first_gt_rank": 1,
+          "by_k": {
+            "1": {
+              "hit": true,
+              "recall": 0.5
+            },
+            "3": {
+              "hit": true,
+              "recall": 1.0
+            },
+            "5": {
+              "hit": true,
+              "recall": 1.0
+            }
+          },
+          "top5": [
+            "EXP-BWSI03",
+            "F-SCALAR-WEIGHT-INSUFFICIENT",
+            "EXP-GN04-GN05",
+            "EXP-CHKPT05",
+            "EXP-ANAT00"
+          ]
+        },
+        {
+          "qid": "Q08",
+          "type": "lookup",
+          "first_gt_rank": 1,
+          "by_k": {
+            "1": {
+              "hit": true,
+              "recall": 0.5
+            },
+            "3": {
+              "hit": true,
+              "recall": 1.0
+            },
+            "5": {
+              "hit": true,
+              "recall": 1.0
+            }
+          },
+          "top5": [
+            "EXP-BWSI01",
+            "F-MEMORY-SILENT-STATE",
+            "EXP-BWSI07",
+            "EXP-BWSI02",
+            "F-IDENTITY-DISCARDABLE"
+          ]
+        },
+        {
+          "qid": "Q09",
+          "type": "lookup",
+          "first_gt_rank": 4,
+          "by_k": {
+            "1": {
+              "hit": false,
+              "recall": 0.0
+            },
+            "3": {
+              "hit": false,
+              "recall": 0.0
+            },
+            "5": {
+              "hit": true,
+              "recall": 0.5
+            }
+          },
+          "top5": [
+            "EXP-CELEGANS00",
+            "F-NO-HUMAN-BRAIN",
+            "EXP-BWSI05",
+            "EXP-ALLEN01",
+            "F-CELEGANS01-GATE4"
+          ]
+        },
+        {
+          "qid": "Q10",
+          "type": "lookup",
+          "first_gt_rank": 1,
+          "by_k": {
+            "1": {
+              "hit": true,
+              "recall": 0.5
+            },
+            "3": {
+              "hit": true,
+              "recall": 1.0
+            },
+            "5": {
+              "hit": true,
+              "recall": 1.0
+            }
+          },
+          "top5": [
+            "EXP-NI04",
+            "F-TAUCA-CALCIUM",
+            "EXP-HUM08",
+            "EXP-FLY08b",
+            "EXP-FLY09"
+          ]
+        },
+        {
+          "qid": "Q11",
+          "type": "duplicate_detection",
+          "first_gt_rank": 1,
+          "by_k": {
+            "1": {
+              "hit": true,
+              "recall": 0.5
+            },
+            "3": {
+              "hit": true,
+              "recall": 1.0
+            },
+            "5": {
+              "hit": true,
+              "recall": 1.0
+            }
+          },
+          "top5": [
+            "EXP-CELEGANS01",
+            "F-CELEGANS01-FALSIFIED",
+            "EXP-CELEGANS00",
+            "F-PRESERVATION-GAP",
+            "EXP-CHKPT02"
+          ]
+        },
+        {
+          "qid": "Q12",
+          "type": "duplicate_detection",
+          "first_gt_rank": 1,
+          "by_k": {
+            "1": {
+              "hit": true,
+              "recall": 0.3333333333333333
+            },
+            "3": {
+              "hit": true,
+              "recall": 0.3333333333333333
+            },
+            "5": {
+              "hit": true,
+              "recall": 0.6666666666666666
+            }
+          },
+          "top5": [
+            "EXP-PL18",
+            "EXP-FLY16",
+            "EXP-TC06",
+            "EXP-CHKPT01",
+            "EXP-PL02"
+          ]
+        },
+        {
+          "qid": "Q13",
+          "type": "duplicate_detection",
+          "first_gt_rank": 1,
+          "by_k": {
+            "1": {
+              "hit": true,
+              "recall": 0.3333333333333333
+            },
+            "3": {
+              "hit": true,
+              "recall": 0.6666666666666666
+            },
+            "5": {
+              "hit": true,
+              "recall": 0.6666666666666666
+            }
+          },
+          "top5": [
+            "EXP-CHKPT01",
+            "F-IDENTITY-DISCARDABLE",
+            "EXP-BWSI02",
+            "EXP-BWSI01",
+            "EXP-CHKPT02"
+          ]
+        },
+        {
+          "qid": "Q14",
+          "type": "duplicate_detection",
+          "first_gt_rank": 1,
+          "by_k": {
+            "1": {
+              "hit": true,
+              "recall": 0.3333333333333333
+            },
+            "3": {
+              "hit": true,
+              "recall": 1.0
+            },
+            "5": {
+              "hit": true,
+              "recall": 1.0
+            }
+          },
+          "top5": [
+            "EXP-NEWDATA01",
+            "EXP-NEWDATA02",
+            "F-CONNECTOME-LOSES-CUE",
+            "EXP-ALLEN01",
+            "F-TAUCA-CALCIUM"
+          ]
+        }
+      ]
+    },
+    "tfidf_semantic": {
+      "overall": {
+        "1": {
+          "hit_rate": 0.786,
+          "recall": 0.315
+        },
+        "3": {
+          "hit_rate": 0.929,
+          "recall": 0.685
+        },
+        "5": {
+          "hit_rate": 1.0,
+          "recall": 0.845
+        },
+        "mrr": 0.871,
+        "n": 14
+      },
+      "duplicate_detection": {
+        "1": {
+          "hit_rate": 1.0,
+          "recall": 0.375
+        },
+        "3": {
+          "hit_rate": 1.0,
+          "recall": 0.667
+        },
+        "5": {
+          "hit_rate": 1.0,
+          "recall": 0.75
+        },
+        "mrr": 1.0,
+        "n": 4
+      },
+      "lookup": {
+        "1": {
+          "hit_rate": 0.7,
+          "recall": 0.292
+        },
+        "3": {
+          "hit_rate": 0.9,
+          "recall": 0.692
+        },
+        "5": {
+          "hit_rate": 1.0,
+          "recall": 0.883
+        },
+        "mrr": 0.82,
+        "n": 10
+      },
+      "per_question": [
+        {
+          "qid": "Q01",
+          "type": "lookup",
+          "first_gt_rank": 2,
+          "by_k": {
+            "1": {
+              "hit": false,
+              "recall": 0.0
+            },
+            "3": {
+              "hit": true,
+              "recall": 0.5
+            },
+            "5": {
+              "hit": true,
+              "recall": 1.0
+            }
+          },
+          "top5": [
+            "EXP-CELEGANS00",
+            "F-CELEGANS01-FALSIFIED",
+            "F-AXIS-C",
+            "EXP-CELEGANS01",
+            "EXP-ANAT01-ANAT02"
+          ]
+        },
+        {
+          "qid": "Q02",
+          "type": "lookup",
+          "first_gt_rank": 2,
+          "by_k": {
+            "1": {
+              "hit": false,
+              "recall": 0.0
+            },
+            "3": {
+              "hit": true,
+              "recall": 0.3333333333333333
+            },
+            "5": {
+              "hit": true,
+              "recall": 0.3333333333333333
+            }
+          },
+          "top5": [
+            "EXP-IBL00",
+            "F-SUBJECT-IDENTITY",
+            "EXP-NL01-NL02-NL03",
+            "EXP-NL04",
+            "EXP-ALLEN01"
+          ]
+        },
+        {
+          "qid": "Q03",
+          "type": "lookup",
+          "first_gt_rank": 1,
+          "by_k": {
+            "1": {
+              "hit": true,
+              "recall": 0.5
+            },
+            "3": {
+              "hit": true,
+              "recall": 1.0
+            },
+            "5": {
+              "hit": true,
+              "recall": 1.0
+            }
+          },
+          "top5": [
+            "F-FISH-OPEN-ACCESS",
+            "EXP-FISH00",
+            "EXP-ANAT00",
+            "EXP-ALLEN00",
+            "EXP-ANAT01-ANAT02"
+          ]
+        },
+        {
+          "qid": "Q04",
+          "type": "lookup",
+          "first_gt_rank": 1,
+          "by_k": {
+            "1": {
+              "hit": true,
+              "recall": 0.3333333333333333
+            },
+            "3": {
+              "hit": true,
+              "recall": 0.6666666666666666
+            },
+            "5": {
+              "hit": true,
+              "recall": 1.0
+            }
+          },
+          "top5": [
+            "EXP-PL18",
+            "F-AXIS-C",
+            "EXP-NEWDATA01",
+            "EXP-SYNTH-EPG3",
+            "EXP-ANAT01-ANAT02"
+          ]
+        },
+        {
+          "qid": "Q05",
+          "type": "lookup",
+          "first_gt_rank": 1,
+          "by_k": {
+            "1": {
+              "hit": true,
+              "recall": 0.25
+            },
+            "3": {
+              "hit": true,
+              "recall": 0.75
+            },
+            "5": {
+              "hit": true,
+              "recall": 1.0
+            }
+          },
+          "top5": [
+            "EXP-BWSI05",
+            "F-PRESERVATION-GAP",
+            "EXP-BWSI04",
+            "F-STRUCTURE-INSUFFICIENT",
+            "EXP-BWSI06B"
+          ]
+        },
+        {
+          "qid": "Q06",
+          "type": "lookup",
+          "first_gt_rank": 1,
+          "by_k": {
+            "1": {
+              "hit": true,
+              "recall": 0.3333333333333333
+            },
+            "3": {
+              "hit": true,
+              "recall": 0.6666666666666666
+            },
+            "5": {
+              "hit": true,
+              "recall": 1.0
+            }
+          },
+          "top5": [
+            "F-CROSS-DAY-FAILS",
+            "EXP-NL04",
+            "EXP-AJILE12",
+            "F-CROSS-DAY-RECOVERABLE",
+            "EXP-IBL01"
+          ]
+        },
+        {
+          "qid": "Q07",
+          "type": "lookup",
+          "first_gt_rank": 1,
+          "by_k": {
+            "1": {
+              "hit": true,
+              "recall": 0.5
+            },
+            "3": {
+              "hit": true,
+              "recall": 1.0
+            },
+            "5": {
+              "hit": true,
+              "recall": 1.0
+            }
+          },
+          "top5": [
+            "EXP-BWSI03",
+            "F-SCALAR-WEIGHT-INSUFFICIENT",
+            "EXP-CHKPT-REAL",
+            "EXP-GN04-GN05",
+            "F-PRESERVATION-GAP"
+          ]
+        },
+        {
+          "qid": "Q08",
+          "type": "lookup",
+          "first_gt_rank": 1,
+          "by_k": {
+            "1": {
+              "hit": true,
+              "recall": 0.5
+            },
+            "3": {
+              "hit": true,
+              "recall": 1.0
+            },
+            "5": {
+              "hit": true,
+              "recall": 1.0
+            }
+          },
+          "top5": [
+            "F-MEMORY-SILENT-STATE",
+            "EXP-BWSI01",
+            "EXP-BWSI07",
+            "F-IDENTITY-DISCARDABLE",
+            "EXP-CHKPT01"
+          ]
+        },
+        {
+          "qid": "Q09",
+          "type": "lookup",
+          "first_gt_rank": 5,
+          "by_k": {
+            "1": {
+              "hit": false,
+              "recall": 0.0
+            },
+            "3": {
+              "hit": false,
+              "recall": 0.0
+            },
+            "5": {
+              "hit": true,
+              "recall": 0.5
+            }
+          },
+          "top5": [
+            "F-NO-HUMAN-BRAIN",
+            "EXP-CELEGANS00",
+            "EXP-HUM03",
+            "F-CELEGANS01-GATE4",
+            "EXP-ALLEN01"
+          ]
+        },
+        {
+          "qid": "Q10",
+          "type": "lookup",
+          "first_gt_rank": 1,
+          "by_k": {
+            "1": {
+              "hit": true,
+              "recall": 0.5
+            },
+            "3": {
+              "hit": true,
+              "recall": 1.0
+            },
+            "5": {
+              "hit": true,
+              "recall": 1.0
+            }
+          },
+          "top5": [
+            "EXP-NI04",
+            "F-TAUCA-CALCIUM",
+            "EXP-HUM08",
+            "EXP-TC05",
+            "EXP-FLY08b"
+          ]
+        },
+        {
+          "qid": "Q11",
+          "type": "duplicate_detection",
+          "first_gt_rank": 1,
+          "by_k": {
+            "1": {
+              "hit": true,
+              "recall": 0.5
+            },
+            "3": {
+              "hit": true,
+              "recall": 1.0
+            },
+            "5": {
+              "hit": true,
+              "recall": 1.0
+            }
+          },
+          "top5": [
+            "F-CELEGANS01-FALSIFIED",
+            "EXP-CELEGANS01",
+            "EXP-CELEGANS00",
+            "F-PRESERVATION-GAP",
+            "EXP-CHKPT02"
+          ]
+        },
+        {
+          "qid": "Q12",
+          "type": "duplicate_detection",
+          "first_gt_rank": 1,
+          "by_k": {
+            "1": {
+              "hit": true,
+              "recall": 0.3333333333333333
+            },
+            "3": {
+              "hit": true,
+              "recall": 0.3333333333333333
+            },
+            "5": {
+              "hit": true,
+              "recall": 0.6666666666666666
+            }
+          },
+          "top5": [
+            "EXP-PL18",
+            "EXP-FLY16",
+            "EXP-ANAT01-ANAT02",
+            "EXP-CHKPT01",
+            "EXP-SYNTH-EPG3"
+          ]
+        },
+        {
+          "qid": "Q13",
+          "type": "duplicate_detection",
+          "first_gt_rank": 1,
+          "by_k": {
+            "1": {
+              "hit": true,
+              "recall": 0.3333333333333333
+            },
+            "3": {
+              "hit": true,
+              "recall": 0.6666666666666666
+            },
+            "5": {
+              "hit": true,
+              "recall": 0.6666666666666666
+            }
+          },
+          "top5": [
+            "EXP-CHKPT01",
+            "F-IDENTITY-DISCARDABLE",
+            "EXP-NEWDATA01",
+            "EXP-CHKPT-REAL",
+            "EXP-CHKPT02"
+          ]
+        },
+        {
+          "qid": "Q14",
+          "type": "duplicate_detection",
+          "first_gt_rank": 1,
+          "by_k": {
+            "1": {
+              "hit": true,
+              "recall": 0.3333333333333333
+            },
+            "3": {
+              "hit": true,
+              "recall": 0.6666666666666666
+            },
+            "5": {
+              "hit": true,
+              "recall": 0.6666666666666666
+            }
+          },
+          "top5": [
+            "EXP-NEWDATA01",
+            "EXP-NEWDATA02",
+            "EXP-NI04",
+            "F-TAUCA-CALCIUM",
+            "EXP-ANAT01-ANAT02"
+          ]
+        }
+      ]
+    }
+  }
+}

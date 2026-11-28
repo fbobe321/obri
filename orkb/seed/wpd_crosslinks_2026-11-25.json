@@ -1,0 +1,97 @@
+{
+  "_about": "WP-D (B1-readiness) provenance-graph enrichment: wires 11 previously-orphaned Wave-1/2 (Shiu 2024, Randi 2023) primary-source claims into the claim_relationship graph, mirroring the dependency-resolution + measured-vs-inferred discipline established by Waves 4-8. RELATIONSHIPS ONLY (no new claims/publications): every from_id/to_id below already exists in ORKB. Idempotent (NOT-EXISTS-guarded in orkb/ingest_shiu2024.upsert_relationship); re-runs insert 0 rows.",
+  "_provenance": {
+    "author": "WP-D agent, OBRI B1-readiness campaign",
+    "date": "2026-11-25",
+    "method": "Audit of claim_relationship coverage found 11 external-source claims (publication_id set) with no graph edges. Edges below follow the established directional patterns: (a) a *-LIMITATIONS claim depends_on the CORE/framework claim it scopes; (b) a measured-vs-inferred trace depends_on BOTH its MEASURED-arm and its INFERRED/MODEL-arm claim; (c) a CORE atlas depends_on its own scope-limitation claims; (d) an assumption/omission claim supports the F-mechanism it bears on; (e) a measured confirmation claim supports the core result it validates. No claim rows are inserted or mutated.",
+    "verification": "Every from_id and to_id confirmed present via orkb_ro before authoring; mechanism ids F2-F6 confirmed in orkb.mechanism."
+  },
+  "publications": [],
+  "datasets": [],
+  "models": [],
+  "experiments": [],
+  "reviews": [],
+  "claims": [],
+  "relationships": [
+    {
+      "from_type": "claim", "from_id": "CLM-RANDI-MEASURED-VS-INFERRED", "to_type": "claim", "to_id": "CLM-RANDI-CORE-ATLAS", "relation": "depends_on",
+      "evidence_ref": "MEASURED arm of the Randi dependency-trace: stimulated-neuron identity + NeuroPAL neuron identity + dF/F calcium responses are the measured facts the trace decomposes (the core atlas)."
+    },
+    {
+      "from_type": "claim", "from_id": "CLM-RANDI-MEASURED-VS-INFERRED", "to_type": "claim", "to_id": "CLM-RANDI-KERNELS", "relation": "depends_on",
+      "evidence_ref": "INFERRED/MODEL-PREDICTED arm of the trace: the functional edge weights/kernels (and monosynaptic-vs-polysynaptic attribution, sign, causal route) are model-derived, not measured. Mirrors CLM-CREAMER-MEASURED-VS-INFERRED's measured+inferred decomposition."
+    },
+    {
+      "from_type": "claim", "from_id": "CLM-RANDI-EXTRASYNAPTIC", "to_type": "claim", "to_id": "CLM-RANDI-CORE-ATLAS", "relation": "depends_on",
+      "evidence_ref": "The 53 candidate purely-extrasynaptic functional pairs (unc-31 probe) are measured within the same signal-propagation atlas; the extrasynaptic finding rests on the core atlas."
+    },
+    {
+      "from_type": "claim", "from_id": "CLM-RANDI-EXTRASYNAPTIC", "to_type": "mechanism", "to_id": "F2", "relation": "supports",
+      "evidence_ref": "MEASURED evidence that extrasynaptic (dense-core-vesicle/neuropeptide) signalling drives neural dynamics and that measured function exceeds the chemical/electrical wiring diagram -- directly populates biofidelity row F2 (extrasynaptic/neuropeptide/neuromodulatory signalling)."
+    },
+    {
+      "from_type": "claim", "from_id": "CLM-RANDI-CORE-ATLAS", "to_type": "claim", "to_id": "CLM-RANDI-IMMOBILIZED-CALCIUM", "relation": "depends_on",
+      "evidence_ref": "The atlas's validity scope rests on its W1/W2 measurement walls (calcium not spikes; immobilized-but-awake; pooled across animals by identity). Same directionality as the existing CLM-RANDI-CORE-ATLAS depends_on CLM-RANDI-STIM-ONLY-NO-SILENCING edge."
+    },
+    {
+      "from_type": "claim", "from_id": "CLM-DISCREP-DECODE-NOT-MEMORY", "to_type": "claim", "to_id": "CLM-RANDI-CORE-ATLAS", "relation": "depends_on",
+      "evidence_ref": "The binding distinction (atlas/twin prediction is DECODING, not reconstruction of wiring/single-synapse weights/memory) is about what the measured Randi atlas is; it rests on the core atlas being a measured, across-animal-pooled calcium object."
+    },
+    {
+      "from_type": "claim", "from_id": "CLM-DISCREP-HELDOUT-HYGIENE", "to_type": "claim", "to_id": "CLM-RANDI-CORE-ATLAS", "relation": "depends_on",
+      "evidence_ref": "Randi holds nothing out (it is a measured atlas) -- one of the three distinct held-out axes the hygiene guard separates; rests on the core-atlas characterization."
+    },
+    {
+      "from_type": "claim", "from_id": "CLM-DISCREP-HELDOUT-HYGIENE", "to_type": "claim", "to_id": "CLM-CREAMER-LDS-MODEL", "relation": "depends_on",
+      "evidence_ref": "Creamer's LDS holds out whole ANIMALS (80 train / 30 test) -- the second of the three held-out axes the guard separates from OBRI's hold-stimulated-identity-by-hop axis."
+    },
+    {
+      "from_type": "claim", "from_id": "CLM-SHIU-CORE-RESULT", "to_type": "claim", "to_id": "CLM-SHIU-SINGLE-WSYN", "relation": "depends_on",
+      "evidence_ref": "The Shiu core participation-classification result rests on a model with exactly ONE global free parameter (Wsyn=0.275 mV, no per-edge weight fitting); the core result depends on this single-scalar calibration."
+    },
+    {
+      "from_type": "claim", "from_id": "CLM-SHIU-SINGLE-WSYN", "to_type": "mechanism", "to_id": "F4", "relation": "supports",
+      "evidence_ref": "The single-global-scale / no-per-edge-weight fact is the Drosophila exemplar of biofidelity row F4 (functional synaptic strengths: efficacy != count): the count-based connectome carries no measured per-edge weight, so Shiu substitutes one scalar."
+    },
+    {
+      "from_type": "claim", "from_id": "CLM-DISCREP-SCALE-VS-OBRI", "to_type": "claim", "to_id": "CLM-SHIU-SINGLE-WSYN", "relation": "depends_on",
+      "evidence_ref": "The discrepancy (Shiu one global Wsyn vs OBRI per-edge graded weights) rests on the single-scalar fact; it is the comparison built directly on CLM-SHIU-SINGLE-WSYN."
+    },
+    {
+      "from_type": "claim", "from_id": "CLM-DISCREP-SCALE-VS-OBRI", "to_type": "mechanism", "to_id": "F4", "relation": "supports",
+      "evidence_ref": "Consistent with the binding gap: count-based connectome weight alone is insufficient for dynamics -- supports biofidelity row F4 (functional strengths != count)."
+    },
+    {
+      "from_type": "claim", "from_id": "CLM-SHIU-LIMITATIONS", "to_type": "claim", "to_id": "CLM-SHIU-CORE-RESULT", "relation": "depends_on",
+      "evidence_ref": "Authors' acknowledged scope scopes the core model result (same pattern as CLM-C302-LIMITATIONS depends_on CLM-C302-FRAMEWORK and CLM-CENGEN-LIMITATIONS depends_on CLM-CENGEN-RECEPTOR-EXPRESSION)."
+    },
+    {
+      "from_type": "claim", "from_id": "CLM-SHIU-LIMITATIONS", "to_type": "mechanism", "to_id": "F2", "relation": "supports",
+      "evidence_ref": "Shiu model omission ledger: explicitly does not account for long-range neuropeptides -- F2 (extrasynaptic/neuropeptide signalling) is unrepresented in the model."
+    },
+    {
+      "from_type": "claim", "from_id": "CLM-SHIU-LIMITATIONS", "to_type": "mechanism", "to_id": "F3", "relation": "supports",
+      "evidence_ref": "Shiu model omission ledger: treats every neuron as an identical spiking LIF unit; ignores morphology and neurotransmitter-receptor-specific dynamics; non-spiking neurons unmodelled -- bears on F3 (realistic neuron dynamics)."
+    },
+    {
+      "from_type": "claim", "from_id": "CLM-SHIU-LIMITATIONS", "to_type": "mechanism", "to_id": "F5", "relation": "supports",
+      "evidence_ref": "Shiu model omission ledger: does not account for internal state -- F5 (internal state / learning / plasticity) unrepresented."
+    },
+    {
+      "from_type": "claim", "from_id": "CLM-SHIU-LIMITATIONS", "to_type": "mechanism", "to_id": "F6", "relation": "supports",
+      "evidence_ref": "Shiu model omission ledger: does not account for gap junctions -- F6 (electrical gap junctions) unrepresented."
+    },
+    {
+      "from_type": "claim", "from_id": "CLM-SHIU-OPTO-SCREEN", "to_type": "claim", "to_id": "CLM-SHIU-CORE-RESULT", "relation": "supports",
+      "evidence_ref": "Independent MEASURED confirmation: unbiased SEZ split-GAL4 screen (>90% participation-classification accuracy, 10/11 predicted-activate elicited rostrum extension; 4/95 predicted-negative) supports the Shiu core participation-classification result."
+    },
+    {
+      "from_type": "claim", "from_id": "CLM-SHIU-IR94E-AVERSIVE", "to_type": "claim", "to_id": "CLM-SHIU-CORE-RESULT", "relation": "supports",
+      "evidence_ref": "A confirmed model prediction (Ir94e GRNs inhibit proboscis extension, optogenetically verified) -- a MEASURED instance supporting the predictive validity of the Shiu core result."
+    },
+    {
+      "from_type": "claim", "from_id": "CLM-SHIU-L1-NOT-L2", "to_type": "claim", "to_id": "CLM-SHIU-CORE-RESULT", "relation": "depends_on",
+      "evidence_ref": "The claim-level scoping (scored endpoint is participation CLASSIFICATION L1, not time-resolved dynamics L2 nor whole-brain emulation L3) characterizes exactly what the core result does and does not claim; it rests on the core result."
+    }
+  ]
+}

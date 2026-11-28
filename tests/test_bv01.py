@@ -44,7 +44,7 @@ def test_summary_fallback_loads_and_validates():
 
 
 def test_auto_ingest_prefers_real_loader(monkeypatch):
-    """If obri.living.stahl_loader exposes a recognised entry point, the SAME interface uses
+    """If projectv.living.stahl_loader exposes a recognised entry point, the SAME interface uses
     it (fidelity inherited), proving the pipeline auto-ingests real Stahl data when it lands."""
     fake = {
         "compartments": ["gamma1", "gamma2", "gamma3", "gamma4", "gamma5"],
@@ -52,9 +52,9 @@ def test_auto_ingest_prefers_real_loader(monkeypatch):
         "appetitive": {"release_change_sign": [1, 1, 0, -1, -1], "slope_sign": -1},
     }
     import types
-    mod = types.ModuleType("obri.living.stahl_loader")
+    mod = types.ModuleType("projectv.living.stahl_loader")
     mod.load_stahl_target = lambda: fake  # type: ignore
-    monkeypatch.setitem(sys.modules, "obri.living.stahl_loader", mod)
+    monkeypatch.setitem(sys.modules, "projectv.living.stahl_loader", mod)
     t = ST.load_stahl_target(prefer="auto")
     assert t["source"] == "stahl_loader.load_stahl_target"
     assert t["fidelity"] == "raw"  # defaulted for a real loader

@@ -1,0 +1,3 @@
+# Run artifacts (SYNTHETIC sweep output) — code + report are committed, data is not.
+outputs/
+__pycache__/

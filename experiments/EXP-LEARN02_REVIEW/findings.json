@@ -1,0 +1,66 @@
+{
+ "review": "EXP-LEARN02_REVIEW",
+ "target": "EXP-LEARN02 (better biological learning target: single-trial task-EVOKED 44-region dF/F maps + kinematics, DANDI 001425)",
+ "reviewer": "OBRI Independent Reviewer (did NOT implement EXP-LEARN02)",
+ "date": "2026-11-17",
+ "prd": "v2.3 Program E / Continuation Workstream C",
+ "review_type": "GATE-FAIL / preserved negative (no positive claim; STEP 2 NOT run)",
+ "bottom_line": "GATE-FAIL is SOUND; sharper-negative framing is HONEST (understated), needs only 2 MINOR qualifications. The load-bearing gate-(c) FAIL is correctly computed AND robust to a stronger UV-residualization control the reviewer ran (blue<->sr_gain partial r=0.22<0.3). STOP rather than run STEP 2 is justified. 0 BLOCKER, 0 MAJOR, 5 MINOR.",
+ "pytest": "13 passed, 0 failed (.venv/bin/python -m pytest tests/test_learn02.py -q)",
+ "checks": [
+  {
+   "id": 1,
+   "name": "Gate (a) SIGNAL is real, not leakage; better than LEARN01",
+   "severity": "OK",
+   "evidence": "Split-half map r=0.9639 vs region-shuffle null 0.0115 (committed JSON; RESULTS cites 0.977/0.98 -> mismatch, see consistency). Held-out-TRIAL decode: interleaved within-session 2-fold (no trial in both), train-only standardization, label-shuffle(train) null. RT R2=0.0471 vs -0.103; lever R2=0.0332 vs -0.113. Evoked/baseline windows fixed to pull_onset, independent of decoded kinematic -> not circular. Materially > LEARN01 (all R2<=0). Real."
+  },
+  {
+   "id": 2,
+   "name": "Gate (c) FAIL justified (load-bearing / highest-risk)",
+   "severity": "OK (SOUND)",
+   "evidence": "Only behaviour-tracking neural change is amplitude (blue<->sr_gain r=0.6815, learners +0.0229 vs non-learners -0.0166) but blue_mean_abs 0.0205 < UV 0.0335 -> fails UV; experiment explicitly refuses to credit amplitude (bleaching-prone). Drift-robust rescues also fail fairly: pattern blue 0.01363 < UV 0.01604 (track r=-0.35), decodability track r=0.228<0.3. Gate rule robust_tracks AND robust_beats_uv; robust_beats_uv=False -> FAIL (recomputed, matches). UV surrogate = same pipeline as reviewed LEARN01. REVIEWER-RUN STRONGER CONTROL: regress UV out of blue (doc-named future work) -> blue<->sr_gain partial r=0.219 / residual r=0.112 <0.3 => CONFIRMS the FAIL, does not flip it. STOP justified: STEP 2 correction is built on the drift-confounded across-day map and would only reproduce a confounded-negative (confirmatory, not informative).",
+   "verdict": "The gate-(c) FAIL honestly follows and is MORE robust than the magnitude-only control shows. Stop is the correct call."
+  },
+  {
+   "id": 3,
+   "name": "Gate (e) persistence / subject identifiability",
+   "severity": "OK (one MINOR caveat)",
+   "evidence": "Leave-one-session-out nearest-subject-template (template excludes held-out session) -> 0.75 (30/40) vs chance 0.125 = 6x; within-subject across-day map r=0.881. No trivial session-identity leak. SOUND. Caveat: cross_subject_map_r=0.756 is high -> maps are largely a shared stereotyped forelimb/motor map; subject-specific increment is a modest 0.125 correlation gap and 6x identifiability may partly reflect stable anatomy/ROI-alignment/expression, not a functional memory trace. Doc correctly does not claim memory/engram."
+  },
+  {
+   "id": 4,
+   "name": "Leakage / held-out integrity",
+   "severity": "OK (1 MINOR candor)",
+   "evidence": "Held-out trials interleaved within session (no trial in both), ridge mu/sd train-only; cross-session train-earlier->predict-LATEST day; LOSO whole-subject-out; nulls correct; UV surrogate same pipeline; fits inside folds; NO fake-session splits (by trial-fold/day/subject only); deterministic (seeded rng, sessions sorted before iteration). MINOR: gate (b) PASS leans on a razor-thin cross-session R2=+0.0078 (LOSO negative) -> near-absent generalization; reinforces the negative."
+  },
+  {
+   "id": 5,
+   "name": "Framing honesty: 'sharper negative - drift not weak target'; evidence-ceiling",
+   "severity": "OK (qualify, 2 MINOR)",
+   "evidence": "Supported and understated: target real (0.96/R2>0/0.88/6x) > LEARN01; obstacle is drift (UV<->sr_gain r=-0.86; partial corr kills blue signal). Q1 (MINOR): gate-fail (STEP 2 never ran) is a feasibility-ceiling negative, a different KIND than LEARN01's ran-and-failed experiment; 'sharper' is legit as obstacle-localization, keep that distinction crisp. Q2 (MINOR): 'photobleaching' label over-specified -> blue/UV anti-correlated (r=-0.70), not co-directional bleaching; call it 'isosbestic-captured behaviour-aligned non-neural across-day confound'. Evidence-ceiling honesty OK: not_claimed={causal,individual-memory-state,single-neuron/synaptic,engram,mind-upload}; mesoscale!=single-neuron, decoding!=memory, 'evoked map is a functional response not a stored weight' explicit. No creep."
+  },
+  {
+   "id": 6,
+   "name": "Provenance / data safety",
+   "severity": "OK",
+   "evidence": "3 tracked files (exp_learn02.py, result_learn02.json, tests/test_learn02.py); no .nwb/.h5/.hdf5 committed; 2 unrelated .npz belong to other experiments. Streamed 1.5 GB (< 4 GB test ceiling); raw ~18 GB stacks never materialized; derived cache in /tmp only. CC-BY-4.0, OpenAccess token-free, subject=mouse (no PII)."
+  }
+ ],
+ "consistency_nit": "RESULTS split-half reliability 0.977/'0.98' does NOT match committed JSON 0.9639; every OTHER narrative number matches JSON exactly -> cite 0.964.",
+ "reviewer_verified": [
+  "pytest tests/test_learn02.py -q -> 13 passed",
+  "Recomputed all gate (a)/(c)/(e) numbers from committed JSON -> reconcile exactly",
+  "Ran UV-residualization stronger control: blue~UV r=-0.70, UV~sr_gain r=-0.86, partial blue~sr_gain|UV=0.219, residual=0.112 -> confirms gate-(c) FAIL",
+  "Read exp_learn02.py end-to-end: train-only standardization, within-session interleaved folds, cross-session/LOSO splits, same-pipeline UV surrogate, deterministic sorted iteration, no raw-stack reads, hard-gate short-circuit",
+  "git ls-files + large-file grep: 3 tracked files, no committed data; targets clean vs HEAD; did NOT re-run streaming experiment"
+ ],
+ "corrections_for_director": [
+  "MINOR consistency: reconcile split-half reliability (RESULTS 0.977/0.98 vs committed JSON 0.9639); cite committed value.",
+  "MINOR mechanistic-label: replace 'photobleaching' with 'isosbestic-captured behaviour-aligned non-neural across-day confound' (blue/UV anti-correlated, not co-bleaching).",
+  "MINOR/STRENGTHEN: add the UV-residualization / partial-correlation result (blue~sr_gain|UV=0.22<0.3) to RESULTS+JSON to make the gate-(c) control airtight.",
+  "MINOR candor: note gate (b) PASSES only on a razor-thin +0.008 cross-session R2 (LOSO negative); reinforces the negative.",
+  "MINOR framing: keep gate-fail (feasibility ceiling) vs ran-and-failed-experiment distinction crisp; note gate-(e) subject-specific increment is modest (0.881 vs 0.756) and may partly reflect stable anatomy."
+ ],
+ "severity_tally": {"BLOCKER": 0, "MAJOR": 0, "MINOR": 5, "OK": 6},
+ "verdict": "GATE-FAIL SOUND; sharper-negative framing HONEST (understated) with 2 MINOR qualifications; gate-(c) STOP JUSTIFIED and robust to a stronger control; no mind-upload/engram/synaptic creep."
+}

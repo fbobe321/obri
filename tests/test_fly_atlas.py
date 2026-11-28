@@ -1,4 +1,4 @@
-"""Unit tests for obri/living/fly_atlas.py (OBRI EXP-FLY07 anatomical registration).
+"""Unit tests for projectv/living/fly_atlas.py (OBRI EXP-FLY07 anatomical registration).
 
 Tests the registration primitives (anatomical normalization, shared grid binning,
 cross-modality voxel assignment) and, when the FlyWire annotation table is present, the
@@ -12,7 +12,7 @@ import os
 import numpy as np
 import pytest
 
-from obri.living import fly_atlas as fa
+from projectv.living import fly_atlas as fa
 
 HAVE = fa.annotations_available()
 req = pytest.mark.skipif(not HAVE, reason="FlyWire annotation table not downloaded (gitignored)")

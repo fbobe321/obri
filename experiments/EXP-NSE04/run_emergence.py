@@ -60,7 +60,7 @@ SIG_KEYS = [
 
 def load_base(parquet):
     try:
-        from obri.scaling import graph_expand as gx  # repo layout
+        from projectv.scaling import graph_expand as gx  # repo layout
     except Exception:
         import graph_expand as gx  # standalone (e.g. a staging dir on a CUDA GPU host)
     return gx.load_real_connectome(parquet, release="630")

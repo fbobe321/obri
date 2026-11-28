@@ -1,0 +1,131 @@
+{
+  "experiment": "EXP-IBL00",
+  "title": "IBL Brain-Wide Map: access verification, licensing, longitudinal suitability & feasible-experiment design (PRD v2.3 Workstream A, Milestone M1)",
+  "date": "2026-11-17",
+  "agent": "OBRI Agent A (recon)",
+  "evidence_class": "data_characterization (NOT a modeling result; no biological fit, no decoding result claimed)",
+  "probe_type": "bounded metadata only via ONE-api REST (remote mode, small limits). No bulk download. Uses the PUBLIC read-only openalyx server with the published public credentials (NOT a bypass of access controls).",
+  "scripts": [
+    "experiments/EXP-IBL00/ibl_access_probe.py",
+    "experiments/EXP-IBL00/ibl_longitudinal_probe.py"
+  ],
+  "clients_installed": ["ONE-api==3.6.2 (into .venv; NOT committed)", "iblutil==1.20.0, boto3==1.44.5, numba==0.68.1 (deps; NOT committed)"],
+  "disk_used": "0 bytes of bulk data; metadata REST only. ONE cache dir created but no datasets pulled.",
+
+  "access_verification": {
+    "status": "PROVEN OPEN",
+    "connection": {
+      "client": "ONE(base_url='https://openalyx.internationalbrainlab.org', username='intbrainlab', password='international', silent=True)",
+      "note": "username 'intbrainlab' is REQUIRED (ONE-api 3.6.2 raises 'No Alyx username' if omitted); the public password is 'international'. These are the documented public read-only credentials.",
+      "result": "connect=ok, mode=remote. Authenticated against the public Alyx; REST queries returned data.",
+      "elapsed_s_for_full_probe": 11.9
+    },
+    "proven_queries": {
+      "bwm_sessions_tag_2022_Q4_IBL_et_al_BWM": 354,
+      "bwm_insertions_tag_2022_Q4_IBL_et_al_BWM": 547,
+      "repeated_site_insertions_tag_2022_Q2_IBL_et_al_RepeatedSite": 83,
+      "example_session_eid": "ae8787b1-4229-4d56-b0c2-566b61a25b77",
+      "example_session_n_datasets": 241,
+      "example_session_has_spikes": true,
+      "example_neural_datasets_present": ["spikes.times.npy", "spikes.clusters.npy", "spikes.depths.npy", "spikes.templates.npy", "clusters.metrics.pqt", "clusters.waveforms.npy", "channels.brainLocationIds_ccf_2017.npy", "channels.mlapdv.npy", "electrodeSites.localCoordinates.npy", "passingSpikes.table.pqt", "drift.um.npy", "_spikeglx_ephysData_g0_t0.imec0.ap.meta"],
+      "example_behavioral_datasets_present": ["_ibl_trials.table.pqt (choice/stimulus side/contrast/feedback/reaction time)", "leftCamera/rightCamera times + DLC/lightningPose pose", "ROIMotionEnergy", "_ibl_passivePeriods.intervalsTable.csv (passive replay block)", "wheel (velocity/position) available via trials/wheel datasets"]
+    },
+    "aws_s3_route": {
+      "bucket": "s3://ibl-brain-wide-map-public",
+      "arn": "arn:aws:s3:::ibl-brain-wide-map-public",
+      "region": "us-east-1",
+      "access": "ANONYMOUS, no AWS account, not requester-pays (AWS Open Data registry). Alternative bulk route to the same data ONE resolves.",
+      "registry": "https://registry.opendata.aws/ibl-brain-wide-map/"
+    },
+    "public_subset_vs_paper_scale": {
+      "public_openalyx_bwm_subset_as_probed": "354 sessions / 547 insertions under tag 2022_Q4_IBL_et_al_BWM (the first public BWM freeze this session queried).",
+      "published_paper_scale": "454 sessions (>=400 trials) / 699 probe insertions / 139 mice / 621,733 units (75,708 well-isolated) in the Nature 2025 BWM paper. A newer 2025 data-release tag exists (docs.internationalbrainlab.org/notebooks_external/2025_data_release_brainwidemap.html). Scale note from task (459/699) matches the paper order of magnitude.",
+      "interpretation": "Public access is PROVEN at >=354 sessions / 547 probes; the full released map is larger. Ample for a bounded experiment."
+    }
+  },
+
+  "license": {
+    "value": "CC-BY-4.0",
+    "status": "VERIFIED",
+    "sources": ["AWS Open Data registry (ibl-brain-wide-map) lists 'CC-BY 4.0'", "Nature 2025 BWM paper Creative Commons BY 4.0", "IBL data policy"],
+    "obligations": "Reuse/sharing/adaptation permitted WITH attribution to the International Brain Laboratory. No redistribution beyond CC-BY terms. Cite the dataset + paper. Mouse data only -> no human PII; mouse nicknames (e.g. KS096) are animal IDs, not PII.",
+    "attribution_citation": "IBL et al., 'A brain-wide map of neural activity during complex behaviour', Nature (2025), doi:10.1038/s41586-025-09235-0; dataset via https://registry.opendata.aws/ibl-brain-wide-map."
+  },
+
+  "longitudinal_availability_verdict": {
+    "verdict": "PARTIAL — same-animal MULTI-SESSION yes; same-neuron CHRONIC tracking across days NO.",
+    "same_animal_multi_session": {
+      "answer": "YES (proven)",
+      "evidence": "Of 115 distinct subjects in the probed public BWM subset, 87 have >1 BWM session AND >1 distinct recording DAY. Max 9 sessions/subject; distribution top = [9,8,8,8,7,7,7,7,6,6,6,6,5,5,5]. Examples: KS096 recorded on 5 days (2022-06-15,16,17,20,21); NR_0020 on 4 days (2022-05-08..11); PL015 spans 2022-02 to 2022-07.",
+      "caveat": "Multi-session includes (a) multiple DAYS and (b) multiple PROBES within one day (e.g. KS094 sessions with probe00+probe01). Both are genuine repeated measurements FROM THE SAME ANIMAL."
+    },
+    "same_neuron_chronic_tracking": {
+      "answer": "NO",
+      "evidence": [
+        "The Nature 2025 BWM paper states recordings are ACUTE: a fresh Neuropixels insertion per session following a grid tiling the brain. No cross-day unit identity is maintained.",
+        "Trajectory coordinates verified for 3 multi-day subjects (KS096, KS094, NR_0020): insertions on different days target DIFFERENT stereotaxic coordinates (brain tiling), not the same probe track. e.g. NR_0020 2022-05-08 probe00 planned (x=-2243, y=-2000) is the repeated-site coord, while its other probes/days sit at different coordinates (x~-1900..-2839, y~-2150..-2792).",
+        "There is therefore no same-animal, same-location, cross-day re-recording of the SAME neurons in the public BWM metadata."
+      ]
+    },
+    "repeated_site_cross_animal": {
+      "answer": "YES but CROSS-ANIMAL (not longitudinal within animal)",
+      "evidence": "83 insertions tagged 2022_Q2_IBL_et_al_RepeatedSite target the SAME canonical coordinate (approx x=-2243 AP, y=-2000 ML, 15 deg) across many DIFFERENT animals. This is a reproducibility sampling of the SAME brain location across independent animals/probes — NOT the same neurons, NOT within-animal continuity.",
+      "do_not_collapse": "Different animals and different probe insertions MUST NOT be equated with longitudinal continuity. This dataset supports REPRESENTATIONAL reproducibility across independent samplings, not synaptic/neuronal re-identification."
+    },
+    "implication_for_cross_session_checkpoint": "A literal same-neuron functional-checkpoint-and-recreate experiment across days is NOT possible with IBL BWM (acute recordings). What IS possible and strong: a POPULATION/REPRESENTATION-level stability test — is a region's low-dimensional task representation reproducible enough across sessions (same animal, different neurons) and across animals (repeated site) to serve as a reusable, region-level functional checkpoint that generalizes to held-out sessions/animals and held-out behavioral conditions."
+  },
+
+  "published_baseline_to_reproduce": {
+    "primary": {
+      "paper": "IBL et al., 'A brain-wide map of neural activity during complex behaviour', Nature 2025, doi:10.1038/s41586-025-09235-0",
+      "reproducible_results": [
+        "Population decoding of stimulus side / choice / feedback / movement from per-region spiking, with region-level significance vs a null (impostor/pseudo-session null).",
+        "Single-cell task-variable encoding (fraction of neurons significant per region); choice ~4% of neurons; feedback near-ubiquitous; movement decodable from 81% of reportable areas."
+      ]
+    },
+    "reproducibility_dataset": {
+      "paper": "IBL et al., 'Reproducibility of in vivo electrophysiological measurements in mice' (reproducible-ephys / Repeated Site), eLife 2024 (and brainwidemap repeated-site release).",
+      "why": "The 83-insertion repeated-site set is the canonical IBL reproducibility benchmark at a FIXED coordinate across labs/animals — the natural baseline for a 'is the representation stable across independent samplings' checkpoint claim.",
+      "tag": "2022_Q2_IBL_et_al_RepeatedSite"
+    },
+    "code": "brainbox / iblatlas / the public BrainWideMap repo (int-brain-lab/paper-brain-wide-map) provide the published decoding + null pipelines."
+  },
+
+  "proposed_experiment": {
+    "id": "EXP-IBL01 (proposed; NOT run here)",
+    "name": "Cross-session functional-checkpoint stability of a region-level neural representation",
+    "one_line": "Determine which components of a measured population representation of a task variable are stable enough, across independent sessions/animals at a fixed region, to constitute a reusable functional checkpoint — tested against strong stimulus/behavioral/statistical baselines, with partial-channel reconstruction and held-out behavioral-condition generalization.",
+    "falsifiable_hypothesis": "H1: A compact (low-dimensional) representational geometry of a task variable (stimulus side and/or choice) in a target region (e.g. a well-sampled visual/thalamic/midbrain area, or the repeated-site column) is reproducible ACROSS sessions/animals: a checkpoint (region-level decoder/subspace) fit on a set of sessions predicts the task variable on HELD-OUT sessions/animals ABOVE a pseudo-session null AND above stimulus-only / wheel-movement-only / population-average baselines. H0 (null to reject): cross-session generalization is no better than those baselines, i.e. the representation is session-idiosyncratic and NOT a reusable checkpoint.",
+    "design": {
+      "data_unit": "Per (region x session) population: spikes.times/clusters binned into trial-aligned peri-event rasters; trial labels from _ibl_trials.table.pqt (signed contrast/stimulus side, choice, feedback, reaction time); wheel velocity as a behavioral confound regressor.",
+      "checkpoint_object": "A region-level 'functional checkpoint' = {low-dim representational subspace (PCA/demixed-PCA or a cross-validated linear decoder) + its stability/uncertainty summary}. It is a COMPACT NEURAL-STATE REPRESENTATION, explicitly NOT synaptic weights and NOT memory.",
+      "cross_session_scheme": "Leave-session-out and leave-animal-out: fit the checkpoint on a subset of same-region sessions, test prediction on fully held-out sessions/animals. Two tiers: (T1) repeated-site column (same coordinate, cross-animal) -> cleanest same-region test; (T2) same-animal multi-session (different neurons each day) -> does within-animal representation transfer across days despite neuron turnover.",
+      "partial_channel_reconstruction": "Hold out a random subset of a session's channels/units at test time; measure how much of the task-variable representation is recoverable from the remaining channels (robustness-to-channel-loss axis). This is RECONSTRUCTION OF A MISSING RECORDING CHANNEL, explicitly NOT reconstruction of a missing neuron/synapse.",
+      "held_out_behavioral_condition_generalization": "Fit on easy contrasts / one block bias, test on hard/zero contrast and the opposite block (and passive-replay stimulus block). Tests whether the checkpoint encodes a transferable representation vs an overfit condition-specific map."
+    },
+    "baselines_to_beat": [
+      "Pseudo-session / impostor null (IBL-standard: shuffle trial labels respecting block structure) — the significance floor.",
+      "Stimulus-only predictor (predict from the known stimulus, no neural data) — controls task-structure leakage.",
+      "Wheel/movement-only predictor — controls the fact that choice is confounded by movement (IBL movement signal is widespread).",
+      "Population-average / mean-rate-only (no geometry).",
+      "Within-session cross-validated ceiling (same-session train/test) — the upper reference the cross-session checkpoint is measured against (gap = session idiosyncrasy)."
+    ],
+    "evidence_ceiling": "cross_session_biological_generalization (a decoding / state-estimation result). This is the HIGHEST class attainable here. It is NOT causal_biological_validation (no perturbation), NOT individual_specific_memory_state_preservation, NOT a synaptic-weight recovery, NOT a mind-upload claim. Decoding != memory; reconstructed channel != reconstructed neuron/synapse.",
+    "information_barrier": "IBL BWM cannot answer same-NEURON cross-day persistence (acute recordings, no cross-day unit identity) or synaptic-weight questions (extracellular spikes only). The irreducible barrier: what is session-/neuron-specific vs region-general is only separable at the POPULATION/representation level, never at the single-synapse level, from this data.",
+    "uncertainty_handling": "Report cross-session generalization with confidence intervals from (a) session/animal bootstrap and (b) the pseudo-session null distribution; separate measured vs inferred vs unidentifiable components of the checkpoint; preserve negative/failed regions (regions where no stable cross-session representation exists are a RESULT, not a bug).",
+    "stopping_conditions": [
+      "STOP-success: a pre-registered region shows cross-session (and cross-animal repeated-site) decoding significantly above the pseudo-session null AND above all simpler baselines on held-out sessions, with the held-out-condition generalization gap quantified.",
+      "STOP-null: after the pre-registered region set, no region beats the baselines cross-session -> report 'no reusable functional checkpoint at the population level for these variables' (a valid negative; do NOT keep sweeping regions to manufacture a hit).",
+      "STOP-data-blocked: if trial counts / unit yields per held-out region fall below a pre-set power threshold, mark data-blocked rather than over-interpret.",
+      "STOP-scope: never escalate a decoding result to a memory / synaptic / upload claim; never split ONE session into fake 'sessions' to inflate cross-session N (PRD NL03 rule)."
+    ],
+    "bounded_data_plan": "Pull ONLY: _ibl_trials.table.pqt + spikes.times/clusters/depths + clusters.metrics + channels.brainLocationIds for a handful of repeated-site insertions and a few multi-day same-animal subjects. Spike tables are ~tens-hundreds MB per probe; cap total < a few GB. NO raw ap.cbin (~GB each), NO video, NO whole-release pull."
+  },
+
+  "blockers": [
+    "No same-NEURON cross-day data in IBL BWM (acute recordings). A literal same-neuron functional-checkpoint-recreate experiment is DATA-BLOCKED here; the feasible experiment is population/representation-level (above). For same-neuron chronic tracking, a different dataset (chronic Neuropixels, e.g. Steinmetz/Allen chronic, or BCI datasets in Program B) is required.",
+    "The public openalyx subset probed exposes 354 sessions / 547 insertions under the 2022_Q4 tag; the full 454/699 release and the 2025 tag may require the current release tag — verify the exact tag before a run (not a blocker to access, a bounding detail).",
+    "ONE-api requires username='intbrainlab' (not just password) — documented but easy to miss.",
+    "Raw datasets are large (per-probe ap.cbin ~GB; full release ~TB) — must stay bounded (spike tables + trials only)."
+  ]
+}

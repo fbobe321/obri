@@ -22,7 +22,7 @@ for p in (ROOT, os.path.join(ROOT, "experiments", "EXP-PL16"),
         sys.path.insert(0, p)
 
 import run_pl16 as R  # noqa: E402
-from obri.circuits.plastic_synapse import PlasticityParams, baseline_gain_weights  # noqa: E402
+from projectv.circuits.plastic_synapse import PlasticityParams, baseline_gain_weights  # noqa: E402
 
 
 def test_partial_spearman_controls_for_weight():
@@ -69,7 +69,7 @@ def test_generative_separation_on_real_population():
     """On the REAL connectome boutons, H_conflate gives ~0 partial rho and H_decouple gives a
     strongly nonzero partial rho -- the statistic separates them (the preregistered claim)."""
     import run_pl07 as P
-    from obri.circuits.mushroom_body import extract_circuit
+    from projectv.circuits.mushroom_body import extract_circuit
     circ = extract_circuit(); ann = P._annotations()
     cs, axs = [], []
     for n in R.AXIS:

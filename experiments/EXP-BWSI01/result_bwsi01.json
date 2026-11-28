@@ -1,0 +1,715 @@
+{
+  "experiment": "EXP-BWSI01",
+  "title": "Measurement-channel sufficiency ladder (B1) + activation-vs-stored-memory dissociation (B3) -- inferring a behaviour-reproducing checkpoint from OBSERVABLES",
+  "project": "OBRI Biological Weight & State Identification (BWSI), milestones B1 + B3",
+  "evidence_class": "synthetic_validation / in-silico checkpoint-&-measurement sufficiency",
+  "e3_biological": "not_evaluable (synthetic engineering-feasibility; biological validity data-blocked)",
+  "question": "BWSI Question B (in silico): the MINIMUM MEASUREMENT CHANNEL whose observables let an inference reconstruct a checkpoint that retains the modelled circuit's learned behaviour + unseen-input generalization. NOT BWSI Question A (where real biological memories are stored), which is DATA-BLOCKED.",
+  "biological_validity_gap": "This is checkpoint/measurement SUFFICIENCY for a MODELLED circuit's behaviour and the identifiability structure of the model. It does NOT establish where real biological memories live, nor that the NPU/SPU variables capture a real neuron/synapse (data-blocked). NO mind-upload / captured-a-mind / biological-reconstruction claim is made.",
+  "information_barrier": "Every inference for a rung below L-full receives ONLY that rung's observables + the known naive baseline w0; it NEVER receives the latent learned gain g. observe() is the measurement apparatus (it sees g_true); infer_*() see only observables. Per-seed self-check info_barrier_ghat_ne_gtrue confirms L1/L2 g_hat are not copies of g_true.",
+  "no_external_data": true,
+  "no_human_to_fly_transfer": true,
+  "frozen_reused_readonly": [
+    "experiments/EXP-PL01/baseline.py",
+    "experiments/EXP-PL04/run_pl04.py",
+    "experiments/EXP-PL18/generic_mb.py",
+    "experiments/EXP-CHKPT01/chkpt.py",
+    "experiments/EXP-CHKPT03/exp_chkpt03.py",
+    "projectv/circuits/plastic_synapse.py"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_trials": 12,
+  "rule": "three_factor",
+  "probe_swaps_observed": [
+    0.15,
+    0.35,
+    0.55,
+    0.75
+  ],
+  "held_out_swaps_generalization": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "circuit_counts": {
+    "PN": 263,
+    "KC": 4032,
+    "MBON": 2,
+    "DAN": 2,
+    "edges_PN_KC": 16083,
+    "edges_KC_MBON": 4214,
+    "edges_DAN_MBON": 4
+  },
+  "full_reference": {
+    "discrimination": {
+      "mean": 0.044308,
+      "ci95_halfwidth": 0.005591,
+      "ci95": [
+        0.038716,
+        0.049899
+      ],
+      "n": 5
+    },
+    "csplus_pct": {
+      "mean": -70.449089,
+      "ci95_halfwidth": 0.061117,
+      "ci95": [
+        -70.510205,
+        -70.387972
+      ],
+      "n": 5
+    },
+    "gradient_slope": {
+      "mean": 87.699102,
+      "ci95_halfwidth": 8.77841,
+      "ci95": [
+        78.920692,
+        96.477513
+      ],
+      "n": 5
+    },
+    "gradient_spearman": {
+      "mean": 0.988571,
+      "ci95_halfwidth": 0.0224,
+      "ci95": [
+        0.966171,
+        1.010971
+      ],
+      "n": 5
+    }
+  },
+  "baselines": {
+    "no_observation_prior": {
+      "discrimination": {
+        "mean": -0.002299,
+        "ci95_halfwidth": 0.008902,
+        "ci95": [
+          -0.0112,
+          0.006603
+        ],
+        "n": 5
+      },
+      "note": "naive g=1 (inference saw nothing)"
+    },
+    "random_reinit_g": {
+      "discrimination": {
+        "mean": -0.002333,
+        "ci95_halfwidth": 0.007926,
+        "ci95": [
+          -0.010259,
+          0.005593
+        ],
+        "n": 5
+      },
+      "note": "trained-gain multiset permuted across all synapses (CHKPT01 shuffle-all)"
+    }
+  },
+  "B1_measurement_ladder": {
+    "L1_spikes": {
+      "retained_csplus_frac_vs_full": {
+        "mean": 0.470582,
+        "ci95_halfwidth": 0.0559,
+        "ci95": [
+          0.414681,
+          0.526482
+        ],
+        "n": 5
+      },
+      "csplus_pct": {
+        "mean": -33.150436,
+        "ci95_halfwidth": 3.923802,
+        "ci95": [
+          -37.074238,
+          -29.226634
+        ],
+        "n": 5
+      },
+      "discrimination": {
+        "mean": -0.00056,
+        "ci95_halfwidth": 0.004311,
+        "ci95": [
+          -0.004871,
+          0.003751
+        ],
+        "n": 5
+      },
+      "gradient_slope": {
+        "mean": 3.797648,
+        "ci95_halfwidth": 7.564125,
+        "ci95": [
+          -3.766477,
+          11.361773
+        ],
+        "n": 5
+      },
+      "gradient_spearman": {
+        "mean": -0.017143,
+        "ci95_halfwidth": 0.517387,
+        "ci95": [
+          -0.53453,
+          0.500244
+        ],
+        "n": 5
+      },
+      "mean_gen_frac": {
+        "mean": 0.98606,
+        "ci95_halfwidth": 0.036584,
+        "ci95": [
+          0.949476,
+          1.022645
+        ],
+        "n": 5
+      },
+      "wrong_sign_of_n": {
+        "wrong": 0,
+        "n": 5
+      },
+      "beats_no_observation_baseline": false,
+      "disc_vs_no_obs": {
+        "A_mean": -0.00056,
+        "B_mean": -0.002299,
+        "mean_diff_A_minus_B": 0.001738,
+        "ci95": [
+          -0.00333,
+          0.006806
+        ],
+        "direction": "TIE (CI includes 0)"
+      },
+      "beats_random_reinit_baseline": false,
+      "disc_vs_random_reinit": {
+        "A_mean": -0.00056,
+        "B_mean": -0.002333,
+        "mean_diff_A_minus_B": 0.001773,
+        "ci95": [
+          -0.002306,
+          0.005852
+        ],
+        "direction": "TIE (CI includes 0)"
+      },
+      "disc_vs_full": {
+        "A_mean": -0.00056,
+        "B_mean": 0.044308,
+        "mean_diff_A_minus_B": -0.044868,
+        "ci95": [
+          -0.048751,
+          -0.040985
+        ],
+        "direction": "B>A (CI excludes 0)"
+      },
+      "SUFFICIENT": false
+    },
+    "L2_spikes_code": {
+      "retained_csplus_frac_vs_full": {
+        "mean": 0.941573,
+        "ci95_halfwidth": 0.011608,
+        "ci95": [
+          0.929965,
+          0.953182
+        ],
+        "n": 5
+      },
+      "csplus_pct": {
+        "mean": -66.33238,
+        "ci95_halfwidth": 0.772301,
+        "ci95": [
+          -67.104681,
+          -65.560079
+        ],
+        "n": 5
+      },
+      "discrimination": {
+        "mean": 0.041849,
+        "ci95_halfwidth": 0.005201,
+        "ci95": [
+          0.036648,
+          0.04705
+        ],
+        "n": 5
+      },
+      "gradient_slope": {
+        "mean": 83.400948,
+        "ci95_halfwidth": 8.957054,
+        "ci95": [
+          74.443894,
+          92.358001
+        ],
+        "n": 5
+      },
+      "gradient_spearman": {
+        "mean": 0.942857,
+        "ci95_halfwidth": 0.061345,
+        "ci95": [
+          0.881512,
+          1.004202
+        ],
+        "n": 5
+      },
+      "mean_gen_frac": {
+        "mean": 0.425002,
+        "ci95_halfwidth": 0.03942,
+        "ci95": [
+          0.385582,
+          0.464422
+        ],
+        "n": 5
+      },
+      "wrong_sign_of_n": {
+        "wrong": 0,
+        "n": 5
+      },
+      "beats_no_observation_baseline": true,
+      "disc_vs_no_obs": {
+        "A_mean": 0.041849,
+        "B_mean": -0.002299,
+        "mean_diff_A_minus_B": 0.044148,
+        "ci95": [
+          0.039305,
+          0.048991
+        ],
+        "direction": "A>B (CI excludes 0)"
+      },
+      "beats_random_reinit_baseline": true,
+      "disc_vs_random_reinit": {
+        "A_mean": 0.041849,
+        "B_mean": -0.002333,
+        "mean_diff_A_minus_B": 0.044182,
+        "ci95": [
+          0.04006,
+          0.048305
+        ],
+        "direction": "A>B (CI excludes 0)"
+      },
+      "disc_vs_full": {
+        "A_mean": 0.041849,
+        "B_mean": 0.044308,
+        "mean_diff_A_minus_B": -0.002458,
+        "ci95": [
+          -0.002895,
+          -0.002021
+        ],
+        "direction": "B>A (CI excludes 0)"
+      },
+      "SUFFICIENT": true
+    },
+    "L3_paired_stim": {
+      "retained_csplus_frac_vs_full": {
+        "mean": 1.0,
+        "ci95_halfwidth": 0.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 5
+      },
+      "csplus_pct": {
+        "mean": -70.449089,
+        "ci95_halfwidth": 0.061117,
+        "ci95": [
+          -70.510205,
+          -70.387972
+        ],
+        "n": 5
+      },
+      "discrimination": {
+        "mean": 0.044308,
+        "ci95_halfwidth": 0.005591,
+        "ci95": [
+          0.038716,
+          0.049899
+        ],
+        "n": 5
+      },
+      "gradient_slope": {
+        "mean": 87.699102,
+        "ci95_halfwidth": 8.77841,
+        "ci95": [
+          78.920692,
+          96.477513
+        ],
+        "n": 5
+      },
+      "gradient_spearman": {
+        "mean": 0.988571,
+        "ci95_halfwidth": 0.0224,
+        "ci95": [
+          0.966171,
+          1.010971
+        ],
+        "n": 5
+      },
+      "mean_gen_frac": {
+        "mean": 0.420786,
+        "ci95_halfwidth": 0.03667,
+        "ci95": [
+          0.384116,
+          0.457457
+        ],
+        "n": 5
+      },
+      "wrong_sign_of_n": {
+        "wrong": 0,
+        "n": 5
+      },
+      "beats_no_observation_baseline": true,
+      "disc_vs_no_obs": {
+        "A_mean": 0.044308,
+        "B_mean": -0.002299,
+        "mean_diff_A_minus_B": 0.046606,
+        "ci95": [
+          0.042142,
+          0.05107
+        ],
+        "direction": "A>B (CI excludes 0)"
+      },
+      "beats_random_reinit_baseline": true,
+      "disc_vs_random_reinit": {
+        "A_mean": 0.044308,
+        "B_mean": -0.002333,
+        "mean_diff_A_minus_B": 0.046641,
+        "ci95": [
+          0.04286,
+          0.050421
+        ],
+        "direction": "A>B (CI excludes 0)"
+      },
+      "disc_vs_full": {
+        "A_mean": 0.044308,
+        "B_mean": 0.044308,
+        "mean_diff_A_minus_B": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "direction": "TIE (CI includes 0)"
+      },
+      "SUFFICIENT": true
+    },
+    "L4_ca_release": {
+      "retained_csplus_frac_vs_full": {
+        "mean": 1.0,
+        "ci95_halfwidth": 0.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 5
+      },
+      "csplus_pct": {
+        "mean": -70.449089,
+        "ci95_halfwidth": 0.061117,
+        "ci95": [
+          -70.510205,
+          -70.387972
+        ],
+        "n": 5
+      },
+      "discrimination": {
+        "mean": 0.044308,
+        "ci95_halfwidth": 0.005591,
+        "ci95": [
+          0.038716,
+          0.049899
+        ],
+        "n": 5
+      },
+      "gradient_slope": {
+        "mean": 87.699102,
+        "ci95_halfwidth": 8.77841,
+        "ci95": [
+          78.920692,
+          96.477513
+        ],
+        "n": 5
+      },
+      "gradient_spearman": {
+        "mean": 0.988571,
+        "ci95_halfwidth": 0.0224,
+        "ci95": [
+          0.966171,
+          1.010971
+        ],
+        "n": 5
+      },
+      "mean_gen_frac": {
+        "mean": 0.420786,
+        "ci95_halfwidth": 0.03667,
+        "ci95": [
+          0.384116,
+          0.457457
+        ],
+        "n": 5
+      },
+      "wrong_sign_of_n": {
+        "wrong": 0,
+        "n": 5
+      },
+      "beats_no_observation_baseline": true,
+      "disc_vs_no_obs": {
+        "A_mean": 0.044308,
+        "B_mean": -0.002299,
+        "mean_diff_A_minus_B": 0.046606,
+        "ci95": [
+          0.042142,
+          0.05107
+        ],
+        "direction": "A>B (CI excludes 0)"
+      },
+      "beats_random_reinit_baseline": true,
+      "disc_vs_random_reinit": {
+        "A_mean": 0.044308,
+        "B_mean": -0.002333,
+        "mean_diff_A_minus_B": 0.046641,
+        "ci95": [
+          0.04286,
+          0.050421
+        ],
+        "direction": "A>B (CI excludes 0)"
+      },
+      "disc_vs_full": {
+        "A_mean": 0.044308,
+        "B_mean": 0.044308,
+        "mean_diff_A_minus_B": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "direction": "TIE (CI includes 0)"
+      },
+      "SUFFICIENT": true
+    },
+    "L5_structure": {
+      "retained_csplus_frac_vs_full": {
+        "mean": 1.0,
+        "ci95_halfwidth": 0.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 5
+      },
+      "csplus_pct": {
+        "mean": -70.449089,
+        "ci95_halfwidth": 0.061117,
+        "ci95": [
+          -70.510205,
+          -70.387972
+        ],
+        "n": 5
+      },
+      "discrimination": {
+        "mean": 0.044308,
+        "ci95_halfwidth": 0.005591,
+        "ci95": [
+          0.038716,
+          0.049899
+        ],
+        "n": 5
+      },
+      "gradient_slope": {
+        "mean": 87.699102,
+        "ci95_halfwidth": 8.77841,
+        "ci95": [
+          78.920692,
+          96.477513
+        ],
+        "n": 5
+      },
+      "gradient_spearman": {
+        "mean": 0.988571,
+        "ci95_halfwidth": 0.0224,
+        "ci95": [
+          0.966171,
+          1.010971
+        ],
+        "n": 5
+      },
+      "mean_gen_frac": {
+        "mean": 0.420786,
+        "ci95_halfwidth": 0.03667,
+        "ci95": [
+          0.384116,
+          0.457457
+        ],
+        "n": 5
+      },
+      "wrong_sign_of_n": {
+        "wrong": 0,
+        "n": 5
+      },
+      "beats_no_observation_baseline": true,
+      "disc_vs_no_obs": {
+        "A_mean": 0.044308,
+        "B_mean": -0.002299,
+        "mean_diff_A_minus_B": 0.046606,
+        "ci95": [
+          0.042142,
+          0.05107
+        ],
+        "direction": "A>B (CI excludes 0)"
+      },
+      "beats_random_reinit_baseline": true,
+      "disc_vs_random_reinit": {
+        "A_mean": 0.044308,
+        "B_mean": -0.002333,
+        "mean_diff_A_minus_B": 0.046641,
+        "ci95": [
+          0.04286,
+          0.050421
+        ],
+        "direction": "A>B (CI excludes 0)"
+      },
+      "disc_vs_full": {
+        "A_mean": 0.044308,
+        "B_mean": 0.044308,
+        "mean_diff_A_minus_B": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "direction": "TIE (CI includes 0)"
+      },
+      "SUFFICIENT": true
+    }
+  },
+  "B1_lowest_sufficient_rung": "L2_spikes_code",
+  "B1_insufficient_rungs": [
+    "L1_spikes"
+  ],
+  "B1_structure_marginal_value_over_L2": {
+    "discrimination_L2struct_minus_L2": {
+      "A_mean": 0.041228,
+      "B_mean": 0.041849,
+      "mean_diff_A_minus_B": -0.000621,
+      "ci95": [
+        -0.001149,
+        -9.3e-05
+      ],
+      "direction": "B>A (CI excludes 0)"
+    },
+    "gradient_slope_L2struct_minus_L2": {
+      "A_mean": 82.598535,
+      "B_mean": 83.400948,
+      "mean_diff_A_minus_B": -0.802412,
+      "ci95": [
+        -2.105794,
+        0.500969
+      ],
+      "direction": "TIE (CI includes 0)"
+    },
+    "note": "matched-class sparsity prior on the spikes+code channel; MARGINAL on the clean depression-only signal (already sparse) -- an honest negative. It would matter for a noisier channel. L5's decisive structural value is axis-C: with the class known the exact KC->MBON identity can be DROPPED (CHKPT01/CHKPT03)."
+  },
+  "B1_l4_decomposition": {
+    "max_effective_weight_reconstruction_error": 0.0,
+    "decomposition_recovered": true,
+    "note": "L4's Ca/release proxy recovers the pre/post decomposition (efficacy = postsynaptic gain * release*contacts); for the READOUT it ties L3 (redundant), but it is indispensable for FURTHER learning / SPU weight decomposition (B4). Reported as a conditional, as CHKPT01 did for the traces."
+  },
+  "B3_activation_vs_stored_memory": {
+    "arm_a_keep_persistent_g_hide_activation": {
+      "discrimination": {
+        "mean": 0.044308,
+        "ci95_halfwidth": 0.005591,
+        "ci95": [
+          0.038716,
+          0.049899
+        ],
+        "n": 5
+      },
+      "gradient_slope": {
+        "mean": 87.699102,
+        "ci95_halfwidth": 8.77841,
+        "ci95": [
+          78.920692,
+          96.477513
+        ],
+        "n": 5
+      },
+      "csplus_pct": {
+        "mean": -70.449089,
+        "ci95_halfwidth": 0.061117,
+        "ci95": [
+          -70.510205,
+          -70.387972
+        ],
+        "n": 5
+      },
+      "vs_full_discrimination": {
+        "A_mean": 0.044308,
+        "B_mean": 0.044308,
+        "mean_diff_A_minus_B": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "direction": "TIE (CI includes 0)"
+      },
+      "behaviour_retained": true
+    },
+    "arm_b_keep_activation_hide_persistent_g": {
+      "discrimination": {
+        "mean": -0.002299,
+        "ci95_halfwidth": 0.008902,
+        "ci95": [
+          -0.0112,
+          0.006603
+        ],
+        "n": 5
+      },
+      "gradient_slope": {
+        "mean": 0.0,
+        "ci95_halfwidth": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 5
+      },
+      "vs_full_discrimination": {
+        "A_mean": -0.002299,
+        "B_mean": 0.044308,
+        "mean_diff_A_minus_B": -0.046606,
+        "ci95": [
+          -0.05107,
+          -0.042142
+        ],
+        "direction": "B>A (CI excludes 0)"
+      },
+      "vs_no_obs_discrimination": {
+        "A_mean": -0.002299,
+        "B_mean": -0.002299,
+        "mean_diff_A_minus_B": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "direction": "TIE (CI includes 0)"
+      },
+      "snapshot_energy_mean": 1590.6279,
+      "behaviour_lost": true
+    },
+    "conclusion": "the learned memory lives in the SILENT-PERSISTENT synaptic state (g): keeping g while discarding ALL dynamic activation RETAINS behaviour; keeping an activation snapshot while resetting g to naive LOSES it (behaviour collapses to the no-observation/naive level). The current activation is neither necessary nor sufficient for the memory. Load-bearing explicit form of CHKPT01's 'NPU dynamic state discardable'."
+  },
+  "headline": {
+    "lowest_sufficient_channel": "L2_spikes_code",
+    "why_lower_rungs_fail": "L1 (spikes only) observes only the per-compartment MBON readout, NOT which KCs fired, so the inference can recover an effective per-compartment depression but cannot LOCALIZE it to the CS+-active KC->MBON synapses -- it is forced to a uniform column scaling that depresses CS+, CS- and novel odors alike. The latent it cannot resolve is the KC-SPECIFIC STRUCTURE of the change (the design matrix / which synapses store the memory): CS+/CS- discrimination and the overlap-graded generalization gradient are lost.",
+    "why_L2_suffices": "Observing the KC CODE supplies the (linear) design matrix, so a minimum-norm fit of the observed MBON readout CHANGE attributes the depression to the specific active KC->MBON synapses -> discrimination and the overlap-graded generalization gradient are RETAINED (ties the full checkpoint within CI), beating both PL18 baselines. L3-L5 then refine magnitude to near-exact (direct per-edge weight) and add the pre/post decomposition + the matched-class structure that licenses dropping the exact KC->MBON identity (axis-C).",
+    "B3": "the learned memory lives in the SILENT-PERSISTENT synaptic state (g): keeping g while discarding ALL dynamic activation RETAINS behaviour; keeping an activation snapshot while resetting g to naive LOSES it (behaviour collapses to the no-observation/naive level). The current activation is neither necessary nor sufficient for the memory. Load-bearing explicit form of CHKPT01's 'NPU dynamic state discardable'."
+  },
+  "honesty": {
+    "no_refit_no_leakage": "the generalization gradient is read on HELD-OUT unseen odors (HELD_SWAPS, distinct values + seeds) disjoint from the probe battery the inference observes; no quantity is fit to a target then scored against it; regularizers default to the naive gain.",
+    "competent_generic_discipline": "L5's identity-drop rests on CHKPT01/CHKPT03's axis-C competent class-matched generic (reused read-only), not a scramble null.",
+    "three_factor_wrong_sign_note": "three_factor is depression-only, so CS+ wrong-sign is structurally ~0; the sufficiency bar is discrimination + a positive overlap-graded gradient that BEATS the random-reinit and no-observation baselines.",
+    "negatives_preserved": "L1 insufficiency is the key reported negative; structure's marginal value over L2 on the clean signal is ~0 (reported, not hidden); L4 is redundant for readout (conditional).",
+    "question_A_data_blocked": "where REAL biological memories are stored is NOT answered here; that needs experimental recordings and is data-blocked."
+  },
+  "runtime_s": 77.61,
+  "status": "completed"
+}

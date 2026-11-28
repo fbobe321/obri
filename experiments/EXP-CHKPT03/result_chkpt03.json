@@ -1,0 +1,4992 @@
+{
+  "experiment": "EXP-CHKPT03",
+  "title": "C3 generalization + measured PN->KC indispensability (consistency vs identity) on a trained MB compartment",
+  "project": "OBRI Biological Checkpoint Project (C3 generalization; PN->KC minimality)",
+  "evidence_class": "synthetic_validation / in-silico checkpoint-sufficiency",
+  "e3_biological": "not_evaluable (synthetic engineering-feasibility; biological validity data-blocked)",
+  "biological_validity_gap": "This measures, IN SILICO on a MODELLED circuit, whether a reconstructed minimal checkpoint GENERALIZES to unseen inputs (C3), and MEASURES which aspect of the PN->KC map a checkpoint must encode. It does NOT establish that the NPU/SPU variables capture a REAL neuron/circuit (data-blocked). NO mind-uploading / captured-a-mind / biological-reconstruction claim is made.",
+  "no_external_data": true,
+  "no_human_to_fly_transfer": true,
+  "frozen_reused_readonly": [
+    "experiments/EXP-PL01/baseline.py",
+    "experiments/EXP-PL04/run_pl04.py",
+    "experiments/EXP-PL18/generic_mb.py",
+    "experiments/EXP-CHKPT01/chkpt.py",
+    "projectv/circuits/plastic_synapse.py"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_trials": 12,
+  "swaps": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "primary_rule": "three_factor",
+  "spotcheck_rule": "magnitude_dependent",
+  "circuit_counts": {
+    "PN": 263,
+    "KC": 4032,
+    "MBON": 2,
+    "DAN": 2,
+    "edges_PN_KC": 16083,
+    "edges_KC_MBON": 4214,
+    "edges_DAN_MBON": 4
+  },
+  "pnkc_class_stats": {
+    "real": {
+      "n_pn": 263,
+      "n_kc": 4032,
+      "n_edges": 16083,
+      "density": 0.015166689299293863,
+      "kc_indegree_median": 4.0,
+      "kc_indegree_mean": 3.9888392857142856,
+      "kc_indegree_mean_nonzero": 4.304871520342612,
+      "kc_indegree_max": 19,
+      "n_kc_zero_input": 296,
+      "pn_outdegree_median": 53.0,
+      "contact_median_nonzero": 11.0,
+      "contact_mean_nonzero": 12.108686190387365,
+      "contact_max": 58.0
+    },
+    "competent_generic": {
+      "n_pn": 263,
+      "n_kc": 4032,
+      "n_edges": 16083,
+      "density": 0.015166689299293863,
+      "kc_indegree_median": 4.0,
+      "kc_indegree_mean": 3.9888392857142856,
+      "kc_indegree_mean_nonzero": 4.304871520342612,
+      "kc_indegree_max": 19,
+      "n_kc_zero_input": 296,
+      "pn_outdegree_median": 61.0,
+      "contact_median_nonzero": 11.0,
+      "contact_mean_nonzero": 12.118074986010074,
+      "contact_max": 58.0
+    },
+    "incompetent_null": {
+      "n_pn": 263,
+      "n_kc": 4032,
+      "n_edges": 149440,
+      "density": 0.14092582533647172,
+      "kc_indegree_median": 40.0,
+      "kc_indegree_mean": 37.06349206349206,
+      "kc_indegree_mean_nonzero": 40.0,
+      "kc_indegree_max": 40,
+      "n_kc_zero_input": 296,
+      "pn_outdegree_median": 568.0,
+      "contact_median_nonzero": 11.0,
+      "contact_mean_nonzero": 12.129135438972163,
+      "contact_max": 58.0
+    }
+  },
+  "kc_mbon_class_stats_real": {
+    "n_kc": 4032,
+    "n_mbon": 2,
+    "n_edges": 4214,
+    "density": 0.5225694444444444,
+    "mbon_indegree_median": 2107,
+    "mbon_indegree_mean": 2107.0,
+    "kc_outdegree_median": 1,
+    "kc_outdegree_mean": 1.0451388888888888,
+    "contact_median_nonzero": 4.0,
+    "contact_mean_nonzero": 4.291646891314666,
+    "contact_max": 30.0
+  },
+  "results_by_rule": {
+    "three_factor": {
+      "T1_generalization_battery": {
+        "full": {
+          "gradient_slope": {
+            "mean": 87.699102,
+            "ci95_halfwidth": 8.77841,
+            "ci95": [
+              78.920692,
+              96.477513
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.988571,
+            "ci95_halfwidth": 0.0224,
+            "ci95": [
+              0.966171,
+              1.010971
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.96,
+            "ci95_halfwidth": 0.0784,
+            "ci95": [
+              0.8816,
+              1.0384
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.420786,
+            "ci95_halfwidth": 0.03667,
+            "ci95": [
+              0.384116,
+              0.457457
+            ],
+            "n": 5
+          },
+          "csplus_pct": {
+            "mean": -70.449089,
+            "ci95_halfwidth": 0.061117,
+            "ci95": [
+              -70.510205,
+              -70.387972
+            ],
+            "n": 5
+          },
+          "gen_frac_by_swap": [
+            {
+              "mean": 0.587814,
+              "ci95_halfwidth": 0.060015,
+              "ci95": [
+                0.527799,
+                0.647828
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.530872,
+              "ci95_halfwidth": 0.095723,
+              "ci95": [
+                0.435149,
+                0.626595
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.515378,
+              "ci95_halfwidth": 0.056319,
+              "ci95": [
+                0.459059,
+                0.571697
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.436177,
+              "ci95_halfwidth": 0.060849,
+              "ci95": [
+                0.375328,
+                0.497026
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.275965,
+              "ci95_halfwidth": 0.075137,
+              "ci95": [
+                0.200828,
+                0.351101
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.178512,
+              "ci95_halfwidth": 0.054247,
+              "ci95": [
+                0.124266,
+                0.232759
+              ],
+              "n": 5
+            }
+          ],
+          "overlap_graded": true
+        },
+        "minimal_fp": {
+          "gradient_slope": {
+            "mean": 83.150632,
+            "ci95_halfwidth": 8.787405,
+            "ci95": [
+              74.363226,
+              91.938037
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.965714,
+            "ci95_halfwidth": 0.0448,
+            "ci95": [
+              0.920914,
+              1.010514
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.88,
+            "ci95_halfwidth": 0.1568,
+            "ci95": [
+              0.7232,
+              1.0368
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.42425,
+            "ci95_halfwidth": 0.033215,
+            "ci95": [
+              0.391035,
+              0.457465
+            ],
+            "n": 5
+          },
+          "csplus_pct": {
+            "mean": -70.418127,
+            "ci95_halfwidth": 0.006757,
+            "ci95": [
+              -70.424884,
+              -70.41137
+            ],
+            "n": 5
+          },
+          "gen_frac_by_swap": [
+            {
+              "mean": 0.582948,
+              "ci95_halfwidth": 0.042359,
+              "ci95": [
+                0.540589,
+                0.625307
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.533729,
+              "ci95_halfwidth": 0.086475,
+              "ci95": [
+                0.447254,
+                0.620204
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.506622,
+              "ci95_halfwidth": 0.066416,
+              "ci95": [
+                0.440206,
+                0.573037
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.448337,
+              "ci95_halfwidth": 0.063304,
+              "ci95": [
+                0.385033,
+                0.51164
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.266052,
+              "ci95_halfwidth": 0.068068,
+              "ci95": [
+                0.197984,
+                0.33412
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.207814,
+              "ci95_halfwidth": 0.041036,
+              "ci95": [
+                0.166777,
+                0.24885
+              ],
+              "n": 5
+            }
+          ],
+          "overlap_graded": true
+        },
+        "minimal_2bit": {
+          "gradient_slope": {
+            "mean": 157.440074,
+            "ci95_halfwidth": 16.628896,
+            "ci95": [
+              140.811179,
+              174.06897
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.965714,
+            "ci95_halfwidth": 0.0448,
+            "ci95": [
+              0.920914,
+              1.010514
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.88,
+            "ci95_halfwidth": 0.1568,
+            "ci95": [
+              0.7232,
+              1.0368
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.232315,
+            "ci95_halfwidth": 0.044261,
+            "ci95": [
+              0.188054,
+              0.276576
+            ],
+            "n": 5
+          },
+          "csplus_pct": {
+            "mean": -100.0,
+            "ci95_halfwidth": 0.0,
+            "ci95": [
+              -100.0,
+              -100.0
+            ],
+            "n": 5
+          },
+          "gen_frac_by_swap": [
+            {
+              "mean": 0.443941,
+              "ci95_halfwidth": 0.056499,
+              "ci95": [
+                0.387441,
+                0.50044
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.378234,
+              "ci95_halfwidth": 0.115294,
+              "ci95": [
+                0.26294,
+                0.493528
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.342209,
+              "ci95_halfwidth": 0.088431,
+              "ci95": [
+                0.253779,
+                0.43064
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.264419,
+              "ci95_halfwidth": 0.084365,
+              "ci95": [
+                0.180055,
+                0.348784
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.021325,
+              "ci95_halfwidth": 0.09067,
+              "ci95": [
+                -0.069345,
+                0.111996
+              ],
+              "n": 5
+            },
+            {
+              "mean": -0.056238,
+              "ci95_halfwidth": 0.054643,
+              "ci95": [
+                -0.110881,
+                -0.001595
+              ],
+              "n": 5
+            }
+          ],
+          "overlap_graded": true
+        },
+        "minimal_fp_vs_full": {
+          "gradient_slope": {
+            "A_mean": 83.150632,
+            "B_mean": 87.699102,
+            "mean_diff_A_minus_B": -4.54847,
+            "ci95": [
+              -10.4021,
+              1.305159
+            ],
+            "direction": "TIE (CI includes 0)"
+          },
+          "mean_gen_frac": {
+            "A_mean": 0.42425,
+            "B_mean": 0.420786,
+            "mean_diff_A_minus_B": 0.003464,
+            "ci95": [
+              -0.005949,
+              0.012876
+            ],
+            "direction": "TIE (CI includes 0)"
+          }
+        },
+        "minimal_2bit_vs_full": {
+          "gradient_slope": {
+            "A_mean": 157.440074,
+            "B_mean": 87.699102,
+            "mean_diff_A_minus_B": 69.740972,
+            "ci95": [
+              58.506178,
+              80.975766
+            ],
+            "direction": "A>B (CI excludes 0)"
+          },
+          "mean_gen_frac": {
+            "A_mean": 0.232315,
+            "B_mean": 0.420786,
+            "mean_diff_A_minus_B": -0.188471,
+            "ci95": [
+              -0.201095,
+              -0.175847
+            ],
+            "direction": "B>A (CI excludes 0)"
+          },
+          "note": "2-bit quantization over [0,2] saturates CS+ depression and compresses the gradient MAGNITUDE; the overlap-graded STRUCTURE (positive slope, high Spearman, monotone) is preserved -- consistent with CHKPT01 'magnitude needs more bits'. For an exact-magnitude generalization match, store >=4 bits."
+        },
+        "overlap_graded_full": true,
+        "overlap_graded_minimal_fp": true,
+        "overlap_graded_minimal_2bit": true,
+        "swaps": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.6,
+          0.8
+        ],
+        "per_seed": [
+          {
+            "seed": 0,
+            "csplus_sparseness": 0.0694,
+            "n_changed_synapses_minimal": 8064,
+            "kc_mbon_generic_seed": 6000,
+            "full": {
+              "csplus_pct": -70.34931825226322,
+              "csminus_pct": -6.362487085826385,
+              "discrimination": 0.034457029440655956,
+              "specificity": 11.056889749595316,
+              "overlaps": [
+                0.3769633507853403,
+                0.28153153153153154,
+                0.2665036674816626,
+                0.24395604395604395,
+                0.10634328358208955,
+                0.06196581196581197
+              ],
+              "novel_pct": [
+                -42.32249440024656,
+                -29.4031773105994,
+                -33.02275895044977,
+                -27.22969086294203,
+                -12.712849538379647,
+                -10.26212346749458
+              ],
+              "gen_frac": [
+                0.6016048975554216,
+                0.41795966245420535,
+                0.46941121493224125,
+                0.3870640333044879,
+                0.18071034452378165,
+                0.1458738154461708
+              ],
+              "gradient_slope": 103.29664448773185,
+              "gradient_spearman": 0.942857142857143,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.36710399470271815,
+              "wrong_sign_csplus": false
+            },
+            "minimal_fp": {
+              "csplus_pct": -70.42075055008013,
+              "csminus_pct": -7.393452713442244,
+              "discrimination": 0.025899685332206906,
+              "specificity": 9.524744834375074,
+              "overlaps": [
+                0.3769633507853403,
+                0.28153153153153154,
+                0.2665036674816626,
+                0.24395604395604395,
+                0.10634328358208955,
+                0.06196581196581197
+              ],
+              "novel_pct": [
+                -42.23150586531136,
+                -32.13802230513142,
+                -32.69868221724975,
+                -29.19024179499105,
+                -12.725988004646462,
+                -13.102775826605672
+              ],
+              "gen_frac": [
+                0.5997025810634918,
+                0.45637148218515905,
+                0.4643330547009136,
+                0.4145119381286946,
+                0.18071360934439773,
+                0.1860641320101744
+              ],
+              "gradient_slope": 99.16571748104577,
+              "gradient_spearman": 0.8857142857142858,
+              "monotonicity_frac": 0.6,
+              "mean_gen_frac": 0.38361613290547186,
+              "wrong_sign_csplus": false
+            },
+            "minimal_2bit": {
+              "csplus_pct": -100.0,
+              "csminus_pct": 19.332425218475787,
+              "discrimination": 0.06169698123468116,
+              "specificity": 5.172656760066421,
+              "overlaps": [
+                0.3769633507853403,
+                0.28153153153153154,
+                0.2665036674816626,
+                0.24395604395604395,
+                0.10634328358208955,
+                0.06196581196581197
+              ],
+              "novel_pct": [
+                -46.642267063282205,
+                -27.50783957938667,
+                -28.575987424920424,
+                -21.929020648264263,
+                9.23839536404839,
+                8.5226975591719
+              ],
+              "gen_frac": [
+                0.46642267063282206,
+                0.27507839579386667,
+                0.28575987424920424,
+                0.21929020648264264,
+                -0.0923839536404839,
+                -0.085226975591719
+              ],
+              "gradient_slope": 187.77806052682388,
+              "gradient_spearman": 0.8857142857142858,
+              "monotonicity_frac": 0.6,
+              "mean_gen_frac": 0.17815670298772215,
+              "wrong_sign_csplus": false
+            }
+          },
+          {
+            "seed": 1,
+            "csplus_sparseness": 0.0734,
+            "n_changed_synapses_minimal": 8064,
+            "kc_mbon_generic_seed": 6001,
+            "full": {
+              "csplus_pct": -70.53996091941715,
+              "csminus_pct": -17.23430718648341,
+              "discrimination": 0.04658947832209252,
+              "specificity": 4.092996611470841,
+              "overlaps": [
+                0.34505494505494505,
+                0.4794188861985472,
+                0.43137254901960786,
+                0.23870967741935484,
+                0.1951219512195122,
+                0.132
+              ],
+              "novel_pct": [
+                -34.74918702818075,
+                -43.6477930661212,
+                -42.670473933505,
+                -27.425115527791988,
+                -23.21084147038005,
+                -18.26679220274045
+              ],
+              "gen_frac": [
+                0.4926170439458739,
+                0.6187669017279893,
+                0.6049120722118139,
+                0.38878835727059247,
+                0.32904528394756916,
+                0.25895665328774303
+              ],
+              "gradient_slope": 75.5678881246289,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.44884771873193036,
+              "wrong_sign_csplus": false
+            },
+            "minimal_fp": {
+              "csplus_pct": -70.42737161506727,
+              "csminus_pct": -17.888567057298644,
+              "discrimination": 0.04088473096338213,
+              "specificity": 3.9370046457910934,
+              "overlaps": [
+                0.34505494505494505,
+                0.4794188861985472,
+                0.43137254901960786,
+                0.23870967741935484,
+                0.1951219512195122,
+                0.132
+              ],
+              "novel_pct": [
+                -36.952006283111864,
+                -44.55481629524349,
+                -44.00628363044033,
+                -28.713559790404712,
+                -24.607411857732227,
+                -16.453413863386828
+              ],
+              "gen_frac": [
+                0.5246824556378351,
+                0.6326349439641932,
+                0.6248463150231436,
+                0.40770454912535337,
+                0.34940125257305077,
+                0.2336224323877334
+              ],
+              "gradient_slope": 80.83874741151645,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.4621486581185515,
+              "wrong_sign_csplus": false
+            },
+            "minimal_2bit": {
+              "csplus_pct": -100.0,
+              "csminus_pct": -0.5404954356786456,
+              "discrimination": 0.07697503067625044,
+              "specificity": 185.01543808492048,
+              "overlaps": [
+                0.34505494505494505,
+                0.4794188861985472,
+                0.43137254901960786,
+                0.23870967741935484,
+                0.1951219512195122,
+                0.132
+              ],
+              "novel_pct": [
+                -36.62049925393935,
+                -51.01494486587961,
+                -49.96124218042857,
+                -21.013616886414933,
+                -13.243304801752439,
+                2.1893084482443146
+              ],
+              "gen_frac": [
+                0.3662049925393935,
+                0.5101494486587961,
+                0.4996124218042857,
+                0.21013616886414932,
+                0.1324330480175244,
+                -0.021893084482443145
+              ],
+              "gradient_slope": 153.0434529957877,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.28277383256695093,
+              "wrong_sign_csplus": false
+            }
+          },
+          {
+            "seed": 2,
+            "csplus_sparseness": 0.0672,
+            "n_changed_synapses_minimal": 8064,
+            "kc_mbon_generic_seed": 6002,
+            "full": {
+              "csplus_pct": -70.48041343660954,
+              "csminus_pct": -5.905682077885465,
+              "discrimination": 0.04505888529244975,
+              "specificity": 11.934339250769622,
+              "overlaps": [
+                0.40591397849462363,
+                0.28879310344827586,
+                0.3082191780821918,
+                0.2627118644067797,
+                0.16268980477223427,
+                0.11504424778761062
+              ],
+              "novel_pct": [
+                -42.58478696039901,
+                -29.76231519803248,
+                -33.242348214847844,
+                -29.067630661415468,
+                -21.155882108776638,
+                -16.228177747193598
+              ],
+              "gen_frac": [
+                0.6042073944231328,
+                0.42227781800401704,
+                0.47165370624203545,
+                0.4124213982876115,
+                0.30016682759394353,
+                0.23025088752904818
+              ],
+              "gradient_slope": 87.7816967178214,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.40682967201329806,
+              "wrong_sign_csplus": false
+            },
+            "minimal_fp": {
+              "csplus_pct": -70.41536793085214,
+              "csminus_pct": -5.845355321070085,
+              "discrimination": 0.04720600752668314,
+              "specificity": 12.046379398868623,
+              "overlaps": [
+                0.40591397849462363,
+                0.28879310344827586,
+                0.3082191780821918,
+                0.2627118644067797,
+                0.16268980477223427,
+                0.11504424778761062
+              ],
+              "novel_pct": [
+                -42.05597291959493,
+                -30.021827187683414,
+                -30.676366571821717,
+                -28.20099915847907,
+                -21.51840071733489,
+                -18.05151175895247
+              ],
+              "gen_frac": [
+                0.5972556013751696,
+                0.42635333833893807,
+                0.43564874363712613,
+                0.40049494857674306,
+                0.30559239196855364,
+                0.25635755786547965
+              ],
+              "gradient_slope": 78.68039450622632,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.403617096960335,
+              "wrong_sign_csplus": false
+            },
+            "minimal_2bit": {
+              "csplus_pct": -100.0,
+              "csminus_pct": 22.244301715352965,
+              "discrimination": 0.08665316715115681,
+              "specificity": 4.495533340409814,
+              "overlaps": [
+                0.40591397849462363,
+                0.28879310344827586,
+                0.3082191780821918,
+                0.2627118644067797,
+                0.16268980477223427,
+                0.11504424778761062
+              ],
+              "novel_pct": [
+                -46.28634009020863,
+                -23.510765674575268,
+                -24.774334764636915,
+                -20.065041217814844,
+                -7.380765480086665,
+                -0.856864452165566
+              ],
+              "gen_frac": [
+                0.46286340090208633,
+                0.23510765674575268,
+                0.24774334764636916,
+                0.20065041217814844,
+                0.07380765480086665,
+                0.00856864452165566
+              ],
+              "gradient_slope": 148.99272950704764,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.20479018613247982,
+              "wrong_sign_csplus": false
+            }
+          },
+          {
+            "seed": 3,
+            "csplus_sparseness": 0.0806,
+            "n_changed_synapses_minimal": 8064,
+            "kc_mbon_generic_seed": 6003,
+            "full": {
+              "csplus_pct": -70.43696550388711,
+              "csminus_pct": -13.414911438898278,
+              "discrimination": 0.04343204364187233,
+              "specificity": 5.250647074299375,
+              "overlaps": [
+                0.4837962962962963,
+                0.4703196347031963,
+                0.38526315789473686,
+                0.24798387096774194,
+                0.1884920634920635,
+                0.06496062992125984
+              ],
+              "novel_pct": [
+                -47.89511375355013,
+                -46.117229233535184,
+                -39.63780204181442,
+                -30.843985241029625,
+                -26.517731451305,
+                -9.682561277219751
+              ],
+              "gen_frac": [
+                0.6799712822794305,
+                0.6547304941890232,
+                0.5627414775502642,
+                0.4378948613186279,
+                0.37647464313097934,
+                0.13746420232548792
+              ],
+              "gradient_slope": 84.4354108963659,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.47487949346563546,
+              "wrong_sign_csplus": false
+            },
+            "minimal_fp": {
+              "csplus_pct": -70.40663499583191,
+              "csminus_pct": -11.326720261181064,
+              "discrimination": 0.045001222912929885,
+              "specificity": 6.215977208416946,
+              "overlaps": [
+                0.4837962962962963,
+                0.4703196347031963,
+                0.38526315789473686,
+                0.24798387096774194,
+                0.1884920634920635,
+                0.06496062992125984
+              ],
+              "novel_pct": [
+                -45.5532436137541,
+                -45.03908027202969,
+                -37.803126470694664,
+                -31.335316672646798,
+                -21.756595436803902,
+                -15.883969407858297
+              ],
+              "gen_frac": [
+                0.6470021414381025,
+                0.6396993731442501,
+                0.5369256245939409,
+                0.44506198420790677,
+                0.3090134251990867,
+                0.2256033029955008
+              ],
+              "gradient_slope": 72.30608669919074,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.467217641929798,
+              "wrong_sign_csplus": false
+            },
+            "minimal_2bit": {
+              "csplus_pct": -100.0,
+              "csminus_pct": 11.885313571738537,
+              "discrimination": 0.08538600373981617,
+              "specificity": 8.413745198054428,
+              "overlaps": [
+                0.4837962962962963,
+                0.4703196347031963,
+                0.38526315789473686,
+                0.24798387096774194,
+                0.1884920634920635,
+                0.06496062992125984
+              ],
+              "novel_pct": [
+                -52.9383793360234,
+                -51.94905934810555,
+                -38.2581408470066,
+                -26.030520506775122,
+                -7.862606398637194,
+                3.27378219077715
+              ],
+              "gen_frac": [
+                0.529383793360234,
+                0.5194905934810555,
+                0.382581408470066,
+                0.26030520506775123,
+                0.07862606398637194,
+                -0.0327378219077715
+              ],
+              "gradient_slope": 136.9562058440225,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.28960820707628454,
+              "wrong_sign_csplus": false
+            }
+          },
+          {
+            "seed": 4,
+            "csplus_sparseness": 0.0637,
+            "n_changed_synapses_minimal": 8064,
+            "kc_mbon_generic_seed": 6004,
+            "full": {
+              "csplus_pct": -70.43878462223955,
+              "csminus_pct": -11.505293506111016,
+              "discrimination": 0.052000145559139066,
+              "specificity": 6.122293584140537,
+              "overlaps": [
+                0.44974874371859297,
+                0.3333333333333333,
+                0.2936708860759494,
+                0.37066666666666664,
+                0.09207708779443255,
+                0.06739130434782609
+              ],
+              "novel_pct": [
+                -39.4927590976559,
+                -38.08093081975304,
+                -32.977452065498014,
+                -39.07348443882357,
+                -13.624735501393777,
+                -8.453811643520861
+              ],
+              "gen_frac": [
+                0.560667809779144,
+                0.5406244730652238,
+                0.46817179260480996,
+                0.5547154830733259,
+                0.19342661254680502,
+                0.12001643255002656
+              ],
+              "gradient_slope": 87.41387120570741,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.4062704339365559,
+              "wrong_sign_csplus": false
+            },
+            "minimal_fp": {
+              "csplus_pct": -70.42050843881754,
+              "csminus_pct": -11.015656455559267,
+              "discrimination": 0.04389539752900462,
+              "specificity": 6.392765489421711,
+              "overlaps": [
+                0.44974874371859297,
+                0.3333333333333333,
+                0.2936708860759494,
+                0.37066666666666664,
+                0.09207708779443255,
+                0.06739130434782609
+              ],
+              "novel_pct": [
+                -38.456327892344255,
+                -36.16694084827154,
+                -33.19305760869859,
+                -40.41497079059758,
+                -13.065682010288713,
+                -9.677305105499558
+              ],
+              "gen_frac": [
+                0.5460955727940494,
+                0.5135853411182618,
+                0.4713549837195119,
+                0.5739091024273242,
+                0.185538024361758,
+                0.137421687517456
+              ],
+              "gradient_slope": 84.76221335237568,
+              "gradient_spearman": 0.942857142857143,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.40465078532306026,
+              "wrong_sign_csplus": false
+            },
+            "minimal_2bit": {
+              "csplus_pct": -100.0,
+              "csminus_pct": 12.483229174809207,
+              "discrimination": 0.08032455235818861,
+              "specificity": 8.010747747368633,
+              "overlaps": [
+                0.44974874371859297,
+                0.3333333333333333,
+                0.2936708860759494,
+                0.37066666666666664,
+                0.09207708779443255,
+                0.06739130434782609
+              ],
+              "novel_pct": [
+                -39.48277179577083,
+                -35.13447748941812,
+                -29.534806777689536,
+                -43.17146878923009,
+                8.58554596307885,
+                14.990170390277207
+              ],
+              "gen_frac": [
+                0.3948277179577083,
+                0.35134477489418114,
+                0.2953480677768954,
+                0.4317146878923009,
+                -0.0858554596307885,
+                -0.14990170390277208
+              ],
+              "gradient_slope": 160.42992171368894,
+              "gradient_spearman": 0.942857142857143,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.20624634749792084,
+              "wrong_sign_csplus": false
+            }
+          }
+        ]
+      },
+      "T2_pnkc_consistency": {
+        "consistent_csplus_pct": {
+          "mean": -70.449089,
+          "ci95_halfwidth": 0.061117,
+          "ci95": [
+            -70.510205,
+            -70.387972
+          ],
+          "n": 5
+        },
+        "mismatch_csplus_pct": {
+          "mean": -9.460543,
+          "ci95_halfwidth": 2.374132,
+          "ci95": [
+            -11.834675,
+            -7.086412
+          ],
+          "n": 5
+        },
+        "csplus_retention_frac": {
+          "mean": 0.13426,
+          "ci95_halfwidth": 0.033659,
+          "ci95": [
+            0.100601,
+            0.167919
+          ],
+          "n": 5
+        },
+        "consistent_mean_gen_frac": {
+          "mean": 0.420786,
+          "ci95_halfwidth": 0.03667,
+          "ci95": [
+            0.384116,
+            0.457457
+          ],
+          "n": 5
+        },
+        "mismatch_mean_gen_frac": {
+          "mean": 1.115112,
+          "ci95_halfwidth": 0.193012,
+          "ci95": [
+            0.9221,
+            1.308124
+          ],
+          "n": 5
+        },
+        "consistent_gradient_slope": {
+          "mean": 87.699102,
+          "ci95_halfwidth": 8.77841,
+          "ci95": [
+            78.920692,
+            96.477513
+          ],
+          "n": 5
+        },
+        "mismatch_gradient_slope": {
+          "mean": 0.911614,
+          "ci95_halfwidth": 2.864267,
+          "ci95": [
+            -1.952653,
+            3.775881
+          ],
+          "n": 5
+        },
+        "mismatch_vs_consistent_csplus": {
+          "A_mean": -9.460543,
+          "B_mean": -70.449089,
+          "mean_diff_A_minus_B": 60.988545,
+          "ci95": [
+            58.656585,
+            63.320505
+          ],
+          "direction": "A>B (CI excludes 0)"
+        },
+        "mismatch_breaks_retention": true,
+        "per_seed": [
+          {
+            "seed": 0,
+            "consistent": {
+              "csplus_pct": -70.34931825226322,
+              "csminus_pct": -6.362487085826385,
+              "discrimination": 0.034457029440655956,
+              "specificity": 11.056889749595316,
+              "overlaps": [
+                0.3769633507853403,
+                0.28153153153153154,
+                0.2665036674816626,
+                0.24395604395604395,
+                0.10634328358208955,
+                0.06196581196581197
+              ],
+              "novel_pct": [
+                -42.32249440024656,
+                -29.4031773105994,
+                -33.02275895044977,
+                -27.22969086294203,
+                -12.712849538379647,
+                -10.26212346749458
+              ],
+              "gen_frac": [
+                0.6016048975554216,
+                0.41795966245420535,
+                0.46941121493224125,
+                0.3870640333044879,
+                0.18071034452378165,
+                0.1458738154461708
+              ],
+              "gradient_slope": 103.29664448773185,
+              "gradient_spearman": 0.942857142857143,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.36710399470271815,
+              "wrong_sign_csplus": false
+            },
+            "mismatch": {
+              "csplus_pct": -5.199651186635298,
+              "csminus_pct": -9.824192448641158,
+              "discrimination": 0.004125619360607638,
+              "specificity": 0.5292700864003557,
+              "overlaps": [
+                0.4254742547425474,
+                0.3622448979591837,
+                0.3239795918367347,
+                0.2921615201900237,
+                0.18329938900203666,
+                0.07894736842105263
+              ],
+              "novel_pct": [
+                -7.845724381612417,
+                -8.026736754685954,
+                -8.043703542173558,
+                -7.6106650127515865,
+                -7.008321139486679,
+                -8.34015734920055
+              ],
+              "gen_frac": [
+                1.5088943661794738,
+                1.5437067731230003,
+                1.546969835755204,
+                1.4636876089521804,
+                1.3478444780104133,
+                1.6039840077421577
+              ],
+              "gradient_slope": 0.02313717110446442,
+              "gradient_spearman": -0.08571428571428573,
+              "monotonicity_frac": 0.4,
+              "mean_gen_frac": 1.5025145116270717,
+              "wrong_sign_csplus": false
+            },
+            "csplus_retention_frac": 0.0739
+          },
+          {
+            "seed": 1,
+            "consistent": {
+              "csplus_pct": -70.53996091941715,
+              "csminus_pct": -17.23430718648341,
+              "discrimination": 0.04658947832209252,
+              "specificity": 4.092996611470841,
+              "overlaps": [
+                0.34505494505494505,
+                0.4794188861985472,
+                0.43137254901960786,
+                0.23870967741935484,
+                0.1951219512195122,
+                0.132
+              ],
+              "novel_pct": [
+                -34.74918702818075,
+                -43.6477930661212,
+                -42.670473933505,
+                -27.425115527791988,
+                -23.21084147038005,
+                -18.26679220274045
+              ],
+              "gen_frac": [
+                0.4926170439458739,
+                0.6187669017279893,
+                0.6049120722118139,
+                0.38878835727059247,
+                0.32904528394756916,
+                0.25895665328774303
+              ],
+              "gradient_slope": 75.5678881246289,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.44884771873193036,
+              "wrong_sign_csplus": false
+            },
+            "mismatch": {
+              "csplus_pct": -10.894808563936458,
+              "csminus_pct": -8.691202343214627,
+              "discrimination": 0.0018806142634145429,
+              "specificity": 1.253544461680688,
+              "overlaps": [
+                0.3333333333333333,
+                0.4021164021164021,
+                0.3915211970074813,
+                0.23130841121495327,
+                0.18872017353579176,
+                0.12139917695473251
+              ],
+              "novel_pct": [
+                -8.497105775895632,
+                -10.978680460423535,
+                -11.278738961675566,
+                -12.83517264298621,
+                -11.78015215012983,
+                -9.238496606598313
+              ],
+              "gen_frac": [
+                0.7799224489379646,
+                1.0076983359546772,
+                1.0352397562092077,
+                1.1780998782734617,
+                1.0812628859881026,
+                0.8479723670573891
+              ],
+              "gradient_slope": 0.16825424082216242,
+              "gradient_spearman": -0.08571428571428573,
+              "monotonicity_frac": 0.6,
+              "mean_gen_frac": 0.9883659454034671,
+              "wrong_sign_csplus": false
+            },
+            "csplus_retention_frac": 0.1544
+          },
+          {
+            "seed": 2,
+            "consistent": {
+              "csplus_pct": -70.48041343660954,
+              "csminus_pct": -5.905682077885465,
+              "discrimination": 0.04505888529244975,
+              "specificity": 11.934339250769622,
+              "overlaps": [
+                0.40591397849462363,
+                0.28879310344827586,
+                0.3082191780821918,
+                0.2627118644067797,
+                0.16268980477223427,
+                0.11504424778761062
+              ],
+              "novel_pct": [
+                -42.58478696039901,
+                -29.76231519803248,
+                -33.242348214847844,
+                -29.067630661415468,
+                -21.155882108776638,
+                -16.228177747193598
+              ],
+              "gen_frac": [
+                0.6042073944231328,
+                0.42227781800401704,
+                0.47165370624203545,
+                0.4124213982876115,
+                0.30016682759394353,
+                0.23025088752904818
+              ],
+              "gradient_slope": 87.7816967178214,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.40682967201329806,
+              "wrong_sign_csplus": false
+            },
+            "mismatch": {
+              "csplus_pct": -9.592325243538406,
+              "csminus_pct": -9.29804579612857,
+              "discrimination": -0.005339964569030992,
+              "specificity": 1.0316496017368204,
+              "overlaps": [
+                0.4262295081967213,
+                0.35351089588377727,
+                0.3193069306930693,
+                0.2539325842696629,
+                0.22641509433962265,
+                0.08811475409836066
+              ],
+              "novel_pct": [
+                -10.31755291247353,
+                -10.809406793238235,
+                -9.868773849679323,
+                -10.920991655453932,
+                -10.343516428522758,
+                -10.186493880125337
+              ],
+              "gen_frac": [
+                1.0756049915450534,
+                1.1268807634019375,
+                1.0288197698808366,
+                1.1385134863739679,
+                1.0783116883458856,
+                1.0619420861471702
+              ],
+              "gradient_slope": 0.402909521035325,
+              "gradient_spearman": 0.08571428571428573,
+              "monotonicity_frac": 0.6,
+              "mean_gen_frac": 1.0850121309491418,
+              "wrong_sign_csplus": false
+            },
+            "csplus_retention_frac": 0.1361
+          },
+          {
+            "seed": 3,
+            "consistent": {
+              "csplus_pct": -70.43696550388711,
+              "csminus_pct": -13.414911438898278,
+              "discrimination": 0.04343204364187233,
+              "specificity": 5.250647074299375,
+              "overlaps": [
+                0.4837962962962963,
+                0.4703196347031963,
+                0.38526315789473686,
+                0.24798387096774194,
+                0.1884920634920635,
+                0.06496062992125984
+              ],
+              "novel_pct": [
+                -47.89511375355013,
+                -46.117229233535184,
+                -39.63780204181442,
+                -30.843985241029625,
+                -26.517731451305,
+                -9.682561277219751
+              ],
+              "gen_frac": [
+                0.6799712822794305,
+                0.6547304941890232,
+                0.5627414775502642,
+                0.4378948613186279,
+                0.37647464313097934,
+                0.13746420232548792
+              ],
+              "gradient_slope": 84.4354108963659,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.47487949346563546,
+              "wrong_sign_csplus": false
+            },
+            "mismatch": {
+              "csplus_pct": -12.463829641323613,
+              "csminus_pct": -10.995718309670915,
+              "discrimination": -0.00024658046327460936,
+              "specificity": 1.1335166370375234,
+              "overlaps": [
+                0.4491525423728814,
+                0.4810810810810811,
+                0.3401015228426396,
+                0.26884422110552764,
+                0.18693693693693694,
+                0.0997920997920998
+              ],
+              "novel_pct": [
+                -11.891459266970147,
+                -13.18367144179269,
+                -10.0517687536257,
+                -13.27915531861741,
+                -11.363750615391226,
+                -14.056535739542017
+              ],
+              "gen_frac": [
+                0.9540774873514171,
+                1.0577544640118037,
+                0.806475139895946,
+                1.0654153418938428,
+                0.9117382812835395,
+                1.1277862538282628
+              ],
+              "gradient_slope": -2.423782052079923,
+              "gradient_spearman": -0.3142857142857143,
+              "monotonicity_frac": 0.6,
+              "mean_gen_frac": 0.9872078280441353,
+              "wrong_sign_csplus": false
+            },
+            "csplus_retention_frac": 0.177
+          },
+          {
+            "seed": 4,
+            "consistent": {
+              "csplus_pct": -70.43878462223955,
+              "csminus_pct": -11.505293506111016,
+              "discrimination": 0.052000145559139066,
+              "specificity": 6.122293584140537,
+              "overlaps": [
+                0.44974874371859297,
+                0.3333333333333333,
+                0.2936708860759494,
+                0.37066666666666664,
+                0.09207708779443255,
+                0.06739130434782609
+              ],
+              "novel_pct": [
+                -39.4927590976559,
+                -38.08093081975304,
+                -32.977452065498014,
+                -39.07348443882357,
+                -13.624735501393777,
+                -8.453811643520861
+              ],
+              "gen_frac": [
+                0.560667809779144,
+                0.5406244730652238,
+                0.46817179260480996,
+                0.5547154830733259,
+                0.19342661254680502,
+                0.12001643255002656
+              ],
+              "gradient_slope": 87.41387120570741,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.4062704339365559,
+              "wrong_sign_csplus": false
+            },
+            "mismatch": {
+              "csplus_pct": -9.152101664863277,
+              "csminus_pct": -8.600265392104497,
+              "discrimination": 0.0031942609310188774,
+              "specificity": 1.0641650282328765,
+              "overlaps": [
+                0.4945054945054945,
+                0.4243243243243243,
+                0.3260340632603406,
+                0.2783018867924528,
+                0.14168377823408623,
+                0.07058823529411765
+              ],
+              "novel_pct": [
+                -9.876000231832533,
+                -9.809224174933608,
+                -10.830813532595577,
+                -9.532793412175028,
+                -8.335179116764646,
+                -7.212695645915959
+              ],
+              "gen_frac": [
+                1.0790964298122305,
+                1.071800175974132,
+                1.1834236472893658,
+                1.0415961012292183,
+                0.9107393494944491,
+                0.7880917312803593
+              ],
+              "gradient_slope": 6.387550251811556,
+              "gradient_spearman": 0.8285714285714287,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 1.0124579058466259,
+              "wrong_sign_csplus": false
+            },
+            "csplus_retention_frac": 0.1299
+          }
+        ]
+      },
+      "T3_pnkc_axis_c": {
+        "arms": {
+          "real": {
+            "gradient_slope": {
+              "mean": 87.699102,
+              "ci95_halfwidth": 8.77841,
+              "ci95": [
+                78.920692,
+                96.477513
+              ],
+              "n": 5
+            },
+            "gradient_spearman": {
+              "mean": 0.988571,
+              "ci95_halfwidth": 0.0224,
+              "ci95": [
+                0.966171,
+                1.010971
+              ],
+              "n": 5
+            },
+            "mean_gen_frac": {
+              "mean": 0.420786,
+              "ci95_halfwidth": 0.03667,
+              "ci95": [
+                0.384116,
+                0.457457
+              ],
+              "n": 5
+            },
+            "specificity": {
+              "mean": 7.691433,
+              "ci95_halfwidth": 3.120555,
+              "ci95": [
+                4.570878,
+                10.811989
+              ],
+              "n": 5
+            },
+            "discrimination": {
+              "mean": 0.044308,
+              "ci95_halfwidth": 0.005591,
+              "ci95": [
+                0.038716,
+                0.049899
+              ],
+              "n": 5
+            },
+            "csplus_pct": {
+              "mean": -70.449089,
+              "ci95_halfwidth": 0.061117,
+              "ci95": [
+                -70.510205,
+                -70.387972
+              ],
+              "n": 5
+            },
+            "csminus_pct": {
+              "mean": -10.884536,
+              "ci95_halfwidth": 4.211621,
+              "ci95": [
+                -15.096157,
+                -6.672915
+              ],
+              "n": 5
+            }
+          },
+          "competent": {
+            "gradient_slope": {
+              "mean": 89.785842,
+              "ci95_halfwidth": 6.908073,
+              "ci95": [
+                82.87777,
+                96.693915
+              ],
+              "n": 5
+            },
+            "gradient_spearman": {
+              "mean": 0.988571,
+              "ci95_halfwidth": 0.0224,
+              "ci95": [
+                0.966171,
+                1.010971
+              ],
+              "n": 5
+            },
+            "mean_gen_frac": {
+              "mean": 0.438526,
+              "ci95_halfwidth": 0.010834,
+              "ci95": [
+                0.427692,
+                0.449361
+              ],
+              "n": 5
+            },
+            "specificity": {
+              "mean": 8.393027,
+              "ci95_halfwidth": 1.802234,
+              "ci95": [
+                6.590793,
+                10.195261
+              ],
+              "n": 5
+            },
+            "discrimination": {
+              "mean": 0.046445,
+              "ci95_halfwidth": 0.004385,
+              "ci95": [
+                0.04206,
+                0.05083
+              ],
+              "n": 5
+            },
+            "csplus_pct": {
+              "mean": -70.471712,
+              "ci95_halfwidth": 0.006761,
+              "ci95": [
+                -70.478472,
+                -70.464951
+              ],
+              "n": 5
+            },
+            "csminus_pct": {
+              "mean": -8.803753,
+              "ci95_halfwidth": 1.837344,
+              "ci95": [
+                -10.641097,
+                -6.966409
+              ],
+              "n": 5
+            }
+          },
+          "incompetent": {
+            "gradient_slope": {
+              "mean": 89.156439,
+              "ci95_halfwidth": 3.172656,
+              "ci95": [
+                85.983783,
+                92.329094
+              ],
+              "n": 5
+            },
+            "gradient_spearman": {
+              "mean": 0.965714,
+              "ci95_halfwidth": 0.027434,
+              "ci95": [
+                0.93828,
+                0.993149
+              ],
+              "n": 5
+            },
+            "mean_gen_frac": {
+              "mean": 0.449658,
+              "ci95_halfwidth": 0.020659,
+              "ci95": [
+                0.428999,
+                0.470318
+              ],
+              "n": 5
+            },
+            "specificity": {
+              "mean": 4.890855,
+              "ci95_halfwidth": 0.513105,
+              "ci95": [
+                4.377751,
+                5.40396
+              ],
+              "n": 5
+            },
+            "discrimination": {
+              "mean": 0.098516,
+              "ci95_halfwidth": 0.010018,
+              "ci95": [
+                0.088498,
+                0.108534
+              ],
+              "n": 5
+            },
+            "csplus_pct": {
+              "mean": -70.424436,
+              "ci95_halfwidth": 0.007512,
+              "ci95": [
+                -70.431948,
+                -70.416925
+              ],
+              "n": 5
+            },
+            "csminus_pct": {
+              "mean": -14.555566,
+              "ci95_halfwidth": 1.438039,
+              "ci95": [
+                -15.993604,
+                -13.117527
+              ],
+              "n": 5
+            }
+          }
+        },
+        "sparseness": {
+          "real": {
+            "mean": 0.070883,
+            "ci95_halfwidth": 0.005672,
+            "ci95": [
+              0.065211,
+              0.076555
+            ],
+            "n": 5
+          },
+          "competent": {
+            "mean": 0.066815,
+            "ci95_halfwidth": 0.001557,
+            "ci95": [
+              0.065258,
+              0.068373
+            ],
+            "n": 5
+          },
+          "incompetent": {
+            "mean": 0.193155,
+            "ci95_halfwidth": 0.00885,
+            "ci95": [
+              0.184305,
+              0.202005
+            ],
+            "n": 5
+          }
+        },
+        "real_vs_competent": {
+          "gradient_slope": {
+            "A_mean": 87.699102,
+            "B_mean": 89.785842,
+            "mean_diff_A_minus_B": -2.08674,
+            "ci95": [
+              -9.639923,
+              5.466443
+            ],
+            "direction": "TIE (CI includes 0)"
+          },
+          "mean_gen_frac": {
+            "A_mean": 0.420786,
+            "B_mean": 0.438526,
+            "mean_diff_A_minus_B": -0.01774,
+            "ci95": [
+              -0.057919,
+              0.022439
+            ],
+            "direction": "TIE (CI includes 0)"
+          },
+          "specificity": {
+            "A_mean": 7.691433,
+            "B_mean": 8.393027,
+            "mean_diff_A_minus_B": -0.701593,
+            "ci95": [
+              -3.542932,
+              2.139745
+            ],
+            "direction": "TIE (CI includes 0)"
+          },
+          "discrimination": {
+            "A_mean": 0.044308,
+            "B_mean": 0.046445,
+            "mean_diff_A_minus_B": -0.002138,
+            "ci95": [
+              -0.010761,
+              0.006486
+            ],
+            "direction": "TIE (CI includes 0)"
+          }
+        },
+        "real_vs_incompetent": {
+          "gradient_slope": {
+            "A_mean": 87.699102,
+            "B_mean": 89.156439,
+            "mean_diff_A_minus_B": -1.457336,
+            "ci95": [
+              -9.287701,
+              6.373028
+            ],
+            "direction": "TIE (CI includes 0)"
+          },
+          "mean_gen_frac": {
+            "A_mean": 0.420786,
+            "B_mean": 0.449658,
+            "mean_diff_A_minus_B": -0.028872,
+            "ci95": [
+              -0.078634,
+              0.02089
+            ],
+            "direction": "TIE (CI includes 0)"
+          },
+          "specificity": {
+            "A_mean": 7.691433,
+            "B_mean": 4.890855,
+            "mean_diff_A_minus_B": 2.800578,
+            "ci95": [
+              -0.133519,
+              5.734675
+            ],
+            "direction": "TIE (CI includes 0)"
+          }
+        },
+        "competent_vs_incompetent": {
+          "gradient_slope": {
+            "A_mean": 89.785842,
+            "B_mean": 89.156439,
+            "mean_diff_A_minus_B": 0.629404,
+            "ci95": [
+              -3.275411,
+              4.534218
+            ],
+            "direction": "TIE (CI includes 0)"
+          },
+          "mean_gen_frac": {
+            "A_mean": 0.438526,
+            "B_mean": 0.449658,
+            "mean_diff_A_minus_B": -0.011132,
+            "ci95": [
+              -0.037285,
+              0.015022
+            ],
+            "direction": "TIE (CI includes 0)"
+          },
+          "specificity": {
+            "A_mean": 8.393027,
+            "B_mean": 4.890855,
+            "mean_diff_A_minus_B": 3.502171,
+            "ci95": [
+              1.737159,
+              5.267184
+            ],
+            "direction": "A>B (CI excludes 0)"
+          }
+        },
+        "wrong_sign_acq_of_n": {
+          "real": 0,
+          "competent": 0,
+          "incompetent": 0,
+          "n_seeds": 5
+        },
+        "gen_frac_by_swap": {
+          "real": [
+            {
+              "mean": 0.587814,
+              "ci95_halfwidth": 0.060015,
+              "ci95": [
+                0.527799,
+                0.647828
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.530872,
+              "ci95_halfwidth": 0.095723,
+              "ci95": [
+                0.435149,
+                0.626595
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.515378,
+              "ci95_halfwidth": 0.056319,
+              "ci95": [
+                0.459059,
+                0.571697
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.436177,
+              "ci95_halfwidth": 0.060849,
+              "ci95": [
+                0.375328,
+                0.497026
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.275965,
+              "ci95_halfwidth": 0.075137,
+              "ci95": [
+                0.200828,
+                0.351101
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.178512,
+              "ci95_halfwidth": 0.054247,
+              "ci95": [
+                0.124266,
+                0.232759
+              ],
+              "n": 5
+            }
+          ],
+          "competent": [
+            {
+              "mean": 0.611497,
+              "ci95_halfwidth": 0.04819,
+              "ci95": [
+                0.563306,
+                0.659687
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.58363,
+              "ci95_halfwidth": 0.029017,
+              "ci95": [
+                0.554613,
+                0.612646
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.507828,
+              "ci95_halfwidth": 0.015614,
+              "ci95": [
+                0.492214,
+                0.523442
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.433709,
+              "ci95_halfwidth": 0.025755,
+              "ci95": [
+                0.407954,
+                0.459464
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.323651,
+              "ci95_halfwidth": 0.053752,
+              "ci95": [
+                0.269899,
+                0.377403
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.170844,
+              "ci95_halfwidth": 0.025843,
+              "ci95": [
+                0.145001,
+                0.196687
+              ],
+              "n": 5
+            }
+          ],
+          "incompetent": [
+            {
+              "mean": 0.616508,
+              "ci95_halfwidth": 0.030624,
+              "ci95": [
+                0.585885,
+                0.647132
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.547307,
+              "ci95_halfwidth": 0.048253,
+              "ci95": [
+                0.499054,
+                0.595561
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.522733,
+              "ci95_halfwidth": 0.035509,
+              "ci95": [
+                0.487225,
+                0.558242
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.439489,
+              "ci95_halfwidth": 0.045337,
+              "ci95": [
+                0.394151,
+                0.484826
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.322321,
+              "ci95_halfwidth": 0.01568,
+              "ci95": [
+                0.306641,
+                0.338001
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.249591,
+              "ci95_halfwidth": 0.028057,
+              "ci95": [
+                0.221533,
+                0.277648
+              ],
+              "n": 5
+            }
+          ]
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "real": {
+              "csplus_pct": -70.34931825226322,
+              "csminus_pct": -6.362487085826385,
+              "discrimination": 0.034457029440655956,
+              "specificity": 11.056889749595316,
+              "overlaps": [
+                0.3769633507853403,
+                0.28153153153153154,
+                0.2665036674816626,
+                0.24395604395604395,
+                0.10634328358208955,
+                0.06196581196581197
+              ],
+              "novel_pct": [
+                -42.32249440024656,
+                -29.4031773105994,
+                -33.02275895044977,
+                -27.22969086294203,
+                -12.712849538379647,
+                -10.26212346749458
+              ],
+              "gen_frac": [
+                0.6016048975554216,
+                0.41795966245420535,
+                0.46941121493224125,
+                0.3870640333044879,
+                0.18071034452378165,
+                0.1458738154461708
+              ],
+              "gradient_slope": 103.29664448773185,
+              "gradient_spearman": 0.942857142857143,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.36710399470271815,
+              "wrong_sign_csplus": false
+            },
+            "competent": {
+              "csplus_pct": -70.4648206868881,
+              "csminus_pct": -9.585086399733056,
+              "discrimination": 0.05412173599955443,
+              "specificity": 7.351506052308411,
+              "overlaps": [
+                0.4254742547425474,
+                0.3622448979591837,
+                0.3239795918367347,
+                0.2921615201900237,
+                0.18329938900203666,
+                0.07894736842105263
+              ],
+              "novel_pct": [
+                -45.676987329417315,
+                -39.652378757592714,
+                -35.787563513553536,
+                -33.256684304789204,
+                -22.95136596866389,
+                -11.702143723369336
+              ],
+              "gen_frac": [
+                0.64822399154869,
+                0.5627258874863087,
+                0.507878444374056,
+                0.47196152605803077,
+                0.32571382066873855,
+                0.1660707230827714
+              ],
+              "gradient_slope": 97.17781672337598,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.4470957322030993,
+              "wrong_sign_csplus": false
+            },
+            "incompetent": {
+              "csplus_pct": -70.43798560335695,
+              "csminus_pct": -15.552598945114886,
+              "discrimination": 0.10904241098606726,
+              "specificity": 4.529017037435579,
+              "overlaps": [
+                0.4165067178502879,
+                0.4,
+                0.34201077199281865,
+                0.2580906148867314,
+                0.1989409984871407,
+                0.15011037527593818
+              ],
+              "novel_pct": [
+                -45.27082647861783,
+                -38.4852321436494,
+                -39.618726372050524,
+                -29.243613236891242,
+                -24.404584805368625,
+                -18.227539626058295
+              ],
+              "gen_frac": [
+                0.6427047294274171,
+                0.5463704251902295,
+                0.5624625127008511,
+                0.4151682218961347,
+                0.3464690904534548,
+                0.25877428875804764
+              ],
+              "gradient_slope": 91.9928941895389,
+              "gradient_spearman": 0.942857142857143,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.46199154473768916,
+              "wrong_sign_csplus": false
+            }
+          },
+          {
+            "seed": 1,
+            "real": {
+              "csplus_pct": -70.53996091941715,
+              "csminus_pct": -17.23430718648341,
+              "discrimination": 0.04658947832209252,
+              "specificity": 4.092996611470841,
+              "overlaps": [
+                0.34505494505494505,
+                0.4794188861985472,
+                0.43137254901960786,
+                0.23870967741935484,
+                0.1951219512195122,
+                0.132
+              ],
+              "novel_pct": [
+                -34.74918702818075,
+                -43.6477930661212,
+                -42.670473933505,
+                -27.425115527791988,
+                -23.21084147038005,
+                -18.26679220274045
+              ],
+              "gen_frac": [
+                0.4926170439458739,
+                0.6187669017279893,
+                0.6049120722118139,
+                0.38878835727059247,
+                0.32904528394756916,
+                0.25895665328774303
+              ],
+              "gradient_slope": 75.5678881246289,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.44884771873193036,
+              "wrong_sign_csplus": false
+            },
+            "competent": {
+              "csplus_pct": -70.4686507164725,
+              "csminus_pct": -11.457757835446547,
+              "discrimination": 0.04364001654404368,
+              "specificity": 6.150300235209658,
+              "overlaps": [
+                0.3333333333333333,
+                0.4021164021164021,
+                0.3915211970074813,
+                0.23130841121495327,
+                0.18872017353579176,
+                0.12139917695473251
+              ],
+              "novel_pct": [
+                -36.39192570729477,
+                -41.36123513070505,
+                -37.212776329556426,
+                -27.971313597410393,
+                -21.840664055068622,
+                -14.732355400341689
+              ],
+              "gen_frac": [
+                0.5164271677872203,
+                0.5869451835699274,
+                0.5280756187496819,
+                0.3969327255881731,
+                0.3099344720384043,
+                0.20906254413209457
+              ],
+              "gradient_slope": 87.79163152926476,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.4245629519775836,
+              "wrong_sign_csplus": false
+            },
+            "incompetent": {
+              "csplus_pct": -70.42304478617042,
+              "csminus_pct": -14.64813933904859,
+              "discrimination": 0.10462315922099762,
+              "specificity": 4.807644380718788,
+              "overlaps": [
+                0.39454545454545453,
+                0.3790546802594995,
+                0.3386103781882146,
+                0.25320786997433703,
+                0.18870843000773396,
+                0.13435114503816795
+              ],
+              "novel_pct": [
+                -39.241780187001666,
+                -40.05542085980911,
+                -34.95826543717313,
+                -28.766571878487646,
+                -22.44230662544159,
+                -16.507061557228994
+              ],
+              "gen_frac": [
+                0.5572292465648675,
+                0.568782860517203,
+                0.49640377724818546,
+                0.40848236491099266,
+                0.31867844813561336,
+                0.23439857801306863
+              ],
+              "gradient_slope": 88.84812499333415,
+              "gradient_spearman": 0.942857142857143,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.43066254589832176,
+              "wrong_sign_csplus": false
+            }
+          },
+          {
+            "seed": 2,
+            "real": {
+              "csplus_pct": -70.48041343660954,
+              "csminus_pct": -5.905682077885465,
+              "discrimination": 0.04505888529244975,
+              "specificity": 11.934339250769622,
+              "overlaps": [
+                0.40591397849462363,
+                0.28879310344827586,
+                0.3082191780821918,
+                0.2627118644067797,
+                0.16268980477223427,
+                0.11504424778761062
+              ],
+              "novel_pct": [
+                -42.58478696039901,
+                -29.76231519803248,
+                -33.242348214847844,
+                -29.067630661415468,
+                -21.155882108776638,
+                -16.228177747193598
+              ],
+              "gen_frac": [
+                0.6042073944231328,
+                0.42227781800401704,
+                0.47165370624203545,
+                0.4124213982876115,
+                0.30016682759394353,
+                0.23025088752904818
+              ],
+              "gradient_slope": 87.7816967178214,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.40682967201329806,
+              "wrong_sign_csplus": false
+            },
+            "competent": {
+              "csplus_pct": -70.48455442957035,
+              "csminus_pct": -6.693511408554171,
+              "discrimination": 0.042948609964635995,
+              "specificity": 10.53028076249519,
+              "overlaps": [
+                0.4262295081967213,
+                0.35351089588377727,
+                0.3193069306930693,
+                0.2539325842696629,
+                0.22641509433962265,
+                0.08811475409836066
+              ],
+              "novel_pct": [
+                -45.26882690950121,
+                -37.99629000959251,
+                -36.83523029506996,
+                -29.084831652482638,
+                -29.291828907744787,
+                -11.504011838048852
+              ],
+              "gen_frac": [
+                0.6422517284227819,
+                0.539072571531387,
+                0.5226000305056407,
+                0.41264120753639455,
+                0.4155779822232373,
+                0.16321323063117185
+              ],
+              "gradient_slope": 97.8632084748068,
+              "gradient_spearman": 0.942857142857143,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.44922612514176885,
+              "wrong_sign_csplus": false
+            },
+            "incompetent": {
+              "csplus_pct": -70.41632825043256,
+              "csminus_pct": -12.115589121905586,
+              "discrimination": 0.10147781623473769,
+              "specificity": 5.812043272192542,
+              "overlaps": [
+                0.4261954261954262,
+                0.3188531711555169,
+                0.39453125,
+                0.25977198697068404,
+                0.1968174204355109,
+                0.11977935382190702
+              ],
+              "novel_pct": [
+                -44.41524595075788,
+                -32.36630896733775,
+                -39.27530781134865,
+                -27.548310077458485,
+                -23.186983425188714,
+                -14.485915773347665
+              ],
+              "gen_frac": [
+                0.6307520862604057,
+                0.45964209965944836,
+                0.5577585311132349,
+                0.3912204848211361,
+                0.3292841873652547,
+                0.20571813574018155
+              ],
+              "gradient_slope": 92.40583523327783,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.4290625874932769,
+              "wrong_sign_csplus": false
+            }
+          },
+          {
+            "seed": 3,
+            "real": {
+              "csplus_pct": -70.43696550388711,
+              "csminus_pct": -13.414911438898278,
+              "discrimination": 0.04343204364187233,
+              "specificity": 5.250647074299375,
+              "overlaps": [
+                0.4837962962962963,
+                0.4703196347031963,
+                0.38526315789473686,
+                0.24798387096774194,
+                0.1884920634920635,
+                0.06496062992125984
+              ],
+              "novel_pct": [
+                -47.89511375355013,
+                -46.117229233535184,
+                -39.63780204181442,
+                -30.843985241029625,
+                -26.517731451305,
+                -9.682561277219751
+              ],
+              "gen_frac": [
+                0.6799712822794305,
+                0.6547304941890232,
+                0.5627414775502642,
+                0.4378948613186279,
+                0.37647464313097934,
+                0.13746420232548792
+              ],
+              "gradient_slope": 84.4354108963659,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.47487949346563546,
+              "wrong_sign_csplus": false
+            },
+            "competent": {
+              "csplus_pct": -70.46781947979575,
+              "csminus_pct": -9.656106520712278,
+              "discrimination": 0.0425859083587792,
+              "specificity": 7.297746697527108,
+              "overlaps": [
+                0.4491525423728814,
+                0.4810810810810811,
+                0.3401015228426396,
+                0.26884422110552764,
+                0.18693693693693694,
+                0.0997920997920998
+              ],
+              "novel_pct": [
+                -43.09559921608382,
+                -43.53414119799144,
+                -34.80452077772725,
+                -31.319703846705288,
+                -22.787359414183744,
+                -13.123883343094775
+              ],
+              "gen_frac": [
+                0.6115642506639505,
+                0.6177875450009259,
+                0.4939065950196779,
+                0.44445399443195693,
+                0.32337256328354597,
+                0.18623938472876406
+              ],
+              "gradient_slope": 78.93766738773833,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.4462207221881369,
+              "wrong_sign_csplus": false
+            },
+            "incompetent": {
+              "csplus_pct": -70.42655282649243,
+              "csminus_pct": -14.026957668445911,
+              "discrimination": 0.09803514229415347,
+              "specificity": 5.020800268036625,
+              "overlaps": [
+                0.43474088291746643,
+                0.40355555555555556,
+                0.31001727115716754,
+                0.2747156605424322,
+                0.17427701674277016,
+                0.14823348694316435
+              ],
+              "novel_pct": [
+                -43.21689985192705,
+                -38.84242358148916,
+                -32.94217975603635,
+                -32.701641975452816,
+                -20.93295353519996,
+                -18.099849907862957
+              ],
+              "gen_frac": [
+                0.6136449693682878,
+                0.5515309499413376,
+                0.4677522672051678,
+                0.46433682557229194,
+                0.29723098313177115,
+                0.25700320662371423
+              ],
+              "gradient_slope": 83.35092273784602,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.44191653364042843,
+              "wrong_sign_csplus": false
+            }
+          },
+          {
+            "seed": 4,
+            "real": {
+              "csplus_pct": -70.43878462223955,
+              "csminus_pct": -11.505293506111016,
+              "discrimination": 0.052000145559139066,
+              "specificity": 6.122293584140537,
+              "overlaps": [
+                0.44974874371859297,
+                0.3333333333333333,
+                0.2936708860759494,
+                0.37066666666666664,
+                0.09207708779443255,
+                0.06739130434782609
+              ],
+              "novel_pct": [
+                -39.4927590976559,
+                -38.08093081975304,
+                -32.977452065498014,
+                -39.07348443882357,
+                -13.624735501393777,
+                -8.453811643520861
+              ],
+              "gen_frac": [
+                0.560667809779144,
+                0.5406244730652238,
+                0.46817179260480996,
+                0.5547154830733259,
+                0.19342661254680502,
+                0.12001643255002656
+              ],
+              "gradient_slope": 87.41387120570741,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.4062704339365559,
+              "wrong_sign_csplus": false
+            },
+            "competent": {
+              "csplus_pct": -70.47271424794477,
+              "csminus_pct": -6.626302727215737,
+              "discrimination": 0.048929147296242044,
+              "specificity": 10.635299523497764,
+              "overlaps": [
+                0.4945054945054945,
+                0.4243243243243243,
+                0.3260340632603406,
+                0.2783018867924528,
+                0.14168377823408623,
+                0.07058823529411765
+              ],
+              "novel_pct": [
+                -45.03324055692857,
+                -43.102370352869514,
+                -34.29765623659024,
+                -31.18804823060028,
+                -17.171083517523456,
+                -9.135701487769639
+              ],
+              "gen_frac": [
+                0.6390166894734284,
+                0.6116178554046048,
+                0.48667993850670344,
+                0.4425549457463934,
+                0.24365577090035562,
+                0.129634590994004
+              ],
+              "gradient_slope": 87.15888742035496,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 0.42552663183758166,
+              "wrong_sign_csplus": false
+            },
+            "incompetent": {
+              "csplus_pct": -70.41827027515407,
+              "csminus_pct": -16.434543128934767,
+              "discrimination": 0.07940042235753095,
+              "specificity": 4.284772002386267,
+              "overlaps": [
+                0.44622222222222224,
+                0.38636363636363635,
+                0.3040136635354398,
+                0.3176865046102263,
+                0.18248712288447388,
+                0.1532258064516129
+              ],
+              "novel_pct": [
+                -44.94168946614624,
+                -42.96994830847252,
+                -37.27164090731372,
+                -36.49323732837897,
+                -22.529794686902495,
+                -20.566259223824545
+              ],
+              "gen_frac": [
+                0.6382106417913984,
+                0.6102102215883846,
+                0.5292893557549425,
+                0.5182353554806786,
+                0.3199424609390294,
+                0.2920585686564501
+              ],
+              "gradient_slope": 89.18441644794403,
+              "gradient_spearman": 0.942857142857143,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.48465776736848065,
+              "wrong_sign_csplus": false
+            }
+          }
+        ],
+        "axis_c_call": "TIE -> PN->KC IDENTITY is DISCARDABLE (store a competent-generic seed); only {matched class spec + CONSISTENCY} is indispensable at the input stage (axis-C holds for PN->KC)",
+        "axis_c_generalization_tie": true,
+        "axis_c_real_beats_competent": false,
+        "competent_generic_passed_competence_gate": true
+      }
+    },
+    "magnitude_dependent": {
+      "T1_generalization_battery": {
+        "full": {
+          "gradient_slope": {
+            "mean": 7.962244,
+            "ci95_halfwidth": 5.921829,
+            "ci95": [
+              2.040415,
+              13.884073
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.577143,
+            "ci95_halfwidth": 0.497865,
+            "ci95": [
+              0.079278,
+              1.075008
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.72,
+            "ci95_halfwidth": 0.1568,
+            "ci95": [
+              0.5632,
+              0.8768
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.615201,
+            "ci95_halfwidth": 0.263466,
+            "ci95": [
+              0.351735,
+              0.878667
+            ],
+            "n": 5
+          },
+          "csplus_pct": {
+            "mean": -7.146074,
+            "ci95_halfwidth": 3.039606,
+            "ci95": [
+              -10.185679,
+              -4.106468
+            ],
+            "n": 5
+          },
+          "gen_frac_by_swap": [
+            {
+              "mean": 0.678849,
+              "ci95_halfwidth": 0.27334,
+              "ci95": [
+                0.405509,
+                0.952189
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.672701,
+              "ci95_halfwidth": 0.251149,
+              "ci95": [
+                0.421551,
+                0.92385
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.700314,
+              "ci95_halfwidth": 0.354267,
+              "ci95": [
+                0.346047,
+                1.054581
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.706303,
+              "ci95_halfwidth": 0.329015,
+              "ci95": [
+                0.377289,
+                1.035318
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.651551,
+              "ci95_halfwidth": 0.436634,
+              "ci95": [
+                0.214917,
+                1.088185
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.281487,
+              "ci95_halfwidth": 0.429034,
+              "ci95": [
+                -0.147547,
+                0.710521
+              ],
+              "n": 5
+            }
+          ],
+          "overlap_graded": true
+        },
+        "minimal_fp": {
+          "gradient_slope": {
+            "mean": 1.799036,
+            "ci95_halfwidth": 5.234615,
+            "ci95": [
+              -3.435578,
+              7.033651
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.097143,
+            "ci95_halfwidth": 0.514956,
+            "ci95": [
+              -0.417814,
+              0.612099
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.48,
+            "ci95_halfwidth": 0.09602,
+            "ci95": [
+              0.38398,
+              0.57602
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.175699,
+            "ci95_halfwidth": 0.527125,
+            "ci95": [
+              -0.351425,
+              0.702824
+            ],
+            "n": 5
+          },
+          "csplus_pct": {
+            "mean": 0.370651,
+            "ci95_halfwidth": 2.080017,
+            "ci95": [
+              -1.709367,
+              2.450668
+            ],
+            "n": 5
+          },
+          "gen_frac_by_swap": [
+            {
+              "mean": 0.134342,
+              "ci95_halfwidth": 0.877032,
+              "ci95": [
+                -0.74269,
+                1.011374
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.134446,
+              "ci95_halfwidth": 0.781244,
+              "ci95": [
+                -0.646798,
+                0.91569
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.381082,
+              "ci95_halfwidth": 0.644077,
+              "ci95": [
+                -0.262995,
+                1.025159
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.240173,
+              "ci95_halfwidth": 1.183129,
+              "ci95": [
+                -0.942956,
+                1.423303
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.55784,
+              "ci95_halfwidth": 0.288563,
+              "ci95": [
+                0.269277,
+                0.846403
+              ],
+              "n": 5
+            },
+            {
+              "mean": -0.393687,
+              "ci95_halfwidth": 0.181407,
+              "ci95": [
+                -0.575094,
+                -0.21228
+              ],
+              "n": 5
+            }
+          ],
+          "overlap_graded": false
+        },
+        "minimal_2bit": {
+          "gradient_slope": {
+            "mean": 41.524458,
+            "ci95_halfwidth": 7.562208,
+            "ci95": [
+              33.96225,
+              49.086665
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.885714,
+            "ci95_halfwidth": 0.093706,
+            "ci95": [
+              0.792008,
+              0.97942
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.76,
+            "ci95_halfwidth": 0.146673,
+            "ci95": [
+              0.613327,
+              0.906673
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": -68.926451,
+            "ci95_halfwidth": 139.710793,
+            "ci95": [
+              -208.637244,
+              70.784341
+            ],
+            "n": 5
+          },
+          "csplus_pct": {
+            "mean": -0.439375,
+            "ci95_halfwidth": 1.95689,
+            "ci95": [
+              -2.396265,
+              1.517514
+            ],
+            "n": 5
+          },
+          "gen_frac_by_swap": [
+            {
+              "mean": -54.268469,
+              "ci95_halfwidth": 108.821919,
+              "ci95": [
+                -163.090388,
+                54.553449
+              ],
+              "n": 5
+            },
+            {
+              "mean": -60.437659,
+              "ci95_halfwidth": 122.432792,
+              "ci95": [
+                -182.870451,
+                61.995133
+              ],
+              "n": 5
+            },
+            {
+              "mean": -56.467353,
+              "ci95_halfwidth": 116.321393,
+              "ci95": [
+                -172.788746,
+                59.85404
+              ],
+              "n": 5
+            },
+            {
+              "mean": -58.397989,
+              "ci95_halfwidth": 119.160287,
+              "ci95": [
+                -177.558276,
+                60.762299
+              ],
+              "n": 5
+            },
+            {
+              "mean": -94.46758,
+              "ci95_halfwidth": 190.847103,
+              "ci95": [
+                -285.314683,
+                96.379524
+              ],
+              "n": 5
+            },
+            {
+              "mean": -89.519659,
+              "ci95_halfwidth": 180.706319,
+              "ci95": [
+                -270.225978,
+                91.18666
+              ],
+              "n": 5
+            }
+          ],
+          "overlap_graded": true
+        },
+        "minimal_fp_vs_full": {
+          "gradient_slope": {
+            "A_mean": 1.799036,
+            "B_mean": 7.962244,
+            "mean_diff_A_minus_B": -6.163207,
+            "ci95": [
+              -14.403184,
+              2.076769
+            ],
+            "direction": "TIE (CI includes 0)"
+          },
+          "mean_gen_frac": {
+            "A_mean": 0.175699,
+            "B_mean": 0.615201,
+            "mean_diff_A_minus_B": -0.439501,
+            "ci95": [
+              -0.999985,
+              0.120982
+            ],
+            "direction": "TIE (CI includes 0)"
+          }
+        },
+        "minimal_2bit_vs_full": {
+          "gradient_slope": {
+            "A_mean": 41.524458,
+            "B_mean": 7.962244,
+            "mean_diff_A_minus_B": 33.562214,
+            "ci95": [
+              22.935466,
+              44.188962
+            ],
+            "direction": "A>B (CI excludes 0)"
+          },
+          "mean_gen_frac": {
+            "A_mean": -68.926451,
+            "B_mean": 0.615201,
+            "mean_diff_A_minus_B": -69.541652,
+            "ci95": [
+              -209.132778,
+              70.049473
+            ],
+            "direction": "TIE (CI includes 0)"
+          },
+          "note": "2-bit quantization over [0,2] saturates CS+ depression and compresses the gradient MAGNITUDE; the overlap-graded STRUCTURE (positive slope, high Spearman, monotone) is preserved -- consistent with CHKPT01 'magnitude needs more bits'. For an exact-magnitude generalization match, store >=4 bits."
+        },
+        "overlap_graded_full": true,
+        "overlap_graded_minimal_fp": false,
+        "overlap_graded_minimal_2bit": true,
+        "swaps": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.6,
+          0.8
+        ],
+        "per_seed": [
+          {
+            "seed": 0,
+            "csplus_sparseness": 0.0694,
+            "n_changed_synapses_minimal": 8064,
+            "kc_mbon_generic_seed": 6000,
+            "full": {
+              "csplus_pct": -8.158165936175667,
+              "csminus_pct": -0.49513840631394856,
+              "discrimination": -0.008457156628541754,
+              "specificity": 16.476536288979258,
+              "overlaps": [
+                0.3769633507853403,
+                0.28153153153153154,
+                0.2665036674816626,
+                0.24395604395604395,
+                0.10634328358208955,
+                0.06196581196581197
+              ],
+              "novel_pct": [
+                -4.7428972000885095,
+                -4.011200575203921,
+                -3.043860254750564,
+                -3.0263315459620808,
+                -1.8315051913824367,
+                -2.894160295600569
+              ],
+              "gen_frac": [
+                0.5813680718428552,
+                0.49167920909981705,
+                0.3731059503525428,
+                0.3709573413483111,
+                0.22449962475769378,
+                0.35475624279312895
+              ],
+              "gradient_slope": 7.007455809559821,
+              "gradient_spearman": 0.942857142857143,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.3993944066990582,
+              "wrong_sign_csplus": false
+            },
+            "minimal_fp": {
+              "csplus_pct": -2.1413779633290644,
+              "csminus_pct": -0.200855399030417,
+              "discrimination": -0.02111817515923163,
+              "specificity": 10.66129147140072,
+              "overlaps": [
+                0.3769633507853403,
+                0.28153153153153154,
+                0.2665036674816626,
+                0.24395604395604395,
+                0.10634328358208955,
+                0.06196581196581197
+              ],
+              "novel_pct": [
+                -1.0673922639225062,
+                -1.6228400664356277,
+                0.10267838948163575,
+                -1.4147818510439634,
+                -0.32626335835966463,
+                0.3799082445552439
+              ],
+              "gen_frac": [
+                0.49846046900711505,
+                0.7578484948601513,
+                -0.047949680644891,
+                0.6606875924157227,
+                0.15236140650875277,
+                -0.17741297942780015
+              ],
+              "gradient_slope": 4.465161505611656,
+              "gradient_spearman": 0.6,
+              "monotonicity_frac": 0.6,
+              "mean_gen_frac": 0.30733255045317515,
+              "wrong_sign_csplus": false
+            },
+            "minimal_2bit": {
+              "csplus_pct": -2.8561779992474507,
+              "csminus_pct": 29.43461967172282,
+              "discrimination": -0.005264960069820246,
+              "specificity": 0.0970346493688275,
+              "overlaps": [
+                0.3769633507853403,
+                0.28153153153153154,
+                0.2665036674816626,
+                0.24395604395604395,
+                0.10634328358208955,
+                0.06196581196581197
+              ],
+              "novel_pct": [
+                11.656504440839203,
+                15.761160530011043,
+                18.066200811850194,
+                17.421728213111287,
+                27.23945581726338,
+                27.984960670612207
+              ],
+              "gen_frac": [
+                -4.081154761331567,
+                -5.518269706637266,
+                -6.325306341765219,
+                -6.099664732975881,
+                -9.537030193650558,
+                -9.798045037104032
+              ],
+              "gradient_slope": 55.0912787846852,
+              "gradient_spearman": 0.942857142857143,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": -6.8932451289107535,
+              "wrong_sign_csplus": false
+            }
+          },
+          {
+            "seed": 1,
+            "csplus_sparseness": 0.0734,
+            "n_changed_synapses_minimal": 8064,
+            "kc_mbon_generic_seed": 6001,
+            "full": {
+              "csplus_pct": -2.7989218186802285,
+              "csminus_pct": -2.170286457630756,
+              "discrimination": 0.006373210925658082,
+              "specificity": 1.2896554772986426,
+              "overlaps": [
+                0.34505494505494505,
+                0.4794188861985472,
+                0.43137254901960786,
+                0.23870967741935484,
+                0.1951219512195122,
+                0.132
+              ],
+              "novel_pct": [
+                -1.365303207144224,
+                -2.097662768090217,
+                -3.304506045847798,
+                -2.9128103237879763,
+                -3.6861244320515807,
+                -3.024508520488968
+              ],
+              "gen_frac": [
+                0.48779612136076145,
+                0.7494538625874605,
+                1.1806353517248176,
+                1.0406901344466455,
+                1.3169801340823781,
+                1.0805977145567824
+              ],
+              "gradient_slope": -2.759686186419279,
+              "gradient_spearman": -0.4285714285714286,
+              "monotonicity_frac": 0.4,
+              "mean_gen_frac": 0.9760255531264743,
+              "wrong_sign_csplus": false
+            },
+            "minimal_fp": {
+              "csplus_pct": -2.294390571286931,
+              "csminus_pct": -0.8820534525654499,
+              "discrimination": 0.0018304776421011193,
+              "specificity": 2.6011922089443793,
+              "overlaps": [
+                0.34505494505494505,
+                0.4794188861985472,
+                0.43137254901960786,
+                0.23870967741935484,
+                0.1951219512195122,
+                0.132
+              ],
+              "novel_pct": [
+                -1.137144650578554,
+                -0.29403468283310874,
+                -3.7922687071416514,
+                -0.07896573812541276,
+                -2.220929498445997,
+                0.761144104920825
+              ],
+              "gen_frac": [
+                0.4956194750838459,
+                0.12815371825215605,
+                1.6528435718834722,
+                0.03441686830203483,
+                0.9679823157572821,
+                -0.331741297426051
+              ],
+              "gradient_slope": 4.9571533266922065,
+              "gradient_spearman": 0.4285714285714286,
+              "monotonicity_frac": 0.6,
+              "mean_gen_frac": 0.4912124419754567,
+              "wrong_sign_csplus": false
+            },
+            "minimal_2bit": {
+              "csplus_pct": -2.654326473705981,
+              "csminus_pct": 23.878466429764007,
+              "discrimination": 0.02126932035066814,
+              "specificity": 0.11115983856845424,
+              "overlaps": [
+                0.34505494505494505,
+                0.4794188861985472,
+                0.43137254901960786,
+                0.23870967741935484,
+                0.1951219512195122,
+                0.132
+              ],
+              "novel_pct": [
+                14.217763981438047,
+                12.019095491628269,
+                9.30455753364999,
+                19.450405280800123,
+                20.562288356074824,
+                25.800439315981357
+              ],
+              "gen_frac": [
+                -5.356448847675904,
+                -4.528114989128357,
+                -3.5054307093802715,
+                -7.327811960389105,
+                -7.7467065787750204,
+                -9.72014541977524
+              ],
+              "gradient_slope": 42.698293838978344,
+              "gradient_spearman": 0.942857142857143,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": -6.3641097508539834,
+              "wrong_sign_csplus": false
+            }
+          },
+          {
+            "seed": 2,
+            "csplus_sparseness": 0.0672,
+            "n_changed_synapses_minimal": 8064,
+            "kc_mbon_generic_seed": 6002,
+            "full": {
+              "csplus_pct": -10.931001164140676,
+              "csminus_pct": -2.082110726017797,
+              "discrimination": 0.0012781941983901757,
+              "specificity": 5.249961504111324,
+              "overlaps": [
+                0.40591397849462363,
+                0.28879310344827586,
+                0.3082191780821918,
+                0.2627118644067797,
+                0.16268980477223427,
+                0.11504424778761062
+              ],
+              "novel_pct": [
+                -6.715507252486632,
+                -4.02042833436679,
+                -5.549829528544482,
+                -5.924391462550245,
+                -4.066523751998321,
+                -1.4161308635792922
+              ],
+              "gen_frac": [
+                0.6143542710906446,
+                0.36780055861267946,
+                0.5077146589967245,
+                0.5419806816950405,
+                0.3720175024167609,
+                0.1295517988073162
+              ],
+              "gradient_slope": 15.578634382983328,
+              "gradient_spearman": 0.7142857142857143,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.4222365786031943,
+              "wrong_sign_csplus": false
+            },
+            "minimal_fp": {
+              "csplus_pct": 1.8051751302368477,
+              "csminus_pct": -1.0473996295985288,
+              "discrimination": 0.0029173692054421246,
+              "specificity": 1.723482687506099,
+              "overlaps": [
+                0.40591397849462363,
+                0.28879310344827586,
+                0.3082191780821918,
+                0.2627118644067797,
+                0.16268980477223427,
+                0.11504424778761062
+              ],
+              "novel_pct": [
+                -2.437980327868767,
+                -1.9901338377818378,
+                -0.32636594130333246,
+                -3.5445364230606606,
+                0.6586582105129684,
+                -0.8971974842025889
+              ],
+              "gen_frac": [
+                -1.3505505848337784,
+                -1.102460256873095,
+                -0.1807946142380721,
+                -1.9635415775950782,
+                0.3648721941048175,
+                -0.4970140952943841
+              ],
+              "gradient_slope": 7.216317003864005,
+              "gradient_spearman": 0.3142857142857143,
+              "monotonicity_frac": 0.4,
+              "mean_gen_frac": -0.7882481557882649,
+              "wrong_sign_csplus": true
+            },
+            "minimal_2bit": {
+              "csplus_pct": 1.6278537605164134,
+              "csminus_pct": 30.11347398218861,
+              "discrimination": 0.02512292070814165,
+              "specificity": 0.054057322028843044,
+              "overlaps": [
+                0.40591397849462363,
+                0.28879310344827586,
+                0.3082191780821918,
+                0.2627118644067797,
+                0.16268980477223427,
+                0.11504424778761062
+              ],
+              "novel_pct": [
+                12.19710545375209,
+                17.663776501511386,
+                18.253168638442325,
+                17.79557771585539,
+                24.201868201257014,
+                23.922236048124947
+              ],
+              "gen_frac": [
+                7.492752573721814,
+                10.850960282763856,
+                11.21302728855187,
+                10.931926532645043,
+                14.867347908192512,
+                14.695568255797104
+              ],
+              "gradient_slope": 41.721467560375416,
+              "gradient_spearman": 0.7714285714285715,
+              "monotonicity_frac": 0.6,
+              "mean_gen_frac": 11.675263806945367,
+              "wrong_sign_csplus": true
+            }
+          },
+          {
+            "seed": 3,
+            "csplus_sparseness": 0.0806,
+            "n_changed_synapses_minimal": 8064,
+            "kc_mbon_generic_seed": 6003,
+            "full": {
+              "csplus_pct": -4.29893888368972,
+              "csminus_pct": -2.7187439922331493,
+              "discrimination": -0.006183248324527824,
+              "specificity": 1.581222393277784,
+              "overlaps": [
+                0.4837962962962963,
+                0.4703196347031963,
+                0.38526315789473686,
+                0.24798387096774194,
+                0.1884920634920635,
+                0.06496062992125984
+              ],
+              "novel_pct": [
+                -5.275582662994276,
+                -4.793470223659407,
+                -4.697531082866158,
+                -5.0528096585845805,
+                -4.521896379038768,
+                0.8801004339506933
+              ],
+              "gen_frac": [
+                1.2271825224150004,
+                1.1150356758608386,
+                1.092718740591709,
+                1.1753620591711746,
+                1.0518633787037435,
+                -0.2047250397743071
+              ],
+              "gradient_slope": 10.464700756312057,
+              "gradient_spearman": 0.8285714285714287,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.9095728894946933,
+              "wrong_sign_csplus": false
+            },
+            "minimal_fp": {
+              "csplus_pct": 2.0831719676089375,
+              "csminus_pct": 0.11645041845970404,
+              "discrimination": -0.0017975680146444378,
+              "specificity": 17.888917680797093,
+              "overlaps": [
+                0.4837962962962963,
+                0.4703196347031963,
+                0.38526315789473686,
+                0.24798387096774194,
+                0.1884920634920635,
+                0.06496062992125984
+              ],
+              "novel_pct": [
+                -0.5746883920507246,
+                -0.5958252535179708,
+                0.5834805486929825,
+                1.8593429712996254,
+                1.0425773580499833,
+                -1.4556908167318283
+              ],
+              "gen_frac": [
+                -0.2758717959854036,
+                -0.28601827539080144,
+                0.28009235807963606,
+                0.8925537594641201,
+                0.500475896498671,
+                -0.698785716861709
+              ],
+              "gradient_slope": 0.24277451603235378,
+              "gradient_spearman": 0.028571428571428574,
+              "monotonicity_frac": 0.4,
+              "mean_gen_frac": 0.06874103763408551,
+              "wrong_sign_csplus": true
+            },
+            "minimal_2bit": {
+              "csplus_pct": 1.7450511373734656,
+              "csminus_pct": 28.9046118001781,
+              "discrimination": 0.02043132600112596,
+              "specificity": 0.06037275813897423,
+              "overlaps": [
+                0.4837962962962963,
+                0.4703196347031963,
+                0.38526315789473686,
+                0.24798387096774194,
+                0.1884920634920635,
+                0.06496062992125984
+              ],
+              "novel_pct": [
+                11.696829529826665,
+                12.18665849061384,
+                16.981155861191425,
+                20.164598887369866,
+                23.54436811753593,
+                25.96337858265138
+              ],
+              "gen_frac": [
+                6.702857744003968,
+                6.983553793705086,
+                9.731036241579904,
+                11.555305432321182,
+                13.492079179394905,
+                14.878290971879323
+              ],
+              "gradient_slope": 34.639808975390174,
+              "gradient_spearman": 1.0,
+              "monotonicity_frac": 1.0,
+              "mean_gen_frac": 10.557187227147395,
+              "wrong_sign_csplus": true
+            }
+          },
+          {
+            "seed": 4,
+            "csplus_sparseness": 0.0637,
+            "n_changed_synapses_minimal": 8064,
+            "kc_mbon_generic_seed": 6004,
+            "full": {
+              "csplus_pct": -9.543340613077259,
+              "csminus_pct": -2.0843558832872597,
+              "discrimination": 0.015504254688301508,
+              "specificity": 4.578556226899122,
+              "overlaps": [
+                0.44974874371859297,
+                0.3333333333333333,
+                0.2936708860759494,
+                0.37066666666666664,
+                0.09207708779443255,
+                0.06739130434782609
+              ],
+              "novel_pct": [
+                -4.6146198340019815,
+                -6.103290141008525,
+                -3.3153286109324593,
+                -3.841438133632109,
+                -2.790427156547585,
+                -0.45096284293539823
+              ],
+              "gen_frac": [
+                0.4835434488923678,
+                0.6395339314039755,
+                0.347397074603987,
+                0.40252551903766054,
+                0.29239521774208255,
+                0.04725419129622629
+              ],
+              "gradient_slope": 9.520113837375597,
+              "gradient_spearman": 0.8285714285714287,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.36877489716271655,
+              "wrong_sign_csplus": false
+            },
+            "minimal_fp": {
+              "csplus_pct": 2.400674012587722,
+              "csminus_pct": -0.20124598312925593,
+              "discrimination": 0.00324562536668907,
+              "specificity": 11.929053009305374,
+              "overlaps": [
+                0.44974874371859297,
+                0.3333333333333333,
+                0.2936708860759494,
+                0.37066666666666664,
+                0.09207708779443255,
+                0.06739130434782609
+              ],
+              "novel_pct": [
+                3.130602377825056,
+                2.820089195164074,
+                0.4830625435802977,
+                3.7852608615509302,
+                1.928965119379805,
+                -0.6325314045631378
+              ],
+              "gen_frac": [
+                1.3040514294777297,
+                1.1747072615345464,
+                0.2012195496129012,
+                1.576749213638857,
+                0.8035098098556684,
+                -0.26348075634030915
+              ],
+              "gradient_slope": -7.886224807603926,
+              "gradient_spearman": -0.8857142857142858,
+              "monotonicity_frac": 0.4,
+              "mean_gen_frac": 0.7994594179632323,
+              "wrong_sign_csplus": true
+            },
+            "minimal_2bit": {
+              "csplus_pct": -0.05927693036389153,
+              "csminus_pct": 27.413222215380735,
+              "discrimination": 0.024599238237970944,
+              "specificity": 0.0021623481506844048,
+              "overlaps": [
+                0.44974874371859297,
+                0.3333333333333333,
+                0.2936708860759494,
+                0.37066666666666664,
+                0.09207708779443255,
+                0.06739130434782609
+              ],
+              "novel_pct": [
+                16.36638141735653,
+                18.37445088904688,
+                17.394820742438725,
+                17.84530197128888,
+                28.655273646239635,
+                27.12832216219046
+              ],
+              "gen_frac": [
+                -276.1003533227168,
+                -309.97642381697375,
+                -293.4500932429315,
+                -301.0496977785362,
+                -483.41358890093545,
+                -457.6539641248975
+              ],
+              "gradient_slope": 33.47143941421449,
+              "gradient_spearman": 0.7714285714285715,
+              "monotonicity_frac": 0.6,
+              "mean_gen_frac": -353.6073535311652,
+              "wrong_sign_csplus": false
+            }
+          }
+        ]
+      },
+      "T2_pnkc_consistency": {
+        "consistent_csplus_pct": {
+          "mean": -7.146074,
+          "ci95_halfwidth": 3.039606,
+          "ci95": [
+            -10.185679,
+            -4.106468
+          ],
+          "n": 5
+        },
+        "mismatch_csplus_pct": {
+          "mean": -1.617516,
+          "ci95_halfwidth": 0.593106,
+          "ci95": [
+            -2.210622,
+            -1.02441
+          ],
+          "n": 5
+        },
+        "csplus_retention_frac": {
+          "mean": 0.32596,
+          "ci95_halfwidth": 0.283512,
+          "ci95": [
+            0.042448,
+            0.609472
+          ],
+          "n": 5
+        },
+        "consistent_mean_gen_frac": {
+          "mean": 0.615201,
+          "ci95_halfwidth": 0.263466,
+          "ci95": [
+            0.351735,
+            0.878667
+          ],
+          "n": 5
+        },
+        "mismatch_mean_gen_frac": {
+          "mean": 1.096354,
+          "ci95_halfwidth": 0.55622,
+          "ci95": [
+            0.540134,
+            1.652573
+          ],
+          "n": 5
+        },
+        "consistent_gradient_slope": {
+          "mean": 7.962244,
+          "ci95_halfwidth": 5.921829,
+          "ci95": [
+            2.040415,
+            13.884073
+          ],
+          "n": 5
+        },
+        "mismatch_gradient_slope": {
+          "mean": -0.104226,
+          "ci95_halfwidth": 3.288466,
+          "ci95": [
+            -3.392692,
+            3.18424
+          ],
+          "n": 5
+        },
+        "mismatch_vs_consistent_csplus": {
+          "A_mean": -1.617516,
+          "B_mean": -7.146074,
+          "mean_diff_A_minus_B": 5.528558,
+          "ci95": [
+            2.273288,
+            8.783827
+          ],
+          "direction": "A>B (CI excludes 0)"
+        },
+        "mismatch_breaks_retention": false,
+        "per_seed": [
+          {
+            "seed": 0,
+            "consistent": {
+              "csplus_pct": -8.158165936175667,
+              "csminus_pct": -0.49513840631394856,
+              "discrimination": -0.008457156628541754,
+              "specificity": 16.476536288979258,
+              "overlaps": [
+                0.3769633507853403,
+                0.28153153153153154,
+                0.2665036674816626,
+                0.24395604395604395,
+                0.10634328358208955,
+                0.06196581196581197
+              ],
+              "novel_pct": [
+                -4.7428972000885095,
+                -4.011200575203921,
+                -3.043860254750564,
+                -3.0263315459620808,
+                -1.8315051913824367,
+                -2.894160295600569
+              ],
+              "gen_frac": [
+                0.5813680718428552,
+                0.49167920909981705,
+                0.3731059503525428,
+                0.3709573413483111,
+                0.22449962475769378,
+                0.35475624279312895
+              ],
+              "gradient_slope": 7.007455809559821,
+              "gradient_spearman": 0.942857142857143,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.3993944066990582,
+              "wrong_sign_csplus": false
+            },
+            "mismatch": {
+              "csplus_pct": -0.6583136234914743,
+              "csminus_pct": -2.313689540705848,
+              "discrimination": 0.007028384049614422,
+              "specificity": 0.2845298004010121,
+              "overlaps": [
+                0.4254742547425474,
+                0.3622448979591837,
+                0.3239795918367347,
+                0.2921615201900237,
+                0.18329938900203666,
+                0.07894736842105263
+              ],
+              "novel_pct": [
+                -0.759793127840936,
+                -1.2568728107357623,
+                -1.8615688701737423,
+                -1.5846682543340858,
+                -0.9537730162269462,
+                -2.2294356220314504
+              ],
+              "gen_frac": [
+                1.154150697673927,
+                1.9092310501941783,
+                2.82778421066331,
+                2.407163087298023,
+                1.4488125145708737,
+                3.3865858801573525
+              ],
+              "gradient_slope": -2.5755402456158083,
+              "gradient_spearman": -0.6,
+              "monotonicity_frac": 0.4,
+              "mean_gen_frac": 2.1889545734262774,
+              "wrong_sign_csplus": false
+            },
+            "csplus_retention_frac": 0.0807
+          },
+          {
+            "seed": 1,
+            "consistent": {
+              "csplus_pct": -2.7989218186802285,
+              "csminus_pct": -2.170286457630756,
+              "discrimination": 0.006373210925658082,
+              "specificity": 1.2896554772986426,
+              "overlaps": [
+                0.34505494505494505,
+                0.4794188861985472,
+                0.43137254901960786,
+                0.23870967741935484,
+                0.1951219512195122,
+                0.132
+              ],
+              "novel_pct": [
+                -1.365303207144224,
+                -2.097662768090217,
+                -3.304506045847798,
+                -2.9128103237879763,
+                -3.6861244320515807,
+                -3.024508520488968
+              ],
+              "gen_frac": [
+                0.48779612136076145,
+                0.7494538625874605,
+                1.1806353517248176,
+                1.0406901344466455,
+                1.3169801340823781,
+                1.0805977145567824
+              ],
+              "gradient_slope": -2.759686186419279,
+              "gradient_spearman": -0.4285714285714286,
+              "monotonicity_frac": 0.4,
+              "mean_gen_frac": 0.9760255531264743,
+              "wrong_sign_csplus": false
+            },
+            "mismatch": {
+              "csplus_pct": -2.4803942343354746,
+              "csminus_pct": -2.1017277831783288,
+              "discrimination": 0.0005576297311407907,
+              "specificity": 1.1801691222848756,
+              "overlaps": [
+                0.3333333333333333,
+                0.4021164021164021,
+                0.3915211970074813,
+                0.23130841121495327,
+                0.18872017353579176,
+                0.12139917695473251
+              ],
+              "novel_pct": [
+                -0.9575385770323993,
+                -2.645029565161981,
+                -1.4908201693028909,
+                -2.0315179020310112,
+                -2.3077221632835028,
+                -1.2809024974012397
+              ],
+              "gen_frac": [
+                0.38604289744647574,
+                1.06637466276429,
+                0.6010416201851471,
+                0.8190302468491577,
+                0.9303852312419874,
+                0.5164108510131286
+              ],
+              "gradient_slope": 0.7318797113539962,
+              "gradient_spearman": 0.3142857142857143,
+              "monotonicity_frac": 0.6,
+              "mean_gen_frac": 0.7198809182500311,
+              "wrong_sign_csplus": false
+            },
+            "csplus_retention_frac": 0.8862
+          },
+          {
+            "seed": 2,
+            "consistent": {
+              "csplus_pct": -10.931001164140676,
+              "csminus_pct": -2.082110726017797,
+              "discrimination": 0.0012781941983901757,
+              "specificity": 5.249961504111324,
+              "overlaps": [
+                0.40591397849462363,
+                0.28879310344827586,
+                0.3082191780821918,
+                0.2627118644067797,
+                0.16268980477223427,
+                0.11504424778761062
+              ],
+              "novel_pct": [
+                -6.715507252486632,
+                -4.02042833436679,
+                -5.549829528544482,
+                -5.924391462550245,
+                -4.066523751998321,
+                -1.4161308635792922
+              ],
+              "gen_frac": [
+                0.6143542710906446,
+                0.36780055861267946,
+                0.5077146589967245,
+                0.5419806816950405,
+                0.3720175024167609,
+                0.1295517988073162
+              ],
+              "gradient_slope": 15.578634382983328,
+              "gradient_spearman": 0.7142857142857143,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.4222365786031943,
+              "wrong_sign_csplus": false
+            },
+            "mismatch": {
+              "csplus_pct": -1.8507021737797023,
+              "csminus_pct": -1.4441553959918927,
+              "discrimination": -0.005736134683299934,
+              "specificity": 1.281511794114835,
+              "overlaps": [
+                0.4262295081967213,
+                0.35351089588377727,
+                0.3193069306930693,
+                0.2539325842696629,
+                0.22641509433962265,
+                0.08811475409836066
+              ],
+              "novel_pct": [
+                -1.7402478948883584,
+                -2.2045212590914813,
+                -2.2991280392780387,
+                -2.1260590181380348,
+                -2.3907523598914615,
+                -0.35376067601689815
+              ],
+              "gen_frac": [
+                0.9403176370265118,
+                1.1911809962319178,
+                1.2423003937918942,
+                1.1487850656142957,
+                1.291808262703237,
+                0.1911494356190279
+              ],
+              "gradient_slope": 4.057123657203892,
+              "gradient_spearman": 0.028571428571428574,
+              "monotonicity_frac": 0.4,
+              "mean_gen_frac": 1.0009236318311474,
+              "wrong_sign_csplus": false
+            },
+            "csplus_retention_frac": 0.1693
+          },
+          {
+            "seed": 3,
+            "consistent": {
+              "csplus_pct": -4.29893888368972,
+              "csminus_pct": -2.7187439922331493,
+              "discrimination": -0.006183248324527824,
+              "specificity": 1.581222393277784,
+              "overlaps": [
+                0.4837962962962963,
+                0.4703196347031963,
+                0.38526315789473686,
+                0.24798387096774194,
+                0.1884920634920635,
+                0.06496062992125984
+              ],
+              "novel_pct": [
+                -5.275582662994276,
+                -4.793470223659407,
+                -4.697531082866158,
+                -5.0528096585845805,
+                -4.521896379038768,
+                0.8801004339506933
+              ],
+              "gen_frac": [
+                1.2271825224150004,
+                1.1150356758608386,
+                1.092718740591709,
+                1.1753620591711746,
+                1.0518633787037435,
+                -0.2047250397743071
+              ],
+              "gradient_slope": 10.464700756312057,
+              "gradient_spearman": 0.8285714285714287,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.9095728894946933,
+              "wrong_sign_csplus": false
+            },
+            "mismatch": {
+              "csplus_pct": -1.3221201596595682,
+              "csminus_pct": -2.0712619554207237,
+              "discrimination": -0.0019786877147602577,
+              "specificity": 0.6383162475229731,
+              "overlaps": [
+                0.4491525423728814,
+                0.4810810810810811,
+                0.3401015228426396,
+                0.26884422110552764,
+                0.18693693693693694,
+                0.0997920997920998
+              ],
+              "novel_pct": [
+                -0.5342589171598175,
+                -0.4989727221331785,
+                -0.8963495663418041,
+                -1.5562038469915283,
+                -1.832356507968195,
+                -2.437079238979274
+              ],
+              "gen_frac": [
+                0.4040925578938177,
+                0.3774034595022427,
+                0.6779637688699978,
+                1.1770517495113562,
+                1.385922825985807,
+                1.8433114578683951
+              ],
+              "gradient_slope": -5.174230780105388,
+              "gradient_spearman": -1.0,
+              "monotonicity_frac": 0.0,
+              "mean_gen_frac": 0.9776243032719361,
+              "wrong_sign_csplus": false
+            },
+            "csplus_retention_frac": 0.3075
+          },
+          {
+            "seed": 4,
+            "consistent": {
+              "csplus_pct": -9.543340613077259,
+              "csminus_pct": -2.0843558832872597,
+              "discrimination": 0.015504254688301508,
+              "specificity": 4.578556226899122,
+              "overlaps": [
+                0.44974874371859297,
+                0.3333333333333333,
+                0.2936708860759494,
+                0.37066666666666664,
+                0.09207708779443255,
+                0.06739130434782609
+              ],
+              "novel_pct": [
+                -4.6146198340019815,
+                -6.103290141008525,
+                -3.3153286109324593,
+                -3.841438133632109,
+                -2.790427156547585,
+                -0.45096284293539823
+              ],
+              "gen_frac": [
+                0.4835434488923678,
+                0.6395339314039755,
+                0.347397074603987,
+                0.40252551903766054,
+                0.29239521774208255,
+                0.04725419129622629
+              ],
+              "gradient_slope": 9.520113837375597,
+              "gradient_spearman": 0.8285714285714287,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.36877489716271655,
+              "wrong_sign_csplus": false
+            },
+            "mismatch": {
+              "csplus_pct": -1.7760500937301444,
+              "csminus_pct": -1.3302598917367423,
+              "discrimination": 0.0033401358431058153,
+              "specificity": 1.3351151180513143,
+              "overlaps": [
+                0.4945054945054945,
+                0.4243243243243243,
+                0.3260340632603406,
+                0.2783018867924528,
+                0.14168377823408623,
+                0.07058823529411765
+              ],
+              "novel_pct": [
+                -0.7670370505245666,
+                -1.8006717760196733,
+                -2.5056735808857615,
+                -0.009250326875198021,
+                -1.42731934788267,
+                0.176004732002574
+              ],
+              "gen_frac": [
+                0.43187804962955695,
+                1.0138631688241502,
+                1.410812448213793,
+                0.005208370477754964,
+                0.8036481363456063,
+                -0.09909896833648454
+              ],
+              "gradient_slope": 2.439638541359636,
+              "gradient_spearman": 0.48571428571428577,
+              "monotonicity_frac": 0.4,
+              "mean_gen_frac": 0.5943852008590628,
+              "wrong_sign_csplus": false
+            },
+            "csplus_retention_frac": 0.1861
+          }
+        ]
+      },
+      "T3_pnkc_axis_c": {
+        "arms": {
+          "real": {
+            "gradient_slope": {
+              "mean": 7.962244,
+              "ci95_halfwidth": 5.921829,
+              "ci95": [
+                2.040415,
+                13.884073
+              ],
+              "n": 5
+            },
+            "gradient_spearman": {
+              "mean": 0.577143,
+              "ci95_halfwidth": 0.497865,
+              "ci95": [
+                0.079278,
+                1.075008
+              ],
+              "n": 5
+            },
+            "mean_gen_frac": {
+              "mean": 0.615201,
+              "ci95_halfwidth": 0.263466,
+              "ci95": [
+                0.351735,
+                0.878667
+              ],
+              "n": 5
+            },
+            "specificity": {
+              "mean": 5.835186,
+              "ci95_halfwidth": 5.437331,
+              "ci95": [
+                0.397855,
+                11.272517
+              ],
+              "n": 5
+            },
+            "discrimination": {
+              "mean": 0.001703,
+              "ci95_halfwidth": 0.00852,
+              "ci95": [
+                -0.006817,
+                0.010223
+              ],
+              "n": 5
+            },
+            "csplus_pct": {
+              "mean": -7.146074,
+              "ci95_halfwidth": 3.039606,
+              "ci95": [
+                -10.185679,
+                -4.106468
+              ],
+              "n": 5
+            },
+            "csminus_pct": {
+              "mean": -1.910127,
+              "ci95_halfwidth": 0.731223,
+              "ci95": [
+                -2.64135,
+                -1.178904
+              ],
+              "n": 5
+            }
+          },
+          "competent": {
+            "gradient_slope": {
+              "mean": 8.55241,
+              "ci95_halfwidth": 5.184094,
+              "ci95": [
+                3.368316,
+                13.736503
+              ],
+              "n": 5
+            },
+            "gradient_spearman": {
+              "mean": 0.497143,
+              "ci95_halfwidth": 0.238641,
+              "ci95": [
+                0.258501,
+                0.735784
+              ],
+              "n": 5
+            },
+            "mean_gen_frac": {
+              "mean": 0.544614,
+              "ci95_halfwidth": 0.056656,
+              "ci95": [
+                0.487958,
+                0.60127
+              ],
+              "n": 5
+            },
+            "specificity": {
+              "mean": 4.69681,
+              "ci95_halfwidth": 0.997006,
+              "ci95": [
+                3.699804,
+                5.693816
+              ],
+              "n": 5
+            },
+            "discrimination": {
+              "mean": 0.005411,
+              "ci95_halfwidth": 0.004451,
+              "ci95": [
+                0.00096,
+                0.009862
+              ],
+              "n": 5
+            },
+            "csplus_pct": {
+              "mean": -7.107844,
+              "ci95_halfwidth": 1.792659,
+              "ci95": [
+                -8.900504,
+                -5.315185
+              ],
+              "n": 5
+            },
+            "csminus_pct": {
+              "mean": -0.944165,
+              "ci95_halfwidth": 1.221466,
+              "ci95": [
+                -2.165631,
+                0.277301
+              ],
+              "n": 5
+            }
+          },
+          "incompetent": {
+            "gradient_slope": {
+              "mean": 3.155332,
+              "ci95_halfwidth": 2.58384,
+              "ci95": [
+                0.571492,
+                5.739172
+              ],
+              "n": 5
+            },
+            "gradient_spearman": {
+              "mean": 0.314286,
+              "ci95_halfwidth": 0.332246,
+              "ci95": [
+                -0.01796,
+                0.646531
+              ],
+              "n": 5
+            },
+            "mean_gen_frac": {
+              "mean": 0.289205,
+              "ci95_halfwidth": 0.091361,
+              "ci95": [
+                0.197844,
+                0.380565
+              ],
+              "n": 5
+            },
+            "specificity": {
+              "mean": 5.998169,
+              "ci95_halfwidth": 2.656803,
+              "ci95": [
+                3.341366,
+                8.654973
+              ],
+              "n": 5
+            },
+            "discrimination": {
+              "mean": -0.00833,
+              "ci95_halfwidth": 0.012744,
+              "ci95": [
+                -0.021074,
+                0.004414
+              ],
+              "n": 5
+            },
+            "csplus_pct": {
+              "mean": -2.384306,
+              "ci95_halfwidth": 0.542307,
+              "ci95": [
+                -2.926613,
+                -1.841999
+              ],
+              "n": 5
+            },
+            "csminus_pct": {
+              "mean": 0.071888,
+              "ci95_halfwidth": 0.476323,
+              "ci95": [
+                -0.404434,
+                0.548211
+              ],
+              "n": 5
+            }
+          }
+        },
+        "sparseness": {
+          "real": {
+            "mean": 0.070883,
+            "ci95_halfwidth": 0.005672,
+            "ci95": [
+              0.065211,
+              0.076555
+            ],
+            "n": 5
+          },
+          "competent": {
+            "mean": 0.066815,
+            "ci95_halfwidth": 0.001557,
+            "ci95": [
+              0.065258,
+              0.068373
+            ],
+            "n": 5
+          },
+          "incompetent": {
+            "mean": 0.193155,
+            "ci95_halfwidth": 0.00885,
+            "ci95": [
+              0.184305,
+              0.202005
+            ],
+            "n": 5
+          }
+        },
+        "real_vs_competent": {
+          "gradient_slope": {
+            "A_mean": 7.962244,
+            "B_mean": 8.55241,
+            "mean_diff_A_minus_B": -0.590166,
+            "ci95": [
+              -7.652291,
+              6.471959
+            ],
+            "direction": "TIE (CI includes 0)"
+          },
+          "mean_gen_frac": {
+            "A_mean": 0.615201,
+            "B_mean": 0.544614,
+            "mean_diff_A_minus_B": 0.070587,
+            "ci95": [
+              -0.213654,
+              0.354828
+            ],
+            "direction": "TIE (CI includes 0)"
+          },
+          "specificity": {
+            "A_mean": 5.835186,
+            "B_mean": 4.69681,
+            "mean_diff_A_minus_B": 1.138377,
+            "ci95": [
+              -4.423953,
+              6.700706
+            ],
+            "direction": "TIE (CI includes 0)"
+          },
+          "discrimination": {
+            "A_mean": 0.001703,
+            "B_mean": 0.005411,
+            "mean_diff_A_minus_B": -0.003708,
+            "ci95": [
+              -0.014122,
+              0.006706
+            ],
+            "direction": "TIE (CI includes 0)"
+          }
+        },
+        "real_vs_incompetent": {
+          "gradient_slope": {
+            "A_mean": 7.962244,
+            "B_mean": 3.155332,
+            "mean_diff_A_minus_B": 4.806912,
+            "ci95": [
+              -3.231821,
+              12.845645
+            ],
+            "direction": "TIE (CI includes 0)"
+          },
+          "mean_gen_frac": {
+            "A_mean": 0.615201,
+            "B_mean": 0.289205,
+            "mean_diff_A_minus_B": 0.325996,
+            "ci95": [
+              0.025757,
+              0.626235
+            ],
+            "direction": "A>B (CI excludes 0)"
+          },
+          "specificity": {
+            "A_mean": 5.835186,
+            "B_mean": 5.998169,
+            "mean_diff_A_minus_B": -0.162983,
+            "ci95": [
+              -7.637327,
+              7.311361
+            ],
+            "direction": "TIE (CI includes 0)"
+          }
+        },
+        "competent_vs_incompetent": {
+          "gradient_slope": {
+            "A_mean": 8.55241,
+            "B_mean": 3.155332,
+            "mean_diff_A_minus_B": 5.397078,
+            "ci95": [
+              0.563299,
+              10.230857
+            ],
+            "direction": "A>B (CI excludes 0)"
+          },
+          "mean_gen_frac": {
+            "A_mean": 0.544614,
+            "B_mean": 0.289205,
+            "mean_diff_A_minus_B": 0.255409,
+            "ci95": [
+              0.12393,
+              0.386889
+            ],
+            "direction": "A>B (CI excludes 0)"
+          },
+          "specificity": {
+            "A_mean": 4.69681,
+            "B_mean": 5.998169,
+            "mean_diff_A_minus_B": -1.30136,
+            "ci95": [
+              -4.444757,
+              1.842038
+            ],
+            "direction": "TIE (CI includes 0)"
+          }
+        },
+        "wrong_sign_acq_of_n": {
+          "real": 0,
+          "competent": 0,
+          "incompetent": 0,
+          "n_seeds": 5
+        },
+        "gen_frac_by_swap": {
+          "real": [
+            {
+              "mean": 0.678849,
+              "ci95_halfwidth": 0.27334,
+              "ci95": [
+                0.405509,
+                0.952189
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.672701,
+              "ci95_halfwidth": 0.251149,
+              "ci95": [
+                0.421551,
+                0.92385
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.700314,
+              "ci95_halfwidth": 0.354267,
+              "ci95": [
+                0.346047,
+                1.054581
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.706303,
+              "ci95_halfwidth": 0.329015,
+              "ci95": [
+                0.377289,
+                1.035318
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.651551,
+              "ci95_halfwidth": 0.436634,
+              "ci95": [
+                0.214917,
+                1.088185
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.281487,
+              "ci95_halfwidth": 0.429034,
+              "ci95": [
+                -0.147547,
+                0.710521
+              ],
+              "n": 5
+            }
+          ],
+          "competent": [
+            {
+              "mean": 0.619218,
+              "ci95_halfwidth": 0.233674,
+              "ci95": [
+                0.385544,
+                0.852891
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.694421,
+              "ci95_halfwidth": 0.123657,
+              "ci95": [
+                0.570764,
+                0.818078
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.570675,
+              "ci95_halfwidth": 0.183308,
+              "ci95": [
+                0.387367,
+                0.753984
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.68714,
+              "ci95_halfwidth": 0.17418,
+              "ci95": [
+                0.512959,
+                0.86132
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.536655,
+              "ci95_halfwidth": 0.181317,
+              "ci95": [
+                0.355338,
+                0.717972
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.159575,
+              "ci95_halfwidth": 0.07747,
+              "ci95": [
+                0.082104,
+                0.237045
+              ],
+              "n": 5
+            }
+          ],
+          "incompetent": [
+            {
+              "mean": 0.291863,
+              "ci95_halfwidth": 0.1397,
+              "ci95": [
+                0.152163,
+                0.431563
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.295836,
+              "ci95_halfwidth": 0.332062,
+              "ci95": [
+                -0.036226,
+                0.627899
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.707656,
+              "ci95_halfwidth": 0.173859,
+              "ci95": [
+                0.533796,
+                0.881515
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.397515,
+              "ci95_halfwidth": 0.267748,
+              "ci95": [
+                0.129766,
+                0.665263
+              ],
+              "n": 5
+            },
+            {
+              "mean": 0.186005,
+              "ci95_halfwidth": 0.092034,
+              "ci95": [
+                0.093971,
+                0.278039
+              ],
+              "n": 5
+            },
+            {
+              "mean": -0.143646,
+              "ci95_halfwidth": 0.281111,
+              "ci95": [
+                -0.424757,
+                0.137465
+              ],
+              "n": 5
+            }
+          ]
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "real": {
+              "csplus_pct": -8.158165936175667,
+              "csminus_pct": -0.49513840631394856,
+              "discrimination": -0.008457156628541754,
+              "specificity": 16.476536288979258,
+              "overlaps": [
+                0.3769633507853403,
+                0.28153153153153154,
+                0.2665036674816626,
+                0.24395604395604395,
+                0.10634328358208955,
+                0.06196581196581197
+              ],
+              "novel_pct": [
+                -4.7428972000885095,
+                -4.011200575203921,
+                -3.043860254750564,
+                -3.0263315459620808,
+                -1.8315051913824367,
+                -2.894160295600569
+              ],
+              "gen_frac": [
+                0.5813680718428552,
+                0.49167920909981705,
+                0.3731059503525428,
+                0.3709573413483111,
+                0.22449962475769378,
+                0.35475624279312895
+              ],
+              "gradient_slope": 7.007455809559821,
+              "gradient_spearman": 0.942857142857143,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.3993944066990582,
+              "wrong_sign_csplus": false
+            },
+            "competent": {
+              "csplus_pct": -7.333493662139449,
+              "csminus_pct": -1.6168630413707463,
+              "discrimination": 0.01271192624550041,
+              "specificity": 4.535630705855345,
+              "overlaps": [
+                0.4254742547425474,
+                0.3622448979591837,
+                0.3239795918367347,
+                0.2921615201900237,
+                0.18329938900203666,
+                0.07894736842105263
+              ],
+              "novel_pct": [
+                -6.528199645097632,
+                -6.081183082082097,
+                -3.794879110351789,
+                -5.416134051680271,
+                -4.650109117388275,
+                -1.2091186723023075
+              ],
+              "gen_frac": [
+                0.8901895802815921,
+                0.829234108904649,
+                0.5174722015433888,
+                0.7385475874400887,
+                0.6340919255709382,
+                0.16487621425850707
+              ],
+              "gradient_slope": 13.21533451195981,
+              "gradient_spearman": 0.8285714285714287,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.6290686029998607,
+              "wrong_sign_csplus": false
+            },
+            "incompetent": {
+              "csplus_pct": -2.4581493668066674,
+              "csminus_pct": -0.7543947274295941,
+              "discrimination": -2.141492612861562e-05,
+              "specificity": 3.2584392151357413,
+              "overlaps": [
+                0.4165067178502879,
+                0.4,
+                0.34201077199281865,
+                0.2580906148867314,
+                0.1989409984871407,
+                0.15011037527593818
+              ],
+              "novel_pct": [
+                -1.1063086134746671,
+                0.4584768434337398,
+                -1.7123638373304308,
+                -0.017176551391934514,
+                -0.1321909183045083,
+                0.30902228759994355
+              ],
+              "gen_frac": [
+                0.450057522302581,
+                -0.18651301244128132,
+                0.6966069110580243,
+                0.006987594661201662,
+                0.05377660124707347,
+                -0.12571338901239684
+              ],
+              "gradient_slope": 3.3538558428366456,
+              "gradient_spearman": 0.2571428571428572,
+              "monotonicity_frac": 0.6,
+              "mean_gen_frac": 0.14920037130253375,
+              "wrong_sign_csplus": false
+            }
+          },
+          {
+            "seed": 1,
+            "real": {
+              "csplus_pct": -2.7989218186802285,
+              "csminus_pct": -2.170286457630756,
+              "discrimination": 0.006373210925658082,
+              "specificity": 1.2896554772986426,
+              "overlaps": [
+                0.34505494505494505,
+                0.4794188861985472,
+                0.43137254901960786,
+                0.23870967741935484,
+                0.1951219512195122,
+                0.132
+              ],
+              "novel_pct": [
+                -1.365303207144224,
+                -2.097662768090217,
+                -3.304506045847798,
+                -2.9128103237879763,
+                -3.6861244320515807,
+                -3.024508520488968
+              ],
+              "gen_frac": [
+                0.48779612136076145,
+                0.7494538625874605,
+                1.1806353517248176,
+                1.0406901344466455,
+                1.3169801340823781,
+                1.0805977145567824
+              ],
+              "gradient_slope": -2.759686186419279,
+              "gradient_spearman": -0.4285714285714286,
+              "monotonicity_frac": 0.4,
+              "mean_gen_frac": 0.9760255531264743,
+              "wrong_sign_csplus": false
+            },
+            "competent": {
+              "csplus_pct": -5.773638127443549,
+              "csminus_pct": -1.2200244967748644,
+              "discrimination": 0.0036297549086746483,
+              "specificity": 4.732395241221607,
+              "overlaps": [
+                0.3333333333333333,
+                0.4021164021164021,
+                0.3915211970074813,
+                0.23130841121495327,
+                0.18872017353579176,
+                0.12139917695473251
+              ],
+              "novel_pct": [
+                -4.651290687851821,
+                -4.5866229661509665,
+                -2.667329720370584,
+                -3.527110841414721,
+                -3.2567148580074075,
+                -0.8665776876956123
+              ],
+              "gen_frac": [
+                0.80560828115345,
+                0.7944077659369745,
+                0.4619842223384416,
+                0.6108991875762838,
+                0.5640663280449506,
+                0.1500921374993267
+              ],
+              "gradient_slope": 8.132751861633208,
+              "gradient_spearman": 0.5428571428571429,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.5645096537582379,
+              "wrong_sign_csplus": false
+            },
+            "incompetent": {
+              "csplus_pct": -2.2997911964010966,
+              "csminus_pct": -0.21571429868348416,
+              "discrimination": 0.0014724884548415196,
+              "specificity": 10.661283001523596,
+              "overlaps": [
+                0.39454545454545453,
+                0.3790546802594995,
+                0.3386103781882146,
+                0.25320786997433703,
+                0.18870843000773396,
+                0.13435114503816795
+              ],
+              "novel_pct": [
+                -0.6521971923704828,
+                -1.3214043293951192,
+                -1.6929715827017937,
+                -0.2907797271669943,
+                -0.625313378598206,
+                1.4279556446728225
+              ],
+              "gen_frac": [
+                0.2835897421431541,
+                0.5745757838637533,
+                0.7361414311660535,
+                0.12643744685257968,
+                0.27190006622198926,
+                -0.6209066487894229
+              ],
+              "gradient_slope": 7.832206393567577,
+              "gradient_spearman": 0.7142857142857143,
+              "monotonicity_frac": 0.4,
+              "mean_gen_frac": 0.2286229702430178,
+              "wrong_sign_csplus": false
+            }
+          },
+          {
+            "seed": 2,
+            "real": {
+              "csplus_pct": -10.931001164140676,
+              "csminus_pct": -2.082110726017797,
+              "discrimination": 0.0012781941983901757,
+              "specificity": 5.249961504111324,
+              "overlaps": [
+                0.40591397849462363,
+                0.28879310344827586,
+                0.3082191780821918,
+                0.2627118644067797,
+                0.16268980477223427,
+                0.11504424778761062
+              ],
+              "novel_pct": [
+                -6.715507252486632,
+                -4.02042833436679,
+                -5.549829528544482,
+                -5.924391462550245,
+                -4.066523751998321,
+                -1.4161308635792922
+              ],
+              "gen_frac": [
+                0.6143542710906446,
+                0.36780055861267946,
+                0.5077146589967245,
+                0.5419806816950405,
+                0.3720175024167609,
+                0.1295517988073162
+              ],
+              "gradient_slope": 15.578634382983328,
+              "gradient_spearman": 0.7142857142857143,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.4222365786031943,
+              "wrong_sign_csplus": false
+            },
+            "competent": {
+              "csplus_pct": -7.887019259821318,
+              "csminus_pct": -1.2417162483962179,
+              "discrimination": -0.0009883507251977203,
+              "specificity": 6.35170818104085,
+              "overlaps": [
+                0.4262295081967213,
+                0.35351089588377727,
+                0.3193069306930693,
+                0.2539325842696629,
+                0.22641509433962265,
+                0.08811475409836066
+              ],
+              "novel_pct": [
+                -5.722599426334125,
+                -4.372912054510847,
+                -7.426496404727952,
+                -3.742686444720903,
+                -5.598350177861533,
+                -0.13472292147434492
+              ],
+              "gen_frac": [
+                0.7255718843602484,
+                0.5544441962742102,
+                0.941610025293155,
+                0.4745375054156638,
+                0.7098182460870984,
+                0.017081601684512317
+              ],
+              "gradient_slope": 15.769283172501275,
+              "gradient_spearman": 0.6,
+              "monotonicity_frac": 0.6,
+              "mean_gen_frac": 0.5705105765191479,
+              "wrong_sign_csplus": false
+            },
+            "incompetent": {
+              "csplus_pct": -1.4496672603679512,
+              "csminus_pct": 0.4348628025540503,
+              "discrimination": -0.0022917478743704756,
+              "specificity": 3.3336198187568553,
+              "overlaps": [
+                0.4261954261954262,
+                0.3188531711555169,
+                0.39453125,
+                0.25977198697068404,
+                0.1968174204355109,
+                0.11977935382190702
+              ],
+              "novel_pct": [
+                -0.5891841881266271,
+                -0.9263314740916092,
+                -1.06839263149463,
+                -0.9266297581347073,
+                -0.2662501514801367,
+                0.2198873201785984
+              ],
+              "gen_frac": [
+                0.40642718797214317,
+                0.6389959264559026,
+                0.736991626080769,
+                0.6392016868060553,
+                0.18366294028917898,
+                -0.15168123485301524
+              ],
+              "gradient_slope": 3.1623635789918807,
+              "gradient_spearman": 0.6,
+              "monotonicity_frac": 0.6,
+              "mean_gen_frac": 0.4089330221251723,
+              "wrong_sign_csplus": false
+            }
+          },
+          {
+            "seed": 3,
+            "real": {
+              "csplus_pct": -4.29893888368972,
+              "csminus_pct": -2.7187439922331493,
+              "discrimination": -0.006183248324527824,
+              "specificity": 1.581222393277784,
+              "overlaps": [
+                0.4837962962962963,
+                0.4703196347031963,
+                0.38526315789473686,
+                0.24798387096774194,
+                0.1884920634920635,
+                0.06496062992125984
+              ],
+              "novel_pct": [
+                -5.275582662994276,
+                -4.793470223659407,
+                -4.697531082866158,
+                -5.0528096585845805,
+                -4.521896379038768,
+                0.8801004339506933
+              ],
+              "gen_frac": [
+                1.2271825224150004,
+                1.1150356758608386,
+                1.092718740591709,
+                1.1753620591711746,
+                1.0518633787037435,
+                -0.2047250397743071
+              ],
+              "gradient_slope": 10.464700756312057,
+              "gradient_spearman": 0.8285714285714287,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.9095728894946933,
+              "wrong_sign_csplus": false
+            },
+            "competent": {
+              "csplus_pct": -9.940707499655423,
+              "csminus_pct": -2.106319157891255,
+              "discrimination": 0.004220014547010514,
+              "specificity": 4.719468774565062,
+              "overlaps": [
+                0.4491525423728814,
+                0.4810810810810811,
+                0.3401015228426396,
+                0.26884422110552764,
+                0.18693693693693694,
+                0.0997920997920998
+              ],
+              "novel_pct": [
+                -3.8938436073568066,
+                -5.269340990308858,
+                -4.839009967362054,
+                -6.071631795951229,
+                -5.921101693148633,
+                -2.372656421195986
+              ],
+              "gen_frac": [
+                0.3917068888197123,
+                0.5300770584479536,
+                0.4867872802343083,
+                0.6107846746483278,
+                0.5956418789461291,
+                0.23868084050136573
+              ],
+              "gradient_slope": 2.472263320716504,
+              "gradient_spearman": 0.08571428571428573,
+              "monotonicity_frac": 0.6,
+              "mean_gen_frac": 0.47561310359963277,
+              "wrong_sign_csplus": false
+            },
+            "incompetent": {
+              "csplus_pct": -2.542188911218492,
+              "csminus_pct": 0.4153391362027955,
+              "discrimination": -0.007133175757040977,
+              "specificity": 6.120754543719366,
+              "overlaps": [
+                0.43474088291746643,
+                0.40355555555555556,
+                0.31001727115716754,
+                0.2747156605424322,
+                0.17427701674277016,
+                0.14823348694316435
+              ],
+              "novel_pct": [
+                -0.102799950707782,
+                -1.2381187104072735,
+                -1.0330161695261617,
+                -1.5902486618121499,
+                -0.7762055952841196,
+                0.2602194379788993
+              ],
+              "gen_frac": [
+                0.04043757340539619,
+                0.4870286015895778,
+                0.4063490974126815,
+                0.6255430722691377,
+                0.30532962828166765,
+                -0.10236038589837683
+              ],
+              "gradient_slope": 1.3945105681483514,
+              "gradient_spearman": 0.2571428571428572,
+              "monotonicity_frac": 0.6,
+              "mean_gen_frac": 0.293721264510014,
+              "wrong_sign_csplus": false
+            }
+          },
+          {
+            "seed": 4,
+            "real": {
+              "csplus_pct": -9.543340613077259,
+              "csminus_pct": -2.0843558832872597,
+              "discrimination": 0.015504254688301508,
+              "specificity": 4.578556226899122,
+              "overlaps": [
+                0.44974874371859297,
+                0.3333333333333333,
+                0.2936708860759494,
+                0.37066666666666664,
+                0.09207708779443255,
+                0.06739130434782609
+              ],
+              "novel_pct": [
+                -4.6146198340019815,
+                -6.103290141008525,
+                -3.3153286109324593,
+                -3.841438133632109,
+                -2.790427156547585,
+                -0.45096284293539823
+              ],
+              "gen_frac": [
+                0.4835434488923678,
+                0.6395339314039755,
+                0.347397074603987,
+                0.40252551903766054,
+                0.29239521774208255,
+                0.04725419129622629
+              ],
+              "gradient_slope": 9.520113837375597,
+              "gradient_spearman": 0.8285714285714287,
+              "monotonicity_frac": 0.8,
+              "mean_gen_frac": 0.36877489716271655,
+              "wrong_sign_csplus": false
+            },
+            "competent": {
+              "csplus_pct": -4.604363104138381,
+              "csminus_pct": 1.4640979899610485,
+              "discrimination": 0.007483039271662842,
+              "specificity": 3.1448462688730494,
+              "overlaps": [
+                0.4945054945054945,
+                0.4243243243243243,
+                0.3260340632603406,
+                0.2783018867924528,
+                0.14168377823408623,
+                0.07058823529411765
+              ],
+              "novel_pct": [
+                -1.3030857625038166,
+                -3.5174751599928222,
+                -2.051349803190142,
+                -4.608640310522612,
+                -0.8272077177009275,
+                -1.0458447417100356
+              ],
+              "gen_frac": [
+                0.28301107732633185,
+                0.7639439115545278,
+                0.4455230303940187,
+                1.0009289463683668,
+                0.17965735955043097,
+                0.2271421080518248
+              ],
+              "gradient_slope": 3.172415682820755,
+              "gradient_spearman": 0.4285714285714286,
+              "monotonicity_frac": 0.4,
+              "mean_gen_frac": 0.48336773887425016,
+              "wrong_sign_csplus": false
+            },
+            "incompetent": {
+              "csplus_pct": -3.171734720729939,
+              "csminus_pct": 0.47934929956162853,
+              "discrimination": -0.03367775709798143,
+              "specificity": 6.616750492832227,
+              "overlaps": [
+                0.44622222222222224,
+                0.38636363636363635,
+                0.3040136635354398,
+                0.3176865046102263,
+                0.18248712288447388,
+                0.1532258064516129
+              ],
+              "novel_pct": [
+                -0.8842907219285653,
+                0.11071192934468646,
+                -3.0518093201160665,
+                -1.8694293674385887,
+                -0.36587318739242136,
+                -0.8957935580485105
+              ],
+              "gen_frac": [
+                0.27880349392053055,
+                -0.034905797329483894,
+                0.9621893344894011,
+                0.5894028132997077,
+                0.11535428388797275,
+                0.2824301642233035
+              ],
+              "gradient_slope": 0.03372264943867843,
+              "gradient_spearman": -0.2571428571428572,
+              "monotonicity_frac": 0.4,
+              "mean_gen_frac": 0.3655457154152386,
+              "wrong_sign_csplus": false
+            }
+          }
+        ],
+        "axis_c_call": "INCONCLUSIVE (competent-generic failed the competence gate -> unfair null)",
+        "axis_c_generalization_tie": true,
+        "axis_c_real_beats_competent": false,
+        "competent_generic_passed_competence_gate": false
+      }
+    }
+  },
+  "headline": {
+    "T1_C3": "the MINIMAL-checkpoint reconstruction responds OVERLAP-GRADED to unseen odors (it generalizes, not replays); with the KC->MBON identity dropped + retrained at full precision its generalization gradient TIES the full checkpoint's, and the 2-bit gain preserves the graded/monotone STRUCTURE while compressing magnitude (CHKPT01 caveat)",
+    "T2_consistency": "a MISMATCHED (but internally-valid) PN->KC BREAKS retention + generalization of the stored gain -> the checkpoint MUST encode a CONSISTENT PN->KC (matrix OR regenerable seed)",
+    "T3_axis_c_call": "TIE -> PN->KC IDENTITY is DISCARDABLE (store a competent-generic seed); only {matched class spec + CONSISTENCY} is indispensable at the input stage (axis-C holds for PN->KC)",
+    "pnkc_identity_discardable_if_consistent": true
+  },
+  "pn_kc_indispensability_updated": {
+    "consistency": "INDISPENSABLE (measured, T2): the checkpoint must encode the PN->KC map USED IN TRAINING; a different map -- even an equally competent one -- collapses retention + generalization of the stored KC->MBON gains",
+    "identity": "DISCARDABLE (T3 axis-C TIE): a competent class-matched PN->KC trained consistently ties the real wiring on the generalization gradient -> store a competent-generic SEED, not every PN->KC synapse identity",
+    "class_spec_and_values": "INDISPENSABLE (claw-count / sparsity class + contact values define the competent generic and the KC-code operating point)"
+  },
+  "honesty": {
+    "competent_generic_discipline": "matched class (per-KC claw count + per-KC contact distribution + sparsity), TRAINED the same way; the incompetent non-sparse null is the required control",
+    "T2_vs_T3_distinct": "T2 = MISMATCH (train on map A, reconstruct with map B -> broken checkpoint); T3 = CONSISTENT generic (same generic map in train AND readout -> axis-C). Not conflated.",
+    "three_factor_wrong_sign_note": "three_factor is depression-only, so CS+ wrong-sign is structurally ~0 for ANY firing code; the competence bar for it is SPECIFICITY + a graded gradient, which the incompetent null fails",
+    "spotcheck_rule_noisy": "magnitude_dependent is the v2.1 bidirectional candidate; weak/noisy on this compartment (CHKPT01) -- reported as a spot-check, negatives preserved",
+    "no_refit_no_leakage": "nothing is fit to a target then scored against it; generics are generated from class stats and trained with the frozen protocol; gradients are read on held-out unseen odors"
+  },
+  "runtime_s": 155.6,
+  "status": "completed"
+}

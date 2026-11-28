@@ -11,4 +11,5 @@ expose participant data):
 
 **Data note.** OBRI never commits raw human datasets (fMRI, electrophysiology). If you find
 any committed data file, personal identifier, credential, or private host detail, report it
-privately so history can be scrubbed.
+privately so history can be scrubbed. See `docs/release/RELEASE_AUDIT.md` for the standing
+release-audit checklist.

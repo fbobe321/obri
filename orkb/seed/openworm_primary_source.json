@@ -1,0 +1,376 @@
+{
+  "_about": "ORKB PRIMARY-SOURCE extraction for the #6 P1 target (Wave 6): the OpenWorm / c302 / BAAIWorm MODEL-and-SIMULATION layer of C. elegans whole-nervous-system modelling. These are MODELS/SIMULATIONS, not measurements: every claim is classified MODEL-PREDICTED (a simulated result/prediction) or LITERATURE-INTERPRETED (a reading of the paper's architecture/assumptions/limitations) -- NEVER MEASURED. The central ask captured here is the CONSUMES(measured) -vs- ASSUMES(dynamics/params/signs) -vs- VALIDATES(what, how qualitatively) distinction for each model. Produced by the reusable 10-step primary-source pipeline (orkb/ingest_openworm.py -> orkb/ingest_shiu2024.py, proven verbatim on Shiu 2024 + Randi 2023 + Creamer 2024 + neuropeptide 2023 + CeNGEN/NeuroPAL 2021). EXTRACTED FACTS ONLY (no model code, no NeuroML files, no simulation outputs bulk-ingested; the OpenWorm/c302/eworm GitHub repos are indexed as METADATA only). Targets: (1) c302 -- Gleeson, Lung, Grosu, Hasani, Larson 2018, a configurable multiscale NeuroML2 framework; (2) OpenWorm -- Szigeti et al. 2014 + Sarma et al. 2018 overview, the open-science integrative simulation (c302 + Sibernetic + Geppetto); (3) BAAIWorm -- Zhao et al. 2024, the first integrative data-driven closed-loop brain-body-environment model (eworm neural submodel). HONESTY (the load-bearing point): these models CONSUME the SAME measured substrates OBRI uses (the Cook/Witvliet/White wiring diagram; c302 also reads PyOpenWorm neurotransmitter identity, the CeNGEN-adjacent expression axis) but ASSUME or optimize exactly the quantities OBRI treats as the binding reconstruction gap -- per-neuron dynamics/ion-channel parameters, synaptic signs, and functional weights -- and VALIDATE only qualitatively (locomotion demos / an 'imitation game'), not via held-out neural-activity prediction. They CONVERGE with OBRI's digital-worm finding and the EXP-WORM receptor-sign NO-GO (measured functional weights/dynamics, not the count-based connectome, are the gap).",
+  "_provenance": {
+    "fulltext_source": "ALL FOUR papers are OPEN ACCESS and lawfully readable in PMC. Europe PMC core records: c302 PMC6158223 isOpenAccess=Y authMan=N license='cc by'; OpenWorm-2014 PMC4217485 isOpenAccess=Y license='cc by'; OpenWorm-overview-2018 PMC6158220 isOpenAccess=Y license='cc by'; BAAIWorm PMC11659166 isOpenAccess=Y license='cc by-nc-nd'. Full text for c302, OpenWorm-2014 and BAAIWorm fetched this wave via the SANCTIONED NCBI E-utilities efetch API (db=pmc): PMC6158223 (97 KB), PMC4217485 (87 KB), PMC11659166 (210 KB). NO paywall/access-control bypassed; metadata from Crossref + Europe PMC public REST APIs. The OpenWorm/c302/eworm GitHub repositories, NeuroML model files and simulation outputs are recorded as METADATA ONLY (0 bytes bulk-ingested).",
+    "c302_doi": "10.1098/rstb.2017.0379", "c302_pmid": "30201842", "c302_pmcid": "PMC6158223",
+    "c302_venue": "Philosophical Transactions of the Royal Society B 373(1758):20170379 (2018); 5 authors (Gleeson, Lung, Grosu, Hasani, Larson); Crossref-verified; CC-BY.",
+    "openworm2014_doi": "10.3389/fncom.2014.00137", "openworm2014_pmid": "25404913", "openworm2014_pmcid": "PMC4217485",
+    "openworm2014_venue": "Frontiers in Computational Neuroscience 8:137 (2014); 10 authors (Szigeti ... Larson); CC-BY.",
+    "openworm2018_doi": "10.1098/rstb.2017.0382", "openworm2018_pmid": "30201845", "openworm2018_pmcid": "PMC6158220",
+    "openworm2018_venue": "Philosophical Transactions of the Royal Society B 373(1758):20170382 (2018); 19 authors (Sarma ... Larson); CC-BY.",
+    "baaiworm_doi": "10.1038/s43588-024-00738-w", "baaiworm_pmid": "39681671", "baaiworm_pmcid": "PMC11659166",
+    "baaiworm_venue": "Nature Computational Science (2024); 9 authors (Zhao, Wang, Jiang, Ma X, Ma H, He, Du, Ma L, Huang); Life Simulation Research Centre, BAAI / Lei Ma's team; CC BY-NC-ND (text-mining of the PMC open-access copy lawful; NOT re-distributed).",
+    "model_repos": "c302: github.com/openworm/c302 (NeuroML2). OpenWorm: github.com/openworm (org) incl. Sibernetic (soft-body/fluid), org.geppetto (platform), owmeta/PyOpenWorm (data access). BAAIWorm neural submodel 'eworm': github.com/openworm/eworm; project page maleilab.cn/digital_worm. METADATA ONLY (0 bytes bulk-ingested).",
+    "fulltext_content_hash": null,
+    "fulltext_content_hash_note": "Not snapshot-hashed this wave (fetched via NCBI efetch render + Crossref/Europe-PMC REST metadata, not a pinned snapshot). Re-fetchable from the PMCIDs above; recorded honestly as null, not faked (same stance as prior waves).",
+    "retrieved_at": "2026-11-25",
+    "extraction_locator_convention": "'PMC6158223 <SECTION>' / 'PMC4217485 <SECTION>' / 'PMC6158220 <SECTION>' / 'PMC11659166 <SECTION>' anchors a fact into the open-access full text by section, verified by section title in the fetched efetch XML; repo locators pin an OBRI doc path. Consequential interpretations (c302 parameter sets A-D / 16 configurations; connectome sources Varshney-WormAtlas and WormWiring; c302 synaptic-polarity assumptions 'require further experimental validation'; OpenWorm 'cell-specific ion channel distribution and kinetics' neglected; BAAIWorm 302 multicompartmental neurons, 14 ion-channel classes, only 5 representative neurons patch-clamp-fit then copied by functional group, polarities+weights set by gradient descent, and the explicit non-identifiability caveat) were read against the open-access primary sources, not only secondary descriptions."
+  },
+
+  "publications": [
+    {
+      "id": "10.1098/rstb.2017.0379",
+      "type": "paper",
+      "doi": "10.1098/rstb.2017.0379",
+      "title": "c302: a multiscale framework for modelling the nervous system of Caenorhabditis elegans (Gleeson, Lung, Grosu, Hasani, Larson) - a configurable NeuroML2 framework generating C. elegans network models at increasing biophysical detail (parameter sets A-D)",
+      "year": "2018",
+      "venue": "Philosophical Transactions of the Royal Society B 373(1758):20170379 (PMID 30201842; PMC6158223; open access, CC-BY)",
+      "license": "CC-BY (Royal Society open access; PMC6158223, isOpenAccess=Y).",
+      "source_api": "crossref+europepmc+ncbi-efetch",
+      "retrieved_at": "2026-11-25",
+      "authors": ["Gleeson, Padraig", "Lung, David", "Grosu, Radu", "Hasani, Ramin", "Larson, Stephen D."],
+      "citing_files": ["docs/ri/CELEGANS_ATLAS.md", "orkb/seed/openworm_primary_source.json"]
+    },
+    {
+      "id": "10.3389/fncom.2014.00137",
+      "type": "paper",
+      "doi": "10.3389/fncom.2014.00137",
+      "title": "OpenWorm: an open-science approach to modeling Caenorhabditis elegans (Szigeti, Gleeson, Vella, Khayrulin, Palyanov, Hokanson, Currie, Cantarelli, Idili, Larson) - the integrative open-science simulation platform",
+      "year": "2014",
+      "venue": "Frontiers in Computational Neuroscience 8:137 (PMID 25404913; PMC4217485; open access, CC-BY)",
+      "license": "CC-BY (Frontiers open access; PMC4217485, isOpenAccess=Y).",
+      "source_api": "crossref+europepmc+ncbi-efetch",
+      "retrieved_at": "2026-11-25",
+      "authors": ["Szigeti, Balazs", "Gleeson, Padraig", "Vella, Michael", "Khayrulin, Sergey", "Palyanov, Andrey", "Hokanson, Jim", "Currie, Michael", "Cantarelli, Matteo", "Idili, Giovanni", "Larson, Stephen"],
+      "citing_files": ["docs/ri/CELEGANS_ATLAS.md", "orkb/seed/openworm_primary_source.json"]
+    },
+    {
+      "id": "10.1098/rstb.2017.0382",
+      "type": "paper",
+      "doi": "10.1098/rstb.2017.0382",
+      "title": "OpenWorm: overview and recent advances in integrative biological simulation of Caenorhabditis elegans (Sarma, Lee, Portegys, ... Larson) - progress overview of the OpenWorm integrative simulation",
+      "year": "2018",
+      "venue": "Philosophical Transactions of the Royal Society B 373(1758):20170382 (PMID 30201845; PMC6158220; open access, CC-BY)",
+      "license": "CC-BY (Royal Society open access; PMC6158220, isOpenAccess=Y).",
+      "source_api": "crossref+europepmc",
+      "retrieved_at": "2026-11-25",
+      "authors": ["Sarma, Gopal P.", "Lee, Chee Wai", "Portegys, Thomas", "Ghayoomie, Vahid", "Jacobs, Travis", "Alicea, Bradly", "Cantarelli, Matteo", "Currie, Michael", "Gerkin, Richard C.", "Gingell, Shane", "Gleeson, Padraig", "Gordon, Richard", "Hasani, Ramin M.", "Idili, Giovanni", "Khayrulin, Sergey", "Lung, David", "Palyanov, Andrey", "Watts, Mark", "Larson, Stephen D."],
+      "citing_files": ["orkb/seed/openworm_primary_source.json"]
+    },
+    {
+      "id": "10.1038/s43588-024-00738-w",
+      "type": "paper",
+      "doi": "10.1038/s43588-024-00738-w",
+      "title": "An integrative data-driven model simulating C. elegans brain, body and environment interactions (Zhao, Wang, Jiang, Ma, Ma, He, Du, Ma, Huang) - BAAIWorm: the first closed-loop brain-body-environment data-driven C. elegans model (eworm neural submodel)",
+      "year": "2024",
+      "venue": "Nature Computational Science (PMID 39681671; PMC11659166; open access, CC BY-NC-ND); Life Simulation Research Centre, BAAI / Lei Ma group",
+      "license": "CC BY-NC-ND (Nature open access; PMC11659166, isOpenAccess=Y). Text-mining of the PMC open-access copy lawful; not re-distributed.",
+      "source_api": "crossref+europepmc+ncbi-efetch",
+      "retrieved_at": "2026-11-25",
+      "authors": ["Zhao, Mengdi", "Wang, Ning", "Jiang, Xinrui", "Ma, Xiaoyang", "Ma, Haixin", "He, Gan", "Du, Kai", "Ma, Lei", "Huang, Tiejun"],
+      "citing_files": ["orkb/seed/openworm_primary_source.json"]
+    }
+  ],
+
+  "datasets": [
+    {
+      "id": "RESOURCE:c302",
+      "name": "c302 - configurable multiscale NeuroML2 model-generation framework for the C. elegans nervous system (Gleeson et al. 2018). SIMULATION SOFTWARE / MODEL framework, not measured data.",
+      "repo_url": "https://github.com/openworm/c302",
+      "species_strain": "Caenorhabditis elegans (hermaphrodite; 302-neuron nervous system + body-wall/pharyngeal muscles; model, not an animal)",
+      "modality": "MODEL / simulation framework. Generates NeuroML2 network models at 16 configurations (network subset x biophysical detail). Parameter sets A (LIF cells, spike-triggered synapses), B (LIF + firing-rate proxy, electrical gap junctions), C (single-compartment conductance-based), D (multi-compartment conductance-based); C1/D1 variants use analogue chemical synapses. CONSUMES a measured connectome; ASSUMES cell/ion-channel parameters and synaptic polarities. Produces model predictions, NOT measurements.",
+      "availability": "downloadable",
+      "access_conditions": "Open-source (github.com/openworm/c302; NeuroML2/LEMS; runnable via jNeuroML/NEURON). METADATA ONLY in ORKB (0 bytes of model files bulk-ingested).",
+      "license": "Open-source software (MIT, per the OpenWorm project); the primary publication is CC-BY (PMC6158223).",
+      "primary_pub_doi": "10.1098/rstb.2017.0379"
+    },
+    {
+      "id": "RESOURCE:openworm",
+      "name": "OpenWorm - open-science integrative simulation of C. elegans (c302 neural + Sibernetic soft-body/fluid + Geppetto platform + owmeta/PyOpenWorm data access). SIMULATION SOFTWARE, not measured data.",
+      "repo_url": "https://github.com/openworm",
+      "species_strain": "Caenorhabditis elegans (hermaphrodite; whole-organism integrative simulation; model, not an animal)",
+      "modality": "MODEL / integrative simulation stack. Combines c302 (neural, NeuroML2), Sibernetic (soft-body + fluid mechanics), Geppetto (web simulation platform) and owmeta/PyOpenWorm (unified data access). CONSUMES the measured connectome (White/Varshney/Jarrell) + a 3D anatomical body map; NEGLECTS/ASSUMES cell-specific ion-channel distribution and kinetics. Produces simulations, NOT measurements.",
+      "availability": "downloadable",
+      "access_conditions": "Open-source (github.com/openworm: c302, sibernetic, org.geppetto, owmeta). METADATA ONLY in ORKB (0 bytes bulk-ingested).",
+      "license": "Open-source software (MIT/GPL per component); primary publications CC-BY (PMC4217485, PMC6158220).",
+      "primary_pub_doi": "10.3389/fncom.2014.00137"
+    },
+    {
+      "id": "RESOURCE:baaiworm",
+      "name": "BAAIWorm / eworm - integrative data-driven closed-loop brain-body-environment model of C. elegans (Zhao et al. 2024). SIMULATION SOFTWARE / MODEL, not measured data.",
+      "repo_url": "https://github.com/openworm/eworm",
+      "species_strain": "Caenorhabditis elegans (hermaphrodite; all 302 neurons + 96 body-wall muscles; multicompartmental neural model + soft-body, 3341 tetrahedra; model, not an animal)",
+      "modality": "MODEL / integrative data-driven simulation. Two submodels: a neural-network model (eworm) of 302 multicompartmental conductance-based neurons connected by synapses + gap junctions on neurites, and a body-environment soft-body model (96 muscles, fluid). Closed-loop: environment -> sensing -> neural computation -> muscle activation -> body deformation -> environment. CONSUMES measured morphologies, connectome/synapse structure, ion-channel classes, sparse patch-clamp; ASSUMES/OPTIMIZES per-neuron parameters, synaptic polarities + weights (gradient descent) and connection placement. Produces model predictions, NOT measurements.",
+      "availability": "downloadable",
+      "access_conditions": "Open-source (github.com/openworm/eworm; project page maleilab.cn/digital_worm). METADATA ONLY in ORKB (0 bytes bulk-ingested).",
+      "license": "Open-source software; primary publication CC BY-NC-ND (PMC11659166).",
+      "primary_pub_doi": "10.1038/s43588-024-00738-w"
+    }
+  ],
+
+  "models": [
+    {
+      "id": "model:c302",
+      "description": "c302 (Gleeson et al. 2018): a CONFIGURABLE multiscale NeuroML2 framework that GENERATES models of the C. elegans nervous system at user-selected biophysical detail, rather than a single fixed model. It spans 16 configurations = {network subset: pharyngeal / full / ...} x {parameter set A-D}. The point is tunability: simplistic (LIF) up to biophysically detailed (multi-compartment conductance-based) representations can be generated from the same connectivity data.",
+      "core_equations": "Cells: parameter set A = leaky integrate-and-fire with spike-triggered synaptic transmission; B = LIF plus a firing-rate proxy + electrical gap-junction connections; C = single-compartment conductance-based (Hodgkin-Huxley-style ion channels in NeuroML2); D = multi-compartment conductance-based; C1/D1 use analogue (graded) chemical synapses. Chemical synapse weight = baseline conductance x the known number of connections between the pair (from the chosen connectome). Gap junctions = electrical (ohmic) connections. Synapse sign: excitatory vs inhibitory assigned in a first approximation from presynaptic neurotransmitter identity (e.g. cholinergic excitatory, GABAergic inhibitory).",
+      "param_provenance": "CONSUMES (measured): the connectivity matrix from either (i) Varshney et al. spreadsheets via WormAtlas or (ii) the WormWiring project (Emmons lab); plus PyOpenWorm cell classes, receptors and neurotransmitter identities. ASSUMES (model-set, not measured): 'currently all neurons are based on one set of cell parameters, and all muscles are based on another set' (no per-neuron measured biophysics); synaptic weights taken as (baseline conductance x connection count) and, where individual synaptic weights 'have not yet been defined', 'all synaptic connections share the same weight'; synaptic POLARITIES in the forward-locomotion case study are 'preliminary assumptions ... which obviously require further experimental validation'; ion-channel kinetics largely unconstrained (ChannelWorm database 'under development' to supply them). VALIDATES: a forward-locomotion network demonstration exhibiting 'basic properties required for forward locomotion' under ASSUMED central-pattern-generator drive + ASSUMED proprioceptive/stretch-receptor feedback -- a demonstration, NOT a held-out comparison to measured neural activity."
+    },
+    {
+      "id": "model:openworm",
+      "description": "OpenWorm (Szigeti et al. 2014; Sarma et al. 2018 overview): an open-science, integrative whole-organism simulation of C. elegans combining the c302 neural model, the Sibernetic soft-body + fluid-mechanics engine, the Geppetto web simulation platform and owmeta/PyOpenWorm unified data access. Goal: a bottom-up, multi-scale in-silico worm whose behaviour emerges from integrated neural + body + environment physics.",
+      "core_equations": "Integrative stack rather than one equation set: c302 supplies neural dynamics (see model:c302); Sibernetic solves soft-body elastic + fluid (particle-based) mechanics for the body and medium; Geppetto orchestrates multi-scale simulation; the spatial connectome can be exported to NEURON to compute electrical activity. Coupling neural output -> muscle -> body deformation -> environment.",
+      "param_provenance": "CONSUMES (measured): the C. elegans connectome (White 1986; Varshney et al. 2011; Jarrell et al. 2012) and a 3D anatomical body map. ASSUMES / NEGLECTS: 'Numerous physiological processes and characteristics are neglected in the current framework, for example cell-specific ion channel distribution and kinetics'; 'What is currently unknown can be incorporated into the simulation when the appropriate data becomes available or estimated parameters can be used if testing a specific hypothesis requires their presence' -- i.e. unmeasured parameters are estimated/placeholder. The paper is explicit that the level of abstraction needed to preserve emergent behaviour is itself unknown. VALIDATES: a movement-validation engine (comparing simulated to tracked worm movement) plus an explicitly philosophical 'imitation game' / Turing-like validation stance (Harel) -- qualitative indistinguishability, NOT quantitative held-out neural-activity prediction."
+    },
+    {
+      "id": "model:baaiworm",
+      "description": "BAAIWorm (Zhao et al. 2024): the first INTEGRATIVE DATA-DRIVEN model that closes the loop between a biophysically detailed brain model, a soft body and a 3D fluid environment for C. elegans. Neural submodel 'eworm': all 302 neurons as multicompartmental conductance-based cells connected by synapses + gap junctions placed on neurites. Body: a soft body of 3341 tetrahedra with 96 muscle cells in four strings as actuators. Closed loop: environment concentration -> sensing -> neural computation -> muscle activation -> body deformation -> propulsion toward an attractor.",
+      "core_equations": "Neurons: multicompartment Hodgkin-Huxley-type with 14 established ion-channel classes; passive parameters + channel conductance densities tuned per representative neuron by an optimization algorithm to reproduce patch-clamp recordings. Connections: gap junctions as ohmic resistances, chemical synapses as continuously (graded) transmitting synapses; per-connection neurite distance sampled from measured centroid-distance distributions; synapse polarities (excitatory/inhibitory) and weights set by a gradient-descent algorithm minimizing MSE between simulation and an optimization target. Neuromuscular coupling: a linear transformation treating the neural network as a reservoir that generates muscle activity. Body: corotated elasticity + muscle constraints (7899 mechanical constraints); gravity and buoyancy assumed to cancel.",
+      "param_provenance": "CONSUMES (measured): completely mapped morphologies of all 302 neurons; connectome + synapse-level structure (Cook/Witvliet-class EM); 14 ion-channel classes; sparse single-neuron patch-clamp electrophysiology; neurite centroid-distance distributions; 95/96-muscle body reconstruction. ASSUMES / OPTIMIZES (model-set, non-identifiable): only 5 representative neurons (AWC, AIY, AVA, RIM, VD5) were digitally reconstructed from the 'few available electrophysiological data' and tuned; 'for neurons that are not representative neurons, their biophysical parameters were set the same as the representative neuron models that belonged to the same functional group' (parameters COPIED by functional group, not measured per neuron); connection placement RANDOMLY assigned from distributions; synapse polarities + weights set by GRADIENT DESCENT to fit a target; neuromuscular coupling a linear reservoir readout. VALIDATES: reproduces closed-loop forward locomotion (head-to-tail traveling muscle waves) and runs synthetic perturbations -- BUT the paper itself states this 'primarily confirms the effectiveness of our optimization algorithm rather than implying importance of the optimized parameters. These parameters represent just one of the possible solutions that can accurately reproduce the desired dynamics' -- an explicit NON-IDENTIFIABILITY caveat (the fit is one of many degenerate solutions, not a recovered biological ground truth)."
+    }
+  ],
+
+  "experiments": [],
+  "reviews": [],
+
+  "claims": [
+    {
+      "id": "CLM-C302-FRAMEWORK",
+      "statement": "c302 (Gleeson et al. 2018) is a CONFIGURABLE multiscale NeuroML2 framework that GENERATES C. elegans nervous-system network models at selectable biophysical detail, not a single fixed model. It defines parameter sets A (leaky integrate-and-fire, spike-triggered synapses), B (LIF + firing-rate proxy + electrical gap junctions), C (single-compartment conductance-based) and D (multi-compartment conductance-based), combinable with network subsets into 16 configurations; gap junctions are electrical and chemical synapses are split excitatory/inhibitory. It is a MODELLING TOOL whose outputs are simulations, not measurements.",
+      "publication_id": "10.1098/rstb.2017.0379",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC6158223", "locator": "Section 'c302' + Introduction/NeuroML ('parameter sets A..D'; 'A number of parameter sets ... vary from simplistic representations of the network to biophysically detailed representations'; 16 configurations)"}
+      ]
+    },
+    {
+      "id": "CLM-C302-CONSUMES-WIRING",
+      "statement": "CONSUMES (measured input): c302 builds its connectivity from a MEASURED connectome -- 'Connectivity parameters between neurons (and between neurons and muscles) can be taken from two alternate sources: (i) spreadsheets generated by Varshney and colleagues and obtained from WormAtlas; (ii) data generated by the WormWiring project of the Emmons laboratory'; the connectome can be swapped 'by changing a single parameter'. Additional PyOpenWorm data on cell classes, receptors and neurotransmitters are added on generation. This is the measured substrate the model reads -- the same wiring-diagram axis OBRI consumes.",
+      "publication_id": "10.1098/rstb.2017.0379",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC6158223", "locator": "Section 'c302' ('Connectivity parameters ... (i) spreadsheets generated by Varshney ... WormAtlas; (ii) ... WormWiring project ... Emmons'; 'Additional data from PyOpenWorm on cell classes ... receptors and neurotransmitters are added')"}
+      ]
+    },
+    {
+      "id": "CLM-C302-ASSUMES-DYNAMICS-SIGN",
+      "statement": "ASSUMES (model-set, not measured) -- the consumes-vs-assumes core for c302: (1) 'currently all neurons are based on one set of cell parameters, and all muscles are based on another set' -- no per-neuron measured biophysics; (2) because individual C. elegans synaptic weights 'have not yet been defined', the network is 'simplified ... by assuming all synaptic connections share the same weight'; weights otherwise = baseline conductance x known connection count; (3) synaptic POLARITIES are assigned from presynaptic neurotransmitter identity, and in the locomotion case study 'These hypotheses for the polarity of synapses in the network are preliminary assumptions ... which obviously require further experimental validation'. So c302 CONSUMES measured wiring but ASSUMES the dynamics, weights and signs.",
+      "publication_id": "10.1098/rstb.2017.0379",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC6158223", "locator": "Section 'c302' ('all neurons are based on one set of cell parameters'; 'differ only in their weights') + 'Case study ... forward locomotion' ('synaptic weights ... have not yet been defined ... we simplified the network by assuming all synaptic connections share the same weight'; 'We assume that DB and VB, cholinergic motor neurons, excite ... GABAergic neurons, DD and VD ... inhibit'; 'These hypotheses for the polarity of synapses ... are preliminary assumptions ... require further experimental validation')"}
+      ]
+    },
+    {
+      "id": "CLM-C302-LOCOMOTION-DEMO",
+      "statement": "MODEL-PREDICTED (simulated result, NOT measured): the c302 forward-locomotion network reproduces 'basic properties required for forward locomotion' -- but only UNDER an assumed central-pattern-generator drive, assumed proprioceptive/stretch-receptor feedback between neighbouring B-type motor neurons, direct periodic current injection into head muscles, and the assumed synaptic polarities above. It is a demonstration that the framework can be driven to produce locomotion-like activity, not a held-out comparison against measured C. elegans neural activity or behaviour.",
+      "publication_id": "10.1098/rstb.2017.0379",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "synthetic_validation",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC6158223", "locator": "Section 'Case study ... forward locomotion' ('exhibiting basic properties required for forward locomotion'; 'We assumed a central pattern generator (CPG) mechanism'; 'added a functional excitatory mechanism ... to approximate ... proprioceptive feedback'; 'Head muscle cells are directly stimulated by synchronized periodic current pulses')"}
+      ]
+    },
+    {
+      "id": "CLM-C302-LIMITATIONS",
+      "statement": "SCOPE / limitations of c302 as a biological model: ion-channel models and kinetics are not constrained by C. elegans data in the framework itself (the ChannelWorm subproject is 'under development' to create a database of ion channels known to be expressed in C. elegans); a single cell-parameter set is shared across all neurons; synaptic polarities and weights are assumptions awaiting experimental validation; a SciUnit testing framework and Movement Validation are listed as future work. c302 is a tunable scaffold to be 'gradually refined and assumptions/simplifications removed', not a validated biophysical reconstruction.",
+      "publication_id": "10.1098/rstb.2017.0379",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "sources": [
+        {"path": "PMC6158223", "locator": "Discussion ('ChannelWorm ... aims to create a database of ... ion channels known to be expressed in C. elegans'; 'a SciUnit-based testing framework'; 'the Movement Validation subproject'; 'gradually refined and assumptions/simplifications removed')"}
+      ]
+    },
+    {
+      "id": "CLM-OPENWORM-INTEGRATIVE",
+      "statement": "OpenWorm (Szigeti et al. 2014; Sarma et al. 2018 overview) is an open-science, integrative whole-organism simulation of C. elegans combining the c302 neural model, the Sibernetic soft-body + fluid-mechanics engine, the Geppetto web simulation platform and owmeta/PyOpenWorm data access. It CONSUMES the measured connectome and a 3D anatomical body map (the connectome can be exported to NEURON to compute electrical activity). It is an integrative MODEL, aiming for behaviour to emerge from integrated neural + body + environment physics.",
+      "publication_id": "10.3389/fncom.2014.00137",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC4217485", "locator": "Section '2. Resources developed to date' ('C. elegans connectome (Varshney et al., 2011) and the 3D anatomical map of the body plan'; 'spatial connectome can be exported to the NEURON simulator ... to compute the electrical activity')"},
+        {"path": "PMC6158220", "locator": "Abstract / overview (OpenWorm integrative simulation: c302 + Sibernetic + Geppetto; recent advances)"}
+      ]
+    },
+    {
+      "id": "CLM-OPENWORM-ASSUMES-GAPS",
+      "statement": "ASSUMES / NEGLECTS (the consumes-vs-assumes core for OpenWorm): the 2014 paper is explicit that 'Numerous physiological processes and characteristics are neglected in the current framework, for example cell-specific ion channel distribution and kinetics', and that 'What is currently unknown can be incorporated into the simulation when the appropriate data becomes available or estimated parameters can be used'. It also flags that the level of abstraction needed to preserve emergent behaviour is itself unknown. So OpenWorm consumes measured anatomy/wiring but leaves the per-cell dynamics that would make it predictive as neglected or estimated placeholders.",
+      "publication_id": "10.3389/fncom.2014.00137",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "sources": [
+        {"path": "PMC4217485", "locator": "Section '2. Resources developed to date' ('Numerous physiological processes ... are neglected ... for example cell-specific ion channel distribution and kinetics'; 'What is currently unknown can be incorporated ... when the appropriate data becomes available or estimated parameters can be used') + Section '3' ('lack of understanding about the level of detail ... must be modeled to preserve the emergent behavior')"}
+      ]
+    },
+    {
+      "id": "CLM-OPENWORM-VALIDATION-PHILOSOPHY",
+      "statement": "VALIDATES (how, and how qualitatively): OpenWorm validation is a movement-validation engine (comparing simulated movement to tracked worm movement) plus an explicitly philosophical 'imitation game' / Turing-like stance (Harel) in which a model is accepted if an expert cannot distinguish simulated from real data. This is qualitative indistinguishability, NOT a quantitative held-out prediction of measured neural activity -- the distinction OBRI insists on (demonstration vs falsifiable held-out test).",
+      "publication_id": "10.3389/fncom.2014.00137",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC4217485", "locator": "Section '4.1 The movement and physiological test' ('a movement validation engine is being developed') + '4.2 The imitation game approach' ('models of biological systems could be validated through a Turing-like test')"}
+      ]
+    },
+    {
+      "id": "CLM-BAAIWORM-INTEGRATIVE",
+      "statement": "BAAIWorm (Zhao et al. 2024) is the first INTEGRATIVE DATA-DRIVEN model closing the loop between a biophysically detailed brain, a soft body and a 3D fluid environment for C. elegans. The neural submodel (eworm) represents all 302 neurons as multicompartmental conductance-based cells connected by synapses + gap junctions on neurites; the body is a soft body of 3341 tetrahedra driven by 96 muscle cells; the closed loop runs environment -> sensing -> neural computation -> muscle activation -> body deformation -> propulsion toward an attractor.",
+      "publication_id": "10.1038/s43588-024-00738-w",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC11659166", "locator": "Main ('an integrative data-driven model of C. elegans'; 'Its neuron models are multicompartmental'; 'connected by synapses and gap junctions on neurites'; 'closed-loop interaction between the brain model and the body-environment model'; '96 muscles'; '3,341 tetrahedrons')"}
+      ]
+    },
+    {
+      "id": "CLM-BAAIWORM-CONSUMES",
+      "statement": "CONSUMES (measured input) for BAAIWorm: 'we first collected the necessary data including neural morphology, ion channel models, electrophysiology of single neurons, connectome, connection models and network activities'; it uses the completely mapped morphologies of all 302 neurons, the connectome + synapse-level structure, 14 established ion-channel classes, single-neuron patch-clamp recordings, and the measured neurite centroid-distance distributions to constrain connection placement. These are the measured substrates (the same wiring/morphology/channel axes OBRI treats as given).",
+      "publication_id": "10.1038/s43588-024-00738-w",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC11659166", "locator": "Section 'A data-driven biophysically detailed...' ('we first collected the necessary data including neural morphology, ion channel models, electrophysiology of single neurons, connectome, connection models and network activities'; 'morphologies ... constructed on the basis of published morphological data'; 'integrated 14 established classes of ion channels'; 'neurite centroid distance distributions ... in an experiment')"}
+      ]
+    },
+    {
+      "id": "CLM-BAAIWORM-ASSUMES-OPTIMIZES",
+      "statement": "ASSUMES / OPTIMIZES (the consumes-vs-assumes core for BAAIWorm): despite being 'data-driven', the biophysical and connection parameters are largely SET BY OPTIMIZATION, not measured: only 5 representative neurons (AWC, AIY, AVA, RIM, VD5) were reconstructed from the 'few available electrophysiological data' and tuned, and 'for neurons that are not representative neurons, their biophysical parameters were set the same as the representative neuron models that belonged to the same functional group' (parameters COPIED by functional group); connection distances are 'randomly assigned' from distributions; and 'To determine the polarities of synapses (excitatory or inhibitory) and the connection weights, we used a gradient-descent-based algorithm to minimize the mean squared error between simulation results and the optimization target'. The synaptic signs and weights are FIT TO TARGET DYNAMICS, not read from biology.",
+      "publication_id": "10.1038/s43588-024-00738-w",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC11659166", "locator": "Section 'A data-driven biophysically detailed...' ('tuned the passive parameters and ion channel conductance densities for each neuron model using an optimization algorithm'; 'reconstructed models of five representative neurons: AWC, AIY, AVA, RIM and VD5'; 'their biophysical parameters were set the same as the representative neuron models that belonged to the same functional group'; 'we randomly assigned a distance'; 'we used a gradient-descent-based algorithm to minimize the mean squared error between simulation results and the optimization target')"}
+      ]
+    },
+    {
+      "id": "CLM-BAAIWORM-NONIDENTIFIABILITY",
+      "statement": "HONESTY / non-identifiability (the key caveat, in the authors' own words): BAAIWorm's own paper states that reproducing the target dynamics 'primarily confirms the effectiveness of our optimization algorithm rather than implying importance of the optimized parameters. These parameters represent just one of the possible solutions that can accurately reproduce the desired dynamics.' That is an explicit admission that the fitted per-neuron parameters, synaptic signs and weights are DEGENERATE (one of many solutions), NOT a recovered biological ground truth -- directly corroborating OBRI's measured-vs-assumed / identifiability concern: fitting behaviour does not pin down the biological parameters.",
+      "publication_id": "10.1038/s43588-024-00738-w",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "sources": [
+        {"path": "PMC11659166", "locator": "Section 'A data-driven biophysically detailed...' ('it is essential to clarify that this validation primarily confirms the effectiveness of our optimization algorithm rather than implying importance of the optimized parameters. These parameters represent just one of the possible solutions that can accurately reproduce the desired dynamics')"}
+      ]
+    },
+    {
+      "id": "CLM-BAAIWORM-LOCOMOTION-PERTURB",
+      "statement": "MODEL-PREDICTED (simulated result, NOT measured): in closed-loop simulation BAAIWorm reproduces C. elegans forward locomotion -- head-to-tail traveling muscle-activation waves with alternating dorsal/ventral contraction -- via a linear (reservoir) neuromuscular readout; and synthetic perturbations (removing neurites, shuffling or removing synapse/gap-junction placements and weights) 'disrupt global neural dynamics and hamper accurate forward motion', with gap-junction perturbations producing larger changes than synapse perturbations. These are model predictions about the simulated worm, not measurements of a biological animal.",
+      "publication_id": "10.1038/s43588-024-00738-w",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "synthetic_validation",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC11659166", "locator": "Main + 'Replicating locomotion behavior...' ('closed-loop interaction'; 'activation of muscle cells revealed traveling waves from the head to the tail'; 'we used a linear transformation, treating the neural network model as a reservoir') + 'Impact of neural network structure' ('the absence of a neurite or synaptic/gap junction disrupts global neural dynamics and hampers accurate forward motion')"}
+      ]
+    },
+    {
+      "id": "CLM-OPENWORM-OBRI-CONSUMES-VS-ASSUMES",
+      "statement": "OBRI LINK (the consumes-vs-assumes-vs-validates framing): all three model families CONSUME the SAME measured substrates OBRI consumes -- the C. elegans wiring diagram (White/Varshney/Cook/Witvliet), and c302/BAAIWorm also read the neurotransmitter/receptor identity axis adjacent to CeNGEN -- but they ASSUME or OPTIMIZE exactly the quantities OBRI treats as the binding reconstruction gap: per-neuron dynamics and ion-channel parameters (OBRI biofidelity F3), synaptic signs (F1/receptor-sign) and functional weights (F4), and sensorimotor embodiment (F7). And they VALIDATE qualitatively (locomotion demonstrations, an imitation game) rather than by held-out neural-activity prediction. So these are MODEL-PREDICTED/LITERATURE-INTERPRETED resources, never MEASURED ground truth for the dynamics layer.",
+      "publication_id": "10.1098/rstb.2017.0379",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC11659166", "locator": "Section 'A data-driven biophysically detailed...' (polarities + weights set by gradient descent; params copied by functional group) -- the assumed-dynamics layer"},
+        {"path": "docs/ri/CELEGANS_ATLAS.md", "locator": "measured wiring + CeNGEN expression are consumed; per-edge dynamics/sign/weight are inferred or held-out -- the measured-vs-assumed boundary"}
+      ]
+    },
+    {
+      "id": "CLM-OPENWORM-VS-OBRI-CONVERGENCE",
+      "statement": "CONVERGENCE / discrepancy vs OBRI's findings: the external models independently corroborate OBRI's central negative result -- that measured functional dynamics/weights, NOT the count-based connectome, are the binding reconstruction gap. c302 states its synaptic-polarity assumptions 'require further experimental validation'; OpenWorm states cell-specific ion-channel kinetics are 'neglected'/unknown; and BAAIWorm explicitly states its optimized parameters are 'just one of the possible solutions'. This triangulates OBRI's digital-worm conclusion (the worm cannot be made to crawl from the count-based connectome alone) and the EXP-WORM receptor-sign NO-GO (an INFERRED sign does not beat matched-random on held-out prediction). It is a convergent READING of published models, NOT a new measurement, and nothing here is promoted beyond LITERATURE-INTERPRETED.",
+      "publication_id": "10.1038/s43588-024-00738-w",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "sources": [
+        {"path": "PMC11659166", "locator": "non-identifiability caveat ('just one of the possible solutions')"},
+        {"path": "PMC6158223", "locator": "'preliminary assumptions ... require further experimental validation' (synaptic polarity)"},
+        {"path": "experiments/EXP-WORM/RECEPTOR_SIGN_VERDICT.md", "locator": "NO-GO bounded negative (inferred receptor-sign does not beat matched-random on held-out amplitude-Spearman)"}
+      ]
+    }
+  ],
+
+  "relationships": [
+    {"from_type": "claim", "from_id": "CLM-C302-FRAMEWORK", "to_type": "publication", "to_id": "10.1098/rstb.2017.0379", "relation": "depends_on", "evidence_ref": "Source of the c302 framework description: Gleeson et al. 2018 (open access PMC6158223), read against the author full text via NCBI efetch."},
+    {"from_type": "claim", "from_id": "CLM-C302-CONSUMES-WIRING", "to_type": "claim", "to_id": "CLM-C302-FRAMEWORK", "relation": "depends_on", "evidence_ref": "The connectome-consumption fact is part of the c302 framework description."},
+    {"from_type": "claim", "from_id": "CLM-C302-CONSUMES-WIRING", "to_type": "dataset", "to_id": "connectome:Cook2019", "relation": "depends_on", "evidence_ref": "c302 reads a measured C. elegans wiring diagram (Varshney/WormAtlas or WormWiring); the Cook 2019 connectome is the ORKB measured-wiring substrate of the same kind that OBRI consumes."},
+    {"from_type": "claim", "from_id": "CLM-C302-ASSUMES-DYNAMICS-SIGN", "to_type": "claim", "to_id": "CLM-C302-CONSUMES-WIRING", "relation": "depends_on", "evidence_ref": "The consumes-vs-assumes split: c302 consumes measured wiring (this claim's parent) but assumes the dynamics/weights/signs layered on top."},
+    {"from_type": "claim", "from_id": "CLM-C302-ASSUMES-DYNAMICS-SIGN", "to_type": "mechanism", "to_id": "F3", "relation": "supports", "evidence_ref": "c302's assumed per-neuron dynamics (one shared cell-parameter set; unconstrained ion-channel kinetics) are exactly the OBRI biofidelity F3 'realistic neuron dynamics' gap -- model-assumed, not measured."},
+    {"from_type": "claim", "from_id": "CLM-C302-ASSUMES-DYNAMICS-SIGN", "to_type": "mechanism", "to_id": "F1", "relation": "supports", "evidence_ref": "c302's neurotransmitter-identity synaptic-sign assignment ('preliminary assumptions ... require further experimental validation') is the F1 receptor-specific-sign axis, assumed not measured -- the same axis the EXP-WORM receptor-sign NO-GO bounds."},
+    {"from_type": "claim", "from_id": "CLM-C302-LOCOMOTION-DEMO", "to_type": "claim", "to_id": "CLM-C302-ASSUMES-DYNAMICS-SIGN", "relation": "depends_on", "evidence_ref": "The locomotion demonstration rests on the assumed polarities + assumed CPG/proprioception; it is a model prediction conditioned on those assumptions."},
+    {"from_type": "claim", "from_id": "CLM-C302-LIMITATIONS", "to_type": "claim", "to_id": "CLM-C302-FRAMEWORK", "relation": "depends_on", "evidence_ref": "Limitations (ion channels unconstrained; one cell-parameter set; validation future work) bound the framework claim."},
+    {"from_type": "claim", "from_id": "CLM-C302-FRAMEWORK", "to_type": "model", "to_id": "model:c302", "relation": "depends_on", "evidence_ref": "The c302 framework description is captured as model:c302 (assumptions + core equations + param provenance)."},
+    {"from_type": "claim", "from_id": "CLM-OPENWORM-INTEGRATIVE", "to_type": "publication", "to_id": "10.3389/fncom.2014.00137", "relation": "depends_on", "evidence_ref": "Source of the OpenWorm integrative-simulation description: Szigeti et al. 2014 (open access PMC4217485) + the Sarma et al. 2018 overview."},
+    {"from_type": "claim", "from_id": "CLM-OPENWORM-INTEGRATIVE", "to_type": "model", "to_id": "model:openworm", "relation": "depends_on", "evidence_ref": "Captured as model:openworm (c302 + Sibernetic + Geppetto integrative stack)."},
+    {"from_type": "claim", "from_id": "CLM-OPENWORM-INTEGRATIVE", "to_type": "mechanism", "to_id": "F7", "relation": "supports", "evidence_ref": "OpenWorm's neural+body+environment integration is the OBRI F7 embodiment / sensorimotor-coupling axis (the loop closes; biological realism partial)."},
+    {"from_type": "claim", "from_id": "CLM-OPENWORM-ASSUMES-GAPS", "to_type": "claim", "to_id": "CLM-OPENWORM-INTEGRATIVE", "relation": "depends_on", "evidence_ref": "The neglected/estimated-parameter gaps are scope bounds on the integrative-model claim."},
+    {"from_type": "claim", "from_id": "CLM-OPENWORM-ASSUMES-GAPS", "to_type": "mechanism", "to_id": "F3", "relation": "supports", "evidence_ref": "'cell-specific ion channel distribution and kinetics ... neglected' is precisely the F3 realistic-neuron-dynamics gap, left assumed/estimated."},
+    {"from_type": "claim", "from_id": "CLM-OPENWORM-VALIDATION-PHILOSOPHY", "to_type": "claim", "to_id": "CLM-OPENWORM-INTEGRATIVE", "relation": "depends_on", "evidence_ref": "The validation stance (movement engine + imitation game) characterizes how the integrative model is checked -- qualitatively, not held-out."},
+    {"from_type": "claim", "from_id": "CLM-BAAIWORM-INTEGRATIVE", "to_type": "publication", "to_id": "10.1038/s43588-024-00738-w", "relation": "depends_on", "evidence_ref": "Source of the BAAIWorm description: Zhao et al. 2024 (open access PMC11659166), read against the author full text via NCBI efetch."},
+    {"from_type": "claim", "from_id": "CLM-BAAIWORM-INTEGRATIVE", "to_type": "model", "to_id": "model:baaiworm", "relation": "depends_on", "evidence_ref": "Captured as model:baaiworm (eworm neural + soft-body closed loop; assumptions + param provenance)."},
+    {"from_type": "claim", "from_id": "CLM-BAAIWORM-INTEGRATIVE", "to_type": "mechanism", "to_id": "F7", "relation": "supports", "evidence_ref": "BAAIWorm's closed-loop brain-body-environment is the OBRI F7 embodiment axis, realized at higher biophysical detail than OpenWorm."},
+    {"from_type": "claim", "from_id": "CLM-BAAIWORM-CONSUMES", "to_type": "claim", "to_id": "CLM-BAAIWORM-INTEGRATIVE", "relation": "depends_on", "evidence_ref": "The measured-data inputs are part of the BAAIWorm construction."},
+    {"from_type": "claim", "from_id": "CLM-BAAIWORM-CONSUMES", "to_type": "dataset", "to_id": "RESOURCE:connectome_witvliet2021", "relation": "depends_on", "evidence_ref": "BAAIWorm consumes a measured connectome + synapse-level structure (Cook/Witvliet-class EM); linked to the ORKB Witvliet-2021 connectome substrate."},
+    {"from_type": "claim", "from_id": "CLM-BAAIWORM-ASSUMES-OPTIMIZES", "to_type": "claim", "to_id": "CLM-BAAIWORM-CONSUMES", "relation": "depends_on", "evidence_ref": "The consumes-vs-assumes split for BAAIWorm: it consumes measured wiring/morphology/channels but optimizes the per-neuron params, signs and weights."},
+    {"from_type": "claim", "from_id": "CLM-BAAIWORM-ASSUMES-OPTIMIZES", "to_type": "mechanism", "to_id": "F3", "relation": "supports", "evidence_ref": "Per-neuron passive params + channel conductance densities tuned on 5 neurons then copied by functional group = the F3 dynamics gap filled by optimization, not measurement."},
+    {"from_type": "claim", "from_id": "CLM-BAAIWORM-ASSUMES-OPTIMIZES", "to_type": "mechanism", "to_id": "F4", "relation": "supports", "evidence_ref": "Synaptic weights + polarities set by gradient descent to fit a target = the F4 functional-synaptic-strength gap (efficacy != count), fit not measured."},
+    {"from_type": "claim", "from_id": "CLM-BAAIWORM-NONIDENTIFIABILITY", "to_type": "claim", "to_id": "CLM-BAAIWORM-ASSUMES-OPTIMIZES", "relation": "depends_on", "evidence_ref": "The non-identifiability caveat is about the optimized parameters in the claim above."},
+    {"from_type": "claim", "from_id": "CLM-BAAIWORM-LOCOMOTION-PERTURB", "to_type": "claim", "to_id": "CLM-BAAIWORM-ASSUMES-OPTIMIZES", "relation": "depends_on", "evidence_ref": "The locomotion + perturbation results are predictions of the optimized model; conditioned on the fitted (degenerate) parameters."},
+    {"from_type": "claim", "from_id": "CLM-OPENWORM-OBRI-CONSUMES-VS-ASSUMES", "to_type": "claim", "to_id": "CLM-C302-ASSUMES-DYNAMICS-SIGN", "relation": "depends_on", "evidence_ref": "The cross-model consumes-vs-assumes framing rests on c302's assumed dynamics/signs."},
+    {"from_type": "claim", "from_id": "CLM-OPENWORM-OBRI-CONSUMES-VS-ASSUMES", "to_type": "claim", "to_id": "CLM-BAAIWORM-ASSUMES-OPTIMIZES", "relation": "depends_on", "evidence_ref": "... and on BAAIWorm's optimized dynamics/signs/weights."},
+    {"from_type": "claim", "from_id": "CLM-OPENWORM-OBRI-CONSUMES-VS-ASSUMES", "to_type": "experiment", "to_id": "EXP-WORM", "relation": "supports", "evidence_ref": "The consumes-vs-assumes framing links the external model layer to the OBRI EXP-WORM biofidelity program (which tests which measured/inferred properties improve held-out prediction)."},
+    {"from_type": "claim", "from_id": "CLM-OPENWORM-OBRI-CONSUMES-VS-ASSUMES", "to_type": "dataset", "to_id": "RESOURCE:cengen", "relation": "depends_on", "evidence_ref": "c302/BAAIWorm read neurotransmitter/receptor identity, the CeNGEN-adjacent expression axis OBRI also consumes; links the external models to the measured expression substrate."},
+    {"from_type": "claim", "from_id": "CLM-OPENWORM-VS-OBRI-CONVERGENCE", "to_type": "claim", "to_id": "CLM-BAAIWORM-NONIDENTIFIABILITY", "relation": "depends_on", "evidence_ref": "The convergence reading rests on BAAIWorm's own non-identifiability admission."},
+    {"from_type": "claim", "from_id": "CLM-OPENWORM-VS-OBRI-CONVERGENCE", "to_type": "claim", "to_id": "CLM-WORM-RECEPTORSIGN-NOGO", "relation": "supports", "evidence_ref": "The external models' assumed/degenerate dynamics converge with the EXP-WORM receptor-sign NO-GO (inferred sign does not beat matched-random on held-out prediction) -- independent corroboration that measured dynamics, not wiring counts, are the gap."},
+    {"from_type": "claim", "from_id": "CLM-OPENWORM-VS-OBRI-CONVERGENCE", "to_type": "mechanism", "to_id": "F3", "relation": "supports", "evidence_ref": "The convergent reading reinforces F3 (realistic neuron dynamics) as the binding gap: external models assume/optimize it, OBRI finds it unresolved from wiring alone."},
+    {"from_type": "dataset", "from_id": "RESOURCE:c302", "to_type": "publication", "to_id": "10.1098/rstb.2017.0379", "relation": "depends_on", "evidence_ref": "RESOURCE:c302 is the software artifact of Gleeson et al. 2018 (github.com/openworm/c302)."},
+    {"from_type": "dataset", "from_id": "RESOURCE:openworm", "to_type": "publication", "to_id": "10.3389/fncom.2014.00137", "relation": "depends_on", "evidence_ref": "RESOURCE:openworm is the software stack of Szigeti et al. 2014 + Sarma et al. 2018 (github.com/openworm)."},
+    {"from_type": "dataset", "from_id": "RESOURCE:baaiworm", "to_type": "publication", "to_id": "10.1038/s43588-024-00738-w", "relation": "depends_on", "evidence_ref": "RESOURCE:baaiworm is the eworm software artifact of Zhao et al. 2024 (github.com/openworm/eworm)."},
+    {"from_type": "model", "from_id": "model:c302", "to_type": "publication", "to_id": "10.1098/rstb.2017.0379", "relation": "depends_on", "evidence_ref": "model:c302 captures the Gleeson et al. 2018 framework's assumptions."},
+    {"from_type": "model", "from_id": "model:baaiworm", "to_type": "publication", "to_id": "10.1038/s43588-024-00738-w", "relation": "depends_on", "evidence_ref": "model:baaiworm captures the Zhao et al. 2024 model's assumptions + non-identifiability caveat."}
+  ]
+}

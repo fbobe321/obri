@@ -33,8 +33,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from obri.synapses.plasticity import STDP, GraupnerBrunel   # noqa: E402
-from obri.experiments import ExperimentRegistry, Scorecard  # noqa: E402
+from projectv.synapses.plasticity import STDP, GraupnerBrunel   # noqa: E402
+from projectv.experiments import ExperimentRegistry, Scorecard  # noqa: E402
 
 DT = 0.5
 

@@ -1,0 +1,102 @@
+{
+  "experiment": "EXP-CELEGANS00",
+  "title": "CAUSAL-TWIN Flagship A qualification — C. elegans (DANDI 001075)",
+  "type": "data_characterization",
+  "date": "2026-11-18",
+  "prd": "docs/PRD_CAUSAL_TWIN.md",
+  "verdict": "FEASIBLE",
+  "verdict_summary": "Held-out whole-stimulated-neuron-IDENTITY causal-twin test is supported by the data; proceed to EXP-CELEGANS01 carrying calcium-observation and across-animal/state identifiability caveats.",
+  "dataset": {
+    "dandiset_id": "001075",
+    "name": "Neural signal propagation atlas of Caenorhabditis elegans",
+    "published_version": "0.240930.1859",
+    "url": "https://dandiarchive.org/dandiset/001075/0.240930.1859",
+    "citation": "Randi F, Sharma A, Dvali S, Leifer AM (2024). DANDI archive.",
+    "paper_doi": "10.1038/s41586-023-06683-4",
+    "license": "CC-BY-4.0",
+    "pii": "none (worm)",
+    "n_animals": 113,
+    "n_files_total": 223,
+    "n_segmentation_files": 110,
+    "n_imaging_files": 113,
+    "segmentation_total_gb": 1.7,
+    "imaging_total_tb": 4.07,
+    "segmentation_size_mb_range": [1.9, 42.1],
+    "indicator": "GCaMP (calcium)"
+  },
+  "access_method": "DANDI API + remfile/h5py bounded partial reads of small metadata/trace tables; NO bulk download; raw imaging never fetched",
+  "gate1_structure": {
+    "pass": true,
+    "stim_table_path": "/intervals/OptogeneticStimulusTable",
+    "stim_fields": ["start_time", "stop_time", "power", "stimulus_pattern", "stimulus_site", "target_pumpprobe_id", "targets"],
+    "one_neuron_targeted_per_stim": true,
+    "calcium_traces_path": "/processing/ophys/GreenSignals/{BaseGreenSignal,InterpolatedGreenSignal}",
+    "example_trace_shape_sub16": [4519, 281],
+    "red_channel_present": true,
+    "identity_labels_path": "/processing/ophys/NeuroPALSegmentations/NeuroPALPlaneSegmentation",
+    "identity_fields": ["labels", "labels_confidences", "labels_comments", "centroids"],
+    "roi_to_identity_map": "/processing/ophys/PumpProbeGreenSegmentations/.../neuropal_ids",
+    "both_stim_and_response_identity_known_per_trial": true
+  },
+  "gate2_held_out_interventions": {
+    "feasible": true,
+    "held_out_unit": "whole stimulated-neuron IDENTITY (not trial, not animal)",
+    "sample": {
+      "files_sampled": 22,
+      "files_total": 110,
+      "total_stims": 1164,
+      "stims_resolved_to_target_roi": 508,
+      "stims_with_named_target_neuron": 345,
+      "mean_stim_identity_confidence": 0.92,
+      "frac_conf_ge_0p75": 0.88,
+      "distinct_named_stim_identities": 144,
+      "identities_stimulated_in_ge2_animals": 72,
+      "per_animal_distinct_named_stim_neurons": {"min": 1, "median": 10, "max": 27}
+    },
+    "extrapolation": "~5-6k resolvable single-neuron stims across 113 animals; distinct identified stimulated neurons order 100+; paper's ~23433 = stimulated->responding identified PAIRS",
+    "caveats": [
+      "fraction of stims have nan target_pumpprobe_id or unlabeled/low-confidence target -> discarded, not imputed",
+      "apply confidence threshold >=0.75 for stim and response identities"
+    ]
+  },
+  "gate3_connectome": {
+    "verified": true,
+    "primary": "Cook et al. 2019 hermaphrodite (chemical + gap junction), neuron-name-indexed",
+    "routes": [
+      {"name": "wormwiring.org", "file": "SI 5 Connectome adjacency matrices, corrected July 2020.xlsx", "http_status": 200, "size_bytes": 4188190, "source": "Emmons Lab", "license": "free for research"},
+      {"name": "cect (OpenWorm ConnectomeToolbox)", "pypi_version": "0.3.5", "readers": ["Cook2019HermReader", "Randi_2023"], "indexing": "neuron-name"}
+    ],
+    "secondary": "Bentley et al. 2016 extrasynaptic (monoamine + neuropeptide) connectome",
+    "honesty": "Cook 2019 is a cross-individual generic reference connectome -> labeled substitution, tested vs connectivity-randomized nulls"
+  },
+  "gate4_reproduce_baseline": {
+    "target_1": "signal-propagation atlas: per identified stim->response pair response amplitude/timing, pooled across animals (Randi 2023 Fig 2)",
+    "target_2": "functional-vs-anatomical connectivity comparison: anatomy weakly predicts function; extrasynaptic improves it (Randi 2023 Fig 3-4)",
+    "requires_raw_imaging": false
+  },
+  "gate5_identifiability": {
+    "status": "partially identifiable",
+    "identifiable": ["sign of strong direct responses", "amplitude rank of direct responses to withheld identities"],
+    "not_identifiable_or_blurred": ["fine response timing (calcium low-pass)", "weak/polysynaptic responses", "state-dependent responses (no behavioral/neuromodulatory state recorded)"],
+    "limits": ["calcium != spikes (slow nonlinear GCaMP)", "across-animal pooling != same individual", "missing physiological/neuromodulatory state", "stim targeting may co-activate neighbors", "incomplete identity labeling"]
+  },
+  "gate6_metric_falsification": {
+    "primary_metric": "per withheld stim identity: response sign accuracy + amplitude Spearman rank correlation (primary) + onset-timing error (secondary, calcium-limited)",
+    "baselines": [
+      "connectivity-randomized (degree-preserving shuffle of Cook adjacency)",
+      "cell-class (class-average response)",
+      "stimulus-only (mean response, stim-identity independent)",
+      "empirical response-library (transfer measured response of most similar training stim neuron)",
+      "fitted statistical (regression on anatomical/positional features, no identity-specific connectome)"
+    ],
+    "falsification": [
+      "twin falsified if it does not beat empirical-response-library and stimulus-only baselines on withheld identities (CI-separated)",
+      "connectome-adds-causal-info claim falsified if connectivity-randomized null matches the twin"
+    ],
+    "leakage_guard": "withheld identities excluded from training, model selection, normalization, per-neuron calibration; normalization on training animals only; independent reviewer verifies"
+  },
+  "proposed_experiment": "EXP-CELEGANS01: hold out ~20% of confidently-identified stimulated identities; pool training stims across 110 animals by identity; connectome-constrained signal-propagation model + calcium observation model; FREEZE; predict sign/amplitude/timing to withheld-identity stims; score vs 5 baselines; reproduce Gate-4 atlas first",
+  "honesty_guardrails": ["qualification only", "bounded reads no bulk download", "CC-BY no PII", "calcium != spikes", "across-animal != same individual", "generic connectome = labeled substitution", "NOT mind-upload / NOT memory-identity recovery"],
+  "blockers": "none hard; caveats: ~1/3 stims per file lack resolvable/confident target identity; raw imaging ~4TB not needed; graded identity confidence; cross-individual connectome",
+  "deliverables": ["docs/research/CELEGANS00_QUAL.md", "experiments/EXP-CELEGANS00/celegans_qual.json"]
+}

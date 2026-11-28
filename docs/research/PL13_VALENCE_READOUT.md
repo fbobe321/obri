@@ -183,5 +183,5 @@ valence (4/15); γ4 fails even in gain space; the opponent readout is not robust
 ```
 Probe: `experiments/EXP-PL13/probe_pl13.py` · results: `experiments/EXP-PL13/results_pl13.json` ·
 tests: `tests/test_pl13.py`. Reuses **READ-ONLY**: `experiments/EXP-PL11/run_pl11.py`,
-`experiments/EXP-PL09/unified_rule.py`, `obri/circuits/plastic_synapse.py`,
+`experiments/EXP-PL09/unified_rule.py`, `projectv/circuits/plastic_synapse.py`,
 `experiments/EXP-PL01/baseline.py`. No shared rule/baseline file is edited.

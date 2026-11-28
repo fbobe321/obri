@@ -11,7 +11,7 @@
 ## Setup
 Reference = a controlled all-excitatory rate network (calcium adaptation for stability) with
 **graded Hebbian plasticity**: a learned component M on excitatory pathways grows by
-co-activation and decays with a forgetting timescale τ_forget (obri/generative/plastic.py).
+co-activation and decays with a forgetting timescale τ_forget (projectv/generative/plastic.py).
 The learnable pathway **pop0→pop2 is absent at baseline**, so learning creates a *new*
 association; pop2 occupies its own pooled-BOLD channel so the learning is observable. Hidden
 learning rule: η=0.006, τ_forget=3000 ms. We observe pooled BOLD during two **training**

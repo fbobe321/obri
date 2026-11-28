@@ -29,9 +29,9 @@ from scipy.optimize import minimize
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
-from obri.generative import reconstruct as rc  # noqa: E402
-from obri.generative.reconstruct import _gamma_hrf  # noqa: E402
-from obri.generative.spiking import (  # noqa: E402
+from projectv.generative import reconstruct as rc  # noqa: E402
+from projectv.generative.reconstruct import _gamma_hrf  # noqa: E402
+from projectv.generative.spiking import (  # noqa: E402
     SpikingPopulationNetwork, build_ei_network)
 
 K = 4

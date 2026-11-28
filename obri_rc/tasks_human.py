@@ -38,9 +38,9 @@ from scipy.optimize import least_squares
 from obri_rc import scoring
 from obri_rc.interface import Reconstructor
 from obri_rc.task import Task
-from obri.cellular import traces
-from obri.living import nwb_loader, reconstruction as rec
-from obri.living.reconstruction import Passive
+from projectv.cellular import traces
+from projectv.living import nwb_loader, reconstruction as rec
+from projectv.living.reconstruction import Passive
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DEFAULT_DATA_DIR = os.path.join(ROOT, "data", "raw", "dandi_000023")

@@ -1,0 +1,89 @@
+{
+  "review": "EXP-ALLEN01_REVIEW",
+  "reviewer": "OBRI Independent Reviewer (PRD v2.3 §9)",
+  "date": "2026-11-17",
+  "target_experiment": "EXP-ALLEN01",
+  "target_result": "experiments/EXP-ALLEN01/result_allen01.json",
+  "independence": "reviewer did not implement the experiment; no experiment/frozen/scoreboard files modified",
+  "bottom_line": "POSITIVE STANDS WITH QUALIFICATION",
+  "blocker_count": 0,
+  "major_count": 1,
+  "minor_count": 4,
+  "ok_count": 3,
+  "leakage_verdict": "NO predictor/fit leak found. Target is excluded from predictors (runtime assert exp_allen01.py:247, frozen-ckpt assert :359); z-scoring/PCA fit on TRAIN presentations of OBSERVED units only (:250-251,:138-142); held-out STIMULUS split is disjoint by image id (:224-228). Residual MINOR: the 12 target units are SELECTED by explainable-variance measured on the TEST presentations (:236-238) and the ceiling denominator is computed on the same test set (:236) - this is selection-on-test for the target SET and the denominator, but it is conservative for the headline recovery metric (it inflates the denominator) and never enters the ridge fit.",
+  "ceiling_methodology_verdict": "SOUND AS COMPUTED, MISFRAMED AS HEADLINE. The explainable-variance fraction (:147-163) is a correct STIMULUS-LOCKED signal/noise variance split from repeats. But it is not an upper bound on a trial-level population DECODER, which also captures shared trial-by-trial (noise) correlations. Hence 6/12 units have recovery>1 (units 1771,1929,2033,2096,2143,2167). Reporting raw R2=0.190 as '92% of the ceiling' makes a modest decoder R2 read as near-saturation of a hard limit it does not actually approach. The recovery>1 behavior IS honestly explained in the JSON/RESULTS notes, so this is a qualification, not a defect.",
+  "evidence_ceiling_honesty_verdict": "HONEST. evidence_class=held_out_biological_prediction; SAME-SESSION only; cross-session explicitly DATA-BLOCKED and not claimed; reconstructed unit != neuron/synapse, latent dims != neurons, decoding != memory; no synaptic-weight/memory/upload creep anywhere; preserved negatives present (u1949 reliable-but-not-recoverable recovery 0.049; PCA<ridge except u2169).",
+  "verified_myself": [
+    "pytest tests/test_allen01.py -q -> 12/12 pass",
+    "recomputed per-unit recovery = r2_pop/ceiling_ev for all 12 targets; matches recov_pop to <1e-9",
+    "recomputed median recovery = 0.9245282725247186 (matches committed 0.9245...)",
+    "r2_pop median 0.19024 and ceiling_ev median 0.20705 recomputed from JSON",
+    "confirmed 6/12 recovery>1 (half the units exceed the stimulus-locked ceiling)",
+    "confirmed Analysis-A stimulus-only R2 == per-neuron-mean R2 bit-for-bit (crippled baseline on novel images)",
+    "confirmed PCA(fa) >= pop only for u2169; full ridge otherwise >= latent",
+    "recomputed Analysis-B incremental median = 0.14582 (matches); all 12 incrementals > 0 (min 0.00114, u2145)",
+    "confirmed recovery-vs-fraction curve monotonic 0.221->0.919; last step +0.103 (not plateaued)",
+    "confirmed frozen live_r2 == frozen_r2 == 0.24497202265059326 (= u1771 Analysis-A r2_pop)",
+    "traced z-score/PCA/ridge fit paths: all fit on train-image, observed-unit data only; target and test never seen",
+    "git working tree of . clean; no experiment-dir drift; no committed ckpt/NWB blob"
+  ],
+  "checks": [
+    {
+      "id": 1,
+      "name": "Leakage (target exclusion, train-only fit stats, disjoint held-out stimuli)",
+      "severity": "OK",
+      "sub_severity_target_selection": "MINOR",
+      "evidence": "exp_allen01.py:247 assert t not in pred_idx; :359 frozen assert; :250-251 zscore_fit on C[tr][:,pred_idx]; :138-142 PCA SVD on train projected to test; :224-228 image-disjoint split with assert. Target set + ceiling selected on test EV (:236-238) = conservative selection-on-test, not a fit leak.",
+      "correction": "Optional/robustness: select target units and estimate the ceiling on a split independent of the evaluation presentations (e.g. train repeats or a third fold), to remove selection-on-test from the reported set."
+    },
+    {
+      "id": 2,
+      "name": "Ceiling methodology / '92% of ceiling'",
+      "severity": "MAJOR",
+      "evidence": ":147-163 stimulus-locked EV; :267 recov=r2_pop/ev; 6/12 units recovery>1; r2_pop median only 0.190 vs headline 92%.",
+      "correction": "Reframe the headline around the raw cross-validated R2 (median 0.190, per-unit range to 0.445) and state the 92% as 'the population decoder's per-trial R2 equals ~0.92x the stimulus-locked signal-variance fraction, and EXCEEDS it for half the units by capturing shared trial-by-trial variability' - do NOT present 92% as approaching an unreached hard ceiling. Keep the raw R2 as the primary number."
+    },
+    {
+      "id": 3,
+      "name": "Baselines fair + beaten",
+      "severity": "MINOR",
+      "evidence": ":257-260 stimulus-only == per-neuron grand mean on held-out IMAGES (no pixel features); PCA k=10 baseline (:135-144) fair and beaten on median (0.190 vs 0.144); the FAIR stimulus-vs-population contrast lives in Analysis B (held-out TRIAL, per-image tuning), not in the headline Analysis A.",
+      "correction": "State plainly that in Analysis A 'beats stimulus-only' == 'beats grand mean' (the stimulus baseline is crippled to a constant on novel images without pixel features); the genuine stimulus-vs-population comparison is Analysis B (+0.146 dR2). Consider a pixel/Gabor-feature encoding baseline to make Analysis A's stimulus baseline competent."
+    },
+    {
+      "id": 4,
+      "name": "Recovery-vs-fraction curve",
+      "severity": "MINOR",
+      "evidence": ":318-338 random subsets, N_DRAWS=4, averaged; monotonic 0.221->0.919; honest 'no plateau'. At f_obs=1.0 the 4 draws are identical (choice(54,54,replace=False) is a permutation), so the top point's CI (0.74-1.10) is built on 12 unique values x4 ties, modestly understating its width; curve reports nanMEAN while Analysis A reports MEDIAN, and uses fixed alpha=100 vs pick_alpha.",
+      "correction": "At f_obs=1.0 use n_draws=1 (or report effective n=12); label the curve statistic (mean) distinctly from Analysis A (median)."
+    },
+    {
+      "id": 5,
+      "name": "Held-out-trial dR2 (+0.146, Okun)",
+      "severity": "OK",
+      "evidence": ":285-310 per-image means from TRAIN trials only residualize both target and predictors; ridge on residuals; incremental median 0.14582, CI [0.106,0.239] excludes 0; all 12 positive.",
+      "correction": "None required."
+    },
+    {
+      "id": 6,
+      "name": "Frozen reload (bit-exact no-refit)",
+      "severity": "OK",
+      "evidence": ":343-366 ckpt saved, reloaded in fresh namespace, NO refit, target-exclusion asserted on reload; live==frozen==0.24497202265059326; ckpt removed (not committed).",
+      "correction": "None required."
+    },
+    {
+      "id": 7,
+      "name": "Statistics / power",
+      "severity": "MINOR",
+      "evidence": ":166-174 percentile bootstrap (2000) over units; headline recovery CI over only 12 target units [0.58,1.27]; n=1 session, 55 units, 2 areas (VISrl/VISpm only). Power limits disclosed in RESULTS 'Preserved negatives / limits'.",
+      "correction": "Foreground n=12 targets / 1 session next to the recovery CI; treat the wide CI [0.58,1.27] (which includes 1.0 and <1) as the honest statement rather than the point 0.92."
+    },
+    {
+      "id": 8,
+      "name": "Evidence-ceiling honesty / scope creep",
+      "severity": "OK",
+      "evidence": "result honesty block + RESULTS 'Honesty' section; not_claimed includes synaptic-weight, memory, mind-upload, latent!=neurons, causal; preserved negatives u1949 and PCA<ridge.",
+      "correction": "None required."
+    }
+  ]
+}

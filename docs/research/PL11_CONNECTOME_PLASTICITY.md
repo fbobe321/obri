@@ -219,7 +219,7 @@ These bridge to the fly-prediction program and are concrete **data requests**.
 .venv/bin/python -m pytest tests/test_pl11.py -q
 ```
 Runner: `experiments/EXP-PL11/run_pl11.py` · results: `experiments/EXP-PL11/results_pl11.json` ·
-tests: `tests/test_pl11.py`. Reuses **READ-ONLY**: `obri/circuits/mushroom_body.py`
-(`extract_circuit`), `obri/circuits/plastic_synapse.py` (PL02 candidate + baseline weights),
+tests: `tests/test_pl11.py`. Reuses **READ-ONLY**: `projectv/circuits/mushroom_body.py`
+(`extract_circuit`), `projectv/circuits/plastic_synapse.py` (PL02 candidate + baseline weights),
 `experiments/EXP-PL09/unified_rule.py` (the unified rule). No PL0x file, `baseline.py`,
 `mushroom_body.py`, `plastic_synapse.py` or `unified_rule.py` is edited.

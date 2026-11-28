@@ -37,7 +37,7 @@ def _get(url):
 class RangeFile(io.RawIOBase):
     """Seekable read-only file over HTTP range requests (presigned S3 GET; no HEAD).
 
-    Mirrors obri/living/fly_nwb.HTTPRangeFile but gets size from a 1-byte ranged
+    Mirrors projectv/living/fly_nwb.HTTPRangeFile but gets size from a 1-byte ranged
     GET's Content-Range, because DANDI's presigned S3 URLs reject HEAD (403).
     """
 

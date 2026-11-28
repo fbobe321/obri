@@ -1,0 +1,140 @@
+{
+  "experiment": "EXP-ANAT01",
+  "title": "Reproduce the MICrONS like-to-like wiring rule (token-free tier)",
+  "date": "2026-11-17",
+  "agent": "OBRI Agent D (modeling)",
+  "prd": "v2.3 Program C; milestone M2 (published-baseline reproduction)",
+  "published_target": {
+    "paper": "Ding et al. 2025, Nature",
+    "doi": "10.1038/s41586-025-08840-3",
+    "claim": "feature-similar neurons form more/larger synapses, controlling for axon-dendrite proximity (ADP)"
+  },
+  "data_access": "token-free, CC-BY-4.0 MICrONS (BossDB open-data S3); no CAVE token; no bulk download",
+  "seed": 20261117,
+  "coregistration": {
+    "total_release_rows": 200,
+    "matched_to_digital_twin_units": 190,
+    "unmatched": 10,
+    "match_note": "join on (session,scan_idx,unit_id); 10/200 units absent from the digital-twin v2 export"
+  },
+  "REAL_token_free_result": {
+    "evidence_class": "retrospective_biological_fit",
+    "what_it_is": "functional-similarity structure of coregistered neurons vs soma proximity and areal identity (the proximity/ADP confound axis of the wiring rule)",
+    "n_coregistered_matched": 190,
+    "n_pairs": 17955,
+    "R1_funcsim_vs_somadist_spearman": {
+      "estimate": -0.20581625518714602,
+      "ci95": [
+        -0.2604626162461532,
+        -0.15912698472427597
+      ],
+      "interpretation": "negative => functionally similar neurons sit closer (the proximity confound the wiring rule must control for)"
+    },
+    "R2_within_minus_cross_area_funcsim": {
+      "estimate": 0.02243780967537986,
+      "ci95": [
+        0.01354371553782747,
+        0.03195984334052252
+      ],
+      "mann_whitney_p": 1.8858412954822674e-52
+    },
+    "R3_funcsim_vs_sharedarea_controlling_somadist": {
+      "raw_spearman": 0.11340764314173686,
+      "partial_controlling_distance": -0.0049807577096860865,
+      "ci95_partial": [
+        -0.04546977115820984,
+        0.04078635153350065
+      ],
+      "note": "shared-area is a STRUCTURAL-IDENTITY proxy, NOT synaptic connectivity; demonstrates the ADP-control estimator on real token-free data"
+    }
+  },
+  "SYNAPSE_rule_status_token_free": {
+    "status": "DATA-BLOCKED (not fabricated)",
+    "reason": "pairwise synapse count/cleft-size between the coregistered neurons needs the 51 GB synapse-graph scan (a bulk download, forbidden) or targeted CAVE synapse queries (free token, pending owner action)",
+    "true_ADP_status": "DATA-BLOCKED token-free (needs skeleton/contact geometry); soma-soma distance used as a labeled PROXY only"
+  },
+  "PIPELINE_validation_synthetic": {
+    "evidence_class": "synthetic_demonstration",
+    "purpose": "validate the like-to-like + ADP-control synapse estimator and the ADP control's correctness before the real token run",
+    "estimator": "partial Spearman(functional_similarity, synaptic_weight | ADP) with bootstrap CI",
+    "hard_rule_enforced": "EM contact count and synaptic weight are DISTINCT variables; contacts never mapped to exact weight",
+    "case_like_to_like_present": {
+      "raw_spearman_funcsim_syn": 0.42194946771820696,
+      "partial_controlling_ADP": 0.4301843163243162,
+      "ci95_partial": [
+        0.420208977184492,
+        0.4398769295181524
+      ],
+      "detects_like_to_like_beyond_ADP": true
+    },
+    "case_pure_ADP_control": {
+      "raw_spearman_funcsim_syn": 0.007179586043187293,
+      "partial_controlling_ADP": 0.008119595498775086,
+      "ci95_partial": [
+        -0.005539761130988982,
+        0.02009194380306899
+      ],
+      "correctly_nulls_when_pure_ADP": true
+    },
+    "pipeline_valid": true
+  },
+  "evidence_ceiling": "retrospective_biological_fit (real); synthetic_demonstration (pipeline). NOT held-out, NOT causal, NOT cross-session, NOT memory.",
+  "what_full_CAVE_token_run_adds": "coregistration_manual_v4 (13,952 excitatory) + CAVE synapse table + digital_twin_properties_bcm_coreg_v4 -> real pairwise synapse weight + (with skeletons) true ADP -> run like_to_like_estimator on biology for a true retrospective_biological_fit of the published rule.",
+  "safeguards": [
+    "EM contact count != synaptic weight (enforced)",
+    "single volume / single animal -> no cross-session / causal / memory claim",
+    "no bulk data downloaded (20 MB file cap + ranged .npy slice); no large data committed"
+  ],
+  "provenance": [
+    {
+      "file": "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_coregistration/func_unit_em_match_release.csv",
+      "role": "coregistration sample (200 pairs)",
+      "bytes_on_disk": 14392,
+      "full_object_bytes": 14392,
+      "access": "anonymous BossDB open-data S3 (token-free)",
+      "license": "CC-BY-4.0 (MICrONS)"
+    },
+    {
+      "file": "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/digital_twin_properties/v2/anatomy/units.csv",
+      "role": "digital-twin anatomy (soma coords, brain area)",
+      "bytes_on_disk": 3641333,
+      "full_object_bytes": 3641333,
+      "access": "anonymous BossDB open-data S3 (token-free)",
+      "license": "CC-BY-4.0 (MICrONS)"
+    },
+    {
+      "file": "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/digital_twin_properties/v2/readout/units.csv",
+      "role": "digital-twin readout unit index",
+      "bytes_on_disk": 924850,
+      "full_object_bytes": 924850,
+      "access": "anonymous BossDB open-data S3 (token-free)",
+      "license": "CC-BY-4.0 (MICrONS)"
+    },
+    {
+      "file": "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/digital_twin_properties/v2/ori_dir_tuning/units.csv",
+      "role": "digital-twin orientation/direction tuning",
+      "bytes_on_disk": 10764093,
+      "full_object_bytes": 10764093,
+      "access": "anonymous BossDB open-data S3 (token-free)",
+      "license": "CC-BY-4.0 (MICrONS)"
+    },
+    {
+      "file": "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/digital_twin_properties/v2/performance/units.csv",
+      "role": "digital-twin model performance (cc_norm)",
+      "bytes_on_disk": 4624530,
+      "full_object_bytes": 4624530,
+      "access": "anonymous BossDB open-data S3 (token-free)",
+      "license": "CC-BY-4.0 (MICrONS)"
+    },
+    {
+      "file": "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/digital_twin_properties/v2/readout/readout_weights.npy",
+      "role": "digital-twin readout weights (ranged rows only)",
+      "rows_fetched": 190,
+      "bytes_transferred": 389120,
+      "full_object_bytes": null,
+      "access": "anonymous S3 HTTP range (token-free, bounded slice)",
+      "license": "CC-BY-4.0 (MICrONS)"
+    }
+  ],
+  "runtime_sec": 106.34
+}

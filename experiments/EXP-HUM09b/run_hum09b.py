@@ -47,8 +47,8 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from obri.living import nwb_loader, reconstruction as rec   # noqa: E402
-from obri.cellular import traces                            # noqa: E402
+from projectv.living import nwb_loader, reconstruction as rec   # noqa: E402
+from projectv.cellular import traces                            # noqa: E402
 from scipy.optimize import minimize                             # noqa: E402
 
 DATA_DIRS = [os.path.join(ROOT, "data", "raw", "dandi_000023"),

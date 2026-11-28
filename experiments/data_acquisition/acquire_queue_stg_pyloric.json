@@ -1,0 +1,52 @@
+{
+ "_comment": "STAGED (awaits supervisor-launched bounded download; A2 scout does NOT self-download). Zenodo 23765467 (Schneider et al. 2024, eNeuro) crab Cancer borealis PYLORIC CIRCUIT simultaneous extracellular lvn/pdn/pyn recordings -> PD/LP/PY spike times per prep x modulatory condition. Opens a DISTINCT multi-neuron defined-circuit held-out reconstruction test (predict a withheld pyloric neuron's phase/timing from the rest + the textbook-fixed pyloric wiring), distinct from B1 (single-neuron intrinsic, Allen Cell Types) and B2 (isolated 2-neuron synapse, Allen SynPhys). CC-BY-4.0. Bounded: fetch analyzed tables + metadata first (<9 MB pilot); set1 raw (585 MB) only if raw traces needed. EXCLUDE the 7.8 GB LP_single-neuron set (B1-adjacent) and the 4.0+3.5 GB high/mid network sets until the pilot proves the test. Data -> ${OBRI_DATA_DIR}/zenodo/stg_pyloric_schneider2024, never committed.",
+ "source": "zenodo:23765467",
+ "doi": "10.5281/zenodo.23765467",
+ "license": "CC-BY-4.0",
+ "primary_pub_doi": "10.1523/ENEURO.0167-24.2024",
+ "dest": "${OBRI_DATA_DIR}/zenodo/stg_pyloric_schneider2024",
+ "suggested_budget_mb": 600,
+ "assets": [
+  {
+   "key": "Schneider2024_analyzed.zip",
+   "url": "https://zenodo.org/api/records/23765467/files/Schneider2024_analyzed.zip/content",
+   "approx_mb": 8.34,
+   "tier": "pilot",
+   "why": "circuit-level pyloric phase/cycle attributes (NetworkVariability xlsx, 336 prep x condition rows: PD/LP/PY cycle period, phases, #spikes, spike frequency) + per-prep spike-time analyses. SUFFICIENT to prototype the held-out multi-neuron reconstruction WITHOUT any raw .abf."
+  },
+  {
+   "key": "README.md",
+   "url": "https://zenodo.org/api/records/23765467/files/README.md/content",
+   "approx_mb": 0.01,
+   "tier": "pilot",
+   "why": "provenance + data->figure map + neuron/channel definitions"
+  },
+  {
+   "key": "raw_file_index.csv",
+   "url": "https://zenodo.org/api/records/23765467/files/raw_file_index.csv/content",
+   "approx_mb": 0.05,
+   "tier": "pilot",
+   "why": "maps each analyzed row to its raw abf/smrx file"
+  },
+  {
+   "key": "SHA256SUMS.txt",
+   "url": "https://zenodo.org/api/records/23765467/files/SHA256SUMS.txt/content",
+   "approx_mb": 0.0,
+   "tier": "pilot",
+   "why": "integrity verification (size+sha256) for all assets"
+  },
+  {
+   "key": "Schneider2024_raw_network_set1_low-mid_Figs2-4.zip",
+   "url": "https://zenodo.org/api/records/23765467/files/Schneider2024_raw_network_set1_low-mid_Figs2-4.zip/content",
+   "approx_mb": 584.75,
+   "tier": "optional_raw",
+   "why": "smallest raw NETWORK set (72 Axon .abf, N=15 preps, simultaneous lvn/pdn/pyn). Fetch ONLY if raw traces (beyond analyzed spike times) are needed for the reconstruction."
+  }
+ ],
+ "excluded": [
+  {"key": "Schneider2024_raw_LP_single-neuron_Figs5-7.zip", "approx_mb": 7819.59, "reason": "single isolated-LP f-I/rebound = B1-adjacent (intrinsic), redundant with Allen Cell Types; not the circuit test"},
+  {"key": "Schneider2024_raw_network_set2_high_Fig8.zip", "approx_mb": 4037.24, "reason": "defer; additional network set, fetch only after pilot proves the held-out test"},
+  {"key": "Schneider2024_raw_network_set3_mid-only_ExtData3-2_4-2.zip", "approx_mb": 3536.6, "reason": "defer; additional network set (has spike_times_set3 analyses already inside analyzed.zip)"}
+ ],
+ "pending": []
+}

@@ -1,7 +1,7 @@
 r"""EXP-PL12 -- REGRESSION-VERIFICATION HARNESS for the PL11 aversive soft-bound fix.
 
 WHAT THIS IS. A read-only harness that proves the PL12 valence-aware soft-bound fix
-(obri/circuits/plastic_synapse.py :: MagnitudeDependentSynapse.step and
+(projectv/circuits/plastic_synapse.py :: MagnitudeDependentSynapse.step and
 experiments/EXP-PL09/unified_rule.py :: UnifiedPlasticityRule.step) (1) REPAIRS the PL11 S3
 AVERSIVE STABILITY REGRESSION (aversive compartments hard-pinned at the clip because the
 receptor sign inverted the soft-bound bracket), and (2) does NOT change any previously-supported
@@ -223,7 +223,7 @@ def main():
            "title": "Regression verification of the PL12 valence-aware soft-bound fix",
            "evidence_class": "synthetic_validation",
            "fix": {
-               "files": ["obri/circuits/plastic_synapse.py (MagnitudeDependentSynapse.step)",
+               "files": ["projectv/circuits/plastic_synapse.py (MagnitudeDependentSynapse.step)",
                          "experiments/EXP-PL09/unified_rule.py (UnifiedPlasticityRule.step)"],
                "bracket_before": "dg = eta * M * [ s_pos*(g_max-g) - s_neg*(g-g_min) ],  M=a_pre(x)(da*rec)",
                "bracket_after": "u = M*s ; dg = eta * [ u_pos*(g_max-g) - u_neg*(g-g_min) ]  (bound follows EFFECTIVE sign of drive)",

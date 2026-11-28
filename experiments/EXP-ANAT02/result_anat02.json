@@ -1,0 +1,138 @@
+{
+  "experiment": "EXP-ANAT02",
+  "title": "Does connectivity predict same-cell activity beyond baselines? (PILOT, token-free tier)",
+  "date": "2026-11-17",
+  "agent": "OBRI Agent D (modeling)",
+  "prd": "v2.3 Program C; milestone M5 (anatomy-to-function benchmark)",
+  "data_access": "token-free, CC-BY-4.0 MICrONS (BossDB open-data S3); no CAVE token; no bulk download",
+  "seed": 20261117,
+  "n_coregistered_matched": 190,
+  "REAL_token_free_result": {
+    "evidence_class": "held_out_biological_prediction (held-out NEURONS, single animal -> NOT cross-session)",
+    "target": "top-5 PCs of digital-twin readout embedding (functional identity)",
+    "features": "soma (unit_x,unit_y,unit_z), field, brain-area one-hot",
+    "heldout_R2_global_mean_baseline": -0.0114,
+    "heldout_R2_brain_area_mean_baseline": 0.075,
+    "heldout_R2_anatomy_ridge": 0.1008,
+    "anatomy_minus_area_advantage": 0.0258,
+    "anatomy_minus_area_ci95": [
+      -0.003634250717004761,
+      0.04779440583661198
+    ],
+    "verdict": "soma anatomy does NOT beat the brain-area baseline (preserved negative)",
+    "caveat": "CONNECTIVITY-FREE slice; the connectivity-vs-nulls test (the core of ANAT02) is token-blocked -> see synthetic pilot + power note."
+  },
+  "CONNECTIVITY_test_status_token_free": {
+    "status": "DATA-BLOCKED + structurally UNDERPOWERED (not fabricated)",
+    "reason": "pairwise synaptic connectivity + true ADP among coregistered cells need the 51 GB synapse scan (bulk, forbidden) or CAVE token queries (pending owner action)",
+    "power_note": "190 coregistered cells are a sparse random subset of ~200,000 EM cells; expected internal connected pairs ~ 0. Full CAVE-token coregistration (13952 excitatory) scales within-sample connected pairs by ~ (13952/190)^2 ~ 5,392x -> thousands of connected pairs, adequately powered for the real connectivity-vs-ADP-null test."
+  },
+  "PILOT_connectivity_pipeline_synthetic": {
+    "evidence_class": "synthetic_demonstration (PILOT pipeline validation)",
+    "design": "predict held-out-STIMULUS activity; equal fitting budget (per-neuron tuning + 1 connectivity scalar); competent nulls = degree-preserving + ADP",
+    "baselines": [
+      "stimulus_only",
+      "population_average",
+      "cell_type",
+      "degree_null",
+      "ADP_null",
+      "real connectivity"
+    ],
+    "results": {
+      "A_connectivity_matters": {
+        "heldout_R2": {
+          "stimulus_only": 0.7415,
+          "population_average": 0.7455,
+          "cell_type": 0.749,
+          "conn_real": 0.85,
+          "conn_ADP_null": 0.828,
+          "conn_degree_null": 0.7419
+        },
+        "real_minus_ADPnull_ci95": [
+          0.0205,
+          0.0238
+        ],
+        "real_minus_degreenull_ci95": [
+          0.1024,
+          0.1155
+        ],
+        "real_beats_ADP_null": true,
+        "real_beats_degree_null": true
+      },
+      "B_pure_ADP_control": {
+        "heldout_R2": {
+          "stimulus_only": 0.6705,
+          "population_average": 0.6764,
+          "cell_type": 0.6794,
+          "conn_real": 0.7838,
+          "conn_ADP_null": 0.8088,
+          "conn_degree_null": 0.6712
+        },
+        "real_minus_ADPnull_ci95": [
+          -0.027,
+          -0.0236
+        ],
+        "real_minus_degreenull_ci95": [
+          0.1073,
+          0.1185
+        ],
+        "real_beats_ADP_null": false,
+        "real_beats_degree_null": true
+      }
+    },
+    "pipeline_valid": true,
+    "interpretation": "CASE A: real connectivity beats BOTH nulls -> pipeline detects true functional-specific wiring. CASE B: real does NOT beat the ADP null -> preserved negative (connectome must beat ADP, not a trivial floor).",
+    "hard_rule": "connectivity enters as a graph; EM contact count is never mapped to synaptic weight"
+  },
+  "pilot_verdict": "Token-free 200-pair scale CANNOT render a real connectivity-vs-nulls verdict (connectivity data token-gated AND the subset is underpowered by construction). The validated synthetic pipeline shows the test is well-posed: real connectivity beats the degree and ADP nulls when functional-specific wiring truly drives activity, and correctly fails to beat the ADP null when it does not. Real token-free signal delivered = anatomy->single-cell-function held-out prediction (a separate, weaker claim).",
+  "evidence_ceiling": "held_out_biological_prediction (real anatomy->function, single animal); synthetic_demonstration (connectivity pipeline). NOT causal, NOT cross-session, NOT memory.",
+  "what_full_CAVE_token_run_adds": "real synapse graph + true ADP among 13,952 coregistered excitatory neurons + measured 2P/digital-twin responses -> run this exact pipeline on biology for a held_out_biological_prediction of whether the connectome beats the ADP/degree nulls.",
+  "safeguards": [
+    "held-out STIMULI (not just trials) in the connectivity pipeline; held-out NEURONS in the real test",
+    "equal fitting budgets across connectivity candidates; degree + ADP nulls are the competent baselines",
+    "EM contact count != synaptic weight (connectivity is a graph, never an inferred weight)",
+    "single volume/animal -> no cross-session/causal/memory claim",
+    "no bulk data downloaded (20 MB cap + ranged slice); no large data committed",
+    "preserved negative: if connectivity adds nothing beyond ADP, that IS the result"
+  ],
+  "provenance": [
+    {
+      "file": "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_coregistration/func_unit_em_match_release.csv",
+      "role": "coregistration sample (200 pairs)",
+      "bytes_on_disk": 14392,
+      "full_object_bytes": 14392,
+      "access": "anonymous BossDB open-data S3 (token-free)",
+      "license": "CC-BY-4.0 (MICrONS)"
+    },
+    {
+      "file": "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/digital_twin_properties/v2/anatomy/units.csv",
+      "role": "digital-twin anatomy",
+      "bytes_on_disk": 3641333,
+      "full_object_bytes": 3641333,
+      "access": "anonymous BossDB open-data S3 (token-free)",
+      "license": "CC-BY-4.0 (MICrONS)"
+    },
+    {
+      "file": "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/digital_twin_properties/v2/readout/units.csv",
+      "role": "readout unit index",
+      "bytes_on_disk": 924850,
+      "full_object_bytes": 924850,
+      "access": "anonymous BossDB open-data S3 (token-free)",
+      "license": "CC-BY-4.0 (MICrONS)"
+    },
+    {
+      "file": "https://bossdb-open-data.s3.amazonaws.com/iarpa_microns/minnie/functional_data/digital_twin_properties/v2/ori_dir_tuning/units.csv",
+      "role": "ori/dir tuning",
+      "bytes_on_disk": 10764093,
+      "full_object_bytes": 10764093,
+      "access": "anonymous BossDB open-data S3 (token-free)",
+      "license": "CC-BY-4.0 (MICrONS)"
+    },
+    {
+      "file": "local cache matched_readout.npz",
+      "role": "readout embedding (cached ranged rows)",
+      "rows": 190
+    }
+  ],
+  "runtime_sec": 2.83
+}

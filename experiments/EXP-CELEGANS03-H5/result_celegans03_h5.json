@@ -1,0 +1,261 @@
+{
+  "experiment": "EXP-CELEGANS03-H5",
+  "title": "H5 control: nonlinear/richer-model class on the SAME C. elegans held-out interventions",
+  "date": "2026-11-21",
+  "program": "PROGRAM F (biological reconstruction mission) \u2014 BIO_RECONSTRUCTION_GAP H5",
+  "depends_on": "EXP-CELEGANS01 cache (trials.npz + Cook2019); NO re-download",
+  "seed": 0,
+  "k_folds": 5,
+  "runtime_sec": 48.1,
+  "question": "Is CELEGANS01's linear-twin failure a MODELS-TOO-SIMPLE artifact (H5) or a real measurement/structure gap? Does a richer (nonlinear, regularized) connectome model beat stimulus_only on held-out interventions where the linear twin could not?",
+  "protocol": {
+    "unit": "whole stimulated-neuron IDENTITY (never in training/selection/scaling)",
+    "cv": "5-fold over eligible>=2-animal identities; each scored once held-out",
+    "decisive_metric": "amplitude Spearman(|pred|,|meas DF/F|) per held identity (CELEGANS01-identical)",
+    "baselines": "stimulus_only + EXACT CELEGANS01 linear ConnectomeTwin",
+    "leakage_guards": [
+      "held identities excluded from training",
+      "held identities excluded from feature scaling + thresholds",
+      "target-responsiveness feature computed from TRAIN pairs only",
+      "connectome-structure features are functional-data-free",
+      "inner early-stopping split is by identity within TRAIN"
+    ]
+  },
+  "dataset_stats": {
+    "n_eligible_identities": 174,
+    "n_eligible_ge2_animals": 144,
+    "n_identities_scored_heldout": 144,
+    "n_pairs_universe": 20542
+  },
+  "structure_features": [
+    "linP_a0.3",
+    "linP_a0.6",
+    "linP_a0.9",
+    "abs_linP_a0.9",
+    "W_direct_signed",
+    "abs_W_direct",
+    "A2_2hop",
+    "A3_3hop",
+    "gap_prop",
+    "nlP_tanh_a0.6",
+    "nlP_tanh_a0.9",
+    "abs_nlP_a0.9",
+    "outdeg_s",
+    "indeg_r",
+    "log_syn_out_s",
+    "log_syn_in_r",
+    "reach_1hop",
+    "reach_2hop",
+    "reach_3hop"
+  ],
+  "capacity": {
+    "mlp_conn": {
+      "hidden": [
+        24
+      ],
+      "n_params": 505,
+      "d_in": 19
+    },
+    "mlp_stim": {
+      "hidden": [
+        24
+      ],
+      "n_params": 97,
+      "d_in": 2
+    },
+    "mlp_conn_stim": {
+      "hidden": [
+        24
+      ],
+      "n_params": 553,
+      "d_in": 21
+    }
+  },
+  "capacity_sweep_mlp_conn": {
+    "hidden_8": {
+      "amp_spearman_mean": 0.017806455013111823,
+      "amp_spearman_ci": [
+        0.0014146480702003003,
+        0.033695653265917114
+      ],
+      "n_params": 169,
+      "n_scored": 144
+    },
+    "hidden_24": {
+      "amp_spearman_mean": 0.016618394514684144,
+      "amp_spearman_ci": [
+        -0.0010056041352770567,
+        0.03300817106856085
+      ],
+      "n_params": 505,
+      "n_scored": 144
+    },
+    "hidden_64": {
+      "amp_spearman_mean": 0.009083384581358324,
+      "amp_spearman_ci": [
+        -0.006509440003777259,
+        0.024153639894282028
+      ],
+      "n_params": 1345,
+      "n_scored": 144
+    }
+  },
+  "overfitting_diagnostic": {
+    "mlp_conn": {
+      "train_amp_spearman_mean": 0.018298994243738053,
+      "held_amp_spearman_mean": 0.016618394514684148
+    },
+    "mlp_conn_stim": {
+      "train_amp_spearman_mean": 0.06434027849495602,
+      "held_amp_spearman_mean": 0.0592423982371753
+    },
+    "mlp_stim": {
+      "train_amp_spearman_mean": 0.06564499499066054,
+      "held_amp_spearman_mean": 0.06906218552982307
+    }
+  },
+  "scores_heldout": {
+    "stimulus_only": {
+      "amp_spearman_mean": 0.12261144404022839,
+      "amp_spearman_ci": [
+        0.1055069847437642,
+        0.1401366632853169
+      ],
+      "sign_acc_mean": 0.7705267737931495,
+      "sign_acc_ci": [
+        0.7598439445849611,
+        0.7812053872965037
+      ],
+      "n_scored": 144
+    },
+    "linear_twin": {
+      "amp_spearman_mean": 0.05609743584605802,
+      "amp_spearman_ci": [
+        0.03623069217562093,
+        0.07555075216491187
+      ],
+      "sign_acc_mean": 0.7630051411777036,
+      "sign_acc_ci": [
+        0.7523105346285497,
+        0.7733585549961404
+      ],
+      "n_scored": 144
+    },
+    "mlp_stim": {
+      "amp_spearman_mean": 0.06906218552982307,
+      "amp_spearman_ci": [
+        0.05536713507304393,
+        0.08418842306162493
+      ],
+      "sign_acc_mean": 0.7722003927389073,
+      "sign_acc_ci": [
+        0.760984586888662,
+        0.782743769700871
+      ],
+      "n_scored": 144
+    },
+    "mlp_conn": {
+      "amp_spearman_mean": 0.016618394514684148,
+      "amp_spearman_ci": [
+        4.485382142767096e-05,
+        0.03251255909052524
+      ],
+      "sign_acc_mean": 0.7716098568443507,
+      "sign_acc_ci": [
+        0.7602522218047127,
+        0.7829046803732119
+      ],
+      "n_scored": 144
+    },
+    "mlp_conn_stim": {
+      "amp_spearman_mean": 0.0592423982371753,
+      "amp_spearman_ci": [
+        0.042638378657153926,
+        0.07547089752104776
+      ],
+      "sign_acc_mean": 0.7741387763114348,
+      "sign_acc_ci": [
+        0.7632737147190425,
+        0.7847236083743585
+      ],
+      "n_scored": 144
+    }
+  },
+  "decisive_comparisons": {
+    "V1_mlp_conn_vs_stimulus_only": {
+      "delta_mean": -0.10599304952554424,
+      "ci": [
+        -0.1325407503838838,
+        -0.08039799258142842
+      ],
+      "n_paired": 144,
+      "beats": false
+    },
+    "V2_mlp_conn_stim_vs_mlp_stim": {
+      "delta_mean": -0.009819787292647743,
+      "ci": [
+        -0.026924748451454827,
+        0.007164487575213524
+      ],
+      "n_paired": 144,
+      "beats": false
+    },
+    "V3_mlp_conn_vs_linear_twin": {
+      "delta_mean": -0.03947904133137388,
+      "ci": [
+        -0.06057009067822931,
+        -0.0190745762095501
+      ],
+      "n_paired": 144,
+      "beats": false
+    },
+    "aux_mlp_conn_stim_vs_stimulus_only": {
+      "delta_mean": -0.06336904580305308,
+      "ci": [
+        -0.08512370741988164,
+        -0.04203838817600835
+      ],
+      "n_paired": 144,
+      "beats": false
+    },
+    "aux_linear_twin_vs_stimulus_only": {
+      "delta_mean": -0.06651400819417036,
+      "ci": [
+        -0.09464137157611445,
+        -0.03862830162583848
+      ],
+      "n_paired": 144,
+      "beats": false
+    }
+  },
+  "celegans01_reproduction": {
+    "committed_stimulus_only_amp": 0.12908822415497884,
+    "reproduced_stimulus_only_amp": 0.12908822415497884,
+    "committed_twin_amp": 0.07373175616361942,
+    "reproduced_linear_twin_amp": 0.07373175616361942,
+    "n_held_scored": 29,
+    "note": "harness validity check; small residual from pooling n_trials weighting is expected"
+  },
+  "verdicts": {
+    "h5_supported__richer_connectome_beats_stimulus_only": false,
+    "connectome_adds_over_target_responsiveness_in_flexible_model": false,
+    "capacity_helps_connectome_beat_linear_twin": false,
+    "interpretation": "Held-out amp-Spearman (n=144 identities): stimulus_only 0.123 CI[0.106, 0.14]; linear_twin 0.056; mlp_conn 0.017 CI[0.0, 0.033]; mlp_conn_stim 0.059; mlp_stim 0.069. V1 mlp_conn-vs-stimulus_only beats=False (\u0394=-0.106 CI[-0.133, -0.08]); V2 mlp_conn_stim-vs-mlp_stim beats=False. H5 REFUTED: richer model does NOT let connectome structure beat stimulus_only."
+  },
+  "honesty": {
+    "evidence_class": "in_silico_model_capacity_control (NOT biological validity)",
+    "not": [
+      "recovered wiring/weights",
+      "memory/identity",
+      "biological reconstruction claim",
+      "parameter recovery"
+    ],
+    "caveats": [
+      "Cook 2019 = generic cross-individual reference (labeled substitution)",
+      "calcium != spikes",
+      "across-animal pooling != same individual",
+      "amp-Spearman is RANK only; a flexible model that merely overfits is not better \u2014 compared at matched held-out protocol with train-vs-held gap + capacity sweep",
+      "H5 scoped to richer model class ON THE SAME DATA; refuting H5 strengthens but does not prove the measurement-gap explanation"
+    ]
+  }
+}

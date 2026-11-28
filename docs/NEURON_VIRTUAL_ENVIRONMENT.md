@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-08 · **PRD:** v1.4 Workstream B · **Cell:** 676839274 (human, DANDI 000023)
 **Experiment:** `experiments/EXP-NF02/exp_nf02_neuron_switch.py`
-**Module:** `obri/embodiment/switch.py` (`NeuronSwitch`, `compare_to_biology`)
+**Module:** `projectv/embodiment/switch.py` (`NeuronSwitch`, `compare_to_biology`)
 
 > The switch is an **engineered readout** of the neuron's electrical activity,
 > **not** a claim that switching is its biological function (PRD §5.2). Its
@@ -69,8 +69,8 @@ the cell's strong early firing/adaptation.
 
 `NeuronSwitch` takes any `sim` closure and emits per-sample switch state, so it
 already composes with: multiple neurons (several switches), synaptic drive
-(feed one neuron's output current into another via `obri/synapses`), and the
-existing network closed-loop (`obri/embodiment/interface.py`). No large
+(feed one neuron's output current into another via `projectv/synapses`), and the
+existing network closed-loop (`projectv/embodiment/interface.py`). No large
 virtual organism is built in this phase (PRD §5.5).
 
 ## Reproduce

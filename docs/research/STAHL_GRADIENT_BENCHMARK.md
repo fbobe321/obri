@@ -100,4 +100,4 @@ the benchmark keeps it that way.
 - Reused **READ-ONLY** (no edits): `experiments/EXP-BV01/{run_bv01, stahl_target,
   stahl_summary_target, results_bv01}`, `experiments/EXP-PL14/{run_pl14, mappings}`,
   `experiments/EXP-PL07/run_pl07`, `experiments/EXP-PL09/unified_rule`,
-  `obri/circuits/{mushroom_body, plastic_synapse}`.
+  `projectv/circuits/{mushroom_body, plastic_synapse}`.

@@ -35,7 +35,7 @@ advertised_deposit:
 access_status: "ADVERTISED-BUT-NOT-PUBLIC"   # the single most important fact
 public_data_found: false
 anything_downloaded: false
-loader_built: false                           # obri/living/stahl_loader.py intentionally NOT created
+loader_built: false                           # projectv/living/stahl_loader.py intentionally NOT created
 audited_at: "2026-11-14T02:5x UTC"            # see inventory JSON for per-probe timestamps
 auditor: "OBRI data-acquisition agent (EXP-STAHL), independent of prior stahl2022_dryad.yaml audit"
 ingestion_verdict: >
@@ -170,7 +170,7 @@ missing_measurements_for_obri:
 retrieval_path_if_pursued:
   - "Email corresponding author S.M. Tomchik (seth-tomchik@uiowa.edu) requesting the Dryad deposit or raw GRAB-ACh traces (letter drafted by discovery agent in docs/correspondence/)."
   - "Contact Dryad curator re: internal id 82163 (why 0 versions -- stuck curation / withdrawn / embargo)."
-  - "If granted: raw data must land under gitignored data/raw/stahl2022/ (NEVER committed), with checksums + license recorded here, and only then build obri/living/stahl_loader.py."
+  - "If granted: raw data must land under gitignored data/raw/stahl2022/ (NEVER committed), with checksums + license recorded here, and only then build projectv/living/stahl_loader.py."
 
 provenance_integrity:
   raw_data_path_policy: "data/raw/ is gitignored (verified: .gitignore lines 46-48). No raw bytes committed -- none exist to commit."

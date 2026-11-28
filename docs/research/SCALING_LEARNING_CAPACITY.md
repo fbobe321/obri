@@ -46,7 +46,7 @@
 ## 1. The capacity task (reproducible, matched difficulty)
 
 On the MB sub-circuit extracted from the real connectome (PN 563, **KC 5,095**, MBON 83,
-DAN 298; `obri/circuits/mushroom_body.py`), store **N distinct odor→reward
+DAN 298; `projectv/circuits/mushroom_body.py`), store **N distinct odor→reward
 associations** and test retrieval through **one shared readout compartment**:
 
 - each **CS+** odor is a sparse PN pattern → **sparse KC code** via the real PN→KC wiring +
@@ -181,8 +181,8 @@ has lower variance; the first-order mediator is the overlap fraction.)
 .venv/bin/python experiments/EXP-NSE03/run_capacity_scaling.py
 # -> experiments/EXP-NSE03/results_capacity_scaling.json
 ```
-Circuit + learning rule: `obri/circuits/mushroom_body.py` (EXP-FLY16) · scaling rules:
-`obri/scaling/graph_expand.py` (EXP-NSE01, replication) · experiment:
+Circuit + learning rule: `projectv/circuits/mushroom_body.py` (EXP-FLY16) · scaling rules:
+`projectv/scaling/graph_expand.py` (EXP-NSE01, replication) · experiment:
 `experiments/EXP-NSE03/run_capacity_scaling.py` · results JSON:
 `experiments/EXP-NSE03/results_capacity_scaling.json`. Params (matched across scales):
 η=0.20, τ_recover=60, 255-KC base code, 5 train pairings/assoc, criterion D≥0.10, 5 seeds.

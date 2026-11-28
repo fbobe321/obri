@@ -1,0 +1,61 @@
+# Provenance manifest - EXP-MMCOMBO01 (measurement-combination identifiability, calibrated).
+# Combines (within each dataset, same synapse only) two REAL datasets that already have manifests:
+#   - Durst 2022 optical    -> data-manifests/durst2022_optical_release.yaml
+#   - Allen SynPhys small   -> data-manifests/allen_synphys.yaml
+# Neither dataset's raw files are committed (.research_data/ gitignored). Only code + result JSON.
+experiment: EXP-MMCOMBO01
+date: '2026-11-20'
+question: >-
+  Does COMBINING measurement types improve identification of synaptic RELEASE STATISTICS
+  (per-trial release variance / n / Pr) on REAL data, with CALIBRATED uncertainty (coverage)?
+
+coexistence_constraint:
+  principle: >-
+    A measurement combination is real-data-supported ONLY where the modalities COEXIST on the
+    SAME biological connection. Measurements from DIFFERENT synapses are NEVER merged as ground
+    truth for one synapse.
+  real_data_supported:
+    - combination: optical trial-to-trial variance + within-synapse [Ca2+] sweep (2 Pr states)
+      dataset: Durst 2022 (27 Schaffer-collateral boutons, per-trial iGluSnFR, 1 vs 4 mM Ca)
+      unit: same bouton
+    - combination: electrical trial-to-trial variance + STP (multiple Pr states)
+      dataset: Allen SynPhys r2.1 small (cortical pairs; pulse-amp mean/std/n per STP state)
+      unit: same pair
+  missing_measurement_NOT_supported:
+    combination: optical + electrical + STP + Ca on the SAME individual synapse
+    exists_in_open_data: false
+    why: >-
+      Durst boutons (mouse hippocampal CA3->CA1 Schaffer-collateral, optical) are DIFFERENT
+      synapses from Allen pairs (mouse/human cortex, electrical patch). No open dataset
+      co-registers the optical and electrical+STP channels on one synapse. Addressed ONLY by a
+      clearly-labeled synthetic feasibility analysis - never a Durst+Allen merge.
+
+sources:
+  - id: durst_optical
+    manifest: data-manifests/durst2022_optical_release.yaml
+    local_path: .research_data/durst/      # gitignored, NEVER committed
+    used_for: optical variance + Ca-sweep single-vs-multimodal (held-out-trial coverage)
+    measured_vs_inferred: per-trial amplitudes MEASURED; n/q/Pr INFERRED (binomial parabola)
+  - id: allen_synphys
+    manifest: data-manifests/allen_synphys.yaml
+    local_path: .research_data/synphys/synphys_r2.1_small.sqlite   # gitignored, NEVER committed
+    used_for: electrical variance + STP single-vs-multimodal (leave-one-STP-state-out coverage)
+    measured_vs_inferred: >-
+      per-STP-state pulse-amp mean/std/n MEASURED; n/q/Pr INFERRED. Allen ML release model
+      (ml_n_release_sites, ml_base_release_probability) used as cross-reference ONLY (model-vs-
+      model, same-data fit) - NOT ground truth, used in NO coverage/CI metric (SYNSNN02 lesson).
+
+guardrails:
+  no_large_data_committed: true
+  data_dirs_gitignored: [.research_data/durst/, .research_data/synphys/]
+  committed_artifacts: [experiments/EXP-MMCOMBO01/exp_mmcombo01.py,
+                        experiments/EXP-MMCOMBO01/result_mmcombo01.json]
+  no_cross_synapse_merge_as_ground_truth: true
+  no_biological_parameter_recovery_claimed: true
+  synthetic_feasibility_clearly_labeled: true   # STEP 2 is SIMULATION, not real
+  calibration_over_r2: true                      # headline = coverage, not R^2
+  negatives_preserved: true                      # combined coverage < nominal 0.95 reported straight
+license: Durst CC-BY-4.0; Allen Institute Terms of Use (CC-BY, citation required)
+citations:
+  - Durst, Wiegert et al. 2022, Nat Commun, 10.1038/s41467-022-33565-6
+  - Campagnola et al. 2022, Science, 10.1126/science.abj5861

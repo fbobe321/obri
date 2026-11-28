@@ -7,13 +7,13 @@
 
 | Component | Module | Status |
 |---|---|---|
-| Passive / LIF / AdEx | `obri/cellular/traces.py`, `circuits/network.py` | implemented; AdEx used in circuits |
-| Hodgkin-Huxley | `obri/cellular/hh_neuron.py` (NEURON) | implemented; squid kinetics (does not generalize — see NEURON_ENGINE.md) |
-| AMPA / NMDA(Mg block) / GABA-A | `obri/synapses/receptors.py` | implemented; literature kinetics (inferred) |
-| Tsodyks-Markram release | `obri/synapses/chemical.py` | implemented; **measured-validated vs human STP** (SYNAPSE_GENERALIZATION.md) |
-| Gap junction | `obri/synapses/electrical.py` | implemented |
-| STDP / calcium (Graupner-Brunel) | `obri/synapses/plasticity.py` | implemented; simulation-only (EXP-P01 negative) |
-| Coupled network + checkpoint | `obri/circuits/network.py` | implemented |
+| Passive / LIF / AdEx | `projectv/cellular/traces.py`, `circuits/network.py` | implemented; AdEx used in circuits |
+| Hodgkin-Huxley | `projectv/cellular/hh_neuron.py` (NEURON) | implemented; squid kinetics (does not generalize — see NEURON_ENGINE.md) |
+| AMPA / NMDA(Mg block) / GABA-A | `projectv/synapses/receptors.py` | implemented; literature kinetics (inferred) |
+| Tsodyks-Markram release | `projectv/synapses/chemical.py` | implemented; **measured-validated vs human STP** (SYNAPSE_GENERALIZATION.md) |
+| Gap junction | `projectv/synapses/electrical.py` | implemented |
+| STDP / calcium (Graupner-Brunel) | `projectv/synapses/plasticity.py` | implemented; simulation-only (EXP-P01 negative) |
+| Coupled network + checkpoint | `projectv/circuits/network.py` | implemented |
 
 **Issue found & properly diagnosed this phase (corrected).** A quality test
 caught V → −237 mV under sustained adaptation. Initial reaction was to add an

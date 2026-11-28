@@ -2,9 +2,8 @@ import os
 
 import pytest
 
-from obri.experiments import Backlog, ExperimentRegistry, Scorecard
-from obri.experiments.backlog import _DEFAULT as _BACKLOG_PATH
-from obri.experiments.scorecard import SCORECARD_CATEGORIES
+from projectv.experiments import Backlog, ExperimentRegistry, Scorecard
+from projectv.experiments.scorecard import SCORECARD_CATEGORIES
 
 
 def test_registry_run_lifecycle(tmp_path):
@@ -83,10 +82,6 @@ def test_scorecard_recognizes_biological_validation():
         in card.to_markdown()
 
 
-@pytest.mark.skipif(
-    not os.path.exists(os.path.abspath(_BACKLOG_PATH)),
-    reason="internal planning backlog.yaml not shipped in the public release",
-)
 def test_backlog_items():
     bl = Backlog.load()
     assert len(bl) >= 20

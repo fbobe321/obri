@@ -1,0 +1,40 @@
+{
+ "_comment": "CROSS-DATASET SCOUT manifest \u2014 DANDI:001431 representative assets acquired 2026-11-28 to test cross-dataset generality of CLM-INDIV-SPECIFICITY-R2-CONFIRMED. Raw under ${OBRI_DATA_DIR}/dandi/001431 (GITIGNORED, never committed).",
+ "dandiset": "001431",
+ "version": "draft",
+ "license": "CC-BY-4.0",
+ "publication": "Temporal coding carries more stable cortical visual representations than firing rate over time",
+ "acquired": [
+  {
+   "path": "sub-sub1/sub-sub1_ses-ses1_tuning.nwb",
+   "mb": 0.49,
+   "role": "tracking+tuned tables: attendance (15 days x 1204 units), tuned_DG/SG/RFG/NI (15 x 1037)"
+  },
+  {
+   "path": "sub-sub1/sub-sub1_ses-ses1_tsdg.nwb",
+   "mb": 976.79,
+   "role": "drifting-grating graded spikes (units/spike_times) + acquisition/myMatrix (14448000 x 4 = neuron,day,condition,trial)"
+  }
+ ],
+ "not_pulled": [
+  {
+   "path": "sub-sub1/sub-sub1_ses-ses1_tssg.nwb",
+   "gb": 2.8
+  },
+  {
+   "path": "sub-sub1/sub-sub1_ses-ses1_tsrfg.nwb",
+   "gb": 2.5
+  },
+  {
+   "path": "sub-sub1/sub-sub1_ses-ses1_tsni.nwb",
+   "gb": 6.3
+  }
+ ],
+ "verified_2026_11_28": {
+  "attendance": "15 x 1204; 880 units >=8 days, 820 >=10, 594 all 15",
+  "tuned_DG": "15 x 1037; ~45% tuned/day",
+  "graded": "unit1 DG tuning curve day1 range[0.06,1.69] -> day15 range[0.25,4.31], non-degenerate; firing-rate drift day1->day15 (SHAPE control mandatory)",
+  "tuning_variable": "DG direction 0:22.5:337.5deg (+ SG orientation x SF, RF, NI); 50 DG conditions",
+  "verdict": "all 4 R2 requirements met; different modality(ephys)/region(visual cortex)/variable(orientation) than 001676"
+ }
+}

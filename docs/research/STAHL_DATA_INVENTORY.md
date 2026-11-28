@@ -85,7 +85,7 @@ fidelity, not single recordings**.
 
 - Email corresponding author **S.M. Tomchik** (`seth-tomchik@uiowa.edu`) for the deposit/raw traces (letter in `docs/correspondence/`, owned by the discovery agent).
 - Query the **Dryad curator** about internal id **82163** (why 0 versions — stuck curation / withdrawn / embargo).
-- If granted: raw data → gitignored `data/raw/stahl2022/` (**never committed**), record checksums + license, then build `obri/living/stahl_loader.py`. **Not built now — no data to load.**
+- If granted: raw data → gitignored `data/raw/stahl2022/` (**never committed**), record checksums + license, then build `projectv/living/stahl_loader.py`. **Not built now — no data to load.**
 
 ## Files (this deliverable)
 
@@ -93,4 +93,4 @@ fidelity, not single recordings**.
 - `experiments/EXP-STAHL/stahl2022_inventory.json` — machine-readable, timestamped per-channel responses.
 - `data-manifests/stahl2022_availability.yaml` — provenance manifest (verdict + per-channel evidence).
 - `docs/research/STAHL_DATA_INVENTORY.md` — this document.
-- `obri/living/stahl_loader.py` — **intentionally not created** (no public data).
+- `projectv/living/stahl_loader.py` — **intentionally not created** (no public data).

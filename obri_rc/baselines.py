@@ -2,7 +2,7 @@
 
 NullReconstructor: the trivial floor (predict the training-mean observable).
 OBRIReconstructor: the reference method — blind reconstruction of the model-class via
-obri.generative.reconstruct. Neither reads the task's hidden parameters/state.
+projectv.generative.reconstruct. Neither reads the task's hidden parameters/state.
 """
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from dataclasses import replace
 import numpy as np
 
 from obri_rc.interface import Reconstructor
-from obri.generative import reconstruct as rc
+from projectv.generative import reconstruct as rc
 
 
 def _n_tr(stim, dt, tr=1.0):
@@ -82,7 +82,7 @@ class PlasticReconstructor(Reconstructor):
         self.name = "plastic-reconstruct" if plastic else "nonplastic-predictor"
 
     def fit(self, observations, metadata):
-        from obri.generative.plastic import PlasticParams, reconstruct_plastic
+        from projectv.generative.plastic import PlasticParams, reconstruct_plastic
         self.dt = observations["dt"]; self.pool = observations["pool"]
         # generic template = declared model class constants only (W0/gain/rule are fitted)
         template = PlasticParams(W0=np.zeros((3, 3)), gain=np.ones(3), g_SK=1.0, tau_Ca=500.0,
@@ -93,8 +93,8 @@ class PlasticReconstructor(Reconstructor):
             plastic=self.plastic, restarts=self.restarts, maxiter=self.maxiter)
 
     def predict(self, stimulus, dt, perturbation=None):
-        from obri.generative.plastic import simulate_plastic
-        from obri.generative.reconstruct import to_bold
+        from projectv.generative.plastic import simulate_plastic
+        from projectv.generative.reconstruct import to_bold
         E = simulate_plastic(self._params, stimulus, dt, record_M=False)["E"]
         return to_bold(E, dt, tr=1.0, noise=0.0, pool=self.pool)
 

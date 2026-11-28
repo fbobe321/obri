@@ -1,0 +1,143 @@
+{
+  "review": "EXP-SYNSNN04_REVIEW",
+  "experiment_under_review": "EXP-SYNSNN04",
+  "under_review_commit": "2592495",
+  "reviewer": "OBRI Adversarial Independent Reviewer",
+  "date": "2026-11-19",
+  "role": "adversarial independent review; did NOT run the experiment; did NOT edit experiment/result/tests/scoreboard",
+  "top_line_verdict": {
+    "result": "PASS",
+    "statement": "Conditional adaptive divergence STANDS and is genuinely hidden-parameter(variance)-driven within its honestly-stated Ca/release-sensitive + nonlinear-regime scope. Conditionality is stated without universal 'functional != adaptive' overclaiming.",
+    "blockers": 0,
+    "majors": 1,
+    "minors": 3,
+    "verdict_changing_defects": 0
+  },
+  "tests": {
+    "command": ".venv/bin/python -m pytest tests/test_synsnn04.py -q",
+    "actual_result": "14 passed",
+    "assessment": "real numeric safeguards + committed-result assertions; the Ca-vs-timing contrast is asserted on committed JSON; not tautological"
+  },
+  "reproduction": {
+    "method": "imported module, recomputed divergence_block with committed per-(rule,protocol) seed scheme; committed result file left untouched",
+    "deterministic_SEED0": true,
+    "numbers_reproduced_exactly": {
+      "functional_mean_spread": 0.00440,
+      "functional_max_MC_SE": 0.01157,
+      "functional_ratio_lt_3": 0.38,
+      "calcium_train_cross": 0.008013,
+      "calcium_train_floor": 0.001168,
+      "calcium_train_ratio": 6.86,
+      "calcium_train_z": 9.42,
+      "release_train_cross": 0.005718,
+      "release_train_ratio": 4.76,
+      "pair_and_triplet_train": "0.000 exactly at floor",
+      "pearson_r_calcium_eff_vs_var": 0.9472,
+      "pearson_r_release_eff_vs_var": 0.9911
+    },
+    "all_reproduced": true
+  },
+  "checks": {
+    "1_functional_equivalence": {
+      "severity": "OK",
+      "verdict": "Legitimate. Across-config mean spread 0.0044 is 2.6x BELOW the max MC SE (0.0116); PPR spread 0.0047; hidden per-trial CV rises 0.68->0.98 monotonically. Configs are genuinely degenerate-but-different."
+    },
+    "2_noise_floor_legitimacy": {
+      "severity": "OK",
+      "verdict": "Floor = identical middle config, K_NULL=5 independent seed streams = correct matched-state null. 'Exceeds floor' = bootstrap-CI of divergence entirely above floor CI (cross_lo>null_hi), verified for calcium train and both LTD blocks.",
+      "heteroscedasticity_probe": {
+        "concern": "floor taken at middle config might understate MC noise for higher-variance configs",
+        "finding": "per-config efficacy-mean SE is near-uniform (0.00146-0.00180) despite content variance 0.375-1.485; bounded/saturating efficacy decouples SE from content variance; floor is representative and NOT understated",
+        "conclusion": "across-config mean spread (std 0.008, n2 ~4 SE below the ~0.28 cluster) is a genuine MEAN separation ~5x the per-config SE, not heteroscedastic noise"
+      }
+    },
+    "3_hidden_param_vs_modeling_artifact": {
+      "severity": "OK_strong_support",
+      "verdict": "The 'hidden-parameter-driven, not modeling-artifact' claim is independently corroborated.",
+      "independent_clamp_test": {
+        "manipulation": "fed calcium rule the per-trial MEAN content (removed the per-trial release-variance channel = the n/Pr signature)",
+        "divergence_cross_before": 0.008013,
+        "divergence_cross_after": 0.004841,
+        "ratio_before": 6.86,
+        "ratio_after": 1.13,
+        "exceeds_floor_after": false,
+        "interpretation": "divergence is carried by the per-trial content-variance channel (the hidden n/Pr signature), not an arbitrary numerical knob"
+      }
+    },
+    "4_nonlinear_regime_conditionality": {
+      "severity": "OK",
+      "verdict": "Divergence genuinely requires (a) variance-differing configs AND (b) nonlinear Ca/release rule in threshold-sensitive regime. Near-linear regime (theta_p=1.4) sits at floor (ratios 1.1-1.2). The doc states this conditional repeatedly (RESULT 3, decision-gate SCOPE, pivotal-cell answer). No universal functional!=adaptive overclaim."
+    },
+    "5_generalization_honesty": {
+      "severity": "OK",
+      "verdict": "theta-burst washout reported as an explicit limit, not buried. Generalization correctly characterized as PARTIAL: LTD generalizes for both families; high-rate for release only (z=3.7); theta-burst for neither. Negatives first-class."
+    },
+    "6_honesty_boundary_and_citations": {
+      "severity": "OK",
+      "verdict": "All four honesty boundaries stated and respected (in-silico!=biological; no-divergence!=irrelevant; failure-to-diverge!=irrelevant; Neuralink=secondary hypothesis). All six citations are real canonical papers with correct DOIs; none fabricated. Implementations are recognizable reductions of the cited rule FORMS.",
+      "citations_verified_real": [
+        "Bi&Poo 1998 J.Neurosci 10.1523/jneurosci.18-24-10464.1998",
+        "Pfister&Gerstner 2006 J.Neurosci 10.1523/jneurosci.1425-06.2006",
+        "Graupner&Brunel 2012 PNAS 10.1073/pnas.1109359109",
+        "Costa&Froemke 2015 eLife 10.7554/elife.09457",
+        "Tsodyks&Markram 1997 PNAS 10.1073/pnas.94.2.719",
+        "Branco&Staras 2009 NatRevNeurosci 10.1038/nrn2634"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "M1",
+      "severity": "MAJOR",
+      "title": "'xfloor' ratio is seed-count-dependent; 'persists across nonlinear regime' sub-claim rests on a softer, S-dependent criterion",
+      "evidence": {
+        "true_effect_stable": "divergence_cross ~0.008 (calcium train) stable across S",
+        "floor_shrinks_1_over_sqrtS": true,
+        "ratio_vs_seeds": {"S40": 2.84, "S80": 5.19, "S160": 6.86, "S320": 7.23},
+        "exceeds_floor_flip": "False at S=40 -> True at S=80+",
+        "nonlinear_sweep_strict_CI_separation": "3 of 9 settings only (S_SWEEP=60)",
+        "persist_criterion_used": "ratio>=2x floor (78% of nonlinear settings), which is also S-dependent"
+      },
+      "impact": "Does NOT undermine the conclusion: the primary exceeds-floor claim (train+LTD, both Ca families, strict CI, z~9-15 at S=160) is robust and STRENGTHENS with more seeds; z is reported alongside ratio. Framing/robustness-strength caveat only.",
+      "recommendation": "Foreground z/CI-separation and stable divergence_cross as the effect size; label 'xfloor' explicitly as an S-dependent SNR; report the 3/9 strict-CI count beside the 78% ratio>=2x for the nonlinear sweep.",
+      "blocking": false
+    },
+    {
+      "id": "m1",
+      "severity": "MINOR",
+      "title": "Calcium scaling not strictly monotonic; 'monotonic' slightly overstated for the Ca rule",
+      "evidence": {
+        "calcium_config_means": [0.2645, 0.2772, 0.2851, 0.2799, 0.2825],
+        "n15_highest_not_n150": true,
+        "spearman_rho_calcium": 0.70,
+        "pearson_r_calcium": 0.947,
+        "driver": "content variance saturates across top configs (1.35->1.485); r driven mainly by n2 being clear low point",
+        "release_rule_is_monotonic": "spearman 1.0"
+      },
+      "recommendation": "Use 'increases with content variance then saturates' for the Ca rule rather than 'monotonic'.",
+      "blocking": false
+    },
+    {
+      "id": "m2",
+      "severity": "MINOR",
+      "title": "Content->Ca structural coupling (not just constants) is the load-bearing assumption",
+      "evidence": "pre-Ca jump = C_pre * content/Q scales with ACTUAL released content, an addition on top of standard Graupner&Brunel 2012 (fixed C_pre). Clamp test confirms the coupling is necessary and carries the hidden-param signature.",
+      "assessment": "Honestly scoped as conditional ('IF plasticity reads per-trial release/Ca'; in-silico!=biological). Biologically defensible. Reviewer flags that the COUPLING itself, not merely the constants, is the condition under which the result holds. Supportive, not refuting.",
+      "blocking": false
+    },
+    {
+      "id": "m3",
+      "severity": "MINOR",
+      "title": "Content-gated-timing probe is a weak (lower-bound) gate",
+      "evidence": "modulates only the depression term via content/(M0*Q) under an LTP protocol; absolute divergence 1.2e-5, three orders below the Ca rule; exceeds=False (ratio 2.8).",
+      "assessment": "Fair demonstration that divergence is not merely 'any content coupling'; authors' modest claim supported. Read 'does not by itself reproduce divergence' as 'under this additive-STDP gating form'.",
+      "blocking": false
+    }
+  ],
+  "judgment_hidden_param_claim": "HONESTLY SCOPED, not overclaimed. The divergence is genuinely driven by the hidden n/Pr parameter via its per-trial release-variance signature (independently confirmed by a clamp test that collapses divergence to the floor), is specific to Ca/release-sensitive rules with timing rules exactly at the floor, and is explicitly conditional on the rule operating in its nonlinear regime. The only honesty nuance (M1) is that the reported 'xfloor' magnitude is an S-dependent SNR and the nonlinear-regime 'persists' sub-claim uses a soft ratio>=2x criterion; both are transparently reported in code/doc and neither inflates the robust primary exceeds-floor+z result.",
+  "corrections_required_blocking": "none",
+  "corrections_recommended_nonblocking": [
+    "M1: present effect size as divergence_cross + z/CI; label xfloor as S-dependent SNR; add 3/9 strict-CI count beside 78% ratio>=2x for nonlinear sweep",
+    "m1: soften 'monotonic' to 'increases-then-saturates' for the calcium family (Spearman 0.70)"
+  ]
+}

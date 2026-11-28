@@ -1,0 +1,36 @@
+# Project V — provenance manifest (projectv.provenance.Manifest)
+# EXP-CELEGANS02 CAUSAL-TWIN Flagship A follow-up. Bentley 2016 EXTRASYNAPTIC
+# (monoamine + neuropeptide) "wireless" connectome, added as a second structural prior to
+# the synaptic (Cook 2019) twin of EXP-CELEGANS01. No bulk data: the layers ship as small
+# CSV edge lists inside the already-installed `cect` package; the pooled DANDI 001075 cache
+# is REUSED read-only from EXP-CELEGANS01 (its own gitignored cache + manifest).
+description: >
+  Bentley et al. 2016 "The Multilayer Connectome of Caenorhabditis elegans" (PLoS Comput
+  Biol 12(12):e1005283): the aminergic (monoamine) and neuropeptidergic extrasynaptic
+  signalling networks, predicted from receptor+ligand gene-expression COEXPRESSION
+  (NeuroPAL/Cook-convention neuron names). Used as an EXPRESSION-PREDICTED, LABELED
+  structural prior to test whether adding extrasynaptic ("wireless") structure closes the
+  held-out amplitude-rank gap that the synaptic-only twin (EXP-CELEGANS01) lost to the
+  stimulus-only baseline. HONESTY: expression-predicted, NOT measured connectivity, NOT
+  measured weights, NOT recovered wiring; binary directed adjacency; monoamine/neuropeptide
+  signs are unmeasured and treated as unsigned positive modulatory magnitude.
+artifacts:
+  - name: bentley2016_extrasynaptic_connectome
+    kind: dataset
+    source: "OpenWorm ConnectomeToolbox (cect, MIT) package data: cect/data/edgelist_MA.csv (monoamine) + cect/data/edgelist_NP.csv (neuropeptide); hosted at https://github.com/openworm/ConnectomeToolbox"
+    origin_paper: "Bentley B, Branicky R, Barnes CL, Chew YL, Yemini E, Bullmore ET, Vertes PE, Schafer WR (2016). The Multilayer Connectome of Caenorhabditis elegans. PLoS Comput Biol 12(12):e1005283."
+    origin_doi: "10.1371/journal.pcbi.1005283"
+    version: "cect 0.3.5 (edgelist_MA.csv, edgelist_NP.csv)"
+    license: "cect package MIT; Bentley 2016 paper + supplementary CC-BY-4.0 (PLoS)"
+    retrieval: "no network fetch — files already present in the installed cect package (same toolbox used for Cook 2019 in EXP-CELEGANS01). Independent second copy also present in the `wormneuroatlas` package (esconnectome_monoamines_Bentley_2016.csv / esconnectome_neuropeptides_Bentley_2016.csv); cect chosen to match CELEGANS01's name convention."
+    disposition: "read in-place from the installed package; name-indexed onto the Cook 2019 302-cell list; NO data committed"
+    contents:
+      monoamine_edgelist: "edgelist_MA.csv — pre,post,amine,receptor; 2626 directed binary edges; amines = dopamine/octopamine/serotonin/tyramine; 237 nodes"
+      neuropeptide_edgelist: "edgelist_NP.csv — pre,post,ligand,receptor; 8931 directed binary edges; 239 nodes"
+      weight_semantics: "BINARY, DIRECTED. Edge A->B = cell A expresses the biosynthetic enzyme/transporter (MA) or ligand (NP) AND cell B expresses a cognate receptor (plausible EC50). An EXPRESSION-PREDICTED wireless channel, NOT a measured synapse and NOT a measured weight."
+    name_indexing: "C. elegans canonical neuron names — SAME convention as Cook 2019 and the DANDI 001075 NeuroPAL identities. 237/237 monoamine nodes and 239/239 neuropeptide nodes are in the Cook 302-cell list (100%). Of EXP-CELEGANS01's 29 held identities: 28/29 appear in at least one extrasynaptic layer (any role); only URBL is absent from both."
+    honesty: "EXPRESSION-PREDICTED, LABELED structural prior; NOT measured connectivity, NOT measured weights, NOT recovered wiring, NOT single-synapse weights. Generic cross-individual reference (different animals than DANDI 001075) -> labeled substitution, tested against a degree-preserving extrasynaptic-randomized null ensemble."
+  - name: celegans01_pooled_cache_reused
+    kind: derived
+    source: "experiments/EXP-CELEGANS01/cache/trials.npz (+ result_celegans01.json held split)"
+    disposition: "REUSED READ-ONLY (gitignored; not committed, not modified). EXP-CELEGANS02 draws NO new split; it reuses CELEGANS01's exact committed 29 held identities + training complement + seed=0."

@@ -1,0 +1,28 @@
+{
+  "n_total": 47,
+  "n_qc_pass": 43,
+  "qc_pass_herm": 22,
+  "qc_pass_male": 21,
+  "dropped": [
+    {
+      "sub": "sub-20220428-m1",
+      "reason": "nan_frac 0.103>0.05"
+    },
+    {
+      "sub": "sub-20220701-m5",
+      "reason": "n_unique 70<120"
+    },
+    {
+      "sub": "sub-20221014-m2",
+      "reason": "n_unique 42<120"
+    },
+    {
+      "sub": "sub-20221014-m3",
+      "reason": "n_unique 70<120"
+    }
+  ],
+  "fullcorpus_within_reliability_median": 0.351,
+  "fullcorpus_crossdiff_null_median": 0.155,
+  "fullcorpus_ctx_sham_null_median": 0.163,
+  "n_reliability_animals": 43
+}

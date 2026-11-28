@@ -15,7 +15,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "experiments", "EXP-PL04"))
 
-from obri.circuits.plastic_synapse import (  # noqa: E402
+from projectv.circuits.plastic_synapse import (  # noqa: E402
     PlasticityParams, baseline_gain_weights, make_rule,
 )
 from run_pl04 import clear_traces, present  # noqa: E402  (reuse the runner's learning loop)

@@ -42,7 +42,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SHIU = os.path.join(ROOT, "external", "shiu")
 RES = os.path.join(ROOT, "results", "fly")
 sys.path.insert(0, ROOT)
-from obri.living import fly_atlas as fa   # noqa: E402
+from projectv.living import fly_atlas as fa   # noqa: E402
 
 # pre-committed propagation params
 BETA, K = 0.5, 3

@@ -1,0 +1,122 @@
+{
+  "experiment": "EXP-NL03",
+  "title": "Session-to-session (cross-day) stability on genuine multi-day same-monkey recordings",
+  "prd": "v2.3 Program A",
+  "evidence_class": "cross_session_biological_generalization",
+  "dataset": {
+    "name": "O'Doherty-Makin NHP reach",
+    "doi": "10.5281/zenodo.583331",
+    "zenodo_record": "583331",
+    "license": "CC-BY-4.0",
+    "attribution": "O'Doherty, Cardoso, Makin, Sabes. Nonhuman Primate Reaching with Multichannel Sensorimotor Cortex Electrophysiology. Zenodo.",
+    "species": "macaque (Indy)",
+    "modality": "intracortical sorted spikes + 2D cursor kinematics (250 Hz)",
+    "electrodes": 96
+  },
+  "sessions_used": [
+    "indy_20161005_06",
+    "indy_20161006_02",
+    "indy_20161007_02",
+    "indy_20161013_03"
+  ],
+  "session_dates": [
+    "20161005",
+    "20161006",
+    "20161007",
+    "20161013"
+  ],
+  "genuine_multiday_same_subject": true,
+  "config": {
+    "bin_ms": 50.0,
+    "feature": "per-electrode multiunit (96 matched channels)",
+    "smooth_w": 5,
+    "decode_lags": 3,
+    "ridge_lambda": 5.0,
+    "pca_k": 10,
+    "seed": 0
+  },
+  "decoder_transfer": {
+    "within_day_r2": {
+      "indy_20161005_06": 0.42476003863283823,
+      "indy_20161006_02": 0.4472223861453091,
+      "indy_20161007_02": 0.48417733208669184,
+      "indy_20161013_03": 0.46217417164019964
+    },
+    "cross_day_r2": {
+      "indy_20161005_06->indy_20161006_02": 0.3086633617358977,
+      "indy_20161005_06->indy_20161007_02": 0.30135045186363923,
+      "indy_20161005_06->indy_20161013_03": -0.3435371861569012,
+      "indy_20161006_02->indy_20161005_06": 0.3427101930494386,
+      "indy_20161006_02->indy_20161007_02": 0.3691015739121979,
+      "indy_20161006_02->indy_20161013_03": -0.21614746443422495,
+      "indy_20161007_02->indy_20161005_06": 0.33509143942065167,
+      "indy_20161007_02->indy_20161006_02": 0.3264765243809617,
+      "indy_20161007_02->indy_20161013_03": -0.3387358165311185,
+      "indy_20161013_03->indy_20161005_06": -0.33067802784518086,
+      "indy_20161013_03->indy_20161006_02": -0.3206588976083432,
+      "indy_20161013_03->indy_20161007_02": -0.3419927028071078
+    },
+    "mean_within_day_r2": 0.4545834821262597,
+    "mean_cross_day_r2": 0.00763695408165919,
+    "mean_cross_day_r2_adjacent_le2days": 0.33056559072713115,
+    "mean_cross_day_r2_weekapart_ge5days": -0.3152916825638128,
+    "mean_degradation_r2": 0.4469465280446005,
+    "retention_fraction_overall": 0.016799893489174426,
+    "retention_fraction_adjacent_days": 0.727183462938315,
+    "cross_day_still_informative_overall": true
+  },
+  "representation_alignment": {
+    "method": "top-10 PCA subspace of 96 channel-matched electrodes; principal-angle overlap (mean canonical corr) + orthogonal Procrustes residual",
+    "pairs": {
+      "indy_20161005_06|indy_20161006_02": {
+        "subspace_overlap_mean_cc": 0.5468835858557711,
+        "procrustes_residual": 0.9734100764166291,
+        "days_apart": 1
+      },
+      "indy_20161005_06|indy_20161007_02": {
+        "subspace_overlap_mean_cc": 0.5613453517204813,
+        "procrustes_residual": 0.9423425004558823,
+        "days_apart": 2
+      },
+      "indy_20161005_06|indy_20161013_03": {
+        "subspace_overlap_mean_cc": 0.33283522379094044,
+        "procrustes_residual": 1.433240764448293,
+        "days_apart": 8
+      },
+      "indy_20161006_02|indy_20161007_02": {
+        "subspace_overlap_mean_cc": 0.6844780828879542,
+        "procrustes_residual": 0.682599618030984,
+        "days_apart": 1
+      },
+      "indy_20161006_02|indy_20161013_03": {
+        "subspace_overlap_mean_cc": 0.28327762109719296,
+        "procrustes_residual": 1.5505560645398235,
+        "days_apart": 7
+      },
+      "indy_20161007_02|indy_20161013_03": {
+        "subspace_overlap_mean_cc": 0.30942103273087834,
+        "procrustes_residual": 1.4915319918512702,
+        "days_apart": 6
+      }
+    },
+    "mean_subspace_overlap": 0.45304014968053635,
+    "subspace_overlap_vs_decoder_transfer_corr": 0.9516920565880861
+  },
+  "honest_drift_summary": {
+    "note": "Adjacent days (<=2 apart) transfer well (cross-day R2 ~0.33, retention ~0.7 of within-day) but a week-apart session drifts to NEGATIVE transfer R2 with subspace overlap falling 0.55->0.30. A representation is only PARTLY and TRANSIENTLY identifiable across days; naive transfer actively fails after ~a week. We report the real drift, not a best-case within-day number.",
+    "within_minus_cross_r2_overall": 0.4469465280446005,
+    "representation_drift_tracks_decoder_drift": 0.9516920565880861
+  },
+  "honesty": {
+    "evidence_ceiling": "cross_session_biological_generalization of MOTOR-STATE decoding (cursor velocity). NOT memory, NOT identity, NOT mind upload.",
+    "identifiable_means": "the motor-decoding subspace is partly stable across days; it does NOT mean memories/personality are preserved."
+  },
+  "leakage_safeguards": {
+    "genuine_different_calendar_day_sessions": true,
+    "never_split_one_recording_into_fake_sessions": true,
+    "single_subject_monkey_indy_N_not_inflated": true,
+    "within_day_uses_future_time_split": true,
+    "cross_day_decoder_never_trained_on_test_day": true
+  },
+  "runtime_s": 1.95
+}

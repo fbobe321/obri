@@ -1,0 +1,74 @@
+{
+  "_about": "ORKB POST-REVIEW result-ingest payload: close the provenance loop for the WP-G bounded distributed adaptive-search PILOT (docs/OBRI_SEARCH_PILOT_2026-11-26.md, pilot commit d31c136). The pilot ran end-to-end and emitted only a PRELIMINARY (unreviewed, no-verdict) ORKB payload (experiments/search/pilot/outputs/orkb_ingest_payload.json). This payload promotes EXACTLY the resolved RESOLVED-NEGATIVE finding after an INDEPENDENT light verification (this record IS the review), through orkb/ingest_shiu2024.py VERBATIM (content-hash UPSERT, idempotent, non-destructive; the DB honesty invariants require >=1 independently_reviewed review before a claim may be review_status=independently_reviewed). It (1) registers EXP-WPG-SEARCH-PILOT-01 (program=EXP-WORM, status=complete, verdict=negative) as the reviewed pilot anchor; (2) adds the independent-verification review row REV-WPG-SEARCH-PILOT-HOLD (independently_reviewed); (3) adds the ONE resolved-negative claim CLM-WORM-MECHSEARCH-PILOT-HOLD (provenance MODEL-PREDICTED, evidence_class held_out_biological_prediction, review_status independently_reviewed, maturity reviewed, polarity negative) with all caveats bound into the statement; (4) links it depends_on + supports the existing reviewed CLM-WORM-CONVERGENT-NEGATIVE-SCOPED (it CORROBORATES, does NOT overturn) and depends_on the CLM-WORM-BASELINE-BELOW-STIMONLY marginal fact it is measured against, plus supports its own experiment. NOTHING is promoted beyond evidence status: this is a NEGATIVE / MAP, not a positive; synthetic != biological. Bulk per-candidate data stays OUT of PostgreSQL (content-hash reference only; artifacts in the file store).",
+  "_provenance": {
+    "pilot_doc": "docs/OBRI_SEARCH_PILOT_2026-11-26.md",
+    "pilot_commit": "d31c136",
+    "pilot_code": "experiments/search/pilot/ (forward.py, analyze.py, dispatch.py, worker.py, prep_data.py, test_pilot.py)",
+    "staged_preliminary_payload": "experiments/search/pilot/outputs/orkb_ingest_payload.json (schema orkb.reviewed_ingest.v1(PRELIMINARY-no-verdict); NOT the PG write)",
+    "independent_verification": "Light audit (clean negative confirming prior work, not a positive needing adversarial review). Re-derived DETERMINISTICALLY from the committed pilot code + state: (1) HEADLINE: best held-out amp-Spearman over 136 finite candidates = 0.0925 (top5 0.0925/0.0919/0.0918/0.0916/0.0913), < measured-marginal 0.1291; NO combo beats it. Stimulus-only reference RECOMPUTED independently from the bundle + frozen split = 0.1291 (raw 0.12908822415497884), n=29 scored identities -- bit-matches EXP-CELEGANS01 result_celegans01.json selection_robustness.stimulus_only_amp_spearman. (2) LEAKAGE-SAFETY: the FROZEN 145/29 held identity split in the bundle is IDENTICAL to result_celegans01.json holdout.held_identities (set-equal, 29 ids); search objective = TRAIN score only (test_pilot.py::test_leakage_train_invariant_to_held_corruption PASS -- corrupting every held row leaves train_obj bit-invariant); GPU==CPU parity asserted by worker.py --selftest, CPU-side determinism re-confirmed (test_pilot 4/4 PASS). (3) IDENTIFIABILITY: among 83 near-best (held within 15% of max) the discrete STRUCTURE is pinned (gap-junction ON 83/83; nonlinear efficacy-transform 79/83; coarse cell-class 67/83) while ALL 14 L2 CONTINUOUS params are WIDE/non-identifiable (recomputed pinned_ratio 0.73-1.00, min 0.73) -- a level-set result (F2 machinery), NOT optimizer trial-density. All three load-bearing claims VERIFY.",
+    "verifier_commit": "d31c136",
+    "retrieved_at": "2026-11-26",
+    "honesty": "SYNTHETIC / IN-SILICO search over INFERRED models -- NO biological claim. Across-animal pooling != individual; calcium != spikes; a fitted model != recovered wiring. Optimization success != predictive gain != identifiability != reconstruction. The pilot's value is a MAP, not a win; the result is the EXPECTED prior (best inferred combo <= the measured-marginal). This corroborates, and does NOT overturn, CLM-WORM-CONVERGENT-NEGATIVE-SCOPED."
+  },
+
+  "publications": [],
+  "datasets": [],
+  "models": [],
+
+  "experiments": [
+    {
+      "id": "EXP-WPG-SEARCH-PILOT-01",
+      "title": "WP-G bounded distributed adaptive-search pilot: C. elegans INFERRED-mechanism interaction + identifiability MAP on held-out DANDI:001075 (not a reconstruction)",
+      "question": "Among INFERRED mechanism combinations (M1-M6, L1/L2; L3 gated-locked) over a bounded distributed adaptive search on the Class-I GPU fleet, which combinations do best AMONG INFERRED MODELS on the frozen across-animal held-out endpoint, which mechanisms interact, which L2 params are identifiable vs ambiguous, and does any combo beat the measured-marginal?",
+      "hypothesis": "Expected prior (from the independently-reviewed convergent negative): the best INFERRED mechanism combination is <= the measured-marginal stimulus-only held amp-Spearman 0.1291; the deliverable is a mechanism-interaction + identifiability MAP, not a predictive win.",
+      "method_summary": "Bounded distributed adaptive search (136 unique INFERRED-model candidates; LHS + ORKB-prior/alt-hypothesis seeds + TPE ask) dispatched by capability-class routing across 5 Class-I GPUs (RTX 4060 Ti x4 Ada + Quadro RTX 8000 Turing) on 3 hosts; each candidate maps ModuleConfig+L2 -> W on the FROZEN Cook connectome (CELEGANS01 twin pickle) -> P=(I-alpha A)^-1 - I -> leakage-safe held-out amp-Spearman reusing EXP-CELEGANS01 scoring verbatim. Search objective = TRAIN score only; the FROZEN 145/29 identity split is reused verbatim (no re-split, no peek). Identifiability via the F2 level-set idea on the held readout. CPU + ORKB(.20); detached (setsid) + checkpointed; .20 do-not-oversubscribe honored; frozen fits / forge-train untouched.",
+      "program": "EXP-WORM",
+      "status": "complete",
+      "verdict": "negative",
+      "commit_hash": "d31c136",
+      "key_limitation": "RESOLVED NEGATIVE / MAP (independently verified, light audit of a clean negative). SYNTHETIC/IN-SILICO over INFERRED models -- NO biological claim; across-animal pooling != individual; calcium != spikes; fitted model != recovered wiring. Best of 136 inferred combos (held 0.0925) is BELOW the measured-marginal (0.1291, n=29): no combo beats it; the convergent negative holds. The across-animal held-out endpoint pins only the discrete STRUCTURE (gap-junction dominant lever) and leaves ALL L2 continuous mechanism params NON-identifiable (pinned_ratio 0.73-1.0), so L3 per-synapse search correctly stays locked. Binding constraint = MEASUREMENT (per-edge efficacy / within-animal / sign-sensitive readout), NOT search budget or model capacity. Bounded by n=29 held-identity power and the GCaMP observation model.",
+      "sources": [
+        {"path": "docs/OBRI_SEARCH_PILOT_2026-11-26.md", "locator": "Section 3 (honest verdict: best inferred combo <= measured-marginal) + Section 5 (identifiability map) + Section 9 (HOLD recommendation)", "commit_hash": "d31c136"},
+        {"path": "experiments/search/pilot/forward.py", "locator": "candidate -> forward propagation on the real Cook connectome -> leakage-safe held-out score (TRAIN objective only; frozen 29 held identities)", "commit_hash": "d31c136"},
+        {"path": "experiments/search/pilot/analyze.py", "locator": "honest analysis: headline best_held_amp vs MARGINAL=0.1291, mechanism-interaction + F2 level-set identifiability map", "commit_hash": "d31c136"}
+      ]
+    }
+  ],
+
+  "reviews": [
+    {
+      "id": "REV-WPG-SEARCH-PILOT-HOLD",
+      "experiment_id": "EXP-WPG-SEARCH-PILOT-01",
+      "verdict": "CONFIRMED-NEGATIVE (resolved MAP, light independent audit; a clean negative confirming prior work). All three load-bearing claims VERIFY by deterministic re-derivation from the committed pilot code + state: (1) best held-out amp-Spearman over 136 finite candidates = 0.0925 (top5 0.0925/0.0919/0.0918/0.0916/0.0913) < measured-marginal 0.1291; stimulus-only reference recomputed independently from the bundle + frozen split = 0.1291 (raw 0.12908822415497884), n=29, bit-matching EXP-CELEGANS01; NO combo beats the marginal. (2) The frozen 145/29 held identity split in the bundle is set-identical to result_celegans01.json holdout.held_identities (29 ids); search objective = TRAIN only (test_leakage_train_invariant_to_held_corruption PASS -> train_obj bit-invariant to corrupting held); GPU==CPU parity (worker --selftest), CPU determinism re-confirmed, test_pilot 4/4 PASS. (3) Identifiability: discrete STRUCTURE pinned (gap-on 83/83, nonlinear 79/83, coarse 67/83) while ALL 14 L2 continuous params WIDE/non-identifiable (recomputed pinned_ratio 0.73-1.00) -- a level-set result, not optimizer trial-density. Scope correctly bounded: synthetic != biological; a MAP not a win; corroborates (does NOT overturn) CLM-WORM-CONVERGENT-NEGATIVE-SCOPED. Verification only; no biological conclusion drawn beyond confirming the computation + interpretation.",
+      "review_status": "independently_reviewed",
+      "reviewer": "independent verifier (Claude Opus 4.8; CPU-only, READ-ONLY on the committed pilot code + gitignored result JSONs; OBRI review protocol)",
+      "artifact_path": "docs/OBRI_SEARCH_PILOT_2026-11-26.md"
+    }
+  ],
+
+  "claims": [
+    {
+      "id": "CLM-WORM-MECHSEARCH-PILOT-HOLD",
+      "statement": "[SCOPED] A bounded distributed adaptive search over M1-M6 INFERRED mechanism combinations (136 candidates, L1/L2; L3 gated-locked), evaluated on held-out DANDI:001075 (frozen 145/29 across-animal identity split), found NO inferred combo beats the measured-marginal (best held amp-Spearman 0.0925 < stimulus-only 0.1291) -- the convergent negative holds. Identifiability: discrete STRUCTURE pinned (gap-junction dominant lever) but ALL L2 continuous mechanism params NON-identifiable on the across-animal endpoint -> L3 per-synapse space correctly stays locked. Binding constraint = MEASUREMENT (per-edge efficacy / within-animal / sign-sensitive readout), not search budget. NOT a reconstruction; synthetic != biological.",
+      "experiment_id": "EXP-WPG-SEARCH-PILOT-01",
+      "publication_id": null,
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "held_out_biological_prediction",
+      "review_status": "independently_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "sources": [
+        {"path": "docs/OBRI_SEARCH_PILOT_2026-11-26.md", "locator": "Section 3 headline (best inferred combo 0.0925 <= measured-marginal 0.1291; NO combo beats) + Section 5 identifiability (discrete structure pinned, all L2 continuous WIDE -> L3 stays gated) + Section 7 binding measurement", "commit_hash": "d31c136"},
+        {"path": "experiments/search/pilot/analyze.py", "locator": "headline.any_combo_beats_marginal=false, best_held_amp=0.0925 vs MARGINAL=0.1291; identifiability_map (all 14 L2 continuous pinned_ratio 0.73-1.0 WIDE/ambiguous)", "commit_hash": "d31c136"},
+        {"path": "experiments/search/pilot/outputs/orkb_ingest_payload.json", "locator": "content-hash reference only (bulk per-candidate data kept out of PostgreSQL): pilot_state sha256:a0f8945fb207960c207007d6, pilot_analysis sha256:0b0fe3d54c65f6eb74c11fe2, pilot_lineage sha256:f66adedd846ee37759f5b5f7, data_bundle sha256:e76615558972c11836479ed8"}
+      ]
+    }
+  ],
+
+  "relationships": [
+    {"from_type": "claim", "from_id": "CLM-WORM-MECHSEARCH-PILOT-HOLD", "to_type": "experiment", "to_id": "EXP-WPG-SEARCH-PILOT-01", "relation": "supports", "evidence_ref": "This is the resolved, independently-reviewed conclusion OF the WP-G search pilot (EXP-WPG-SEARCH-PILOT-01): best of 136 inferred combos 0.0925 < marginal 0.1291; a MAP, not a win (docs/OBRI_SEARCH_PILOT_2026-11-26.md @d31c136)."},
+    {"from_type": "claim", "from_id": "CLM-WORM-MECHSEARCH-PILOT-HOLD", "to_type": "claim", "to_id": "CLM-WORM-CONVERGENT-NEGATIVE-SCOPED", "relation": "supports", "evidence_ref": "CORROBORATES (does NOT overturn) the independently-reviewed scoped program-level convergent negative: an independent, distributed, bounded adaptive search over 136 INFERRED mechanism combinations again fails to beat the measured-marginal (best 0.0925 < 0.1291) on the same across-animal held-out endpoint -- additional convergent evidence for '[INFERRED] structure does not beat the measured-marginal'."},
+    {"from_type": "claim", "from_id": "CLM-WORM-MECHSEARCH-PILOT-HOLD", "to_type": "claim", "to_id": "CLM-WORM-CONVERGENT-NEGATIVE-SCOPED", "relation": "depends_on", "evidence_ref": "The pilot is explicitly framed as a MAP among inferred models BECAUSE the convergent negative already answered 'beat the baseline'; it rests on that reviewed prior (docs/OBRI_SEARCH_PILOT_2026-11-26.md Section 0 prior-art check) rather than re-litigating it."},
+    {"from_type": "claim", "from_id": "CLM-WORM-MECHSEARCH-PILOT-HOLD", "to_type": "claim", "to_id": "CLM-WORM-BASELINE-BELOW-STIMONLY", "relation": "depends_on", "evidence_ref": "The headline comparison rests on the already-reviewed measured-marginal fact: the stimulus-only held amp-Spearman 0.1291 (n=29) is the fixed ceiling the 136 inferred combos are measured against; independently recomputed here from the bundle + frozen split (raw 0.12908822415497884)."}
+  ]
+}

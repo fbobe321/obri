@@ -1,0 +1,1933 @@
+{
+  "meta": {
+    "seed": 20261127,
+    "delta_ms": 3.0,
+    "epoch_s": [
+      10,
+      21
+    ],
+    "n_scored": 27,
+    "match_flags": {
+      "undershoot_at_peak": 5,
+      "matched": 161
+    },
+    "gain_median": 1.0,
+    "gain_min": 0.278,
+    "gain_max": 8.0
+  },
+  "per_cell": {
+    "314642645": {
+      "cre": "Rorb-IRES2-Cre",
+      "coarse": "Rorb",
+      "n_donors": 2,
+      "own_gamma_AA": 0.171,
+      "gamma_donor_raw": 0.0935,
+      "gamma_donor_matched": 0.0961,
+      "delta_raw": 0.0775,
+      "delta_matched": 0.0749,
+      "donor_rows": {
+        "473020156": {
+          "raw_g": 0.1214,
+          "raw_count": 66,
+          "matched_g": 0.1168,
+          "matched_count": 33,
+          "Nd": 32,
+          "gain": 0.7917,
+          "flag": "matched"
+        },
+        "479179020": {
+          "raw_g": 0.0656,
+          "raw_count": 65,
+          "matched_g": 0.0754,
+          "matched_count": 34,
+          "Nd": 32,
+          "gain": 0.6316,
+          "flag": "matched"
+        }
+      }
+    },
+    "318808427": {
+      "cre": "Nr5a1-Cre",
+      "coarse": "Nr5a1",
+      "n_donors": 7,
+      "own_gamma_AA": 0.1457,
+      "gamma_donor_raw": 0.1519,
+      "gamma_donor_matched": 0.1842,
+      "delta_raw": -0.0062,
+      "delta_matched": -0.0385,
+      "donor_rows": {
+        "321906005": {
+          "raw_g": 0.1503,
+          "raw_count": 91,
+          "matched_g": 0.2288,
+          "matched_count": 54,
+          "Nd": 55,
+          "gain": 0.7834,
+          "flag": "matched"
+        },
+        "382982932": {
+          "raw_g": 0.2425,
+          "raw_count": 31,
+          "matched_g": 0.3283,
+          "matched_count": 58,
+          "Nd": 55,
+          "gain": 1.1713,
+          "flag": "matched"
+        },
+        "386049446": {
+          "raw_g": 0.3326,
+          "raw_count": 55,
+          "matched_g": 0.3326,
+          "matched_count": 55,
+          "Nd": 55,
+          "gain": 1.0,
+          "flag": "matched"
+        },
+        "386970660": {
+          "raw_g": 0.0331,
+          "raw_count": 119,
+          "matched_g": 0.1525,
+          "matched_count": 51,
+          "Nd": 55,
+          "gain": 0.4025,
+          "flag": "matched"
+        },
+        "422738880": {
+          "raw_g": 0.15,
+          "raw_count": 49,
+          "matched_g": 0.0938,
+          "matched_count": 60,
+          "Nd": 55,
+          "gain": 1.0376,
+          "flag": "matched"
+        },
+        "476457450": {
+          "raw_g": 0.0904,
+          "raw_count": 67,
+          "matched_g": 0.0993,
+          "matched_count": 56,
+          "Nd": 55,
+          "gain": 0.8393,
+          "flag": "matched"
+        },
+        "483020137": {
+          "raw_g": 0.0641,
+          "raw_count": 98,
+          "matched_g": 0.0538,
+          "matched_count": 52,
+          "Nd": 55,
+          "gain": 0.7834,
+          "flag": "matched"
+        }
+      }
+    },
+    "321707905": {
+      "cre": "Pvalb-IRES-Cre",
+      "coarse": "Pvalb",
+      "n_donors": 3,
+      "own_gamma_AA": 0.4407,
+      "gamma_donor_raw": 0.4008,
+      "gamma_donor_matched": 0.3632,
+      "delta_raw": 0.0399,
+      "delta_matched": 0.0775,
+      "donor_rows": {
+        "396608557": {
+          "raw_g": 0.4538,
+          "raw_count": 763,
+          "matched_g": 0.4026,
+          "matched_count": 1213,
+          "Nd": 1280,
+          "gain": 1.7795,
+          "flag": "undershoot_at_peak"
+        },
+        "330080937": {
+          "raw_g": 0.387,
+          "raw_count": 329,
+          "matched_g": 0.4037,
+          "matched_count": 527,
+          "Nd": 1280,
+          "gain": 1.5554,
+          "flag": "undershoot_at_peak"
+        },
+        "333785935": {
+          "raw_g": 0.3615,
+          "raw_count": 296,
+          "matched_g": 0.2832,
+          "matched_count": 315,
+          "Nd": 1280,
+          "gain": 1.1838,
+          "flag": "undershoot_at_peak"
+        }
+      }
+    },
+    "321906005": {
+      "cre": "Nr5a1-Cre",
+      "coarse": "Nr5a1",
+      "n_donors": 7,
+      "own_gamma_AA": 0.1797,
+      "gamma_donor_raw": 0.0795,
+      "gamma_donor_matched": 0.1117,
+      "delta_raw": 0.1002,
+      "delta_matched": 0.068,
+      "donor_rows": {
+        "318808427": {
+          "raw_g": 0.0753,
+          "raw_count": 44,
+          "matched_g": 0.0811,
+          "matched_count": 63,
+          "Nd": 62,
+          "gain": 1.091,
+          "flag": "matched"
+        },
+        "382982932": {
+          "raw_g": 0.0275,
+          "raw_count": 12,
+          "matched_g": 0.2211,
+          "matched_count": 58,
+          "Nd": 62,
+          "gain": 1.3844,
+          "flag": "matched"
+        },
+        "386049446": {
+          "raw_g": 0.1071,
+          "raw_count": 37,
+          "matched_g": 0.1624,
+          "matched_count": 67,
+          "Nd": 62,
+          "gain": 1.2708,
+          "flag": "matched"
+        },
+        "386970660": {
+          "raw_g": 0.0822,
+          "raw_count": 107,
+          "matched_g": 0.0735,
+          "matched_count": 65,
+          "Nd": 62,
+          "gain": 0.5576,
+          "flag": "matched"
+        },
+        "422738880": {
+          "raw_g": 0.0598,
+          "raw_count": 36,
+          "matched_g": 0.07,
+          "matched_count": 62,
+          "Nd": 62,
+          "gain": 1.2708,
+          "flag": "matched"
+        },
+        "476457450": {
+          "raw_g": 0.113,
+          "raw_count": 56,
+          "matched_g": 0.1219,
+          "matched_count": 62,
+          "Nd": 62,
+          "gain": 1.091,
+          "flag": "matched"
+        },
+        "483020137": {
+          "raw_g": 0.0915,
+          "raw_count": 64,
+          "matched_g": 0.0516,
+          "matched_count": 64,
+          "Nd": 62,
+          "gain": 0.992,
+          "flag": "matched"
+        }
+      }
+    },
+    "323834998": {
+      "cre": "Scnn1a-Tg3-Cre",
+      "coarse": "Scnn1a",
+      "n_donors": 1,
+      "own_gamma_AA": 0.2437,
+      "gamma_donor_raw": 0.0469,
+      "gamma_donor_matched": 0.1391,
+      "delta_raw": 0.1968,
+      "delta_matched": 0.1046,
+      "donor_rows": {
+        "354190013": {
+          "raw_g": 0.0469,
+          "raw_count": 28,
+          "matched_g": 0.1391,
+          "matched_count": 119,
+          "Nd": 109,
+          "gain": 3.8254,
+          "flag": "matched"
+        }
+      }
+    },
+    "330080937": {
+      "cre": "Pvalb-IRES-Cre",
+      "coarse": "Pvalb",
+      "n_donors": 3,
+      "own_gamma_AA": 0.6465,
+      "gamma_donor_raw": 0.5466,
+      "gamma_donor_matched": 0.5459,
+      "delta_raw": 0.0999,
+      "delta_matched": 0.1006,
+      "donor_rows": {
+        "396608557": {
+          "raw_g": 0.5115,
+          "raw_count": 714,
+          "matched_g": 0.5554,
+          "matched_count": 436,
+          "Nd": 464,
+          "gain": 0.7497,
+          "flag": "matched"
+        },
+        "321707905": {
+          "raw_g": 0.519,
+          "raw_count": 361,
+          "matched_g": 0.5684,
+          "matched_count": 483,
+          "Nd": 464,
+          "gain": 1.1699,
+          "flag": "matched"
+        },
+        "333785935": {
+          "raw_g": 0.6094,
+          "raw_count": 289,
+          "matched_g": 0.514,
+          "matched_count": 315,
+          "Nd": 464,
+          "gain": 1.2683,
+          "flag": "undershoot_at_peak"
+        }
+      }
+    },
+    "333785935": {
+      "cre": "Pvalb-IRES-Cre",
+      "coarse": "Pvalb",
+      "n_donors": 3,
+      "own_gamma_AA": 0.338,
+      "gamma_donor_raw": 0.2214,
+      "gamma_donor_matched": 0.1809,
+      "delta_raw": 0.1166,
+      "delta_matched": 0.1571,
+      "donor_rows": {
+        "396608557": {
+          "raw_g": 0.1629,
+          "raw_count": 763,
+          "matched_g": 0.1966,
+          "matched_count": 142,
+          "Nd": 152,
+          "gain": 0.4803,
+          "flag": "matched"
+        },
+        "321707905": {
+          "raw_g": 0.2538,
+          "raw_count": 415,
+          "matched_g": 0.1841,
+          "matched_count": 142,
+          "Nd": 152,
+          "gain": 0.6858,
+          "flag": "matched"
+        },
+        "330080937": {
+          "raw_g": 0.2476,
+          "raw_count": 329,
+          "matched_g": 0.162,
+          "matched_count": 151,
+          "Nd": 152,
+          "gain": 0.7396,
+          "flag": "matched"
+        }
+      }
+    },
+    "354190013": {
+      "cre": "Scnn1a-Tg2-Cre",
+      "coarse": "Scnn1a",
+      "n_donors": 1,
+      "own_gamma_AA": 0.0967,
+      "gamma_donor_raw": 0.0669,
+      "gamma_donor_matched": 0.1044,
+      "delta_raw": 0.0298,
+      "delta_matched": -0.0077,
+      "donor_rows": {
+        "323834998": {
+          "raw_g": 0.0669,
+          "raw_count": 166,
+          "matched_g": 0.1044,
+          "matched_count": 28,
+          "Nd": 29,
+          "gain": 0.5057,
+          "flag": "matched"
+        }
+      }
+    },
+    "382982932": {
+      "cre": "Nr5a1-Cre",
+      "coarse": "Nr5a1",
+      "n_donors": 7,
+      "own_gamma_AA": 0.5183,
+      "gamma_donor_raw": 0.1436,
+      "gamma_donor_matched": 0.1707,
+      "delta_raw": 0.3747,
+      "delta_matched": 0.3476,
+      "donor_rows": {
+        "318808427": {
+          "raw_g": 0.0844,
+          "raw_count": 117,
+          "matched_g": 0.0914,
+          "matched_count": 63,
+          "Nd": 64,
+          "gain": 0.7059,
+          "flag": "matched"
+        },
+        "321906005": {
+          "raw_g": 0.2682,
+          "raw_count": 128,
+          "matched_g": 0.2918,
+          "matched_count": 65,
+          "Nd": 64,
+          "gain": 0.6419,
+          "flag": "matched"
+        },
+        "386049446": {
+          "raw_g": 0.2571,
+          "raw_count": 94,
+          "matched_g": 0.3146,
+          "matched_count": 67,
+          "Nd": 64,
+          "gain": 0.8223,
+          "flag": "matched"
+        },
+        "386970660": {
+          "raw_g": 0.1798,
+          "raw_count": 141,
+          "matched_g": 0.1751,
+          "matched_count": 65,
+          "Nd": 64,
+          "gain": 0.3608,
+          "flag": "matched"
+        },
+        "422738880": {
+          "raw_g": 0.0756,
+          "raw_count": 76,
+          "matched_g": 0.1232,
+          "matched_count": 62,
+          "Nd": 64,
+          "gain": 0.8223,
+          "flag": "matched"
+        },
+        "476457450": {
+          "raw_g": 0.0918,
+          "raw_count": 84,
+          "matched_g": 0.0904,
+          "matched_count": 62,
+          "Nd": 64,
+          "gain": 0.7059,
+          "flag": "matched"
+        },
+        "483020137": {
+          "raw_g": 0.0481,
+          "raw_count": 150,
+          "matched_g": 0.1084,
+          "matched_count": 64,
+          "Nd": 64,
+          "gain": 0.6419,
+          "flag": "matched"
+        }
+      }
+    },
+    "386049446": {
+      "cre": "Nr5a1-Cre",
+      "coarse": "Nr5a1",
+      "n_donors": 7,
+      "own_gamma_AA": 0.218,
+      "gamma_donor_raw": 0.0983,
+      "gamma_donor_matched": 0.0961,
+      "delta_raw": 0.1197,
+      "delta_matched": 0.1219,
+      "donor_rows": {
+        "318808427": {
+          "raw_g": 0.0425,
+          "raw_count": 44,
+          "matched_g": 0.0232,
+          "matched_count": 36,
+          "Nd": 40,
+          "gain": 0.9258,
+          "flag": "matched"
+        },
+        "321906005": {
+          "raw_g": 0.1463,
+          "raw_count": 66,
+          "matched_g": 0.1807,
+          "matched_count": 44,
+          "Nd": 40,
+          "gain": 0.8597,
+          "flag": "matched"
+        },
+        "382982932": {
+          "raw_g": 0.0957,
+          "raw_count": 12,
+          "matched_g": 0.1336,
+          "matched_count": 39,
+          "Nd": 40,
+          "gain": 1.2325,
+          "flag": "matched"
+        },
+        "386970660": {
+          "raw_g": 0.0795,
+          "raw_count": 107,
+          "matched_g": 0.0578,
+          "matched_count": 37,
+          "Nd": 40,
+          "gain": 0.4147,
+          "flag": "matched"
+        },
+        "422738880": {
+          "raw_g": 0.1239,
+          "raw_count": 36,
+          "matched_g": 0.1239,
+          "matched_count": 36,
+          "Nd": 40,
+          "gain": 1.0,
+          "flag": "matched"
+        },
+        "476457450": {
+          "raw_g": 0.1091,
+          "raw_count": 56,
+          "matched_g": 0.0403,
+          "matched_count": 37,
+          "Nd": 40,
+          "gain": 0.7237,
+          "flag": "matched"
+        },
+        "483020137": {
+          "raw_g": 0.0913,
+          "raw_count": 64,
+          "matched_g": 0.1132,
+          "matched_count": 36,
+          "Nd": 40,
+          "gain": 0.8597,
+          "flag": "matched"
+        }
+      }
+    },
+    "386970660": {
+      "cre": "Nr5a1-Cre",
+      "coarse": "Nr5a1",
+      "n_donors": 7,
+      "own_gamma_AA": 0.071,
+      "gamma_donor_raw": 0.0233,
+      "gamma_donor_matched": 0.0675,
+      "delta_raw": 0.0477,
+      "delta_matched": 0.0035,
+      "donor_rows": {
+        "318808427": {
+          "raw_g": 0.0165,
+          "raw_count": 3,
+          "matched_g": 0.0359,
+          "matched_count": 30,
+          "Nd": 30,
+          "gain": 1.576,
+          "flag": "matched"
+        },
+        "321906005": {
+          "raw_g": 0.0495,
+          "raw_count": 6,
+          "matched_g": 0.0568,
+          "matched_count": 30,
+          "Nd": 30,
+          "gain": 1.3941,
+          "flag": "matched"
+        },
+        "382982932": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.0722,
+          "matched_count": 30,
+          "Nd": 30,
+          "gain": 2.1604,
+          "flag": "matched"
+        },
+        "386049446": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.1434,
+          "matched_count": 27,
+          "Nd": 30,
+          "gain": 1.6972,
+          "flag": "matched"
+        },
+        "422738880": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.027,
+          "matched_count": 28,
+          "Nd": 30,
+          "gain": 1.6972,
+          "flag": "matched"
+        },
+        "476457450": {
+          "raw_g": 0.0973,
+          "raw_count": 21,
+          "matched_g": 0.0703,
+          "matched_count": 30,
+          "Nd": 30,
+          "gain": 1.1633,
+          "flag": "matched"
+        },
+        "483020137": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.0672,
+          "matched_count": 30,
+          "Nd": 30,
+          "gain": 1.5153,
+          "flag": "matched"
+        }
+      }
+    },
+    "396608557": {
+      "cre": "Pvalb-IRES-Cre",
+      "coarse": "Pvalb",
+      "n_donors": 3,
+      "own_gamma_AA": 0.7015,
+      "gamma_donor_raw": 0.4058,
+      "gamma_donor_matched": 0.4967,
+      "delta_raw": 0.2957,
+      "delta_matched": 0.2048,
+      "donor_rows": {
+        "321707905": {
+          "raw_g": 0.3878,
+          "raw_count": 125,
+          "matched_g": 0.604,
+          "matched_count": 415,
+          "Nd": 441,
+          "gain": 1.5,
+          "flag": "matched"
+        },
+        "330080937": {
+          "raw_g": 0.3922,
+          "raw_count": 111,
+          "matched_g": 0.6827,
+          "matched_count": 419,
+          "Nd": 441,
+          "gain": 1.7757,
+          "flag": "matched"
+        },
+        "333785935": {
+          "raw_g": 0.4375,
+          "raw_count": 126,
+          "matched_g": 0.2035,
+          "matched_count": 315,
+          "Nd": 441,
+          "gain": 1.7757,
+          "flag": "undershoot_at_peak"
+        }
+      }
+    },
+    "422738880": {
+      "cre": "Nr5a1-Cre",
+      "coarse": "Nr5a1",
+      "n_donors": 7,
+      "own_gamma_AA": 0.0617,
+      "gamma_donor_raw": 0.1022,
+      "gamma_donor_matched": 0.1276,
+      "delta_raw": -0.0405,
+      "delta_matched": -0.0659,
+      "donor_rows": {
+        "318808427": {
+          "raw_g": 0.0878,
+          "raw_count": 63,
+          "matched_g": 0.0836,
+          "matched_count": 26,
+          "Nd": 26,
+          "gain": 0.7273,
+          "flag": "matched"
+        },
+        "321906005": {
+          "raw_g": 0.0803,
+          "raw_count": 78,
+          "matched_g": 0.0467,
+          "matched_count": 24,
+          "Nd": 26,
+          "gain": 0.6667,
+          "flag": "matched"
+        },
+        "382982932": {
+          "raw_g": 0.1561,
+          "raw_count": 22,
+          "matched_g": 0.1948,
+          "matched_count": 25,
+          "Nd": 26,
+          "gain": 1.0401,
+          "flag": "matched"
+        },
+        "386049446": {
+          "raw_g": 0.1872,
+          "raw_count": 43,
+          "matched_g": 0.2059,
+          "matched_count": 27,
+          "Nd": 26,
+          "gain": 0.8486,
+          "flag": "matched"
+        },
+        "386970660": {
+          "raw_g": 0.035,
+          "raw_count": 113,
+          "matched_g": 0.1124,
+          "matched_count": 26,
+          "Nd": 26,
+          "gain": 0.3382,
+          "flag": "matched"
+        },
+        "476457450": {
+          "raw_g": 0.0604,
+          "raw_count": 62,
+          "matched_g": 0.1655,
+          "matched_count": 25,
+          "Nd": 26,
+          "gain": 0.5408,
+          "flag": "matched"
+        },
+        "483020137": {
+          "raw_g": 0.1085,
+          "raw_count": 79,
+          "matched_g": 0.0843,
+          "matched_count": 25,
+          "Nd": 26,
+          "gain": 0.7273,
+          "flag": "matched"
+        }
+      }
+    },
+    "464188580": {
+      "cre": "Htr3a-Cre_NO152",
+      "coarse": "Htr3a",
+      "n_donors": 9,
+      "own_gamma_AA": 0.161,
+      "gamma_donor_raw": 0.1573,
+      "gamma_donor_matched": 0.1692,
+      "delta_raw": 0.0037,
+      "delta_matched": -0.0082,
+      "donor_rows": {
+        "473943881": {
+          "raw_g": 0.1191,
+          "raw_count": 56,
+          "matched_g": 0.229,
+          "matched_count": 65,
+          "Nd": 66,
+          "gain": 1.0718,
+          "flag": "matched"
+        },
+        "478110866": {
+          "raw_g": 0.1137,
+          "raw_count": 451,
+          "matched_g": 0.1554,
+          "matched_count": 66,
+          "Nd": 66,
+          "gain": 0.3175,
+          "flag": "matched"
+        },
+        "474267418": {
+          "raw_g": 0.1449,
+          "raw_count": 245,
+          "matched_g": 0.0348,
+          "matched_count": 69,
+          "Nd": 66,
+          "gain": 0.2778,
+          "flag": "matched"
+        },
+        "475622680": {
+          "raw_g": 0.0839,
+          "raw_count": 427,
+          "matched_g": 0.047,
+          "matched_count": 69,
+          "Nd": 66,
+          "gain": 0.2977,
+          "flag": "matched"
+        },
+        "475622793": {
+          "raw_g": 0.2356,
+          "raw_count": 104,
+          "matched_g": 0.3201,
+          "matched_count": 65,
+          "Nd": 66,
+          "gain": 0.7933,
+          "flag": "matched"
+        },
+        "478107198": {
+          "raw_g": 0.1546,
+          "raw_count": 173,
+          "matched_g": 0.1747,
+          "matched_count": 60,
+          "Nd": 66,
+          "gain": 0.3899,
+          "flag": "matched"
+        },
+        "479220013": {
+          "raw_g": 0.1837,
+          "raw_count": 138,
+          "matched_g": 0.2428,
+          "matched_count": 66,
+          "Nd": 66,
+          "gain": 0.7933,
+          "flag": "matched"
+        },
+        "481001895": {
+          "raw_g": 0.139,
+          "raw_count": 295,
+          "matched_g": 0.124,
+          "matched_count": 64,
+          "Nd": 66,
+          "gain": 0.43,
+          "flag": "matched"
+        },
+        "482516216": {
+          "raw_g": 0.2409,
+          "raw_count": 162,
+          "matched_g": 0.1951,
+          "matched_count": 64,
+          "Nd": 66,
+          "gain": 0.8426,
+          "flag": "matched"
+        }
+      }
+    },
+    "473020156": {
+      "cre": "Rorb-IRES2-Cre",
+      "coarse": "Rorb",
+      "n_donors": 2,
+      "own_gamma_AA": 0.1217,
+      "gamma_donor_raw": 0.0935,
+      "gamma_donor_matched": 0.0993,
+      "delta_raw": 0.0282,
+      "delta_matched": 0.0224,
+      "donor_rows": {
+        "314642645": {
+          "raw_g": 0.1224,
+          "raw_count": 76,
+          "matched_g": 0.1167,
+          "matched_count": 42,
+          "Nd": 39,
+          "gain": 0.8104,
+          "flag": "matched"
+        },
+        "479179020": {
+          "raw_g": 0.0647,
+          "raw_count": 72,
+          "matched_g": 0.082,
+          "matched_count": 40,
+          "Nd": 39,
+          "gain": 0.5969,
+          "flag": "matched"
+        }
+      }
+    },
+    "473943881": {
+      "cre": "Htr3a-Cre_NO152",
+      "coarse": "Htr3a",
+      "n_donors": 9,
+      "own_gamma_AA": 0.1077,
+      "gamma_donor_raw": 0.182,
+      "gamma_donor_matched": 0.1514,
+      "delta_raw": -0.0743,
+      "delta_matched": -0.0437,
+      "donor_rows": {
+        "478110866": {
+          "raw_g": 0.1031,
+          "raw_count": 548,
+          "matched_g": 0.1102,
+          "matched_count": 97,
+          "Nd": 92,
+          "gain": 0.341,
+          "flag": "matched"
+        },
+        "464188580": {
+          "raw_g": 0.1638,
+          "raw_count": 56,
+          "matched_g": 0.1327,
+          "matched_count": 84,
+          "Nd": 92,
+          "gain": 1.2228,
+          "flag": "matched"
+        },
+        "474267418": {
+          "raw_g": 0.2096,
+          "raw_count": 305,
+          "matched_g": 0.1144,
+          "matched_count": 96,
+          "Nd": 92,
+          "gain": 0.3698,
+          "flag": "matched"
+        },
+        "475622680": {
+          "raw_g": 0.0445,
+          "raw_count": 324,
+          "matched_g": 0.0837,
+          "matched_count": 94,
+          "Nd": 92,
+          "gain": 0.2857,
+          "flag": "matched"
+        },
+        "475622793": {
+          "raw_g": 0.3319,
+          "raw_count": 134,
+          "matched_g": 0.2795,
+          "matched_count": 95,
+          "Nd": 92,
+          "gain": 0.8095,
+          "flag": "matched"
+        },
+        "478107198": {
+          "raw_g": 0.1821,
+          "raw_count": 196,
+          "matched_g": 0.1067,
+          "matched_count": 95,
+          "Nd": 92,
+          "gain": 0.4414,
+          "flag": "matched"
+        },
+        "479220013": {
+          "raw_g": 0.2018,
+          "raw_count": 202,
+          "matched_g": 0.0712,
+          "matched_count": 94,
+          "Nd": 92,
+          "gain": 0.7381,
+          "flag": "matched"
+        },
+        "481001895": {
+          "raw_g": 0.151,
+          "raw_count": 375,
+          "matched_g": 0.1608,
+          "matched_count": 89,
+          "Nd": 92,
+          "gain": 0.4414,
+          "flag": "matched"
+        },
+        "482516216": {
+          "raw_g": 0.2503,
+          "raw_count": 310,
+          "matched_g": 0.3035,
+          "matched_count": 89,
+          "Nd": 92,
+          "gain": 0.7659,
+          "flag": "matched"
+        }
+      }
+    },
+    "474267418": {
+      "cre": "Htr3a-Cre_NO152",
+      "coarse": "Htr3a",
+      "n_donors": 9,
+      "own_gamma_AA": 0.0467,
+      "gamma_donor_raw": 0.0114,
+      "gamma_donor_matched": 0.1503,
+      "delta_raw": 0.0353,
+      "delta_matched": -0.1036,
+      "donor_rows": {
+        "473943881": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.0997,
+          "matched_count": 74,
+          "Nd": 73,
+          "gain": 6.6465,
+          "flag": "matched"
+        },
+        "478110866": {
+          "raw_g": -0.0063,
+          "raw_count": 6,
+          "matched_g": 0.0904,
+          "matched_count": 73,
+          "Nd": 73,
+          "gain": 2.0,
+          "flag": "matched"
+        },
+        "464188580": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.1292,
+          "matched_count": 73,
+          "Nd": 73,
+          "gain": 8.0,
+          "flag": "matched"
+        },
+        "475622680": {
+          "raw_g": 0.0324,
+          "raw_count": 6,
+          "matched_g": 0.1464,
+          "matched_count": 69,
+          "Nd": 73,
+          "gain": 1.7859,
+          "flag": "matched"
+        },
+        "475622793": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.1828,
+          "matched_count": 73,
+          "Nd": 73,
+          "gain": 5.0,
+          "flag": "matched"
+        },
+        "478107198": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.0635,
+          "matched_count": 78,
+          "Nd": 73,
+          "gain": 2.7735,
+          "flag": "matched"
+        },
+        "479220013": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.1371,
+          "matched_count": 66,
+          "Nd": 73,
+          "gain": 4.7595,
+          "flag": "matched"
+        },
+        "481001895": {
+          "raw_g": 0.0761,
+          "raw_count": 5,
+          "matched_g": 0.2252,
+          "matched_count": 74,
+          "Nd": 73,
+          "gain": 2.7735,
+          "flag": "matched"
+        },
+        "482516216": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.2787,
+          "matched_count": 77,
+          "Nd": 73,
+          "gain": 5.2593,
+          "flag": "matched"
+        }
+      }
+    },
+    "475622680": {
+      "cre": "Htr3a-Cre_NO152",
+      "coarse": "Htr3a",
+      "n_donors": 9,
+      "own_gamma_AA": 0.0948,
+      "gamma_donor_raw": 0.0375,
+      "gamma_donor_matched": 0.1767,
+      "delta_raw": 0.0573,
+      "delta_matched": -0.0819,
+      "donor_rows": {
+        "473943881": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.1832,
+          "matched_count": 74,
+          "Nd": 74,
+          "gain": 3.9875,
+          "flag": "matched"
+        },
+        "478110866": {
+          "raw_g": 0.0919,
+          "raw_count": 47,
+          "matched_g": 0.1143,
+          "matched_count": 73,
+          "Nd": 74,
+          "gain": 1.1999,
+          "flag": "matched"
+        },
+        "464188580": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.1358,
+          "matched_count": 73,
+          "Nd": 74,
+          "gain": 4.7995,
+          "flag": "matched"
+        },
+        "474267418": {
+          "raw_g": 0.0864,
+          "raw_count": 69,
+          "matched_g": 0.0626,
+          "matched_count": 74,
+          "Nd": 74,
+          "gain": 1.1035,
+          "flag": "matched"
+        },
+        "475622793": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.3229,
+          "matched_count": 73,
+          "Nd": 74,
+          "gain": 2.9997,
+          "flag": "matched"
+        },
+        "478107198": {
+          "raw_g": 0.0419,
+          "raw_count": 21,
+          "matched_g": 0.0936,
+          "matched_count": 78,
+          "Nd": 74,
+          "gain": 1.664,
+          "flag": "matched"
+        },
+        "479220013": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.1553,
+          "matched_count": 76,
+          "Nd": 74,
+          "gain": 2.9276,
+          "flag": "matched"
+        },
+        "481001895": {
+          "raw_g": 0.1174,
+          "raw_count": 24,
+          "matched_g": 0.162,
+          "matched_count": 74,
+          "Nd": 74,
+          "gain": 1.664,
+          "flag": "matched"
+        },
+        "482516216": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.3607,
+          "matched_count": 77,
+          "Nd": 74,
+          "gain": 3.1553,
+          "flag": "matched"
+        }
+      }
+    },
+    "475622793": {
+      "cre": "Htr3a-Cre_NO152",
+      "coarse": "Htr3a",
+      "n_donors": 9,
+      "own_gamma_AA": 0.2597,
+      "gamma_donor_raw": 0.2166,
+      "gamma_donor_matched": 0.2097,
+      "delta_raw": 0.0431,
+      "delta_matched": 0.05,
+      "donor_rows": {
+        "473943881": {
+          "raw_g": 0.1536,
+          "raw_count": 42,
+          "matched_g": 0.2472,
+          "matched_count": 111,
+          "Nd": 116,
+          "gain": 1.3631,
+          "flag": "matched"
+        },
+        "478110866": {
+          "raw_g": 0.2354,
+          "raw_count": 416,
+          "matched_g": 0.1969,
+          "matched_count": 122,
+          "Nd": 116,
+          "gain": 0.4895,
+          "flag": "matched"
+        },
+        "464188580": {
+          "raw_g": 0.0902,
+          "raw_count": 33,
+          "matched_g": 0.3013,
+          "matched_count": 124,
+          "Nd": 116,
+          "gain": 1.855,
+          "flag": "matched"
+        },
+        "474267418": {
+          "raw_g": 0.3095,
+          "raw_count": 228,
+          "matched_g": 0.1444,
+          "matched_count": 113,
+          "Nd": 116,
+          "gain": 0.5498,
+          "flag": "matched"
+        },
+        "475622680": {
+          "raw_g": 0.2139,
+          "raw_count": 453,
+          "matched_g": 0.2038,
+          "matched_count": 111,
+          "Nd": 116,
+          "gain": 0.3871,
+          "flag": "matched"
+        },
+        "478107198": {
+          "raw_g": 0.1568,
+          "raw_count": 167,
+          "matched_g": 0.1635,
+          "matched_count": 125,
+          "Nd": 116,
+          "gain": 0.7127,
+          "flag": "matched"
+        },
+        "479220013": {
+          "raw_g": 0.1906,
+          "raw_count": 118,
+          "matched_g": 0.1906,
+          "matched_count": 118,
+          "Nd": 116,
+          "gain": 1.0,
+          "flag": "matched"
+        },
+        "481001895": {
+          "raw_g": 0.2859,
+          "raw_count": 266,
+          "matched_g": 0.126,
+          "matched_count": 105,
+          "Nd": 116,
+          "gain": 0.6011,
+          "flag": "matched"
+        },
+        "482516216": {
+          "raw_g": 0.3133,
+          "raw_count": 124,
+          "matched_g": 0.3133,
+          "matched_count": 124,
+          "Nd": 116,
+          "gain": 1.0,
+          "flag": "matched"
+        }
+      }
+    },
+    "476457450": {
+      "cre": "Nr5a1-Cre",
+      "coarse": "Nr5a1",
+      "n_donors": 7,
+      "own_gamma_AA": 0.1413,
+      "gamma_donor_raw": 0.0589,
+      "gamma_donor_matched": 0.0943,
+      "delta_raw": 0.0824,
+      "delta_matched": 0.047,
+      "donor_rows": {
+        "318808427": {
+          "raw_g": 0.0359,
+          "raw_count": 18,
+          "matched_g": 0.0708,
+          "matched_count": 30,
+          "Nd": 33,
+          "gain": 1.1819,
+          "flag": "matched"
+        },
+        "321906005": {
+          "raw_g": 0.0691,
+          "raw_count": 24,
+          "matched_g": 0.1043,
+          "matched_count": 30,
+          "Nd": 33,
+          "gain": 1.0455,
+          "flag": "matched"
+        },
+        "382982932": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.1112,
+          "matched_count": 31,
+          "Nd": 33,
+          "gain": 1.6248,
+          "flag": "matched"
+        },
+        "386049446": {
+          "raw_g": 0.0486,
+          "raw_count": 6,
+          "matched_g": 0.0964,
+          "matched_count": 36,
+          "Nd": 33,
+          "gain": 1.3638,
+          "flag": "matched"
+        },
+        "386970660": {
+          "raw_g": 0.0863,
+          "raw_count": 85,
+          "matched_g": 0.0247,
+          "matched_count": 32,
+          "Nd": 33,
+          "gain": 0.5282,
+          "flag": "matched"
+        },
+        "422738880": {
+          "raw_g": 0.0701,
+          "raw_count": 12,
+          "matched_g": 0.1307,
+          "matched_count": 36,
+          "Nd": 33,
+          "gain": 1.3638,
+          "flag": "matched"
+        },
+        "483020137": {
+          "raw_g": 0.102,
+          "raw_count": 14,
+          "matched_g": 0.122,
+          "matched_count": 30,
+          "Nd": 33,
+          "gain": 1.1364,
+          "flag": "matched"
+        }
+      }
+    },
+    "478107198": {
+      "cre": "Htr3a-Cre_NO152",
+      "coarse": "Htr3a",
+      "n_donors": 9,
+      "own_gamma_AA": 0.0317,
+      "gamma_donor_raw": 0.0491,
+      "gamma_donor_matched": 0.0742,
+      "delta_raw": -0.0174,
+      "delta_matched": -0.0425,
+      "donor_rows": {
+        "473943881": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.0982,
+          "matched_count": 56,
+          "Nd": 51,
+          "gain": 3.0,
+          "flag": "matched"
+        },
+        "478110866": {
+          "raw_g": 0.082,
+          "raw_count": 73,
+          "matched_g": 0.0355,
+          "matched_count": 47,
+          "Nd": 51,
+          "gain": 0.8334,
+          "flag": "matched"
+        },
+        "464188580": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.0272,
+          "matched_count": 56,
+          "Nd": 51,
+          "gain": 3.5,
+          "flag": "matched"
+        },
+        "474267418": {
+          "raw_g": 0.1061,
+          "raw_count": 80,
+          "matched_g": 0.065,
+          "matched_count": 51,
+          "Nd": 51,
+          "gain": 0.5666,
+          "flag": "matched"
+        },
+        "475622680": {
+          "raw_g": 0.1224,
+          "raw_count": 94,
+          "matched_g": 0.0691,
+          "matched_count": 47,
+          "Nd": 51,
+          "gain": 0.8001,
+          "flag": "matched"
+        },
+        "475622793": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.0925,
+          "matched_count": 46,
+          "Nd": 51,
+          "gain": 2.0191,
+          "flag": "matched"
+        },
+        "479220013": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.1178,
+          "matched_count": 56,
+          "Nd": 51,
+          "gain": 2.2595,
+          "flag": "matched"
+        },
+        "481001895": {
+          "raw_g": 0.1312,
+          "raw_count": 37,
+          "matched_g": 0.0666,
+          "matched_count": 55,
+          "Nd": 51,
+          "gain": 1.1934,
+          "flag": "matched"
+        },
+        "482516216": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.0955,
+          "matched_count": 53,
+          "Nd": 51,
+          "gain": 2.477,
+          "flag": "matched"
+        }
+      }
+    },
+    "478110866": {
+      "cre": "Htr3a-Cre_NO152",
+      "coarse": "Htr3a",
+      "n_donors": 9,
+      "own_gamma_AA": 0.0643,
+      "gamma_donor_raw": 0.0405,
+      "gamma_donor_matched": 0.196,
+      "delta_raw": 0.0238,
+      "delta_matched": -0.1317,
+      "donor_rows": {
+        "473943881": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.1697,
+          "matched_count": 81,
+          "Nd": 81,
+          "gain": 4.1168,
+          "flag": "matched"
+        },
+        "464188580": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.187,
+          "matched_count": 84,
+          "Nd": 81,
+          "gain": 5.1354,
+          "flag": "matched"
+        },
+        "474267418": {
+          "raw_g": 0.1002,
+          "raw_count": 69,
+          "matched_g": 0.1492,
+          "matched_count": 80,
+          "Nd": 81,
+          "gain": 1.1999,
+          "flag": "matched"
+        },
+        "475622680": {
+          "raw_g": 0.0788,
+          "raw_count": 57,
+          "matched_g": 0.1457,
+          "matched_count": 82,
+          "Nd": 81,
+          "gain": 1.1429,
+          "flag": "matched"
+        },
+        "475622793": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.3502,
+          "matched_count": 73,
+          "Nd": 81,
+          "gain": 2.9997,
+          "flag": "matched"
+        },
+        "478107198": {
+          "raw_g": 0.0268,
+          "raw_count": 21,
+          "matched_g": 0.0799,
+          "matched_count": 78,
+          "Nd": 81,
+          "gain": 1.664,
+          "flag": "matched"
+        },
+        "479220013": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.1553,
+          "matched_count": 82,
+          "Nd": 81,
+          "gain": 2.9997,
+          "flag": "matched"
+        },
+        "481001895": {
+          "raw_g": 0.1583,
+          "raw_count": 24,
+          "matched_g": 0.1886,
+          "matched_count": 74,
+          "Nd": 81,
+          "gain": 1.664,
+          "flag": "matched"
+        },
+        "482516216": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.3381,
+          "matched_count": 77,
+          "Nd": 81,
+          "gain": 3.1553,
+          "flag": "matched"
+        }
+      }
+    },
+    "479179020": {
+      "cre": "Rorb-IRES2-Cre-D",
+      "coarse": "Rorb",
+      "n_donors": 2,
+      "own_gamma_AA": 0.0877,
+      "gamma_donor_raw": 0.1814,
+      "gamma_donor_matched": 0.1299,
+      "delta_raw": -0.0937,
+      "delta_matched": -0.0422,
+      "donor_rows": {
+        "314642645": {
+          "raw_g": 0.1732,
+          "raw_count": 91,
+          "matched_g": 0.1713,
+          "matched_count": 42,
+          "Nd": 42,
+          "gain": 0.7294,
+          "flag": "matched"
+        },
+        "473020156": {
+          "raw_g": 0.1895,
+          "raw_count": 99,
+          "matched_g": 0.0885,
+          "matched_count": 43,
+          "Nd": 42,
+          "gain": 0.6773,
+          "flag": "matched"
+        }
+      }
+    },
+    "479220013": {
+      "cre": "Htr3a-Cre_NO152",
+      "coarse": "Htr3a",
+      "n_donors": 9,
+      "own_gamma_AA": 0.1695,
+      "gamma_donor_raw": 0.2038,
+      "gamma_donor_matched": 0.1784,
+      "delta_raw": -0.0343,
+      "delta_matched": -0.0089,
+      "donor_rows": {
+        "473943881": {
+          "raw_g": 0.162,
+          "raw_count": 42,
+          "matched_g": 0.2411,
+          "matched_count": 111,
+          "Nd": 101,
+          "gain": 1.3631,
+          "flag": "matched"
+        },
+        "478110866": {
+          "raw_g": 0.1848,
+          "raw_count": 416,
+          "matched_g": 0.1249,
+          "matched_count": 97,
+          "Nd": 101,
+          "gain": 0.4212,
+          "flag": "matched"
+        },
+        "464188580": {
+          "raw_g": 0.1294,
+          "raw_count": 33,
+          "matched_g": 0.2196,
+          "matched_count": 101,
+          "Nd": 101,
+          "gain": 1.6829,
+          "flag": "matched"
+        },
+        "474267418": {
+          "raw_g": 0.2235,
+          "raw_count": 228,
+          "matched_g": 0.1019,
+          "matched_count": 96,
+          "Nd": 101,
+          "gain": 0.4568,
+          "flag": "matched"
+        },
+        "475622680": {
+          "raw_g": 0.1743,
+          "raw_count": 453,
+          "matched_g": 0.0826,
+          "matched_count": 94,
+          "Nd": 101,
+          "gain": 0.353,
+          "flag": "matched"
+        },
+        "475622793": {
+          "raw_g": 0.2757,
+          "raw_count": 95,
+          "matched_g": 0.2713,
+          "matched_count": 100,
+          "Nd": 101,
+          "gain": 1.0376,
+          "flag": "matched"
+        },
+        "478107198": {
+          "raw_g": 0.1902,
+          "raw_count": 167,
+          "matched_g": 0.1184,
+          "matched_count": 107,
+          "Nd": 101,
+          "gain": 0.6011,
+          "flag": "matched"
+        },
+        "481001895": {
+          "raw_g": 0.2128,
+          "raw_count": 266,
+          "matched_g": 0.2081,
+          "matched_count": 105,
+          "Nd": 101,
+          "gain": 0.6011,
+          "flag": "matched"
+        },
+        "482516216": {
+          "raw_g": 0.2819,
+          "raw_count": 124,
+          "matched_g": 0.238,
+          "matched_count": 107,
+          "Nd": 101,
+          "gain": 0.9641,
+          "flag": "matched"
+        }
+      }
+    },
+    "481001895": {
+      "cre": "Htr3a-Cre_NO152",
+      "coarse": "Htr3a",
+      "n_donors": 9,
+      "own_gamma_AA": 0.0757,
+      "gamma_donor_raw": 0.0167,
+      "gamma_donor_matched": 0.081,
+      "delta_raw": 0.059,
+      "delta_matched": -0.0053,
+      "donor_rows": {
+        "473943881": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.0557,
+          "matched_count": 28,
+          "Nd": 29,
+          "gain": 3.1617,
+          "flag": "matched"
+        },
+        "478110866": {
+          "raw_g": 0.0439,
+          "raw_count": 47,
+          "matched_g": 0.042,
+          "matched_count": 30,
+          "Nd": 29,
+          "gain": 0.8399,
+          "flag": "matched"
+        },
+        "464188580": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.076,
+          "matched_count": 30,
+          "Nd": 29,
+          "gain": 3.1996,
+          "flag": "matched"
+        },
+        "474267418": {
+          "raw_g": 0.0468,
+          "raw_count": 69,
+          "matched_g": 0.1028,
+          "matched_count": 28,
+          "Nd": 29,
+          "gain": 0.4767,
+          "flag": "matched"
+        },
+        "475622680": {
+          "raw_g": 0.0184,
+          "raw_count": 57,
+          "matched_g": 0.0784,
+          "matched_count": 28,
+          "Nd": 29,
+          "gain": 0.8125,
+          "flag": "matched"
+        },
+        "475622793": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.1188,
+          "matched_count": 27,
+          "Nd": 29,
+          "gain": 2.1381,
+          "flag": "matched"
+        },
+        "478107198": {
+          "raw_g": 0.0416,
+          "raw_count": 21,
+          "matched_g": 0.0416,
+          "matched_count": 30,
+          "Nd": 29,
+          "gain": 1.1072,
+          "flag": "matched"
+        },
+        "479220013": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.076,
+          "matched_count": 30,
+          "Nd": 29,
+          "gain": 2.3278,
+          "flag": "matched"
+        },
+        "482516216": {
+          "raw_g": 0.0,
+          "raw_count": 0,
+          "matched_g": 0.1379,
+          "matched_count": 29,
+          "Nd": 29,
+          "gain": 2.7737,
+          "flag": "matched"
+        }
+      }
+    },
+    "482516216": {
+      "cre": "Htr3a-Cre_NO152",
+      "coarse": "Htr3a",
+      "n_donors": 9,
+      "own_gamma_AA": 0.3097,
+      "gamma_donor_raw": 0.184,
+      "gamma_donor_matched": 0.2251,
+      "delta_raw": 0.1257,
+      "delta_matched": 0.0846,
+      "donor_rows": {
+        "473943881": {
+          "raw_g": 0.0402,
+          "raw_count": 24,
+          "matched_g": 0.2159,
+          "matched_count": 81,
+          "Nd": 79,
+          "gain": 1.3724,
+          "flag": "matched"
+        },
+        "478110866": {
+          "raw_g": 0.1207,
+          "raw_count": 339,
+          "matched_g": 0.1542,
+          "matched_count": 73,
+          "Nd": 79,
+          "gain": 0.4,
+          "flag": "matched"
+        },
+        "464188580": {
+          "raw_g": 0.1262,
+          "raw_count": 24,
+          "matched_g": 0.2704,
+          "matched_count": 84,
+          "Nd": 79,
+          "gain": 1.712,
+          "flag": "matched"
+        },
+        "474267418": {
+          "raw_g": 0.2021,
+          "raw_count": 201,
+          "matched_g": 0.1695,
+          "matched_count": 80,
+          "Nd": 79,
+          "gain": 0.4,
+          "flag": "matched"
+        },
+        "475622680": {
+          "raw_g": 0.1487,
+          "raw_count": 398,
+          "matched_g": 0.1711,
+          "matched_count": 82,
+          "Nd": 79,
+          "gain": 0.381,
+          "flag": "matched"
+        },
+        "475622793": {
+          "raw_g": 0.5388,
+          "raw_count": 73,
+          "matched_g": 0.5388,
+          "matched_count": 73,
+          "Nd": 79,
+          "gain": 1.0,
+          "flag": "matched"
+        },
+        "478107198": {
+          "raw_g": 0.1939,
+          "raw_count": 150,
+          "matched_g": 0.1417,
+          "matched_count": 78,
+          "Nd": 79,
+          "gain": 0.5547,
+          "flag": "matched"
+        },
+        "479220013": {
+          "raw_g": 0.0885,
+          "raw_count": 82,
+          "matched_g": 0.0885,
+          "matched_count": 82,
+          "Nd": 79,
+          "gain": 1.0,
+          "flag": "matched"
+        },
+        "481001895": {
+          "raw_g": 0.1971,
+          "raw_count": 211,
+          "matched_g": 0.2756,
+          "matched_count": 74,
+          "Nd": 79,
+          "gain": 0.5547,
+          "flag": "matched"
+        }
+      }
+    },
+    "483020137": {
+      "cre": "Nr5a1-Cre",
+      "coarse": "Nr5a1",
+      "n_donors": 7,
+      "own_gamma_AA": 0.129,
+      "gamma_donor_raw": 0.1465,
+      "gamma_donor_matched": 0.2074,
+      "delta_raw": -0.0175,
+      "delta_matched": -0.0784,
+      "donor_rows": {
+        "318808427": {
+          "raw_g": 0.0697,
+          "raw_count": 63,
+          "matched_g": 0.0694,
+          "matched_count": 48,
+          "Nd": 52,
+          "gain": 0.9583,
+          "flag": "matched"
+        },
+        "321906005": {
+          "raw_g": 0.2333,
+          "raw_count": 78,
+          "matched_g": 0.2556,
+          "matched_count": 54,
+          "Nd": 52,
+          "gain": 0.8486,
+          "flag": "matched"
+        },
+        "382982932": {
+          "raw_g": 0.0698,
+          "raw_count": 22,
+          "matched_g": 0.3778,
+          "matched_count": 53,
+          "Nd": 52,
+          "gain": 1.2225,
+          "flag": "matched"
+        },
+        "386049446": {
+          "raw_g": 0.3145,
+          "raw_count": 43,
+          "matched_g": 0.3478,
+          "matched_count": 55,
+          "Nd": 52,
+          "gain": 1.0833,
+          "flag": "matched"
+        },
+        "386970660": {
+          "raw_g": 0.1137,
+          "raw_count": 113,
+          "matched_g": 0.1459,
+          "matched_count": 51,
+          "Nd": 52,
+          "gain": 0.436,
+          "flag": "matched"
+        },
+        "422738880": {
+          "raw_g": 0.1237,
+          "raw_count": 44,
+          "matched_g": 0.1705,
+          "matched_count": 49,
+          "Nd": 52,
+          "gain": 1.0833,
+          "flag": "matched"
+        },
+        "476457450": {
+          "raw_g": 0.1008,
+          "raw_count": 62,
+          "matched_g": 0.0846,
+          "matched_count": 56,
+          "Nd": 52,
+          "gain": 0.9093,
+          "flag": "matched"
+        }
+      }
+    }
+  },
+  "scored": [
+    "314642645",
+    "318808427",
+    "321707905",
+    "321906005",
+    "323834998",
+    "330080937",
+    "333785935",
+    "354190013",
+    "382982932",
+    "386049446",
+    "386970660",
+    "396608557",
+    "422738880",
+    "464188580",
+    "473020156",
+    "473943881",
+    "474267418",
+    "475622680",
+    "475622793",
+    "476457450",
+    "478107198",
+    "478110866",
+    "479179020",
+    "479220013",
+    "481001895",
+    "482516216",
+    "483020137"
+  ],
+  "aggregate": {
+    "primary_delta_matched": {
+      "n": 27,
+      "mean": 0.0299,
+      "ci95": [
+        -0.0071,
+        0.0687
+      ],
+      "ci_sep": false,
+      "n_pos": 14,
+      "sign_p_1s": 0.5
+    },
+    "secondary_delta_raw": {
+      "n": 27,
+      "mean": 0.062,
+      "ci95": [
+        0.0262,
+        0.1025
+      ],
+      "ci_sep": true,
+      "n_pos": 20,
+      "sign_p_1s": 0.0096
+    },
+    "primary_drop_dominant": {
+      "dropped": "382982932",
+      "dropped_delta": 0.3476,
+      "n": 26,
+      "mean": 0.0176,
+      "ci95": [
+        -0.0141,
+        0.0496
+      ],
+      "ci_sep": false,
+      "n_pos": 13,
+      "sign_p_1s": 0.5775
+    }
+  },
+  "by_type": {
+    "Htr3a": {
+      "n": 10,
+      "mean_delta_matched": -0.0291,
+      "n_pos": 2
+    },
+    "Pvalb": {
+      "n": 4,
+      "mean_delta_matched": 0.135,
+      "n_pos": 4
+    },
+    "Nr5a1": {
+      "n": 8,
+      "mean_delta_matched": 0.0507,
+      "n_pos": 5
+    },
+    "Rorb": {
+      "n": 3,
+      "mean_delta_matched": 0.0184,
+      "n_pos": 2
+    },
+    "Scnn1a": {
+      "n": 2,
+      "mean_delta_matched": 0.0485,
+      "n_pos": 1
+    }
+  },
+  "verdict": "NEGATIVE",
+  "verdict_rationale": "Delta_matched mean=0.0299 CI=[-0.0071, 0.0687] includes 0 (14/27 positive). Individual-specificity collapses under the operating-point match (excitability/type, as B1)."
+}

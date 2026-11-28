@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from obri.connectome import generators
-from obri.models import available, get_model
-from obri.simulators import SimulationRuntime
+from projectv.connectome import generators
+from projectv.models import available, get_model
+from projectv.simulators import SimulationRuntime
 
 
 def test_both_models_registered():

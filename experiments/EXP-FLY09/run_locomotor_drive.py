@@ -32,7 +32,7 @@ os.makedirs(RES, exist_ok=True)
 def drive_ids(variant: str) -> list[int]:
     """Deterministic locomotor drive id list (cell-type selected, intersected with model)."""
     sys.path.insert(0, ROOT)
-    from obri.living import fly_atlas as fa
+    from projectv.living import fly_atlas as fa
     ann = fa.load_annotations()
     comp = pd.read_csv(os.path.join(SHIU, "2023_03_23_completeness_630_final.csv"))
     in_model = set(comp.iloc[:, 0].astype("int64").tolist())

@@ -6,7 +6,7 @@ Why this module exists
 ----------------------
 EXP-NI01/NI02 found two *phenomenological* accommodation mechanisms (AdEx +
 spike-triggered adaptive threshold; AdEx + a subthreshold voltage-dependent
-`av` inactivation, :func:`obri.cellular.traces.simulate_adex_block_trace`)
+`av` inactivation, :func:`projectv.cellular.traces.simulate_adex_block_trace`)
 that are observationally near-identical under ANY current-clamp protocol
 (d' ~ 1-2). They differ only in the subthreshold-voltage regime *above the
 block's activation voltage, held WITHOUT firing* -- which current clamp cannot

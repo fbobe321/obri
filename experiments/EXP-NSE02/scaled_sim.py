@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """EXP-NSE02 -- Simulate SCALED fly connectome networks with the validated torch LIF.
 
-Combines EXP-NSE01 (deterministic connectome graph expansion, obri/scaling/
+Combines EXP-NSE01 (deterministic connectome graph expansion, projectv/scaling/
 graph_expand.py) with EXP-FLY04b (the vectorized torch-CUDA LIF validated against
 Brian2, experiments/EXP-FLY04b/torch_lif.py) to actually SIMULATE the scaled
 networks and MEASURE what happens with size.

@@ -1,0 +1,120 @@
+{
+ "pre_registration": {
+  "T_min": 1000,
+  "unique_named_min": 40,
+  "nan_per_neuron_max": 0.3,
+  "identity_basis_prevalence_K": 55,
+  "core_size": 40,
+  "oob_handling": "pointer-level (36 pointers) already excluded in validated map"
+ },
+ "survivors_N": 93,
+ "core_neurons": [
+  "AQR",
+  "ASHL",
+  "AVDL",
+  "AVDR",
+  "AVEL",
+  "AVER",
+  "AVJL",
+  "AVJR",
+  "AWBL",
+  "AWBR",
+  "FLPL",
+  "FLPR",
+  "I1L",
+  "I1R",
+  "I2L",
+  "I2R",
+  "I3",
+  "I6",
+  "IL1VL",
+  "IL1VR",
+  "M1",
+  "M3L",
+  "M3R",
+  "MI",
+  "OLLL",
+  "OLLR",
+  "OLQDR",
+  "RIVL",
+  "RIVR",
+  "RMDDL",
+  "RMDDR",
+  "RMDL",
+  "RMDR",
+  "RMDVL",
+  "RMDVR",
+  "RMEL",
+  "RMER",
+  "URXL",
+  "URXR",
+  "VB1"
+ ],
+ "core_present_per_survivor": {
+  "min": 16,
+  "median": 31,
+  "max": 39
+ },
+ "ridge_lambda": 10.0,
+ "temporal_split": "early=first half, late=second half (disjoint)",
+ "proxy": "ridge reduced-form linear predictor of held-out core neuron LATE activity from other core neurons, params fit on EARLY; armA=target own-early-fit, armB=population(target-excluded) early-fit; identical own LATE conditioning",
+ "observed_margin": {
+  "N": 93,
+  "mean": -0.03591782587982052,
+  "sd": 0.06650185346301994,
+  "ci95": [
+   -0.049661255885791226,
+   -0.022908975075392104
+  ]
+ },
+ "scrambled_own_null": {
+  "N": 93,
+  "mean": -0.00014574362487751742,
+  "sd": 0.0018343830475605505,
+  "n_perm": 5
+ },
+ "MDE": {
+  "se": 0.00019021666099526752,
+  "value": 0.0005329081857757885,
+  "power": 0.8,
+  "alpha": 0.05,
+  "sided": 2,
+  "formula": "(z_.975+z_.80)*SD_null/sqrt(N)"
+ },
+ "obs_minus_null_paired": {
+  "mean": -0.035772082254943,
+  "ci95": [
+   -0.04972972295697232,
+   -0.0226159441846653
+  ]
+ },
+ "MDE_conservative_observed_dispersion": {
+  "sd": 0.06650185346301994,
+  "se": 0.006895920965119293,
+  "value": 0.019319510244512055,
+  "note": "MDE using across-animal SD of the margin statistic itself (not the degenerate scrambled-null variance); more conservative/realistic sampling-variability reference"
+ },
+ "arm_skill_lambda_sweep": {
+  "lam1": {
+   "A": 0.3534,
+   "B": 0.3909,
+   "AmB": -0.0375
+  },
+  "lam10": {
+   "A": 0.3542,
+   "B": 0.3909,
+   "AmB": -0.0367
+  },
+  "lam50": {
+   "A": 0.3573,
+   "B": 0.3909,
+   "AmB": -0.0336
+  },
+  "lam200": {
+   "A": 0.364,
+   "B": 0.3909,
+   "AmB": -0.0269
+  }
+ },
+ "verdict": "NO-GO on GPU/Creamer-EM: well-powered negative. Own-animal params do NOT beat population params on temporally-held-out neurons (A-B=-0.036, 95%CI[-0.050,-0.023], excludes 0); scrambled-own null ~0 (calibrated); MDE far below plausible effect under both null-based and conservative references. Reversed sign = in-sample overfit advantage of pooled estimator, not recoverable individual biology."
+}

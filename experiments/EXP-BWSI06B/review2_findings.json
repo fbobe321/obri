@@ -1,0 +1,114 @@
+{
+  "review": "EXP-BWSI06B independent adversarial review #2",
+  "reviewer_role": "independent reviewer (did not implement; independence preserved, no experiment/PRD/scoreboard/queue files modified)",
+  "date": "2026-11-17",
+  "artifacts_reviewed": [
+    "docs/research/BWSI06B_RELEASE_SIGNATURE_RECOVERY.md",
+    "experiments/EXP-BWSI06B/release_signature_catalogue.json",
+    "experiments/EXP-BWSI06B/exp_bwsi06b_power.py",
+    "experiments/EXP-BWSI06B/result_bwsi06b_power.json",
+    "tests/test_bwsi06b.py"
+  ],
+  "bottom_line": "Claims NEED QUALIFICATION. In-silico method-validation (non-leaky statistic, calibrated FPR ~0.055, genuine hopeless regime) STANDS and reproduces. The step to 'feasible at single-preparation N' needs qualification: the power test's per-synapse co-measured vector (all signatures + q + withheld living Pr on the same synapse, co-registered to prior living Pr) is NOT a demonstrated capability (Concern 3), and q is treated as the sole perfectly-measured confound (Concern 2). No blocker, no mind-upload claim; honesty boundary intact.",
+  "verification_log": {
+    "tests": "pytest tests/test_bwsi06b.py -> 6 passed (exit 0)",
+    "power_script_rerun": "re-ran exp_bwsi06b_power.py; result JSON byte-identical to committed except runtime_s; git checkout-restored so no experiment file modified",
+    "fpr_surface_mean_recomputed": 0.0555,
+    "fpr_surface_range_recomputed": [0.0233, 0.1033],
+    "fpr_all35cells_mean": 0.0514,
+    "hopeless_regime_recomputed": "a=0.1 power 0.073/0.097/0.100 (N=50/100/200) ~= FPR floor; max |null_stat_median| across surface = 0.0343 (null centered at 0)",
+    "attenuation_formula": "reported a*sqrt(f)/sqrt(1+sigma^2) reproduces exactly; true partial rho ~5% lower due to omitted sqrt(1-rho_pq^2) factor",
+    "methods_literature_checked": ["Holderith 2012 doi 10.1038/nn.3137 (PMID 22683683)", "SDS-FRL protocol Springer 10.1007/978-1-0716-1522-5_19 (Shigemoto lab)", "CLEM review PMC4993758", "FRIL fragmentation Front Neural Circuits 2020 fncir.2020.00009", "optogenetic+FRIL JoVE 53853"]
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "concern": "1_leakage_safeguards",
+      "severity": "OK",
+      "evidence": "recovery_statistic (exp_bwsi06b_power.py:151-166) fits OLS on zPr[tr] (train labels only) over ALL 6 signatures (cols=None); never receives a/b_cross/m or which cols are planted. _split (145-148) gives disjoint 60/40 train/test; partial-rho scored on test. Null (186-189) uses make_dataset(m=0): signatures load only on q (decoy branch 136-137) -> zero Pr info beyond controlled confound; verified max |null_stat_median|=0.0343. tau calibrated via identical pipeline under null so overfitting optimism cannot create power.",
+      "recommended_action": "None; statistic is not circular/leaky. Keep as-is."
+    },
+    {
+      "id": "F2",
+      "concern": "1_leakage_safeguards",
+      "severity": "OK",
+      "evidence": "Genuine HOPELESS regime confirmed (anti-triviality): a=0.1 power 0.073/0.097/0.100 (N=50/100/200) ~ FPR floor 0.05-0.067; a=0.3,f=0.1 power 0.18. Planted medians (0.033-0.054 at a=0.1) barely exceed null medians (0.009-0.013). Statistic is NOT trivially positive.",
+      "recommended_action": "None; this is the key honesty evidence and it holds."
+    },
+    {
+      "id": "F3",
+      "concern": "1_leakage_safeguards",
+      "severity": "OK",
+      "evidence": "FPR calibration verified from committed result JSON: (a x N) surface mean 0.0555, range 0.0233-0.1033 (doc claims mean 0.056, range 0.023-0.103). Matches.",
+      "recommended_action": "None."
+    },
+    {
+      "id": "F4",
+      "concern": "1_leakage_safeguards",
+      "severity": "MINOR",
+      "evidence": "Per-cell FPR excursions: a=0.3,N=100 -> 0.1033; a=0.5,N=200 -> 0.090, above nominal 0.05. At B=300 the realized-FPR binomial SE is ~0.0126 and tau is itself estimated from 300 draws (extra variance), so ~0.10 is a finite-B excursion, not miscalibration; surface MEAN is on target.",
+      "recommended_action": "Optional: raise B (1000-2000) for headline cells to tighten per-cell tau; not load-bearing."
+    },
+    {
+      "id": "F5",
+      "concern": "1_leakage_safeguards",
+      "severity": "MINOR",
+      "evidence": "anatomy_only_statistic uses cols=[0] but column 0 is j<m => a PLANTED signature carrying Pr loading a. So full_beats_anatomy_frac compares '6 signatures vs 1 real signature', not 'signatures vs a pure size/anatomy confound' as the phrase 'anatomy-only baseline (AZ area + q only)' implies. Biologically defensible (AZ area IS a release signature per Holderith) but the baseline is weaker than a confound baseline.",
+      "recommended_action": "Clarify wording, or add a true size-only confound baseline (predict from q alone / a pure decoy)."
+    },
+    {
+      "id": "F6",
+      "concern": "2_power_assumptions",
+      "severity": "OK",
+      "evidence": "a, f, sigma, rho_pq, b_cross, m/K all explicitly flagged ASSUMED in module docstring, constants (57-66), result JSON assumptions_FLAGGED, and doc B.2. Min-N table (a=0.7->50,0.5->100,0.3->200,0.2->600,0.1->not reached) matches result.min_N_for_80pct_power exactly and is consistent with the simulated surface crossing 0.8.",
+      "recommended_action": "None; flagging discipline is good."
+    },
+    {
+      "id": "F7",
+      "concern": "2_power_assumptions",
+      "severity": "MINOR",
+      "evidence": "Reported effective_partial_corr = a*sqrt(f)/sqrt(1+sigma^2) reproduces code exactly (0.2226/0.0742/0.0909 checked) but omits the sqrt(1-rho_pq^2)~0.954 factor and a small q-projection variance term, so it OVERSTATES the true partial corr(sig,Pr|q) by ~5% (0.2226 reported vs ~0.212 true). Descriptive label only; power comes from simulation, not the formula, so no material effect on the surface.",
+      "recommended_action": "Add a one-line caveat if the formula is quoted as the operative effective rho."
+    },
+    {
+      "id": "F8",
+      "concern": "2_power_assumptions",
+      "severity": "MAJOR",
+      "evidence": "The generator encodes ONE confound (postsynaptic factor q), measured WITHOUT error, and defines the planted signal a as the partial effect beyond q; controlling for q removes the confound by construction. Biologically a latent synapse-SIZE variable plausibly drives BOTH the presynaptic signatures AND Pr AND the postsynaptic receptor count, and receptor count is only a NOISY PARTIAL proxy for it. Partialling out only the measured q leaves residual size-mediated signature<->Pr covariance read as recovered Pr info. The sim cannot show this because it collapses size into q and measures q perfectly -> apparent per-synapse recovery is inflated and real min-N is larger. This assumption is NOT in the flagged set.",
+      "recommended_action": "Add the latent-size confound to flagged assumptions; note partialling only measured q can inflate apparent recovery; consider a sim variant with a latent S driving signatures+Pr+q and q a noisy proxy."
+    },
+    {
+      "id": "F9",
+      "concern": "3_comeasurement_feasibility",
+      "severity": "MAJOR",
+      "evidence": "The power statistic's unit is a per-synapse vector [sig_1..sig_6, q, withheld Pr] all co-measured on the SAME synapse. Methods reality: (a) SDS-FRL is TERMINAL - SDS solubilizes unfractured membranes and releases cytoplasm, leaving only a 2-D replica of one fracture face (Springer protocol, Shigemoto lab); EM/FIB-SEM, array tomo, ExM, cryo-ET on the same synapse are then impossible, so the catalogue's per-signature 'alternative modalities' are mutually-exclusive terminal workflows (different synapses). (b) Freeze-fracture exposes one leaflet; presynaptic AZ (Cav2.1/RIM/Munc13) and postsynaptic AMPAR (q) are on opposite cleft faces, so same-synapse presynaptic-signature + q co-count is not routinely demonstrated. (c) Relocating a specific functionally-recorded single synapse into a fragmented, randomly-fractured replica is an open challenge (CLEM review PMC4993758; FRIL fragmentation Front Neural Circuits 2020); function+FRIL exists only at input-pathway level (JoVE 53853). (d) Holderith 2012 itself BRIDGED via AZ area across modalities/populations (two-photon+EM for Pr<->area; SDS-FRL for Cav2.1<->area), i.e. population-level not per-synapse-vector.",
+      "recommended_action": "Qualify B.4: power surface assumes an ideal per-synapse co-measured vector + alive->preserved co-registration that is NOT yet demonstrated; min-N figures are best-case."
+    },
+    {
+      "id": "F10",
+      "concern": "3_comeasurement_feasibility",
+      "severity": "OK",
+      "evidence": "PARTIAL positive: multiplexed SDS-FRL (different gold sizes) CAN co-label the presynaptic top-4 subset (AZ fracture-face area + Cav2.1 + RIM + Munc13-1) on a SINGLE replica face -> a per-synapse PRESYNAPTIC signature vector is plausible. This is the strong, realistic co-measurement unit.",
+      "recommended_action": "Name the presynaptic multiplexed-SDS-FRL subset as the realistic co-measurable unit; state that adding q, EM-only signatures (docked vesicles), and living-Pr co-registration requires capability the field lacks."
+    },
+    {
+      "id": "F11",
+      "concern": "3_comeasurement_feasibility",
+      "severity": "MAJOR",
+      "evidence": "Because the modalities are mutually exclusive and same-synapse living-Pr co-registration is undemonstrated, realistic execution is forced to population-level inference (different synapses/modalities bridged by a common variable e.g. AZ area). That breaks the per-synapse multivariate recovery the power test validates: cannot fit a per-synapse predictor or partial out q per synapse when each synapse carries only one modality; effective per-synapse information drops and the co-measured N the power curves assume is not obtained -> weakens the per-synapse recovery claim. BWSI-06 Sec3/R1 already flags re-identification as unestablished, but BWSI-06b's power framing under-propagates this (B.4 reads as if the co-measured vector is given).",
+      "recommended_action": "Add a population-level-vs-per-synapse caveat to B.4 and the feasibility verdict; note it is an under-propagated known risk (R1), not a hidden error."
+    },
+    {
+      "id": "F12",
+      "concern": "honesty_boundary",
+      "severity": "OK",
+      "evidence": "e3_biological=not_evaluable, question_A_status=data_blocked, claim_guard and doc honesty boundary maintained; all effect sizes flagged ASSUMED; no mind-upload / biological-validity claim; Part A directions from title/abstract with quantitative effect sizes tagged PENDING-fulltext. Consistent across code, result JSON, catalogue, and doc.",
+      "recommended_action": "None."
+    }
+  ],
+  "comeasurement_verdict": {
+    "same_preserved_synapse_multi_signature": "PARTIAL - presynaptic subset (AZ face area + Cav2.1 + RIM + Munc13-1) co-measurable on one multiplexed SDS-FRL replica face; adding postsynaptic AMPAR q (opposite membrane) and EM-only signatures (docked vesicles) on the same synapse is NOT demonstrated (SDS-FRL terminal; pre/post faces separate).",
+    "coregistration_to_prior_living_Pr": "NO - relocating a specific functionally-recorded single synapse into a fragmented/random-fracture replica is not a demonstrated capability; the field bridges via AZ area at population level (Holderith 2012).",
+    "implication": "The per-synapse multivariate recovery assumed by the power test may be physically unrealizable as specified; realistic execution tends to population-level / AZ-area-bridged inference, which the power model does not cover and which weakens the per-synapse recovery claim."
+  }
+}

@@ -34,6 +34,6 @@
     "encoded_by": "EXP-BV01 biological-validation agent",
     "encoded_from": "published summary (Stahl 2022 eLife) + OBRI data audit docs/research/FLY_PLASTICITY_DATA.md + data-manifests/stahl2022_dryad.yaml",
     "raw_data_status": "NON-PUBLIC (doi:10.5061/dryad.dfn2z353h: 0 versions, download 401, landing 404, verified 2026-11-13)",
-    "auto_ingest": "If obri/living/stahl_loader.py later exposes a real loader (load_stahl_target / stahl_target / StahlTarget / TARGET) returning a dict with 'compartments' and 'appetitive', EXP-BV01 uses THAT (fidelity='raw' or whatever it declares) and this summary file is bypassed. Same scoring runs on either."
+    "auto_ingest": "If projectv/living/stahl_loader.py later exposes a real loader (load_stahl_target / stahl_target / StahlTarget / TARGET) returning a dict with 'compartments' and 'appetitive', EXP-BV01 uses THAT (fidelity='raw' or whatever it declares) and this summary file is bypassed. Same scoring runs on either."
   }
 }

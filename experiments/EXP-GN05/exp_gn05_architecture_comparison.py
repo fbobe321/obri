@@ -30,7 +30,7 @@ from scipy.optimize import minimize
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
-from obri.generative.neural_mass import (  # noqa: E402
+from projectv.generative.neural_mass import (  # noqa: E402
     WilsonCowanParams, wilson_cowan_steady_state)
 
 _spec = importlib.util.spec_from_file_location(

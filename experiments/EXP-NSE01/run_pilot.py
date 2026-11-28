@@ -21,7 +21,7 @@ import json
 import time
 from pathlib import Path
 
-from obri.scaling import graph_expand as gx
+from projectv.scaling import graph_expand as gx
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent / "pilot_stats.json"

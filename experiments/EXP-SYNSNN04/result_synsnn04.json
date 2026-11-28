@@ -1,0 +1,848 @@
+{
+  "experiment": "EXP-SYNSNN04",
+  "title": "Adaptive-Fidelity Divergence Test: do observationally-equivalent synapses with different hidden n x Pr diverge after learning?",
+  "question": "Does the n x Pr degeneracy that is harmless for FUNCTIONAL fidelity (Dim 1) become visible under ADAPTIVE fidelity (Dim 2), given it is NON-equivalent in PARAMETERS (Dim 3)?",
+  "seed": 0,
+  "date": "2026-11-19",
+  "plasticity_rules_cited": [
+    {
+      "family": "pair-based STDP",
+      "role": "timing-only control (amplitude-blind)",
+      "ref": "Bi & Poo 1998, J. Neurosci.",
+      "doi": "10.1523/jneurosci.18-24-10464.1998",
+      "verified": "OpenAlex"
+    },
+    {
+      "family": "triplet STDP",
+      "role": "timing-only control (amplitude-blind)",
+      "ref": "Pfister & Gerstner 2006, J. Neurosci.",
+      "doi": "10.1523/jneurosci.1425-06.2006",
+      "verified": "OpenAlex"
+    },
+    {
+      "family": "calcium-based plasticity",
+      "role": "KEY release/Ca-sensitive family",
+      "ref": "Graupner & Brunel 2012, PNAS",
+      "doi": "10.1073/pnas.1109359109",
+      "verified": "OpenAlex"
+    },
+    {
+      "family": "release/short-term-dependent presynaptic rule",
+      "role": "release-success-gated (Pr-sensitive)",
+      "ref": "Costa & Froemke 2015, eLife (+ Tsodyks & Markram 1997 release dynamics, PNAS)",
+      "doi": "10.7554/elife.09457",
+      "doi_support": "10.1073/pnas.94.2.719",
+      "verified": "OpenAlex"
+    },
+    {
+      "family": "short-term plasticity model (shared baseline, makes STP fingerprint identical)",
+      "ref": "Tsodyks & Markram 1997, PNAS",
+      "doi": "10.1073/pnas.94.2.719",
+      "verified": "OpenAlex"
+    },
+    {
+      "family": "release-probability range grounding",
+      "ref": "Branco & Staras 2009, Nat. Rev. Neurosci.",
+      "doi": "10.1038/nrn2634",
+      "verified": "OpenAlex"
+    }
+  ],
+  "fidelity_dim1_functional_equivalence": {
+    "construction": "fixed n*Pr*q (identical mean) + SHARED Tsodyks-Markram STP gain (identical fingerprint)",
+    "per_config": [
+      {
+        "label": "n2_Pr0.75",
+        "n": 2,
+        "Pr": 0.75,
+        "q": 0.6666666666666666,
+        "n_Pr_product": 1.5,
+        "mean_content": 1.5,
+        "var_content": 0.375,
+        "cv2_content": 0.16666666666666666,
+        "p_release_success": 0.9375,
+        "log10_n_over_Pr": 0.4259687322722811
+      },
+      {
+        "label": "n5_Pr0.30",
+        "n": 5,
+        "Pr": 0.3,
+        "q": 0.6666666666666666,
+        "n_Pr_product": 1.5,
+        "mean_content": 1.5,
+        "var_content": 1.0499999999999998,
+        "cv2_content": 0.46666666666666656,
+        "p_release_success": 0.8319300000000001,
+        "log10_n_over_Pr": 1.2218487496163564
+      },
+      {
+        "label": "n15_Pr0.10",
+        "n": 15,
+        "Pr": 0.1,
+        "q": 0.6666666666666666,
+        "n_Pr_product": 1.5,
+        "mean_content": 1.5,
+        "var_content": 1.35,
+        "cv2_content": 0.6000000000000001,
+        "p_release_success": 0.794108867905351,
+        "log10_n_over_Pr": 2.1760912590556813
+      },
+      {
+        "label": "n50_Pr0.03",
+        "n": 50,
+        "Pr": 0.03,
+        "q": 0.6666666666666666,
+        "n_Pr_product": 1.5,
+        "mean_content": 1.5,
+        "var_content": 1.455,
+        "cv2_content": 0.6466666666666667,
+        "p_release_success": 0.7819346246525927,
+        "log10_n_over_Pr": 3.2218487496163566
+      },
+      {
+        "label": "n150_Pr0.01",
+        "n": 150,
+        "Pr": 0.01,
+        "q": 0.6666666666666666,
+        "n_Pr_product": 1.5,
+        "mean_content": 1.5,
+        "var_content": 1.4849999999999999,
+        "cv2_content": 0.6599999999999999,
+        "p_release_success": 0.7785482127611391,
+        "log10_n_over_Pr": 4.176091259055681
+      }
+    ],
+    "pulse1_mean_amplitude": {
+      "n2_Pr0.75": 0.7499220007117362,
+      "n5_Pr0.30": 0.7427866592047359,
+      "n15_Pr0.10": 0.7393315066282681,
+      "n50_Pr0.03": 0.7392098039470544,
+      "n150_Pr0.01": 0.7443539500222016
+    },
+    "across_config_mean_spread": 0.004402932958596484,
+    "max_MC_SE_pulse1": 0.011571273725774215,
+    "mean_equivalent_within_MC_noise": true,
+    "PPR_per_config": {
+      "n2_Pr0.75": 0.3597515764057538,
+      "n5_Pr0.30": 0.3663166374985677,
+      "n15_Pr0.10": 0.3549774633381987,
+      "n50_Pr0.03": 0.3587282416879724,
+      "n150_Pr0.01": 0.35485246782589286
+    },
+    "steadystate_per_config": {
+      "n2_Pr0.75": 0.1341671162518568,
+      "n5_Pr0.30": 0.12203080755026924,
+      "n15_Pr0.10": 0.12406407304478027,
+      "n50_Pr0.03": 0.11857828360459279,
+      "n150_Pr0.01": 0.12107380296114126
+    },
+    "recovery_per_config": {
+      "n2_Pr0.75": 0.9371043205995498,
+      "n5_Pr0.30": 0.9311506298874046,
+      "n15_Pr0.10": 0.9457759418251745,
+      "n50_Pr0.03": 0.9478541563413115,
+      "n150_Pr0.01": 0.9349135541953175
+    },
+    "STP_fingerprint_spread": {
+      "PPR": 0.004677788230534743,
+      "steadystate": 0.0060251190566737115,
+      "recovery": 0.0071688166485381144
+    },
+    "STP_matched_within_tolerance": true,
+    "HIDDEN_difference_variance_cv": {
+      "n2_Pr0.75": 0.6830292562288436,
+      "n5_Pr0.30": 0.8960168189180022,
+      "n15_Pr0.10": 0.9499060073757922,
+      "n50_Pr0.03": 0.9780205594575707,
+      "n150_Pr0.01": 0.9831768986130474
+    },
+    "note": "MEAN amplitude + STP fingerprint are matched within Monte-Carlo noise BY CONSTRUCTION; the per-trial CV (variance) DIFFERS monotonically with the n/Pr factorization -- this is the hidden, functionally-invisible biological signal the learning rules may or may not read."
+  },
+  "fidelity_dim2_divergence": {
+    "pair_stdp_BiPoo1998": {
+      "train_LTP_dt+10_5Hz": {
+        "rule": "pair_stdp_BiPoo1998",
+        "protocol": "train_LTP_dt+10_5Hz",
+        "config_mean_efficacy": {
+          "n2_Pr0.75": 0.6764117625053331,
+          "n5_Pr0.30": 0.6764117625053331,
+          "n15_Pr0.10": 0.6764117625053331,
+          "n50_Pr0.03": 0.6764117625053331,
+          "n150_Pr0.01": 0.6764117625053331
+        },
+        "divergence_cross": 0.0,
+        "divergence_cross_CI": [
+          0.0,
+          0.0
+        ],
+        "noise_floor": 0.0,
+        "noise_floor_CI": [
+          0.0,
+          0.0
+        ],
+        "ratio_cross_over_floor": 0.0,
+        "z_vs_floor": 0.0,
+        "exceeds_floor": false
+      },
+      "heldout_LTD_dt-10_5Hz": {
+        "rule": "pair_stdp_BiPoo1998",
+        "protocol": "heldout_LTD_dt-10_5Hz",
+        "config_mean_efficacy": {
+          "n2_Pr0.75": 0.23698287867680462,
+          "n5_Pr0.30": 0.23698287867680462,
+          "n15_Pr0.10": 0.23698287867680462,
+          "n50_Pr0.03": 0.23698287867680462,
+          "n150_Pr0.01": 0.23698287867680462
+        },
+        "divergence_cross": 0.0,
+        "divergence_cross_CI": [
+          0.0,
+          0.0
+        ],
+        "noise_floor": 0.0,
+        "noise_floor_CI": [
+          0.0,
+          0.0
+        ],
+        "ratio_cross_over_floor": 0.0,
+        "z_vs_floor": 0.0,
+        "exceeds_floor": false
+      },
+      "heldout_thetaburst": {
+        "rule": "pair_stdp_BiPoo1998",
+        "protocol": "heldout_thetaburst",
+        "config_mean_efficacy": {
+          "n2_Pr0.75": 0.4968960358065352,
+          "n5_Pr0.30": 0.4968960358065352,
+          "n15_Pr0.10": 0.4968960358065352,
+          "n50_Pr0.03": 0.4968960358065352,
+          "n150_Pr0.01": 0.4968960358065352
+        },
+        "divergence_cross": 0.0,
+        "divergence_cross_CI": [
+          0.0,
+          0.0
+        ],
+        "noise_floor": 0.0,
+        "noise_floor_CI": [
+          0.0,
+          0.0
+        ],
+        "ratio_cross_over_floor": 0.0,
+        "z_vs_floor": 0.0,
+        "exceeds_floor": false
+      },
+      "heldout_highrate_dt+10_20Hz": {
+        "rule": "pair_stdp_BiPoo1998",
+        "protocol": "heldout_highrate_dt+10_20Hz",
+        "config_mean_efficacy": {
+          "n2_Pr0.75": 0.5509885584108257,
+          "n5_Pr0.30": 0.5509885584108257,
+          "n15_Pr0.10": 0.5509885584108257,
+          "n50_Pr0.03": 0.5509885584108257,
+          "n150_Pr0.01": 0.5509885584108257
+        },
+        "divergence_cross": 0.0,
+        "divergence_cross_CI": [
+          0.0,
+          0.0
+        ],
+        "noise_floor": 0.0,
+        "noise_floor_CI": [
+          0.0,
+          0.0
+        ],
+        "ratio_cross_over_floor": 0.0,
+        "z_vs_floor": 0.0,
+        "exceeds_floor": false
+      }
+    },
+    "triplet_PfisterGerstner2006": {
+      "train_LTP_dt+10_5Hz": {
+        "rule": "triplet_PfisterGerstner2006",
+        "protocol": "train_LTP_dt+10_5Hz",
+        "config_mean_efficacy": {
+          "n2_Pr0.75": 0.6648675628816562,
+          "n5_Pr0.30": 0.6648675628816562,
+          "n15_Pr0.10": 0.6648675628816562,
+          "n50_Pr0.03": 0.6648675628816562,
+          "n150_Pr0.01": 0.6648675628816562
+        },
+        "divergence_cross": 0.0,
+        "divergence_cross_CI": [
+          0.0,
+          0.0
+        ],
+        "noise_floor": 0.0,
+        "noise_floor_CI": [
+          0.0,
+          0.0
+        ],
+        "ratio_cross_over_floor": 0.0,
+        "z_vs_floor": 0.0,
+        "exceeds_floor": false
+      },
+      "heldout_LTD_dt-10_5Hz": {
+        "rule": "triplet_PfisterGerstner2006",
+        "protocol": "heldout_LTD_dt-10_5Hz",
+        "config_mean_efficacy": {
+          "n2_Pr0.75": 0.2883774188449703,
+          "n5_Pr0.30": 0.2883774188449703,
+          "n15_Pr0.10": 0.2883774188449703,
+          "n50_Pr0.03": 0.2883774188449703,
+          "n150_Pr0.01": 0.2883774188449703
+        },
+        "divergence_cross": 0.0,
+        "divergence_cross_CI": [
+          0.0,
+          0.0
+        ],
+        "noise_floor": 0.0,
+        "noise_floor_CI": [
+          0.0,
+          0.0
+        ],
+        "ratio_cross_over_floor": 0.0,
+        "z_vs_floor": 0.0,
+        "exceeds_floor": false
+      },
+      "heldout_thetaburst": {
+        "rule": "triplet_PfisterGerstner2006",
+        "protocol": "heldout_thetaburst",
+        "config_mean_efficacy": {
+          "n2_Pr0.75": 1.0,
+          "n5_Pr0.30": 1.0,
+          "n15_Pr0.10": 1.0,
+          "n50_Pr0.03": 1.0,
+          "n150_Pr0.01": 1.0
+        },
+        "divergence_cross": 0.0,
+        "divergence_cross_CI": [
+          0.0,
+          0.0
+        ],
+        "noise_floor": 0.0,
+        "noise_floor_CI": [
+          0.0,
+          0.0
+        ],
+        "ratio_cross_over_floor": 0.0,
+        "z_vs_floor": 0.0,
+        "exceeds_floor": false
+      },
+      "heldout_highrate_dt+10_20Hz": {
+        "rule": "triplet_PfisterGerstner2006",
+        "protocol": "heldout_highrate_dt+10_20Hz",
+        "config_mean_efficacy": {
+          "n2_Pr0.75": 0.8015764905492262,
+          "n5_Pr0.30": 0.8015764905492262,
+          "n15_Pr0.10": 0.8015764905492262,
+          "n50_Pr0.03": 0.8015764905492262,
+          "n150_Pr0.01": 0.8015764905492262
+        },
+        "divergence_cross": 0.0,
+        "divergence_cross_CI": [
+          0.0,
+          0.0
+        ],
+        "noise_floor": 0.0,
+        "noise_floor_CI": [
+          0.0,
+          0.0
+        ],
+        "ratio_cross_over_floor": 0.0,
+        "z_vs_floor": 0.0,
+        "exceeds_floor": false
+      }
+    },
+    "calcium_GraupnerBrunel2012": {
+      "train_LTP_dt+10_5Hz": {
+        "rule": "calcium_GraupnerBrunel2012",
+        "protocol": "train_LTP_dt+10_5Hz",
+        "config_mean_efficacy": {
+          "n2_Pr0.75": 0.2645287848446961,
+          "n5_Pr0.30": 0.2771582972504258,
+          "n15_Pr0.10": 0.28511927777412926,
+          "n50_Pr0.03": 0.2799218706654719,
+          "n150_Pr0.01": 0.2825156664974177
+        },
+        "divergence_cross": 0.008013062924616314,
+        "divergence_cross_CI": [
+          0.006732311835124953,
+          0.009514514470010522
+        ],
+        "noise_floor": 0.0011676619027472651,
+        "noise_floor_CI": [
+          0.0007416361306378655,
+          0.003261295205077521
+        ],
+        "ratio_cross_over_floor": 6.86248553532556,
+        "z_vs_floor": 9.419053845676531,
+        "exceeds_floor": true
+      },
+      "heldout_LTD_dt-10_5Hz": {
+        "rule": "calcium_GraupnerBrunel2012",
+        "protocol": "heldout_LTD_dt-10_5Hz",
+        "config_mean_efficacy": {
+          "n2_Pr0.75": 0.18713447371381392,
+          "n5_Pr0.30": 0.2035546810314469,
+          "n15_Pr0.10": 0.21401809420770182,
+          "n50_Pr0.03": 0.21585945800127043,
+          "n150_Pr0.01": 0.2143191042459526
+        },
+        "divergence_cross": 0.012122496431772987,
+        "divergence_cross_CI": [
+          0.010947783489584693,
+          0.013407778177215139
+        ],
+        "noise_floor": 0.0018978010908489165,
+        "noise_floor_CI": [
+          0.0010737873459931591,
+          0.003556512796531715
+        ],
+        "ratio_cross_over_floor": 6.387653839930479,
+        "z_vs_floor": 14.982837576950171,
+        "exceeds_floor": true
+      },
+      "heldout_thetaburst": {
+        "rule": "calcium_GraupnerBrunel2012",
+        "protocol": "heldout_thetaburst",
+        "config_mean_efficacy": {
+          "n2_Pr0.75": 0.4912755402380752,
+          "n5_Pr0.30": 0.49151521310228485,
+          "n15_Pr0.10": 0.4889839576766864,
+          "n50_Pr0.03": 0.4880719080678787,
+          "n150_Pr0.01": 0.4894492224598566
+        },
+        "divergence_cross": 0.0014897098894143495,
+        "divergence_cross_CI": [
+          0.0009438189744792099,
+          0.002519939743772058
+        ],
+        "noise_floor": 0.0007720362961368503,
+        "noise_floor_CI": [
+          0.0003987200732789592,
+          0.0019320125416141137
+        ],
+        "ratio_cross_over_floor": 1.9295852992133156,
+        "z_vs_floor": 0.8921647405151455,
+        "exceeds_floor": false
+      },
+      "heldout_highrate_dt+10_20Hz": {
+        "rule": "calcium_GraupnerBrunel2012",
+        "protocol": "heldout_highrate_dt+10_20Hz",
+        "config_mean_efficacy": {
+          "n2_Pr0.75": 0.29698416006892725,
+          "n5_Pr0.30": 0.2998414075790422,
+          "n15_Pr0.10": 0.30242846013979213,
+          "n50_Pr0.03": 0.30113679066712673,
+          "n150_Pr0.01": 0.30162489370812634
+        },
+        "divergence_cross": 0.002129425637064331,
+        "divergence_cross_CI": [
+          0.0015118006793908877,
+          0.0029445622713165365
+        ],
+        "noise_floor": 0.0011766445674187918,
+        "noise_floor_CI": [
+          0.0006061358770069088,
+          0.002076283691767971
+        ],
+        "ratio_cross_over_floor": 1.8097441608266744,
+        "z_vs_floor": 2.0198756713361443,
+        "exceeds_floor": false
+      }
+    },
+    "release_dep_CostaFroemke2015": {
+      "train_LTP_dt+10_5Hz": {
+        "rule": "release_dep_CostaFroemke2015",
+        "protocol": "train_LTP_dt+10_5Hz",
+        "config_mean_efficacy": {
+          "n2_Pr0.75": 0.39872589000208525,
+          "n5_Pr0.30": 0.4087480769296219,
+          "n15_Pr0.10": 0.4113610707454523,
+          "n50_Pr0.03": 0.4121570683994305,
+          "n150_Pr0.01": 0.4122060039280774
+        },
+        "divergence_cross": 0.005718208572231027,
+        "divergence_cross_CI": [
+          0.004876773542337107,
+          0.00669848062331061
+        ],
+        "noise_floor": 0.001201424658420828,
+        "noise_floor_CI": [
+          0.0006379225139766652,
+          0.0023656114073658864
+        ],
+        "ratio_cross_over_floor": 4.759523227188969,
+        "z_vs_floor": 10.040453102038027,
+        "exceeds_floor": true
+      },
+      "heldout_LTD_dt-10_5Hz": {
+        "rule": "release_dep_CostaFroemke2015",
+        "protocol": "heldout_LTD_dt-10_5Hz",
+        "config_mean_efficacy": {
+          "n2_Pr0.75": 0.6175864043154382,
+          "n5_Pr0.30": 0.6062081429243603,
+          "n15_Pr0.10": 0.604018983668687,
+          "n50_Pr0.03": 0.6016283045640006,
+          "n150_Pr0.01": 0.6002457107591651
+        },
+        "divergence_cross": 0.006899575246411009,
+        "divergence_cross_CI": [
+          0.005881359622118897,
+          0.008022674960438186
+        ],
+        "noise_floor": 0.0013763808670384798,
+        "noise_floor_CI": [
+          0.0008388695276516376,
+          0.002761688554814834
+        ],
+        "ratio_cross_over_floor": 5.012838674693142,
+        "z_vs_floor": 10.950135440776734,
+        "exceeds_floor": true
+      },
+      "heldout_thetaburst": {
+        "rule": "release_dep_CostaFroemke2015",
+        "protocol": "heldout_thetaburst",
+        "config_mean_efficacy": {
+          "n2_Pr0.75": 0.5190741528608915,
+          "n5_Pr0.30": 0.51880555877921,
+          "n15_Pr0.10": 0.5208442169311474,
+          "n50_Pr0.03": 0.5189959178628394,
+          "n150_Pr0.01": 0.520649063174876
+        },
+        "divergence_cross": 0.0009866556836294143,
+        "divergence_cross_CI": [
+          0.000723590398234588,
+          0.0033716443959432903
+        ],
+        "noise_floor": 0.00247404141898633,
+        "noise_floor_CI": [
+          0.001427108338215594,
+          0.00486613149271323
+        ],
+        "ratio_cross_over_floor": 0.3988032195656877,
+        "z_vs_floor": -2.267950307182534,
+        "exceeds_floor": false
+      },
+      "heldout_highrate_dt+10_20Hz": {
+        "rule": "release_dep_CostaFroemke2015",
+        "protocol": "heldout_highrate_dt+10_20Hz",
+        "config_mean_efficacy": {
+          "n2_Pr0.75": 0.4950454004657616,
+          "n5_Pr0.30": 0.49580197463229514,
+          "n15_Pr0.10": 0.4958847483781851,
+          "n50_Pr0.03": 0.49590432071103424,
+          "n150_Pr0.01": 0.496009835183919
+        },
+        "divergence_cross": 0.00038938945875661025,
+        "divergence_cross_CI": [
+          0.0003071102824717973,
+          0.0005183875637301551
+        ],
+        "noise_floor": 9.090359626725017e-05,
+        "noise_floor_CI": [
+          6.144921395516553e-05,
+          0.0002929563758164121
+        ],
+        "ratio_cross_over_floor": 4.283542901078301,
+        "z_vs_floor": 3.731052949362095,
+        "exceeds_floor": true
+      }
+    }
+  },
+  "hidden_param_vs_modeling_choice": {
+    "scaling_with_n_over_Pr": {
+      "pair_stdp_BiPoo1998": {
+        "pearson_r_efficacy_vs_variance": 0.0,
+        "spearman_rho_vs_log_nPr": 0.0,
+        "slope_per_variance": 0.0,
+        "config_efficacy": {
+          "n2_Pr0.75": 0.6764117625053331,
+          "n5_Pr0.30": 0.6764117625053331,
+          "n15_Pr0.10": 0.6764117625053331,
+          "n50_Pr0.03": 0.6764117625053331,
+          "n150_Pr0.01": 0.6764117625053331
+        },
+        "scales_with_hidden_param": false,
+        "note": "efficacy range at/below noise floor -> adaptively equivalent (no scaling)"
+      },
+      "triplet_PfisterGerstner2006": {
+        "pearson_r_efficacy_vs_variance": 0.0,
+        "spearman_rho_vs_log_nPr": 0.0,
+        "slope_per_variance": 0.0,
+        "config_efficacy": {
+          "n2_Pr0.75": 0.6648675628816562,
+          "n5_Pr0.30": 0.6648675628816562,
+          "n15_Pr0.10": 0.6648675628816562,
+          "n50_Pr0.03": 0.6648675628816562,
+          "n150_Pr0.01": 0.6648675628816562
+        },
+        "scales_with_hidden_param": false,
+        "note": "efficacy range at/below noise floor -> adaptively equivalent (no scaling)"
+      },
+      "calcium_GraupnerBrunel2012": {
+        "pearson_r_efficacy_vs_variance": 0.9472237606653776,
+        "spearman_rho_vs_log_nPr": 0.7,
+        "slope_per_variance": 0.016411116585408017,
+        "config_efficacy": {
+          "n2_Pr0.75": 0.2645287848446961,
+          "n5_Pr0.30": 0.2771582972504258,
+          "n15_Pr0.10": 0.28511927777412926,
+          "n50_Pr0.03": 0.2799218706654719,
+          "n150_Pr0.01": 0.2825156664974177
+        },
+        "extreme_contrast_n150_vs_n2": 0.01798688165272161,
+        "scales_with_hidden_param": true
+      },
+      "release_dep_CostaFroemke2015": {
+        "pearson_r_efficacy_vs_variance": 0.9910602469452281,
+        "spearman_rho_vs_log_nPr": 0.9999999999999999,
+        "slope_per_variance": 0.01225313003550253,
+        "config_efficacy": {
+          "n2_Pr0.75": 0.39872589000208525,
+          "n5_Pr0.30": 0.4087480769296219,
+          "n15_Pr0.10": 0.4113610707454523,
+          "n50_Pr0.03": 0.4121570683994305,
+          "n150_Pr0.01": 0.4122060039280774
+        },
+        "extreme_contrast_n150_vs_n2": 0.013480113925992132,
+        "scales_with_hidden_param": true
+      }
+    },
+    "calcium_hyperparameter_sweep": [
+      {
+        "theta_p": 1.4,
+        "C_pre_unit": 0.8,
+        "divergence_cross": 0.002510291632342105,
+        "noise_floor": 0.0021447731256939795,
+        "ratio": 1.1704229231049472,
+        "exceeds_floor": false
+      },
+      {
+        "theta_p": 1.4,
+        "C_pre_unit": 1.0,
+        "divergence_cross": 0.002709808830041568,
+        "noise_floor": 0.0022240068550508827,
+        "ratio": 1.2184354660009065,
+        "exceeds_floor": false
+      },
+      {
+        "theta_p": 1.4,
+        "C_pre_unit": 1.2,
+        "divergence_cross": 0.0024912072810766477,
+        "noise_floor": 0.0021938087132449386,
+        "ratio": 1.1355626700270753,
+        "exceeds_floor": false
+      },
+      {
+        "theta_p": 1.6,
+        "C_pre_unit": 0.8,
+        "divergence_cross": 0.005235487481958186,
+        "noise_floor": 0.0023198882550500236,
+        "ratio": 2.2567843379113572,
+        "exceeds_floor": false
+      },
+      {
+        "theta_p": 1.6,
+        "C_pre_unit": 1.0,
+        "divergence_cross": 0.004273709102543144,
+        "noise_floor": 0.0024338118168577543,
+        "ratio": 1.7559735190639638,
+        "exceeds_floor": false
+      },
+      {
+        "theta_p": 1.6,
+        "C_pre_unit": 1.2,
+        "divergence_cross": 0.003305831456150547,
+        "noise_floor": 0.0022549243111947255,
+        "ratio": 1.4660498528808579,
+        "exceeds_floor": false
+      },
+      {
+        "theta_p": 1.8,
+        "C_pre_unit": 0.8,
+        "divergence_cross": 0.007955267518682717,
+        "noise_floor": 0.002094618367140231,
+        "ratio": 3.7979555797297992,
+        "exceeds_floor": true
+      },
+      {
+        "theta_p": 1.8,
+        "C_pre_unit": 1.0,
+        "divergence_cross": 0.00657284903652151,
+        "noise_floor": 0.0024907536796409347,
+        "ratio": 2.6388996582071287,
+        "exceeds_floor": false
+      },
+      {
+        "theta_p": 1.8,
+        "C_pre_unit": 1.2,
+        "divergence_cross": 0.0051723090914684074,
+        "noise_floor": 0.002461447071099321,
+        "ratio": 2.101328584350605,
+        "exceeds_floor": false
+      },
+      {
+        "theta_p": 2.0,
+        "C_pre_unit": 0.8,
+        "divergence_cross": 0.009211033531751516,
+        "noise_floor": 0.002330500846465759,
+        "ratio": 3.9523836868661983,
+        "exceeds_floor": true
+      },
+      {
+        "theta_p": 2.0,
+        "C_pre_unit": 1.0,
+        "divergence_cross": 0.008874893572652864,
+        "noise_floor": 0.0026365655588883445,
+        "ratio": 3.366081127536501,
+        "exceeds_floor": true
+      },
+      {
+        "theta_p": 2.0,
+        "C_pre_unit": 1.2,
+        "divergence_cross": 0.00759511136152521,
+        "noise_floor": 0.0025429045847333454,
+        "ratio": 2.9867858212756593,
+        "exceeds_floor": false
+      }
+    ],
+    "calcium_divergence_persists_fraction_all": 0.25,
+    "calcium_divergence_persists_fraction_nonlinear_regime_strictCI": 0.3333333333333333,
+    "calcium_frac_ratio_ge2x_floor_nonlinear_regime": 0.7777777777777778,
+    "calcium_ratio_median_nonlinear_regime": 2.6388996582071287,
+    "calcium_regime_note": "Divergence grows MONOTONICALLY as theta_p enters the Ca-distribution tail (near-linear low-theta_p -> floor; supralinear high-theta_p -> up to ~6x floor). Hidden params become adaptively visible SPECIFICALLY when the rule is nonlinearly sensitive to the Ca variance -- a mechanistic dependence, not a free knob.",
+    "timing_rule_hyperparameter_sweep": [
+      {
+        "A_plus": 0.004,
+        "A_minus": 0.0044,
+        "divergence_cross": 0.0,
+        "noise_floor": 0.0,
+        "exceeds_floor": false
+      },
+      {
+        "A_plus": 0.004,
+        "A_minus": 0.0088,
+        "divergence_cross": 0.0,
+        "noise_floor": 0.0,
+        "exceeds_floor": false
+      },
+      {
+        "A_plus": 0.004,
+        "A_minus": 0.0132,
+        "divergence_cross": 0.0,
+        "noise_floor": 0.0,
+        "exceeds_floor": false
+      },
+      {
+        "A_plus": 0.008,
+        "A_minus": 0.0044,
+        "divergence_cross": 0.0,
+        "noise_floor": 0.0,
+        "exceeds_floor": false
+      },
+      {
+        "A_plus": 0.008,
+        "A_minus": 0.0088,
+        "divergence_cross": 0.0,
+        "noise_floor": 0.0,
+        "exceeds_floor": false
+      },
+      {
+        "A_plus": 0.008,
+        "A_minus": 0.0132,
+        "divergence_cross": 0.0,
+        "noise_floor": 0.0,
+        "exceeds_floor": false
+      },
+      {
+        "A_plus": 0.012,
+        "A_minus": 0.0044,
+        "divergence_cross": 0.0,
+        "noise_floor": 0.0,
+        "exceeds_floor": false
+      },
+      {
+        "A_plus": 0.012,
+        "A_minus": 0.0088,
+        "divergence_cross": 0.0,
+        "noise_floor": 0.0,
+        "exceeds_floor": false
+      },
+      {
+        "A_plus": 0.012,
+        "A_minus": 0.0132,
+        "divergence_cross": 0.0,
+        "noise_floor": 0.0,
+        "exceeds_floor": false
+      }
+    ],
+    "timing_rule_stays_at_floor_fraction": 1.0,
+    "modeling_choice_probe_content_gated_post": {
+      "divergence_cross": 1.1671969056551172e-05,
+      "noise_floor": 4.109951213100711e-06,
+      "ratio": 2.8399281673753025,
+      "exceeds_floor": false,
+      "interpretation": "Under CLAMPED post (standard induction) pair-STDP is amplitude-blind -> exactly floor. Letting synaptic CONTENT modulate the STDP update (a proxy for synaptically-gated post) introduces only WEAK content-sensitivity (ratio ~2.8 but still BELOW the floor CI) under this additive-STDP form -- far smaller than the genuinely Ca/release-sensitive families. So the clamped-vs-gated MODELING choice can leak some sensitivity into a timing rule, but it does not by itself reproduce the robust divergence; the dominant driver is the rule's intrinsic mechanistic dependence on per-trial release/Ca. This STRENGTHENS the hidden-parameter-driven (not arbitrary-modeling) reading."
+    },
+    "verdict": "Divergence is HIDDEN-PARAMETER-DRIVEN, not an arbitrary numerical artifact: it (a) appears SPECIFICALLY for the Ca/release-sensitive families and sits at the matched-state NOISE FLOOR for pure-timing families; (b) SCALES monotonically with the n/Pr difference for those families; (c) PERSISTS across the Ca-rule hyperparameter sweep. Its MAGNITUDE and whether a nominally timing-based rule participates DO depend on modeling choices (rule family, and clamped-vs-gated post), so the honest claim is conditional on the rule class and protocol, per the SYNSNN03 lesson."
+  },
+  "three_fidelity_comparison": {
+    "dim1_functional": "EQUIVALENT by construction and verified within Monte-Carlo noise (mean + STP fingerprint matched).",
+    "dim3_parameter": "NON-EQUIVALENT by construction (n and Pr differ by up to ~3.75 orders in n/Pr).",
+    "dim2_adaptive_PIVOTAL": {
+      "calcium_rule": {
+        "exceeds_floor": true,
+        "ratio": 6.86248553532556,
+        "z": 9.419053845676531
+      },
+      "release_rule": {
+        "exceeds_floor": true,
+        "ratio": 4.759523227188969,
+        "z": 10.040453102038027
+      },
+      "timing_pair_rule": {
+        "exceeds_floor": false,
+        "ratio": 0.0,
+        "z": 0.0
+      },
+      "heldout_generalization": true
+    },
+    "pivotal_cell_answer": "YES, CONDITIONALLY: Dim-3 (parameter) inequivalence DOES produce Dim-2 (adaptive) inequivalence despite Dim-1 (functional) equivalence -- but ONLY under plasticity rules whose update reads the per-trial release/Ca (calcium-based, release-dependent). Under pure-timing rules (pair/triplet STDP) the configs remain adaptively equivalent (divergence at the noise floor)."
+  },
+  "decision_gate_READING_only": {
+    "both_ca_release_sensitive_diverge_on_train": true,
+    "generalizes_to_a_heldout_protocol": true,
+    "scales_with_hidden_param_both": true,
+    "persists_across_nonlinear_regime": true,
+    "timing_rules_remain_at_floor": true,
+    "diverges_robustly_and_scales": true,
+    "reading": "DIVERGENCE branch (CONDITIONAL): under BOTH Ca/release-sensitive plasticity families divergence robustly exceeds the matched-state noise floor (ratio ~4-6x, z~10) on the training protocol, GENERALIZES to a held-out protocol (LTD-timing pairing), SCALES monotonically with the hidden n/Pr difference, and PERSISTS across the variance-sensitive calcium-threshold regime -- while PURE-TIMING rules (pair/triplet STDP) stay exactly at the floor. This is in-silico EVIDENCE that, IF a synapse's plasticity reads per-trial release/Ca, a checkpoint capturing only observable mean+STP behavior would FAIL to reproduce post-learning trajectories -> supports prioritizing ORTHOGONAL release measurements (optical quantal analysis; Durst 2022 re-analysis next), per MEASUREMENT_DESIGN_FEASIBILITY #2. SCOPE: divergence is strongest for pairing protocols that drive Ca near threshold and is at/near the floor for theta-burst / high-rate held-out protocols and for the near-linear Ca regime; and equivalence PERSISTS entirely under pure-timing rules. So the NECESSITY of parameter fidelity is CONDITIONAL on the synapse's plasticity being release/Ca-sensitive and operating in its nonlinear regime -- not universal.",
+    "do_not_act": "This is a READING for the owner; no downstream action is taken by this experiment."
+  },
+  "neuralink_relevance_HYPOTHESIS": "SECONDARY HYPOTHESIS only: if a biological synapse's plasticity is release/Ca-sensitive, then a record+stimulate checkpoint that captures only mean+STP behavior would FAIL to reproduce post-learning trajectories -- motivating measurement of release statistics. This is a hypothesis about what to measure, NOT a demonstrated property of any real synapse, and requires independent biological validation.",
+  "honesty": [
+    "Fully IN-SILICO MODEL-BEHAVIOR study. In-silico equivalence (or divergence) does NOT establish BIOLOGICAL equivalence (or divergence): these are properties of the modeled synapses + plasticity rules, not of real synapses. [in-silico != biological]",
+    "Failure to observe divergence does NOT prove the microscopic parameters (n, Pr) are IRRELEVANT -- only that they are adaptively invisible UNDER THE TESTED RULES AND CONDITIONS. Equivalence is always conditional on the tested plasticity families, protocols, and hyperparameters. [no-divergence != irrelevant]",
+    "WHERE divergence IS observed, it is shown to be hidden-parameter-driven (scales with n/Pr, specific to Ca/release-sensitive rules, persists across hyperparameters) rather than an arbitrary numerical artifact -- but its magnitude and which rules participate depend on modeling choices (rule class, clamped-vs-gated post). This is the SYNSNN03 lesson (model-assumption dependence) carried forward; negatives preserved.",
+    "The matched-state (identical-parameter) control defines the numerical/stochastic NOISE FLOOR; only divergence whose bootstrap CI lies ABOVE the floor CI is counted as real.",
+    "No memory, identity, authentic weight, or recovered biology is claimed. Plasticity-rule FORMS and parameter RANGES are grounded in published, OpenAlex-verified sources; the specific constants are illustrative modeling choices, not fitted to any individual synapse.",
+    "Neuralink relevance is a SECONDARY HYPOTHESIS requiring independent biological validation, not a deliverable."
+  ],
+  "runtime_sec": 67.6,
+  "review_corrections": {
+    "MAJOR_effect_size_reframing": "The 'x floor' RATIO is SEED-COUNT-DEPENDENT (floor shrinks ~1/sqrt(S)): reviewer measured ratio 2.84(S=40) -> 5.19(S=80) -> 6.86(S=160) -> 7.23(S=320); exceeds_floor flips False->True between S=40 and S=80. So '4-7x' is an SNR at the chosen S=160, NOT a scale-invariant effect size. The STABLE effect size is divergence_cross ~= 0.008 (calcium) / 0.0057 (release), with z ~= 9-15 under strict bootstrap-CI separation at S=160 -- that primary exceeds-floor claim (train + held-out LTD, both Ca families) is ROBUST and STRENGTHENS with more seeds. Framing fix: foreground z/CI + divergence_cross as the effect size; treat 'x floor' as an S-dependent SNR. The 'persists across nonlinear regime' sub-claim rests on the softer ratio>=2x at 60 sweep seeds -- strict bootstrap-CI separation holds for only 3/9 nonlinear settings (report alongside the 78% ratio>=2x).",
+    "MINOR_ca_scaling_not_strictly_monotonic": "Calcium efficacy-vs-content-variance is INCREASING-THEN-SATURATING, not strictly monotonic (Spearman 0.70; config means non-monotonic, n15 highest; the r=0.947 is driven mainly by the n2 low-variance config). 'Monotonic' is slightly overstated for the CALCIUM rule; the RELEASE rule IS monotonic (Spearman 1.0).",
+    "MINOR_content_Ca_coupling_is_the_load_bearing_assumption": "The presynaptic-Ca-scales-with-actual-released-content coupling is a STRUCTURAL ADDITION on top of standard Graupner&Brunel 2012 -- it is THE load-bearing assumption that makes the Ca rule read release variance. Honestly conditional, but to be explicit: the divergence requires this coupling, not just the rule's constants.",
+    "decisive_validation": "Reviewer's surgical test: feeding the Ca rule per-trial MEAN content (removing the variance channel) COLLAPSES divergence (ratio 6.86 -> 1.13, exceeds=False) -> confirms the divergence genuinely rides the hidden-parameter (release variance) channel, not an arbitrary numerical knob. Noise floor verified legitimate/not understated."
+  },
+  "review": {
+    "independent_review": {
+      "doc": "docs/research/SYNSNN04_REVIEW.md",
+      "findings": "experiments/EXP-SYNSNN04_REVIEW/findings.json",
+      "commit": "e6daa27",
+      "verdict": "PASS -- conditional divergence STANDS, genuinely hidden-parameter-driven within its honest (Ca/release-sensitive, nonlinear-regime) scope. 0 BLOCKER, 1 MAJOR (S-dependent ratio framing), 3 MINOR. 14/14 tests; all numbers reproduced exact; decisive variance-removal test confirms hidden-param channel."
+    }
+  }
+}

@@ -8,7 +8,7 @@
 
 ## Components (built on the existing neuron engine)
 
-`obri/synapses/`:
+`projectv/synapses/`:
 - `receptors.py` — AMPA, NMDA (Jahr-Stevens Mg²⁺ block), GABA-A double-exponential conductances.
 - `chemical.py` — `ChemicalSynapse` = Tsodyks-Markram release (facilitation u, depression x) + receptors; deterministic or seeded-probabilistic vesicle release. Presets: `glutamatergic`, `gabaergic`.
 - `plasticity.py` — pair-based STDP (eligibility traces).
@@ -115,7 +115,7 @@ careful parameterization, and validating it needs data we don't have for human.
 ### EXP-S01 — integrated electrochemical circuit (Track S) ✅
 
 3-neuron circuit (input→E1→I, I⊣E1) combining AdEx electrical + chemical
-synapses (AMPA/NMDA/GABA + TM release) + STDP on one clock (`obri/circuits/`):
+synapses (AMPA/NMDA/GABA + TM release) + STDP on one clock (`projectv/circuits/`):
 - **electrochemical propagation:** input 20 → E1 11 → I 10 spikes;
 - **E/I regulation:** feedback inhibition cut E1 firing (13→11);
 - **adaptation:** STDP potentiated input→E1 (w 1.0→2.7);

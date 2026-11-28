@@ -1,0 +1,81 @@
+{
+  "passed": 5,
+  "total": 5,
+  "results": {
+    "positive": {
+      "pass_": true,
+      "delta_mismatch": {
+        "point": 1.7051843378506435,
+        "ci": [
+          1.4475556383241426,
+          1.9759864205986168
+        ]
+      },
+      "delta_corr": {
+        "point": 1.7093474879123787,
+        "ci": [
+          1.4562993343280817,
+          1.9760156776323725
+        ]
+      },
+      "delta_surrogate_mean": -0.004163150061735409,
+      "r2_own_mean": 0.8395173749656015,
+      "r2_mis_mean": -0.865666962885042
+    },
+    "null": {
+      "pass_": true,
+      "delta_mismatch": {
+        "point": 0.06076088595537581,
+        "ci": [
+          0.04039526512166179,
+          0.08702328408271465
+        ]
+      },
+      "delta_corr": {
+        "point": 0.02732782860868436,
+        "ci": [
+          0.010189388066317749,
+          0.04163864942614616
+        ]
+      },
+      "delta_surrogate_mean": 0.03343305734669144,
+      "raw_minus_corrected": 0.03343305734669145,
+      "positive_ref": {
+        "point": 1.7051843378506435,
+        "ci": [
+          1.4475556383241426,
+          1.9759864205986168
+        ]
+      },
+      "positive_corr_ref": {
+        "point": 1.7093474879123787,
+        "ci": [
+          1.4562993343280817,
+          1.9760156776323725
+        ]
+      },
+      "r2_own_mean": 0.8310589056057256,
+      "r2_mis_mean": 0.7702980196503498
+    },
+    "shuffle": {
+      "pass_": true,
+      "r2_own": -0.0001282194709744111,
+      "shuffle_band95": 0.002093646245434491,
+      "shuffle_mean": -0.0019800184727673683
+    },
+    "normalization_leak": {
+      "pass_": true,
+      "r2_clean": 0.783697725970034,
+      "r2_leak": 0.7861880329791542,
+      "inflation": 0.0024903070091202295,
+      "teeth_inflation": true,
+      "teeth_frozen_bit_identical": true
+    },
+    "surrogate_leak": {
+      "pass_": true,
+      "surrogate_train_construction_bit_identical": true,
+      "test_window_actually_corrupted": true
+    }
+  },
+  "seed": 20261122
+}

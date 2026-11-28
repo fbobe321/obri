@@ -1,0 +1,1058 @@
+{
+  "experiment": "EXP-DURST01",
+  "status": "COMPLETE_REANALYSIS",
+  "seed": 0,
+  "question": "Does a DIRECT optical-release channel (Durst 2022 iGluSnFR optical quantal analysis + [Ca2+] sweep, same Schaffer-collateral synapses) constrain release statistics (Pr, release-site number n, trial-to-trial variance) in a way electrical variance alone (fragile/overconfident in SYNSNN03) could not?",
+  "zenodo": {
+    "record_concept": "6997651",
+    "record_version_resolved": "6997652",
+    "doi_paper": "10.1038/s41467-022-33565-6",
+    "doi_dataset": "10.5281/zenodo.6997651",
+    "license": "CC-BY-4.0",
+    "title": "Vesicular release probability sets the strength of individual Schaffer collateral synapses",
+    "preparation": "mouse hippocampal CA3->CA1 Schaffer-collateral boutons, iGluSnFR optical quantal analysis"
+  },
+  "data_access": {
+    "grade": "figure-level Source Data (xlsx/pdf)",
+    "raw_imaging_present": false,
+    "per_trial_amplitude_arrays_present": true,
+    "is_reanalysis_not_reconstruction": true,
+    "data_committed_to_git": false,
+    "data_dir_gitignored": ".research_data/durst/",
+    "files_present": [
+      "Fig 6 Data 1 and 4 mM Ca2+.xlsx",
+      "Source Data.xlsx",
+      "Histograms 1-4 mM Calcium.pdf"
+    ],
+    "n_boutons": 27,
+    "trials_per_bouton_range": [
+      243,
+      273
+    ],
+    "conditions": [
+      "1 mM Ca2+",
+      "4 mM Ca2+"
+    ]
+  },
+  "STEP1_measured_release_stats": {
+    "label": "DIRECTLY MEASURED (re-analysis of real per-trial arrays)",
+    "per_bouton": [
+      {
+        "bouton": 1,
+        "1mM": {
+          "mean": 0.05464366255144033,
+          "var_total": 0.04595239058617418,
+          "var_noise": 0.003762851892164847,
+          "var_release": 0.042189538694009335,
+          "sd_noise": 0.06134208907564892,
+          "n_trials": 243,
+          "snr": 0.8908021127883681,
+          "amp_max": 1.17
+        },
+        "4mM": {
+          "mean": 0.6624720164609054,
+          "var_total": 0.8500850729617775,
+          "var_noise": 0.0018323678278603871,
+          "var_release": 0.8482527051339172,
+          "sd_noise": 0.042806165769201834,
+          "n_trials": 243,
+          "snr": 15.476088655843606,
+          "amp_max": 3.01
+        }
+      },
+      {
+        "bouton": 2,
+        "1mM": {
+          "mean": 0.0680745267489712,
+          "var_total": 0.07384435724617522,
+          "var_noise": 0.0036022385919780527,
+          "var_release": 0.07024211865419716,
+          "sd_noise": 0.06001865203399734,
+          "n_trials": 243,
+          "snr": 1.1342228530959115,
+          "amp_max": 1.63
+        },
+        "4mM": {
+          "mean": 0.8472798353909465,
+          "var_total": 1.291467337330014,
+          "var_noise": 0.0022299035447780656,
+          "var_release": 1.289237433785236,
+          "sd_noise": 0.047221854524976736,
+          "n_trials": 243,
+          "snr": 17.94253622425609,
+          "amp_max": 3.16
+        }
+      },
+      {
+        "bouton": 3,
+        "1mM": {
+          "mean": 0.020075201646090533,
+          "var_total": 0.010937763241156872,
+          "var_noise": 0.002173266545775339,
+          "var_release": 0.008764496695381534,
+          "sd_noise": 0.04661830698100628,
+          "n_trials": 243,
+          "snr": 0.43062914434601374,
+          "amp_max": 0.689
+        },
+        "4mM": {
+          "mean": 0.23691057613168723,
+          "var_total": 0.14214774356263105,
+          "var_noise": 0.0010207898883401918,
+          "var_release": 0.14112695367429084,
+          "sd_noise": 0.031949802633822195,
+          "n_trials": 243,
+          "snr": 7.415087312022789,
+          "amp_max": 1.44
+        }
+      },
+      {
+        "bouton": 4,
+        "1mM": {
+          "mean": 0.16840267489711933,
+          "var_total": 0.1687606933998408,
+          "var_noise": 0.005082584773829903,
+          "var_release": 0.1636781086260109,
+          "sd_noise": 0.07129224904454834,
+          "n_trials": 243,
+          "snr": 2.3621456351010846,
+          "amp_max": 2.02
+        },
+        "4mM": {
+          "mean": 0.7668271604938272,
+          "var_total": 0.9897608837067519,
+          "var_noise": 0.0033905808648910223,
+          "var_release": 0.9863703028418609,
+          "sd_noise": 0.05822869451474095,
+          "n_trials": 243,
+          "snr": 13.169231542700999,
+          "amp_max": 3.11
+        }
+      },
+      {
+        "bouton": 5,
+        "1mM": {
+          "mean": 0.036535267489711934,
+          "var_total": 0.029246450779660958,
+          "var_noise": 0.011384593284807532,
+          "var_release": 0.017861857494853424,
+          "sd_noise": 0.10669860957298147,
+          "n_trials": 243,
+          "snr": 0.34241559131772886,
+          "amp_max": 0.956
+        },
+        "4mM": {
+          "mean": 0.09810489711934156,
+          "var_total": 0.09522700326038036,
+          "var_noise": 0.010612163409367,
+          "var_release": 0.08461483985101337,
+          "sd_noise": 0.10301535521157514,
+          "n_trials": 243,
+          "snr": 0.9523327558095745,
+          "amp_max": 1.79
+        }
+      },
+      {
+        "bouton": 6,
+        "1mM": {
+          "mean": 0.11045045267489713,
+          "var_total": 0.10971584549567985,
+          "var_noise": 0.008769486407445713,
+          "var_release": 0.10094635908823414,
+          "sd_noise": 0.09364553597180013,
+          "n_trials": 243,
+          "snr": 1.1794524055920566,
+          "amp_max": 1.62
+        },
+        "4mM": {
+          "mean": 0.4456181069958848,
+          "var_total": 0.4663999291371573,
+          "var_noise": 0.004581987359775781,
+          "var_release": 0.4618179417773815,
+          "sd_noise": 0.06769037863519291,
+          "n_trials": 243,
+          "snr": 6.583182366248479,
+          "amp_max": 2.44
+        }
+      },
+      {
+        "bouton": 7,
+        "1mM": {
+          "mean": 0.0644291646090535,
+          "var_total": 0.08418625566814576,
+          "var_noise": 0.02589528428088465,
+          "var_release": 0.05829097138726111,
+          "sd_noise": 0.16092011770094083,
+          "n_trials": 243,
+          "snr": 0.4003798004224105,
+          "amp_max": 1.46
+        },
+        "4mM": {
+          "mean": 0.1306707818930041,
+          "var_total": 0.20338337309691948,
+          "var_noise": 0.0014293039965079845,
+          "var_release": 0.2019540691004115,
+          "sd_noise": 0.03780613702175858,
+          "n_trials": 243,
+          "snr": 3.4563378378965064,
+          "amp_max": 2.26
+        }
+      },
+      {
+        "bouton": 8,
+        "1mM": {
+          "mean": 0.05728493827160495,
+          "var_total": 0.07650119552869991,
+          "var_noise": 0.0028063998155494923,
+          "var_release": 0.07369479571315042,
+          "sd_noise": 0.05297546427875354,
+          "n_trials": 243,
+          "snr": 1.0813484893718954,
+          "amp_max": 2.36
+        },
+        "4mM": {
+          "mean": 0.19322304526748968,
+          "var_total": 0.37477813708208446,
+          "var_noise": 0.0006985508282578878,
+          "var_release": 0.3740795862538266,
+          "sd_noise": 0.026430112149930195,
+          "n_trials": 243,
+          "snr": 7.310716056420517,
+          "amp_max": 2.96
+        }
+      },
+      {
+        "bouton": 9,
+        "1mM": {
+          "mean": 0.038712304526748974,
+          "var_total": 0.05065333425641754,
+          "var_noise": 0.022202965761584446,
+          "var_release": 0.028450368494833095,
+          "sd_noise": 0.14900659636937033,
+          "n_trials": 243,
+          "snr": 0.25980262263548115,
+          "amp_max": 1.12
+        },
+        "4mM": {
+          "mean": 0.23371440329218107,
+          "var_total": 0.460234812097072,
+          "var_noise": 0.0012570087530694848,
+          "var_release": 0.4589778033440025,
+          "sd_noise": 0.03545431924419767,
+          "n_trials": 243,
+          "snr": 6.59198676704052,
+          "amp_max": 2.99
+        }
+      },
+      {
+        "bouton": 10,
+        "1mM": {
+          "mean": 0.09820352263374485,
+          "var_total": 0.10997193880115486,
+          "var_noise": 0.0048014348456848046,
+          "var_release": 0.10517050395547005,
+          "sd_noise": 0.06929238663579719,
+          "n_trials": 243,
+          "snr": 1.4172339473585378,
+          "amp_max": 1.63
+        },
+        "4mM": {
+          "mean": 0.17596707818930044,
+          "var_total": 0.33797962031533146,
+          "var_noise": 0.0006890437613812255,
+          "var_release": 0.3372905765539502,
+          "sd_noise": 0.026249643071501478,
+          "n_trials": 243,
+          "snr": 6.703598891229995,
+          "amp_max": 2.75
+        }
+      },
+      {
+        "bouton": 11,
+        "1mM": {
+          "mean": 0.36925773860082306,
+          "var_total": 0.32902739138834547,
+          "var_noise": 0.014007073211352163,
+          "var_release": 0.31502031817699333,
+          "sd_noise": 0.11835148166099216,
+          "n_trials": 243,
+          "snr": 3.120009428006408,
+          "amp_max": 2.59
+        },
+        "4mM": {
+          "mean": 0.15999999999999998,
+          "var_total": 0.3143802469135803,
+          "var_noise": 0.00032768146872258627,
+          "var_release": 0.3140525654448577,
+          "sd_noise": 0.018101974166443456,
+          "n_trials": 243,
+          "snr": 8.838814956249362,
+          "amp_max": 3.0
+        }
+      },
+      {
+        "bouton": 12,
+        "1mM": {
+          "mean": 0.0026919413919413927,
+          "var_total": 0.008092896052274952,
+          "var_noise": 0.0036271831383756655,
+          "var_release": 0.004465712913899286,
+          "sd_noise": 0.06022610014251019,
+          "n_trials": 273,
+          "snr": 0.04469725560133528,
+          "amp_max": 0.822
+        },
+        "4mM": {
+          "mean": 0.03688864468864468,
+          "var_total": 0.020285506134793165,
+          "var_noise": 0.004735900166109837,
+          "var_release": 0.015549605968683327,
+          "sd_noise": 0.06881787679164358,
+          "n_trials": 273,
+          "snr": 0.536032879949647,
+          "amp_max": 0.96
+        }
+      },
+      {
+        "bouton": 13,
+        "1mM": {
+          "mean": 0.05977205128205128,
+          "var_total": 0.06750637089615855,
+          "var_noise": 0.00308095842721507,
+          "var_release": 0.06442541246894348,
+          "sd_noise": 0.055506381860242614,
+          "n_trials": 273,
+          "snr": 1.0768500716286828,
+          "amp_max": 2.09
+        },
+        "4mM": {
+          "mean": 0.6632967032967033,
+          "var_total": 1.1978953588536005,
+          "var_noise": 0.0018366265658515744,
+          "var_release": 1.196058732287749,
+          "sd_noise": 0.04285588134493998,
+          "n_trials": 273,
+          "snr": 15.477378657970808,
+          "amp_max": 3.51
+        }
+      },
+      {
+        "bouton": 14,
+        "1mM": {
+          "mean": 0.18935872893772895,
+          "var_total": 0.16745533044852726,
+          "var_noise": 0.014492657460793087,
+          "var_release": 0.15296267298773417,
+          "sd_noise": 0.12038545369268285,
+          "n_trials": 273,
+          "snr": 1.5729369548344225,
+          "amp_max": 1.83
+        },
+        "4mM": {
+          "mean": 0.2926520146520147,
+          "var_total": 0.42293052879630744,
+          "var_noise": 0.0024622962943059478,
+          "var_release": 0.4204682325020015,
+          "sd_noise": 0.04962153055182748,
+          "n_trials": 273,
+          "snr": 5.897682143164704,
+          "amp_max": 2.88
+        }
+      },
+      {
+        "bouton": 15,
+        "1mM": {
+          "mean": 0.01507897435897436,
+          "var_total": 0.017762710124222786,
+          "var_noise": 0.0009513320105167116,
+          "var_release": 0.016811378113706074,
+          "sd_noise": 0.030843670509793603,
+          "n_trials": 273,
+          "snr": 0.48888391393580816,
+          "amp_max": 1.57
+        },
+        "4mM": {
+          "mean": 0.07292227106227107,
+          "var_total": 0.10651611952964081,
+          "var_noise": 0.001098979197004012,
+          "var_release": 0.1054171403326368,
+          "sd_noise": 0.03315085514740174,
+          "n_trials": 273,
+          "snr": 2.199710105155055,
+          "amp_max": 2.12
+        }
+      },
+      {
+        "bouton": 16,
+        "1mM": {
+          "mean": 0.24881813186813187,
+          "var_total": 0.35045999836171154,
+          "var_noise": 0.0028951285567115083,
+          "var_release": 0.347564869805,
+          "sd_noise": 0.05380639884541158,
+          "n_trials": 273,
+          "snr": 4.624322333538777,
+          "amp_max": 2.98
+        },
+        "4mM": {
+          "mean": 0.6962373626373627,
+          "var_total": 0.9762778757468904,
+          "var_noise": 0.009249356848660253,
+          "var_release": 0.9670285188982302,
+          "sd_noise": 0.0961735766656323,
+          "n_trials": 273,
+          "snr": 7.239383069405629,
+          "amp_max": 3.38
+        }
+      },
+      {
+        "bouton": 17,
+        "1mM": {
+          "mean": 0.011843298534798534,
+          "var_total": 0.012286492018168204,
+          "var_noise": 0.0026850961832950927,
+          "var_release": 0.009601395834873112,
+          "sd_noise": 0.05181791372966585,
+          "n_trials": 273,
+          "snr": 0.22855606647124088,
+          "amp_max": 1.49
+        },
+        "4mM": {
+          "mean": 0.24225260073260077,
+          "var_total": 0.18010587964854755,
+          "var_noise": 0.00332787355764454,
+          "var_release": 0.176778006090903,
+          "sd_noise": 0.05768772449702397,
+          "n_trials": 273,
+          "snr": 4.199378686623326,
+          "amp_max": 1.72
+        }
+      },
+      {
+        "bouton": 18,
+        "1mM": {
+          "mean": 0.1419305860805861,
+          "var_total": 0.23254180368903382,
+          "var_noise": 0.007555575527206858,
+          "var_release": 0.22498622816182695,
+          "sd_noise": 0.08692281361763929,
+          "n_trials": 273,
+          "snr": 1.6328346975158665,
+          "amp_max": 3.14
+        },
+        "4mM": {
+          "mean": 0.5272893772893772,
+          "var_total": 1.0994351433670113,
+          "var_noise": 0.001661850988087859,
+          "var_release": 1.0977732923789234,
+          "sd_noise": 0.04076580660416103,
+          "n_trials": 273,
+          "snr": 12.934599391332931,
+          "amp_max": 3.27
+        }
+      },
+      {
+        "bouton": 19,
+        "1mM": {
+          "mean": 0.33180192380952384,
+          "var_total": 0.42340782045064124,
+          "var_noise": 0.007691470337920862,
+          "var_release": 0.4157163501127204,
+          "sd_noise": 0.08770102814631572,
+          "n_trials": 273,
+          "snr": 3.7833299201004027,
+          "amp_max": 3.43
+        },
+        "4mM": {
+          "mean": 0.7002197802197803,
+          "var_total": 2.002213138509842,
+          "var_noise": 0.0004988124841123321,
+          "var_release": 2.0017143260257297,
+          "sd_noise": 0.022334110327307245,
+          "n_trials": 273,
+          "snr": 31.352033725903226,
+          "amp_max": 4.18
+        }
+      },
+      {
+        "bouton": 20,
+        "1mM": {
+          "mean": 0.04069312087912088,
+          "var_total": 0.03911885445663374,
+          "var_noise": 0.003986755264544003,
+          "var_release": 0.03513209919208973,
+          "sd_noise": 0.06314075755440382,
+          "n_trials": 273,
+          "snr": 0.6444826203432634,
+          "amp_max": 1.32
+        },
+        "4mM": {
+          "mean": 0.9478454212454213,
+          "var_total": 0.5407886139076064,
+          "var_noise": 0.015759756391997747,
+          "var_release": 0.5250288575156086,
+          "sd_noise": 0.12553786835850667,
+          "n_trials": 273,
+          "snr": 7.550274938065679,
+          "amp_max": 2.61
+        }
+      },
+      {
+        "bouton": 21,
+        "1mM": {
+          "mean": 0.05577967032967033,
+          "var_total": 0.08249969223029427,
+          "var_noise": 0.0017129542205128203,
+          "var_release": 0.08078673800978145,
+          "sd_noise": 0.04138785112219309,
+          "n_trials": 273,
+          "snr": 1.34773052519656,
+          "amp_max": 2.14
+        },
+        "4mM": {
+          "mean": 1.6134670329670329,
+          "var_total": 0.6949365453600611,
+          "var_noise": 0.006572812057430512,
+          "var_release": 0.6883637333026306,
+          "sd_noise": 0.081072881146722,
+          "n_trials": 273,
+          "snr": 19.901439422722056,
+          "amp_max": 3.3
+        }
+      },
+      {
+        "bouton": 22,
+        "1mM": {
+          "mean": 0.09701347985347987,
+          "var_total": 0.11793415493990529,
+          "var_noise": 0.004873806742425096,
+          "var_release": 0.11306034819748019,
+          "sd_noise": 0.06981265460090381,
+          "n_trials": 273,
+          "snr": 1.3896259984393131,
+          "amp_max": 2.02
+        },
+        "4mM": {
+          "mean": 1.949,
+          "var_total": 0.5442627326007327,
+          "var_noise": 0.013625144477187458,
+          "var_release": 0.5306375881235452,
+          "sd_noise": 0.11672679416992252,
+          "n_trials": 273,
+          "snr": 16.697108953089085,
+          "amp_max": 3.38
+        }
+      },
+      {
+        "bouton": 23,
+        "1mM": {
+          "mean": 0.04719604395604396,
+          "var_total": 0.046224790433433964,
+          "var_noise": 0.011360738035798523,
+          "var_release": 0.034864052397635445,
+          "sd_noise": 0.10658676294830668,
+          "n_trials": 273,
+          "snr": 0.4427946083598906,
+          "amp_max": 1.06
+        },
+        "4mM": {
+          "mean": 0.30061904761904756,
+          "var_total": 0.45375206732949597,
+          "var_noise": 0.002583552477494667,
+          "var_release": 0.4511685148520013,
+          "sd_noise": 0.05082865803358049,
+          "n_trials": 273,
+          "snr": 5.91436129241186,
+          "amp_max": 2.78
+        }
+      },
+      {
+        "bouton": 24,
+        "1mM": {
+          "mean": 0.19047223443223446,
+          "var_total": 0.2138590886686337,
+          "var_noise": 0.01830091385490174,
+          "var_release": 0.19555817481373197,
+          "sd_noise": 0.13528087024742907,
+          "n_trials": 273,
+          "snr": 1.4079761172726064,
+          "amp_max": 2.4
+        },
+        "4mM": {
+          "mean": 0.39772893772893775,
+          "var_total": 0.6544007030820218,
+          "var_noise": 0.0022273753365079367,
+          "var_release": 0.6521733277455138,
+          "sd_noise": 0.04719507746055659,
+          "n_trials": 273,
+          "snr": 8.42733944151995,
+          "amp_max": 3.22
+        }
+      },
+      {
+        "bouton": 25,
+        "1mM": {
+          "mean": 0.07368674725274726,
+          "var_total": 0.05886287222130242,
+          "var_noise": 0.010440953076407949,
+          "var_release": 0.048421919144894465,
+          "sd_noise": 0.10218098197026661,
+          "n_trials": 273,
+          "snr": 0.7211395489836767,
+          "amp_max": 1.35
+        },
+        "4mM": {
+          "mean": 0.3008498168498169,
+          "var_total": 0.394137058031102,
+          "var_noise": 0.0020050069591702555,
+          "var_release": 0.3921320510719317,
+          "sd_noise": 0.0447773040632222,
+          "n_trials": 273,
+          "snr": 6.718801480880569,
+          "amp_max": 2.56
+        }
+      },
+      {
+        "bouton": 26,
+        "1mM": {
+          "mean": 0.024874468864468865,
+          "var_total": 0.022792709517025587,
+          "var_noise": 0.0026817829408632876,
+          "var_release": 0.0201109265761623,
+          "sd_noise": 0.051785933812795996,
+          "n_trials": 273,
+          "snr": 0.48033253497733647,
+          "amp_max": 1.23
+        },
+        "4mM": {
+          "mean": 2.0107179487179483,
+          "var_total": 0.5289788178829716,
+          "var_noise": 0.01014970273612956,
+          "var_release": 0.518829115146842,
+          "sd_noise": 0.10074573309142953,
+          "n_trials": 273,
+          "snr": 19.958343515086305,
+          "amp_max": 4.34
+        }
+      },
+      {
+        "bouton": 27,
+        "1mM": {
+          "mean": 0.0605602783882784,
+          "var_total": 0.06725551561609834,
+          "var_noise": 0.012902399306427512,
+          "var_release": 0.05435311630967083,
+          "sd_noise": 0.11358872878251394,
+          "n_trials": 273,
+          "snr": 0.533153940865312,
+          "amp_max": 1.59
+        },
+        "4mM": {
+          "mean": 0.23603655677655683,
+          "var_total": 0.29279043818155087,
+          "var_noise": 0.0028523973588803287,
+          "var_release": 0.28993804082267055,
+          "sd_noise": 0.053407839863453835,
+          "n_trials": 273,
+          "snr": 4.419511393458791,
+          "amp_max": 3.24
+        }
+      }
+    ]
+  },
+  "STEP2_ca_sweep_lever": {
+    "measured": true,
+    "n_boutons": 27,
+    "mean_rises_1to4mM": 26,
+    "var_rises_1to4mM": 26,
+    "median_mean_ratio_4_over_1": 4.553533136942734,
+    "interpretation": "Raising [Ca2+] raises per-vesicle release probability while release-site number n and quantal size q are biophysically Ca-invariant; so a within-synapse Ca sweep moves (mean, variance) along the SAME binomial parabola at FIXED (n,q) - the lever that separates n from Pr.  Both mean and variance rise in ~all boutons, confirming the lever is present in the real data."
+  },
+  "STEP3_degeneracy_electrical_vs_optical": {
+    "electrical_single_condition": {
+      "example_bouton": 19,
+      "VM2": 4.082567253641822,
+      "family": [
+        {
+          "N": 1,
+          "pves": 0.19675096267215508,
+          "q": 3.558914125297329
+        },
+        {
+          "N": 2,
+          "pves": 0.1091091461020335,
+          "q": 3.208804235187439
+        },
+        {
+          "N": 3,
+          "pves": 0.07548479110161832,
+          "q": 3.092100938484142
+        },
+        {
+          "N": 4,
+          "pves": 0.05770250878156772,
+          "q": 3.033749290132494
+        },
+        {
+          "N": 6,
+          "pves": 0.03922275633499765,
+          "q": 2.975397641780845
+        },
+        {
+          "N": 8,
+          "pves": 0.029708378372753842,
+          "q": 2.9462218176050214
+        },
+        {
+          "N": 12,
+          "pves": 0.020003677858727146,
+          "q": 2.9170459934291966
+        }
+      ],
+      "n_identified": false,
+      "note": "all N fit {M,V} equally -> electrical mean+variance alone does NOT identify n",
+      "verdict": "DEGENERATE - single electrical {M,V} fits all N (n not identified)"
+    },
+    "optical_twopoint_mpfa": {
+      "n_physical_of_27": 7,
+      "corr_N_with_published": 0.5203223756932016,
+      "q_slope_corr_with_published": 0.018740064204809413,
+      "q_slope_median": 0.8736153834107984,
+      "published_q_median": 0.84,
+      "verdict": "The within-synapse Ca sweep adds a 2nd (M,V) point that pins the quantal-size SCALE (population-median q matches published) but only weakly constrains n (physical for a minority of boutons; per-bouton N corr modest) - the 1 mM point sits near the origin at low SNR, so curvature (n) is under-determined."
+    },
+    "optical_ml_histogram": {
+      "subset": [
+        1,
+        9,
+        14,
+        21,
+        26
+      ],
+      "fits": [
+        {
+          "N": 1,
+          "q": 1.5999999999999996,
+          "cvq": 0.4,
+          "pves_1mM": 0.09127717165279763,
+          "pves_4mM": 0.36298763881204676,
+          "bouton": 1,
+          "published_N": 3
+        },
+        {
+          "N": 1,
+          "q": 1.5999999999999996,
+          "cvq": 0.4,
+          "pves_1mM": 0.04218433378590281,
+          "pves_4mM": 0.11924439820812825,
+          "bouton": 9,
+          "published_N": 8
+        },
+        {
+          "N": 2,
+          "q": 1.1999999999999997,
+          "cvq": 0.4,
+          "pves_1mM": 0.0967760098686238,
+          "pves_4mM": 0.10391171713520068,
+          "bouton": 14,
+          "published_N": 3
+        },
+        {
+          "N": 1,
+          "q": 1.5999999999999996,
+          "cvq": 0.4,
+          "pves_1mM": 0.05542000760026988,
+          "pves_4mM": 0.8841055185857333,
+          "bouton": 21,
+          "published_N": 6
+        },
+        {
+          "N": 3,
+          "q": 0.7999999999999999,
+          "cvq": 0.4,
+          "pves_1mM": 0.015320991852749941,
+          "pves_4mM": 0.8304463636978885,
+          "bouton": 26,
+          "published_N": 9
+        }
+      ],
+      "n_underestimating_published_N": 5,
+      "verdict": "Amplitude-only ML histogram deconvolution collapses toward small N / large q (underestimates published N on the tested boutons) - the n x Pr x q degeneracy REAPPEARS in the optical amplitude domain.  The authors' published N leans on ADDITIONAL super-resolution SPATIAL localization of release sites (Fig 2), which is the genuinely orthogonal, model-light n channel."
+    },
+    "headline": "The direct optical channel REDUCES but does NOT ELIMINATE the n x Pr degeneracy: it supplies per-synapse variance, quantal size q, and a within-synapse Pr-vs-Ca lever that electrical mean+variance alone cannot, yet recovering release-site number n still requires spatial super-resolution or strong model assumptions."
+  },
+  "STEP4_published_fit_crossref": {
+    "label": "MODEL-INFERRED by the authors (cross-reference ONLY, not ground truth)",
+    "summary": {
+      "n_boutons": 27,
+      "N_range": [
+        1,
+        9
+      ],
+      "median_pves_1mM": 0.08,
+      "median_pves_4mM": 0.79,
+      "pves_rises_with_Ca": true,
+      "median_q": 0.84
+    },
+    "per_bouton": [
+      {
+        "bouton": 1,
+        "N": 3,
+        "pves_1mM": 0.11,
+        "pves_4mM": 0.84,
+        "q": 0.89
+      },
+      {
+        "bouton": 2,
+        "N": 2,
+        "pves_1mM": 0.14,
+        "pves_4mM": 0.99,
+        "q": 1.44
+      },
+      {
+        "bouton": 3,
+        "N": 2,
+        "pves_1mM": 0.11,
+        "pves_4mM": 0.55,
+        "q": 0.63
+      },
+      {
+        "bouton": 4,
+        "N": 3,
+        "pves_1mM": 0.2,
+        "pves_4mM": 0.94,
+        "q": 0.85
+      },
+      {
+        "bouton": 5,
+        "N": 2,
+        "pves_1mM": 0.07,
+        "pves_4mM": 0.17,
+        "q": 0.6
+      },
+      {
+        "bouton": 6,
+        "N": 4,
+        "pves_1mM": 0.09,
+        "pves_4mM": 0.45,
+        "q": 0.73
+      },
+      {
+        "bouton": 7,
+        "N": 3,
+        "pves_1mM": 0.04,
+        "pves_4mM": 0.89,
+        "q": 0.75
+      },
+      {
+        "bouton": 8,
+        "N": 2,
+        "pves_1mM": 0.09,
+        "pves_4mM": 0.89,
+        "q": 1.26
+      },
+      {
+        "bouton": 9,
+        "N": 8,
+        "pves_1mM": 0.02,
+        "pves_4mM": 0.71,
+        "q": 0.55
+      },
+      {
+        "bouton": 10,
+        "N": 2,
+        "pves_1mM": 0.09,
+        "pves_4mM": 0.97,
+        "q": 1.18
+      },
+      {
+        "bouton": 11,
+        "N": 4,
+        "pves_1mM": 0.12,
+        "pves_4mM": 0.94,
+        "q": 0.65
+      },
+      {
+        "bouton": 12,
+        "N": 1,
+        "pves_1mM": 0.01,
+        "pves_4mM": 0.37,
+        "q": 0.5
+      },
+      {
+        "bouton": 13,
+        "N": 4,
+        "pves_1mM": 0.07,
+        "pves_4mM": 0.98,
+        "q": 0.84
+      },
+      {
+        "bouton": 14,
+        "N": 3,
+        "pves_1mM": 0.07,
+        "pves_4mM": 0.66,
+        "q": 0.84
+      },
+      {
+        "bouton": 15,
+        "N": 2,
+        "pves_1mM": 0.07,
+        "pves_4mM": 0.15,
+        "q": 1.53
+      },
+      {
+        "bouton": 16,
+        "N": 4,
+        "pves_1mM": 0.33,
+        "pves_4mM": 0.55,
+        "q": 1.06
+      },
+      {
+        "bouton": 17,
+        "N": 3,
+        "pves_1mM": 0.03,
+        "pves_4mM": 0.35,
+        "q": 0.63
+      },
+      {
+        "bouton": 18,
+        "N": 3,
+        "pves_1mM": 0.18,
+        "pves_4mM": 0.99,
+        "q": 1.19
+      },
+      {
+        "bouton": 19,
+        "N": 6,
+        "pves_1mM": 0.05,
+        "pves_4mM": 0.98,
+        "q": 1.21
+      },
+      {
+        "bouton": 20,
+        "N": 3,
+        "pves_1mM": 0.08,
+        "pves_4mM": 0.73,
+        "q": 0.72
+      },
+      {
+        "bouton": 21,
+        "N": 6,
+        "pves_1mM": 0.02,
+        "pves_4mM": 0.46,
+        "q": 0.84
+      },
+      {
+        "bouton": 22,
+        "N": 3,
+        "pves_1mM": 0.16,
+        "pves_4mM": 0.99,
+        "q": 0.94
+      },
+      {
+        "bouton": 23,
+        "N": 5,
+        "pves_1mM": 0.02,
+        "pves_4mM": 0.69,
+        "q": 0.64
+      },
+      {
+        "bouton": 24,
+        "N": 3,
+        "pves_1mM": 0.12,
+        "pves_4mM": 0.91,
+        "q": 0.91
+      },
+      {
+        "bouton": 25,
+        "N": 3,
+        "pves_1mM": 0.1,
+        "pves_4mM": 0.94,
+        "q": 0.62
+      },
+      {
+        "bouton": 26,
+        "N": 9,
+        "pves_1mM": 0.02,
+        "pves_4mM": 0.61,
+        "q": 0.52
+      },
+      {
+        "bouton": 27,
+        "N": 1,
+        "pves_1mM": 0.08,
+        "pves_4mM": 0.79,
+        "q": 1.33
+      }
+    ]
+  },
+  "STEP5_optical_assumptions": {
+    "label": "optical is NOT assumed immune - characterized",
+    "detection_threshold_sensitivity": {
+      "sweep": {
+        "k=2.0": {
+          "median_failfrac_1mM": 0.8864468864468864,
+          "median_failfrac_4mM": 0.7948717948717948
+        },
+        "k=2.5": {
+          "median_failfrac_1mM": 0.9010989010989011,
+          "median_failfrac_4mM": 0.7948717948717948
+        },
+        "k=3.0": {
+          "median_failfrac_1mM": 0.9135802469135802,
+          "median_failfrac_4mM": 0.7948717948717948
+        }
+      },
+      "median_1mM_failfrac_range_over_thresholds": 0.02713336046669379,
+      "note": "failure fraction (hence any threshold-based Pr) moves with the chosen detection threshold - NOT a model-free quantity"
+    },
+    "snr": {
+      "median_snr_1mM": 1.0768500716286828,
+      "min_snr_1mM": 0.04469725560133528,
+      "median_snr_4mM": 7.310716056420517,
+      "n_boutons_snr_below_2_at_1mM": 23,
+      "note": "at 1 mM / low Pr most boutons have SNR<2: single-vesicle successes are buried in iGluSnFR noise, so failure counts OVER-estimate at low Ca"
+    },
+    "saturation": {
+      "median_amp_max_4mM": 2.99,
+      "median_p95_over_mean_4mM": 5.32155609586662,
+      "note": "iGluSnFR can saturate for large multi-vesicular events at 4 mM; the upper tail of the amplitude distribution (and hence q / high-Ca pves) carries a saturation-dependent ceiling, not characterized away here"
+    },
+    "model_dependence": "n/pves/q from ANY of the above estimators assume binomial independent release + a fixed/parametrised quantal CV + a detection threshold; these are the SAME assumption classes SYNSNN03 showed can fail.  Optical reduces dependence on the ELECTRICAL binomial-variance inference; it does not eliminate modeling assumptions.",
+    "reanalysis_grade": true
+  },
+  "measured_vs_inferred": {
+    "directly_measured": [
+      "per-bouton mean",
+      "noise-corrected variance",
+      "SNR",
+      "amplitude histograms",
+      "matched-noise distribution",
+      "failure counts at stated threshold",
+      "Ca-sweep direction (mean/var up)"
+    ],
+    "model_inferred": [
+      "release-site number n",
+      "per-vesicle pves",
+      "quantal size q"
+    ],
+    "simulated_elsewhere_not_here": [
+      "SYNSNN03 electrical calibration-failure numbers (synthetic ground truth)"
+    ],
+    "no_biological_parameter_recovery_claimed": true,
+    "reanalysis_not_independent_reconstruction": true
+  },
+  "comparison_synsnn03": {
+    "electrical_variance_alone": "SYNSNN03: electrical MPFA/variance recovery of (n,Pr) is fragile/OVERCONFIDENT under correlated release, low SNR, Pr heterogeneity; single-condition {M,V} cannot identify n at all.",
+    "what_optical_adds": "(1) per-SYNAPSE variance (electrical EPSC pools many synapses); (2) direct quantal SIZE q from the amplitude distribution (electrical needs q externally assumed); (3) a WITHIN-synapse Pr-vs-Ca lever at fixed (n,q) - the 2nd Pr state the Allen electrical tier lacks.",
+    "what_optical_does_NOT_fix": "release-site number n is still weakly identified from optical AMPLITUDE statistics alone (2-point MPFA physical for a minority; ML histogram collapses) - n-recovery leans on orthogonal SPATIAL super-resolution; and optical carries its own threshold/SNR/saturation/model dependencies (STEP5).",
+    "verdict": "The direct optical + Ca-sweep channel is MORE INDEPENDENT and genuinely constrains variance, q and Pr-vs-Ca beyond electrical mean+variance - REDUCING the degeneracy - but it is NOT immune and does NOT by itself cleanly separate n from Pr.  Consistent with the owner correction and MEASUREMENT_DESIGN_FEASIBILITY."
+  },
+  "provenance": {
+    "no_data_committed": true,
+    "reanalysis_grade": true,
+    "in_silico_or_reanalysis_not_biological_truth": true,
+    "optical_assumptions_characterized_not_assumed_immune": true,
+    "measured_vs_inferred_distinguished": true
+  }
+}

@@ -336,7 +336,7 @@ reference parity precedes multi-GPU optimization.
 
 ## 11. Evaluation Scorecard
 
-Implemented in `obri.experiments.scorecard`. Categories: Scientific,
+Implemented in `projectv.experiments.scorecard`. Categories: Scientific,
 Engineering, Embodiment, Learning/AI, Human reconstruction.
 
 ## 12. Risk Register

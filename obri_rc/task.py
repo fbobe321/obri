@@ -13,7 +13,7 @@ from dataclasses import replace
 import numpy as np
 
 from obri_rc import scoring
-from obri.generative import reconstruct as rc
+from projectv.generative import reconstruct as rc
 
 
 class Task(ABC):
@@ -111,7 +111,7 @@ class LearningTask(Task):
     modality = "pooled BOLD (learned target isolated), learning experiences"
 
     def __init__(self, task_id="OBRI-RC-T3-001", seed=0, dt=10.0, noise=0.06):
-        from obri.generative.plastic import make_learning_reference
+        from projectv.generative.plastic import make_learning_reference
         self.task_id = task_id; self.dt = dt; self.noise = noise
         self.pool = np.array([[1.0, 0.0, 0.0], [0.0, 0.0, 1.0]])   # ch0=pop0, ch1=pop2 (learned)
         self.learn_pair = (0, 2)
@@ -130,7 +130,7 @@ class LearningTask(Task):
                                self._block(np.zeros(3), rest_ms), self._block(pa, 1500)])
 
     def _bold(self, params, stim, noise=0.0, seed=0):
-        from obri.generative.plastic import simulate_plastic
+        from projectv.generative.plastic import simulate_plastic
         E = simulate_plastic(params, stim, self.dt, record_M=False)["E"]
         return rc.to_bold(E, self.dt, tr=1.0, noise=noise, seed=seed, pool=self.pool)
 

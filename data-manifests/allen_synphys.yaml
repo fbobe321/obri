@@ -1,0 +1,149 @@
+# Provenance manifest for EXP-SYNPHYS01 (projectv.provenance.Manifest shape).
+# Allen Institute Synaptic Physiology summary DB - SMALL tier.
+# The raw .sqlite is gitignored (.research_data/) and is NEVER committed.
+description: >
+  Allen Institute Synaptic Physiology (aisynphys) r2.1 SMALL released SQLite subset.
+  Multipatch (up to 8 cells) paired recordings of mouse + human cortical slices:
+  MEASURED postsynaptic response amplitudes (psp/psc from curve-fits of averaged
+  responses), short-term plasticity (PPR, STP induction/recovery - measured amplitude
+  ratios), latency, and connection probability between transcriptomically/
+  morphologically identified cell pairs. Used by EXP-SYNPHYS01 to test whether MEASURED
+  functional physiology explains synaptic FUNCTION (connection strength = aggregate
+  paired-connection psp_amplitude) beyond anatomical + molecular (cre cell-type) proxies.
+  HONESTY: psp_amplitude is the AGGREGATE paired-connection strength (possibly
+  multi-contact) - NOT an individual synapse weight. Mouse + human cortical SLICE,
+  standardized conditions, connected-pair-sampled -> a mechanism result, not whole-
+  individual reconstruction, not memory/identity; persistent individual state across
+  time is NOT addressable with this data.
+  Reproduced key counts (director-verified): pair=123506, synapse=3297,
+  psp_amplitude non-null=2099, cre_type subclasses=23, clean analysis set=2081
+  (psp + both cre_type + distance), spanning 1047 experiments (1410 experiments span
+  all 3297 synapses). Structure set (both cre_type + distance)=93378 pairs, 3273 connected.
+artifacts:
+  - name: synphys_r2.1_small
+    kind: dataset
+    source: https://allen-synphys.s3-us-west-2.amazonaws.com/synphys_r2.1_small.sqlite
+    version: r2.1 (schema 22); aisynphys @ git 545a990, neuroanalysis @ fab9758
+    size_bytes: 176771072
+    sha256: 7372499fdd874f057565080d5769baaf2659ef39d9f3bc3c7147dd1e1c280a53
+    local_path: .research_data/synphys/synphys_r2.1_small.sqlite
+    disposition: downloaded (small subset; gitignored - NEVER committed)
+    transformations: []
+    notes: >
+      CC-BY; Allen Institute Terms of Use (open, citation required); no DUA.
+      Primary citations: Campagnola et al. 2022, Science, 10.1126/science.abj5861
+      (connectivity + strength by subclass - the published proxy baseline B1 cites this);
+      Seeman et al. 2018, eLife, 10.7554/eLife.37349. Full DB ~249 GB (not downloaded);
+      medium ~10.36 GB. EXP-SYNPHYS01 uses only the small summary tables
+      (pair, synapse, cell, dynamics, experiment) - no per-trial download.
+    recorded_at: '2026-11-19T00:00:00+00:00'
+  - name: result_synphys01
+    kind: derived
+    source: derived from synphys_r2.1_small via experiments/EXP-SYNPHYS01/exp_synphys01.py
+    version: EXP-SYNPHYS01 (seed=0)
+    size_bytes: null
+    sha256: ''
+    local_path: experiments/EXP-SYNPHYS01/result_synphys01.json
+    disposition: committed (small JSON of held-out metrics + CIs; no raw data)
+    transformations:
+      - 5-fold experiment-grouped CV; held-out R^2 + Spearman with experiment-level
+        bootstrap 95% CIs for B0/B1/B2/M1/M1_psc_ref on log10|psp_amplitude|.
+      - Connection-probability (has_synapse ~ cell-type-pair + distance) AUC over 93378
+        cre+distance pairs, experiment-grouped, with bootstrap CI.
+    notes: Contains only aggregate metrics; commits NO measured data.
+    recorded_at: '2026-11-19T00:00:00+00:00'
+  - name: result_synsnn01
+    kind: derived
+    source: derived from synphys_r2.1_small via experiments/EXP-SYNSNN01/exp_synsnn01.py
+    version: EXP-SYNSNN01 (seed=0)
+    size_bytes: null
+    sha256: ''
+    local_path: experiments/EXP-SYNSNN01/result_synsnn01.json
+    disposition: committed (small JSON of held-out metrics + checkpoint/identifiability summaries; no raw data)
+    transformations:
+      - >
+        STEP 0 suitability gate: reproduced counts (synapse_model=2126, dynamics=3287);
+        confirmed ML release/STP params 100% populated; FLAGGED that per-connection CI
+        columns (confidence_intervals / marginal_distributions / ml_sites_pr_ratio_ci /
+        ml_strength_ci / ml_quanta_per_spike_ci) are the literal string 'null' in small-tier
+        and dynamics.stp_all_stimuli is empty '[]' -> scope reduced to measured SCALAR STP.
+      - >
+        STEP 1: held-out MEASURED stp_recovery_250ms (and stp_induction_50hz) prediction,
+        experiment-grouped 5-fold CV, experiment-bootstrap 95% CIs; B0/B1(cell-type-pair proxy)/
+        B2(static)/M_obs(measured PPR+induction)/M_release(ML release params)/M_mlpred(upper ref);
+        measured-vs-proxy paired-bootstrap CI separation.
+      - >
+        STEP 2: measured-param Tsodyks-Markram synapse; 50Hz+recovery protocol; checkpoint =
+        persistent params + temporary {u,x}; fresh-process reload; restored-vs-reset-vs-static
+        normalized-RMSE; persistent-param bit-exact serialization round-trip (200 connections).
+      - >
+        STEP 3: n_release_sites x release-probability degeneracy via ml_sites_pr_ratio (= n/Pr,
+        3.5 orders of magnitude); product-identified-vs-factors-degenerate; structural
+        identifiability (R^2 of measured STP observables -> each ML param); missing-information list.
+      - >
+        STEP 4: bounded adaptive-LIF SNN with measured delays/strengths/STP; whole-network-state
+        checkpoint round-trip. Labeled MECHANISM-COMPOSITION DEMO - NOT a validated reconstruction.
+    notes: >
+      Contains only aggregate metrics + mechanism-checkpoint summaries; commits NO measured data.
+      HONESTY: measured aggregate paired-connection physiology != a single synapse's authentic
+      weight; ml_* params are max-likelihood FITS WITH UNCERTAINTY; cortical SLICE; NO LTP /
+      neuromodulation / NMDA-nonlinearity / in-vivo network-behavioral ground truth; NO memory/
+      identity claim. Answers the owner's question: measured physiology gives a bounded,
+      CI-separated-but-modest more-faithful FUNCTIONAL (held-out STP) reconstruction and a faithful
+      MECHANISM checkpoint, but NOT a faithful individual reconstruction (named gaps remain).
+    recorded_at: '2026-11-19T00:00:00+00:00'
+  - name: result_synsnn02
+    kind: derived
+    source: derived from synphys_r2.1_small via experiments/EXP-SYNSNN02/exp_synsnn02.py
+    version: EXP-SYNSNN02 (seed=0)
+    size_bytes: null
+    sha256: ''
+    local_path: experiments/EXP-SYNSNN02/result_synsnn02.json
+    disposition: committed (small JSON of aggregate identifiability/divergence metrics; no raw data)
+    transformations:
+      - >
+        STEP 0 gate: reproduced the n_release_sites x release-probability degeneracy
+        (ml_sites_pr_ratio = n/Pr spans 1->3200, log10 span 3.51); verified the candidate
+        'additional measurement' IS populated in small-tier - measured dynamics.variability_*
+        columns (resting_state 1596, second_pulse_50hz 1540, stp_induced_state_50hz 1573,
+        change_initial_50hz 1343, change_induction_50hz 1328) and ml_mini_amplitude_cv 100%% (2126).
+      - >
+        STEP 1: constructed a FAMILY of stochastic binomial-quantal + shared-STP-shape synapse
+        configs at FIXED product n*Pr and fixed quantal size, spanning sites_pr_ratio 1->3249
+        (3.51 orders, 12 configs); OUTPUT-EQUIVALENT at baseline by construction (analytic means
+        identical; empirical within 4-sigma Monte-Carlo noise, N=6000 trials/config); baseline
+        mean/PPR a negative control (separability R^2 ~ 0).
+      - >
+        STEP 2: predeclared separability = Spearman rho^2 of a config statistic vs
+        log10(sites_pr_ratio). (a) trial-to-trial quantal CV/variance SEPARATES (resting-CV R^2=0.945,
+        extreme-config block-CV Cohen d=5.72, AUC 0.76); (b) novel-frequency MEAN does NOT separate in
+        the phenomenological model (R^2<=0.13, honest null) but DOES in a release-dependent depletion
+        variant (R^2 0.78-1.0) - model-dependent; (c) recovery-interval MEAN does not separate, CV does
+        (R^2 0.67-0.81). Variance-mean (MPFA) analysis recovers n (Spearman 0.99, log-R^2 0.94).
+      - >
+        STEP 3: minimum distinguishing measurement = resting-state quantal CV / variance-mean (MPFA)
+        analysis; concrete record-many-single-trials protocol; record+stimulate (Neuralink-alignment)
+        mapping stated as a HYPOTHESIS needing biological validation.
+      - >
+        STEP 4: real-data identifiability - experiment-grouped 5-fold CV R^2 of log10(n_sites) and Pr
+        from mean-STP features ALONE vs mean-STP + REAL measured variance features (variability_* +
+        ml_mini_amplitude_cv), n=1082 connections / 656 experiments. Adding real variance raises R^2
+        for n_sites (0.175->0.259, dR^2 +0.084) and Pr (0.130->0.212, dR^2 +0.082) - degeneracy
+        REDUCED, not abolished.
+    notes: >
+      Contains only aggregate identifiability/divergence metrics; commits NO measured data.
+      HONESTY: IN-SILICO structural-identifiability analysis of a MODEL given the observations - shows
+      which MODEL configurations are distinguishable by which measurement, NOT proof about real
+      individual synapses. Output-vs-internal-state = the output-vs-MECHANISM distinction; NO recovered
+      biology, authentic weight, memory, or identity claim. ml_* are max-likelihood FITS; variability_*
+      are measured summary statistics; cortical SLICE, aggregate paired-connection. Neuralink-relevance
+      = HYPOTHESIS requiring independent biological validation. Negatives preserved (novel-frequency
+      MEAN does not separate output-equivalent configs; frequency-mean divergence is model-dependent).
+      Answers the owner's question: output-equivalent configs ARE distinguishable from internally-
+      distinct ones, but only by response VARIANCE (quantal CV / variance-mean / MPFA), not by probing
+      with novel-input mean responses - and real measured variance confirms it helps on real connections.
+    recorded_at: '2026-11-19T00:00:00+00:00'
+license: CC-BY (Allen Institute Terms of Use; citation required)
+citations:
+  - Campagnola et al. 2022, Science, 10.1126/science.abj5861
+  - Seeman et al. 2018, eLife, 10.7554/eLife.37349

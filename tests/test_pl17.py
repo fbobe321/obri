@@ -47,7 +47,7 @@ def _small_pool():
 
 
 def test_weightsign_recovers_at_davidson_N_with_nominal_fpr():
-    from obri.circuits.plastic_synapse import PlasticityParams
+    from projectv.circuits.plastic_synapse import PlasticityParams
     u, a, rng = _small_pool()
     params = PlasticityParams(seed=0)
     B = 800
@@ -61,7 +61,7 @@ def test_weightsign_recovers_at_davidson_N_with_nominal_fpr():
 
 
 def test_weightsign_blind_spot_noisy_weight_inflates_fpr():
-    from obri.circuits.plastic_synapse import PlasticityParams
+    from projectv.circuits.plastic_synapse import PlasticityParams
     u, a, rng = _small_pool()
     params = PlasticityParams(seed=0)
     B = 800

@@ -33,7 +33,7 @@ contact-count matrices extracted from `2023_03_23_connectivity_630_final.parquet
 | DAN (reinforcement) | `DAN` | 298 | DAN→KC | 41,283 |
 
 The MB sub-circuit is small (~5k KC, 83 MBON, 298 DAN) → simulates in <1 s on CPU; the full
-127k-neuron brain is never run. (`obri/circuits/mushroom_body.py :: extract_circuit`.)
+127k-neuron brain is never run. (`projectv/circuits/mushroom_body.py :: extract_circuit`.)
 
 ## 2. The plasticity rule (dopamine-gated associative depression)
 A vectorised **rate model** on the extracted wiring:
@@ -111,6 +111,6 @@ protocols; and compare MBON-valence readout against published behavioural-learni
 .venv/bin/python experiments/EXP-FLY16/run_mb_learning.py
 .venv/bin/python -m pytest tests/test_mushroom_body.py -q
 ```
-Circuit + model: `obri/circuits/mushroom_body.py` · experiment:
+Circuit + model: `projectv/circuits/mushroom_body.py` · experiment:
 `experiments/EXP-FLY16/run_mb_learning.py` · results JSON:
 `experiments/EXP-FLY16/results_mb_learning.json`.

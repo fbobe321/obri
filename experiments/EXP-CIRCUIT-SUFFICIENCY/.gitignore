@@ -1,0 +1,4 @@
+*_store/
+*pilot_store*/
+__pycache__/
+_rnn_bench_lastrun.txt

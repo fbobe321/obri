@@ -43,9 +43,9 @@ sys.path.insert(0, ROOT)
 RES = os.path.join(ROOT, "results", "fly")
 os.makedirs(RES, exist_ok=True)
 
-from obri.living import calcium_obs as co    # noqa: E402
-from obri.living import fly_atlas as fa       # noqa: E402
-from obri.living import fly_nwb as fn         # noqa: E402
+from projectv.living import calcium_obs as co    # noqa: E402
+from projectv.living import fly_atlas as fa       # noqa: E402
+from projectv.living import fly_nwb as fn         # noqa: E402
 
 SPIKES = os.path.join(RES, "sugarR_bounded_n2.parquet")
 T_RUN = 1.0

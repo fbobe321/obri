@@ -1,0 +1,24 @@
+{
+  "n_synapses": 2325,
+  "n_pulses": 80916,
+  "mean_pulses_per_synapse": 34.8,
+  "sigma2_between_biological": 0.7442,
+  "sigma2_within_trial_noise": 0.9745,
+  "ICC_single_trial": 0.433,
+  "reliability_of_per_synapse_mean_at_nbar": 0.9637,
+  "reliability_of_psp_amplitude_est_n464": 0.9637,
+  "consistency_logcorr_firstpulse_vs_psp_amplitude": 0.905,
+  "recontextualization": {
+    "weight_celltype_heldout_R2_on_log_amp": 0.071,
+    "ceiling_for_well_averaged_psp": 0.9637,
+    "fraction_of_reproducible_variance_explained_by_celltype": 0.0737,
+    "residual_is_measurement_noise_fraction": 0.0363,
+    "residual_is_biological_unexplained_fraction": 0.8927
+  },
+  "caveats": [
+    "ic/current-clamp only; recovered first pulse (pulse_number=0, prev_dt>0.5s)",
+    "detectable synapses only (ceiling for detectable connections)",
+    "R2/ceiling is a back-of-envelope BOUND (R2 is high-n psp-fit held-out-by-experiment; ICC is finite-n within/between) - not an exact partition",
+    "mammalian, mechanism-testing"
+  ]
+}

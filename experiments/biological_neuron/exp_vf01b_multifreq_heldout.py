@@ -33,8 +33,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from obri.synapses import stp_models as sm                   # noqa: E402
-from obri.experiments import ExperimentRegistry, Scorecard   # noqa: E402
+from projectv.synapses import stp_models as sm                   # noqa: E402
+from projectv.experiments import ExperimentRegistry, Scorecard   # noqa: E402
 
 DATA = os.path.join(ROOT, "data", "raw", "aisynphys", "measured_synapses_expanded.json")
 TRAIN_HZ = 50.0

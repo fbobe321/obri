@@ -133,7 +133,7 @@ statistics** — use for frequency/timing dependence; never as raw traces, never
 dt −25…+25 ms at 0.1/20/50 Hz; its originating figure/paper is unconfirmed from the repo alone.
 Logged in `measured_plasticity.json` under `uncertain`, flagged, not used for validation.
 
-Manifest: `data-manifests/plasticity.yaml` (loads via `obri.provenance.Manifest.load`;
+Manifest: `data-manifests/plasticity.yaml` (loads via `projectv.provenance.Manifest.load`;
 `verify_all()` passes). Raw files live under `data/raw/plasticity/` (gitignored); the measured
 values above are committed here so provenance survives.
 

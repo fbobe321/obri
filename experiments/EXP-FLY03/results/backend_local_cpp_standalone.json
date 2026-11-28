@@ -1,0 +1,62 @@
+{
+  "exp": "EXP-FLY03/FLY04",
+  "device": "cpp_standalone",
+  "host": "local",
+  "hostname": "node-cpu",
+  "brian2": "2.10.1",
+  "python": "3.12.3",
+  "release": "630",
+  "n_neurons": 127400,
+  "n_weighted_edges": 14687178,
+  "n_run": 3,
+  "t_run_s": 1.0,
+  "sim_seconds_total": 3.0,
+  "activation": {
+    "sugar_neurons": 21,
+    "r_poi_hz": 150.0
+  },
+  "total_spikes": 41517,
+  "mean_spikes_per_trial": 13839.0,
+  "wall_s_total": 34.12,
+  "build_s_total": 2.74,
+  "run_s_total": 30.49,
+  "wall_s_per_trial": 11.37,
+  "run_s_per_trial": 10.16,
+  "realtime_factor_run": 0.0984,
+  "realtime_factor_wall": 0.0879,
+  "peak_rss_gb_self": 3.18,
+  "peak_rss_gb_children": 3.18,
+  "peak_rss_gb": 3.18,
+  "per_trial": [
+    {
+      "trial": 0,
+      "total_spikes": 13479,
+      "n_fired": 372,
+      "mean_sugar_rate_hz": 149.28571428571428,
+      "n_sugar_fired": 21,
+      "top10_sugar_count": 10,
+      "build_s": 1.11,
+      "run_s": 9.7
+    },
+    {
+      "trial": 1,
+      "total_spikes": 13893,
+      "n_fired": 362,
+      "mean_sugar_rate_hz": 153.04761904761904,
+      "n_sugar_fired": 21,
+      "top10_sugar_count": 10,
+      "build_s": 0.8,
+      "run_s": 10.21
+    },
+    {
+      "trial": 2,
+      "total_spikes": 14145,
+      "n_fired": 388,
+      "mean_sugar_rate_hz": 154.71428571428572,
+      "n_sugar_fired": 21,
+      "top10_sugar_count": 10,
+      "build_s": 0.83,
+      "run_s": 10.59
+    }
+  ]
+}

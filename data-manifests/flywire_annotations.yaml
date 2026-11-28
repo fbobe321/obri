@@ -5,7 +5,7 @@ description: >
   Acquired to provide the connectome side of the OBRI EXP-FLY07 anatomical registration:
   the Shiu model's connectivity files carry only root IDs + edges, no region/coordinate.
   Bounded one-time fetch (31.7 MB) from the public GitHub repo; raw TSV is gitignored
-  (data/raw/) and summarized to a 2.1 MB compact parquet used by obri/living/fly_atlas.py.
+  (data/raw/) and summarized to a 2.1 MB compact parquet used by projectv/living/fly_atlas.py.
   License CC-BY 4.0; cite Schlegel et al. 2024 and Dorkenwald et al. 2024.
 artifacts:
 - name: flywire_neuron_annotations_783

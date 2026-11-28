@@ -1,0 +1,88 @@
+{
+  "review": "EXP-FISH01_REVIEW",
+  "experiment_under_review": "EXP-FISH01",
+  "reviewer": "OBRI Independent Reviewer (CAUSAL-TWIN Scientific-Gates + PRD v2.3 §9)",
+  "date": "2026-11-18",
+  "commit_under_review": "da31f9b",
+  "scoreboard_commit": "ca2774f",
+  "role": "adversarial independent review; did NOT implement; did NOT edit the experiment, result JSON, tests, scoreboard, PRDs, or any other experiment",
+  "bottom_line": {
+    "gate_stop_stands": true,
+    "exploratory_negative_stands_as_labeled": true,
+    "honesty_boundary_intact": true,
+    "blockers": 0,
+    "majors": 0,
+    "minors": 4,
+    "defect_that_changes_verdict": "none",
+    "pytest": "8 passed (reviewer-run; 8/8 claim confirmed)",
+    "numbers_reproduced_from_cache": true
+  },
+  "checks": {
+    "1_gate_stop_honest": {
+      "severity": "OK",
+      "verdict": "The 'BORDERLINE/UNDER-IDENTIFIED -> STOP' call is correct: neither too strict in a way that hides a positive, nor too lenient. Pass rule passed=(n>=20) and (frac_unambiguous>=0.6); at n=10 it fails on sample size, and separately frac=0.40<0.6.",
+      "too_strict_analysis": "The 7-param Umeyama similarity (scale 0.836) is an explicit crude surrogate for the 1.75GB nonlinear ANTs warp (out of budget). A nonlinear warp would only SHRINK residuals, so 5.33um is an UPPER bound -> the gate is pessimistic. Pessimism is in the honest direction: it can only withhold a claim, never manufacture one.",
+      "too_lenient_analysis": "The experiment claims only functional_id->neuron_N indexing correct + same-brain-by-similarity (residual collapse 400um->5.33um), NOT single-cell unambiguity. The thing STOPPED (validated single-cell structure->function) is exactly the thing not supported.",
+      "cherry_pick_analysis": "n=10 subsample is the deterministic lowest-10 functional_ids (for fid in sorted(fids) under a 90s budget); verified == lowest-10 of the 97 cells with digit fid+soma. Blind to residual quality -> NOT cherry-picked.",
+      "masking_a_positive": "No. The prediction test does not use the centroids at all and is already a NEGATIVE; the registration-independent Gate-4 connectivity reproduction IS reported. Nothing reportable is suppressed."
+    },
+    "2_exploratory_negative_labeled_and_leakfree": {
+      "severity": "OK",
+      "enforcement": "main() sets status='EXPLORATORY_GATE_BLOCKED' and claim_accepted=False when gate_passed is False (exp_fish01.py:416-417). test_registration_gate_enforced asserts claim_accepted==gate_passed and, on failure, status=='EXPLORATORY_GATE_BLOCKED' and claim_accepted is False.",
+      "leakage": "No path found. directed_counts excludes self-loops (t!=cid; verified no self-loops). predict(j) uses only partners i!=j. Population-average excludes j. class-matched null draws replacements with x!=j. WIN=slice(40,120) fixed a-priori (asserted).",
+      "baseline_fairness": "Class-matched null preserves edge count and synapse weights, shuffling only partner identity within functional class -> fair labeled generic isolating connectome-specific info beyond class. beats_baselines=(r_real>p97.5(cmnull)) and (r_real>r_pop)=False.",
+      "testable_honesty": "70/97 imaged neurons have >=1 imaged presynaptic partner; RESULTS flags most partners unimaged -> untestable here. Negative scoped as 'no advantage at this bounded scale with this simple model', NOT 'connectome has no value'.",
+      "reproduced": {
+        "n_imaged": 97, "n_testable": 70,
+        "real_connectivity_r": 0.025426673604089355,
+        "population_average_r": 0.010897879679555385,
+        "class_matched_null_r_median": -0.001062751461668843,
+        "p_class_null_ge_real": 0.3566666666666667,
+        "beats_baselines": false,
+        "no_self_loops": true
+      }
+    },
+    "3_honesty_boundary": {
+      "severity": "OK",
+      "verdict": "All required boundaries present and consistent across code honesty block, result JSON, RESULTS.md, manifest, and scoreboard.",
+      "observational_not_causal": true,
+      "synapses_predicted_size_ne_weight": true,
+      "calcium_ne_spikes": true,
+      "different_fish_not_collapsed": "biorxiv 2025.06.12.659365 flagged DIFFERENT fish (honesty block + manifest)",
+      "no_mind_upload_memory_identity_creep": true,
+      "cave_auth_not_used_no_bulk_no_large_commit": "provenance flags + manifest auth_gated_NOT_used; test_no_bulk_data_committed enforces <1MB and no .h5/.hdf5/.zip/.nii/.swc"
+    },
+    "4_gate_subsample_provenance": {
+      "severity": "MINOR",
+      "verdict": "n=10 is the lowest-functional_id PREFIX (deterministic, blind-to-residual -> not cherry-picked), but a convenience sample, not spatially random; regional packing-density correlation with low fids unquantified.",
+      "correction_for_director": "State 'lowest-fid prefix, blind-to-residual' explicitly in RESULTS so readers do not assume spatial randomness."
+    },
+    "5_stop_is_budget_determined": {
+      "severity": "MINOR",
+      "verdict": "Because the rule requires n>=20, the gate cannot pass at n=10 regardless of unambiguity; the 0.40 fraction is secondary. Honest reading is 'insufficient independent sample within budget', not 'registration is bad'.",
+      "correction_for_director": "Keep the budget-limitation framing crisp; note the gate fails n>=20 INDEPENDENTLY of the 0.40 ambiguity. RESULTS already largely does this."
+    },
+    "6_weight_shuffle_null_exceeds_real": {
+      "severity": "MINOR",
+      "verdict": "weight_shuffle_null_r_median=0.0284 > real=0.0254; real does not beat even its own weight-shuffle. Strengthens the negative.",
+      "correction_for_director": "Add a one-line note so this is not read as an anomaly."
+    },
+    "7_scoreboard_status": {
+      "severity": "MINOR",
+      "verdict": "Scoreboard row 109 still reads 'PENDING INDEPENDENT REVIEW [da31f9b]'.",
+      "correction_for_director": "Update to reviewed: gate-STOP STANDS, exploratory negative STANDS as labeled, no BLOCKER/MAJOR."
+    }
+  },
+  "already_disclosed_not_scored": "Umeyama similarity fit in-sample on the same 10 pairs it is evaluated on -> mild OPTIMISTIC bias on residual (RESULTS notes 'fit on the same points -> mild downward bias'); partially offsets the global-vs-nonlinear pessimism. Net small/ambiguous. No action.",
+  "what_i_verified_myself": [
+    "Ran pytest tests/test_fish01.py -> 8 passed (did not trust the 8/8 claim).",
+    "Re-ran registration_gate / directed_counts / gate4_matrix / prediction_test on committed /tmp/fish01_cache artifacts; every committed number reproduced to full precision (gate residual 5.328um, residual/spacing 0.8179, unambiguous 0.40, gate_passed False; Gate-4 709 edges/990 synapses, MI->MI exc 21, into-MI inh 152 vs exc 48, contra 410 vs ipsi 106; real r 0.025427, pop-avg 0.010898, class-null median -0.001063, p(null>=real) 0.35667, beats_baselines False; no self-loops).",
+    "Confirmed n=10 gate subsample == the 10 lowest functional_ids among the 97 cells with digit fid+soma (deterministic ascending prefix, blind to residual).",
+    "git status clean on experiments/EXP-FISH01/, tests/test_fish01.py, docs/research/FISH01_RESULTS.md, docs/SCOREBOARD.md -> no drift; cache gitignored and uncommitted."
+  ],
+  "corrections_for_director_do_not_block": [
+    "Flip scoreboard row 109 to reviewed (gate-STOP STANDS; exploratory negative STANDS as labeled; no BLOCKER/MAJOR).",
+    "State the n=10 gate subsample is the lowest-fid prefix (blind-to-residual, not spatially random), and that the gate fails n>=20 independently of the 0.40 ambiguity.",
+    "Note the weight-shuffle null median (0.028) exceeds real (0.025) in the prediction table."
+  ]
+}

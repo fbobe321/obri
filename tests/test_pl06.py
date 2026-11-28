@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(ROOT, "experiments", "EXP-PL04"))
 sys.path.insert(0, os.path.join(ROOT, "experiments", "EXP-PL06"))
 
 import run_pl06 as P6  # noqa: E402
-from obri.circuits.plastic_synapse import PlasticityParams  # noqa: E402
+from projectv.circuits.plastic_synapse import PlasticityParams  # noqa: E402
 
 
 def _toy(n_pre=40, n_post=2, seed=0):

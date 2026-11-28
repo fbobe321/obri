@@ -1,0 +1,3014 @@
+{
+  "experiment": "EXP-CHKPT04",
+  "title": "THE combined minimal checkpoint (all compressions composed) for a trained MB compartment: serialize, reconstruct, verify retention + generalization",
+  "project": "OBRI Biological Checkpoint Project (composition capstone of C1/C2/C3/C4)",
+  "evidence_class": "synthetic_validation / in-silico checkpoint-sufficiency",
+  "e3_biological": "not_evaluable (synthetic engineering-feasibility; biological validity data-blocked)",
+  "biological_validity_gap": "This measures, IN SILICO on a MODELLED circuit, whether ALL established checkpoint minimizations COMPOSE into a single serialized artifact that round-trips the trained circuit's learned behaviour + generalization. It does NOT establish that the NPU/SPU variables capture a REAL neuron/circuit (data-blocked). NO mind-uploading / captured-a-mind / biological-reconstruction claim is made.",
+  "no_external_data": true,
+  "no_human_to_fly_transfer": true,
+  "frozen_reused_readonly": [
+    "experiments/EXP-PL01/baseline.py",
+    "experiments/EXP-PL04/run_pl04.py",
+    "experiments/EXP-PL18/generic_mb.py",
+    "experiments/EXP-CHKPT01/chkpt.py",
+    "experiments/EXP-CHKPT03/exp_chkpt03.py",
+    "projectv/circuits/plastic_synapse.py"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "swaps": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "primary_rule": "three_factor",
+  "spotcheck_rule": "magnitude_dependent",
+  "circuit_counts": {
+    "PN": 263,
+    "KC": 4032,
+    "MBON": 2,
+    "DAN": 2,
+    "edges_PN_KC": 16083,
+    "edges_KC_MBON": 4214,
+    "edges_DAN_MBON": 4
+  },
+  "from_pools_regenerator_bit_exact": true,
+  "pnkc_class_stats": {
+    "real": {
+      "n_pn": 263,
+      "n_kc": 4032,
+      "n_edges": 16083,
+      "density": 0.015166689299293863,
+      "kc_indegree_median": 4.0,
+      "kc_indegree_mean": 3.9888392857142856,
+      "kc_indegree_mean_nonzero": 4.304871520342612,
+      "kc_indegree_max": 19,
+      "n_kc_zero_input": 296,
+      "pn_outdegree_median": 53.0,
+      "contact_median_nonzero": 11.0,
+      "contact_mean_nonzero": 12.108686190387365,
+      "contact_max": 58.0
+    },
+    "competent_generic": {
+      "n_pn": 263,
+      "n_kc": 4032,
+      "n_edges": 16083,
+      "density": 0.015166689299293863,
+      "kc_indegree_median": 4.0,
+      "kc_indegree_mean": 3.9888392857142856,
+      "kc_indegree_mean_nonzero": 4.304871520342612,
+      "kc_indegree_max": 19,
+      "n_kc_zero_input": 296,
+      "pn_outdegree_median": 61.0,
+      "contact_median_nonzero": 11.0,
+      "contact_mean_nonzero": 12.118074986010074,
+      "contact_max": 58.0
+    },
+    "incompetent_null": {
+      "n_pn": 263,
+      "n_kc": 4032,
+      "n_edges": 149440,
+      "density": 0.14092582533647172,
+      "kc_indegree_median": 40.0,
+      "kc_indegree_mean": 37.06349206349206,
+      "kc_indegree_mean_nonzero": 40.0,
+      "kc_indegree_max": 40,
+      "n_kc_zero_input": 296,
+      "pn_outdegree_median": 568.0,
+      "contact_median_nonzero": 11.0,
+      "contact_mean_nonzero": 12.129135438972163,
+      "contact_max": 58.0
+    }
+  },
+  "kc_mbon_class_stats_real": {
+    "n_kc": 4032,
+    "n_mbon": 2,
+    "n_edges": 4214,
+    "density": 0.5225694444444444,
+    "mbon_indegree_median": 2107,
+    "mbon_indegree_mean": 2107.0,
+    "kc_outdegree_median": 1,
+    "kc_outdegree_mean": 1.0451388888888888,
+    "contact_median_nonzero": 4.0,
+    "contact_mean_nonzero": 4.291646891314666,
+    "contact_max": 30.0
+  },
+  "combined_minimal_checkpoint_spec": {
+    "npu_dynamic_state": "DROPPED (read protocol re-inits; CHKPT01 (a))",
+    "kc_mbon_identity": "DROPPED -> competent-generic SEED + contact values; trained consistent (CHKPT01 axis-C)",
+    "pn_kc_identity": "DROPPED -> competent-generic SEED + contact values; trained consistent (CHKPT03 T3)",
+    "learned_gain": "SPARSE DELTAS vs naive (g=1), quantized to 2-bit AND 4-bit level codes",
+    "spu_traces_rule_params": "DROPPED (readout-only; needed only for FURTHER learning)",
+    "kept": "contact VALUES (w0) + matched-class spec (claw counts/pools) + SimConfig operating point + 2 seeds"
+  },
+  "size_accounting_bytes": {
+    "full_dense_bytes": 4467588,
+    "full_sparse_bytes": 263032,
+    "breakdown_common": {
+      "gain_dense_fp32": 32256,
+      "npu_state": 64548,
+      "spu_traces": 96776,
+      "rule_params_plus_da": 88
+    },
+    "breakdown_connectivity": {
+      "dense_fp32": 4273920,
+      "sparse_identity_plus_values": 69364,
+      "pk_identity_bytes": 42219,
+      "km_identity_bytes": 6848,
+      "pk_value_bytes": 16083,
+      "km_value_bytes": 4214
+    },
+    "n_edges": {
+      "PN_KC": 16083,
+      "KC_MBON": 4214
+    },
+    "minimal_4bit_bytes": 24449,
+    "minimal_2bit_bytes": 24312,
+    "compression_ratio_4bit_vs_full_dense": 182.7,
+    "compression_ratio_4bit_vs_full_sparse": 10.8,
+    "compression_ratio_2bit_vs_full_sparse": 10.8,
+    "note": "Real measured bytes. full_dense = connectome as dense fp32 (what torch.save stores, CHKPT01 ~9MB); full_sparse = connectome as nonzero edges (identity bits + uint8 values); both + dense fp32 gain + NPU state + SPU traces + rule params. minimal = 2 generic SEEDS + per-column contact VALUES (uint8) + per-column claw counts + sparse {bits}-bit gain level codes + SimConfig; NO identity, NO dense gain, NO NPU state/traces. The honest win vs full_sparse is dropping the per-edge IDENTITY + compressing the gain + dropping state/traces; vs full_dense it additionally reflects not storing the ~98.5% connectome zeros."
+  },
+  "results_by_rule": {
+    "three_factor": {
+      "arm_blocks": {
+        "full": {
+          "csplus_pct": {
+            "mean": -70.449089,
+            "ci95_halfwidth": 0.061117,
+            "ci95": [
+              -70.510205,
+              -70.387972
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -10.884536,
+            "ci95_halfwidth": 4.211621,
+            "ci95": [
+              -15.096157,
+              -6.672915
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 7.691433,
+            "ci95_halfwidth": 3.120555,
+            "ci95": [
+              4.570878,
+              10.811989
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": 0.044308,
+            "ci95_halfwidth": 0.005591,
+            "ci95": [
+              0.038716,
+              0.049899
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 87.699102,
+            "ci95_halfwidth": 8.77841,
+            "ci95": [
+              78.920692,
+              96.477513
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.988571,
+            "ci95_halfwidth": 0.0224,
+            "ci95": [
+              0.966171,
+              1.010971
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.96,
+            "ci95_halfwidth": 0.0784,
+            "ci95": [
+              0.8816,
+              1.0384
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.420786,
+            "ci95_halfwidth": 0.03667,
+            "ci95": [
+              0.384116,
+              0.457457
+            ],
+            "n": 5
+          }
+        },
+        "combined_fp": {
+          "csplus_pct": {
+            "mean": -70.413292,
+            "ci95_halfwidth": 0.008187,
+            "ci95": [
+              -70.421479,
+              -70.405105
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -9.337974,
+            "ci95_halfwidth": 2.172043,
+            "ci95": [
+              -11.510017,
+              -7.165931
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 7.874899,
+            "ci95_halfwidth": 1.386701,
+            "ci95": [
+              6.488198,
+              9.2616
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": 0.041193,
+            "ci95_halfwidth": 0.004851,
+            "ci95": [
+              0.036342,
+              0.046043
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 94.229397,
+            "ci95_halfwidth": 6.069239,
+            "ci95": [
+              88.160158,
+              100.298636
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.954286,
+            "ci95_halfwidth": 0.041907,
+            "ci95": [
+              0.912379,
+              0.996192
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.84,
+            "ci95_halfwidth": 0.146673,
+            "ci95": [
+              0.693327,
+              0.986673
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.428766,
+            "ci95_halfwidth": 0.01464,
+            "ci95": [
+              0.414126,
+              0.443406
+            ],
+            "n": 5
+          }
+        },
+        "combined_2bit": {
+          "csplus_pct": {
+            "mean": -70.413292,
+            "ci95_halfwidth": 0.008187,
+            "ci95": [
+              -70.421479,
+              -70.405105
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -9.337974,
+            "ci95_halfwidth": 2.172043,
+            "ci95": [
+              -11.510017,
+              -7.165931
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 7.874899,
+            "ci95_halfwidth": 1.386701,
+            "ci95": [
+              6.488198,
+              9.2616
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": 0.041193,
+            "ci95_halfwidth": 0.004851,
+            "ci95": [
+              0.036342,
+              0.046043
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 94.229397,
+            "ci95_halfwidth": 6.069239,
+            "ci95": [
+              88.160158,
+              100.298636
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.954286,
+            "ci95_halfwidth": 0.041907,
+            "ci95": [
+              0.912379,
+              0.996192
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.84,
+            "ci95_halfwidth": 0.146673,
+            "ci95": [
+              0.693327,
+              0.986673
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.428766,
+            "ci95_halfwidth": 0.01464,
+            "ci95": [
+              0.414126,
+              0.443406
+            ],
+            "n": 5
+          }
+        },
+        "combined_4bit": {
+          "csplus_pct": {
+            "mean": -70.413292,
+            "ci95_halfwidth": 0.008187,
+            "ci95": [
+              -70.421479,
+              -70.405105
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -9.337974,
+            "ci95_halfwidth": 2.172043,
+            "ci95": [
+              -11.510017,
+              -7.165931
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 7.874899,
+            "ci95_halfwidth": 1.386701,
+            "ci95": [
+              6.488198,
+              9.2616
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": 0.041193,
+            "ci95_halfwidth": 0.004851,
+            "ci95": [
+              0.036342,
+              0.046043
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 94.229397,
+            "ci95_halfwidth": 6.069239,
+            "ci95": [
+              88.160158,
+              100.298636
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.954286,
+            "ci95_halfwidth": 0.041907,
+            "ci95": [
+              0.912379,
+              0.996192
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.84,
+            "ci95_halfwidth": 0.146673,
+            "ci95": [
+              0.693327,
+              0.986673
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.428766,
+            "ci95_halfwidth": 0.01464,
+            "ci95": [
+              0.414126,
+              0.443406
+            ],
+            "n": 5
+          }
+        },
+        "combined_2bit_frombytes": {
+          "csplus_pct": {
+            "mean": -70.413292,
+            "ci95_halfwidth": 0.008187,
+            "ci95": [
+              -70.421479,
+              -70.405105
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -9.337974,
+            "ci95_halfwidth": 2.172043,
+            "ci95": [
+              -11.510017,
+              -7.165931
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 7.874899,
+            "ci95_halfwidth": 1.386701,
+            "ci95": [
+              6.488198,
+              9.2616
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": 0.041193,
+            "ci95_halfwidth": 0.004851,
+            "ci95": [
+              0.036342,
+              0.046043
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 94.229397,
+            "ci95_halfwidth": 6.069239,
+            "ci95": [
+              88.160158,
+              100.298636
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.954286,
+            "ci95_halfwidth": 0.041907,
+            "ci95": [
+              0.912379,
+              0.996192
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.84,
+            "ci95_halfwidth": 0.146673,
+            "ci95": [
+              0.693327,
+              0.986673
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.428766,
+            "ci95_halfwidth": 0.01464,
+            "ci95": [
+              0.414126,
+              0.443406
+            ],
+            "n": 5
+          }
+        },
+        "combined_4bit_frombytes": {
+          "csplus_pct": {
+            "mean": -70.413292,
+            "ci95_halfwidth": 0.008187,
+            "ci95": [
+              -70.421479,
+              -70.405105
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -9.337974,
+            "ci95_halfwidth": 2.172043,
+            "ci95": [
+              -11.510017,
+              -7.165931
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 7.874899,
+            "ci95_halfwidth": 1.386701,
+            "ci95": [
+              6.488198,
+              9.2616
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": 0.041193,
+            "ci95_halfwidth": 0.004851,
+            "ci95": [
+              0.036342,
+              0.046043
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 94.229397,
+            "ci95_halfwidth": 6.069239,
+            "ci95": [
+              88.160158,
+              100.298636
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.954286,
+            "ci95_halfwidth": 0.041907,
+            "ci95": [
+              0.912379,
+              0.996192
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.84,
+            "ci95_halfwidth": 0.146673,
+            "ci95": [
+              0.693327,
+              0.986673
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.428766,
+            "ci95_halfwidth": 0.01464,
+            "ci95": [
+              0.414126,
+              0.443406
+            ],
+            "n": 5
+          }
+        },
+        "axis_km": {
+          "csplus_pct": {
+            "mean": -70.418127,
+            "ci95_halfwidth": 0.006757,
+            "ci95": [
+              -70.424884,
+              -70.41137
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -10.69395,
+            "ci95_halfwidth": 4.08011,
+            "ci95": [
+              -14.77406,
+              -6.61384
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 7.623374,
+            "ci95_halfwidth": 2.780945,
+            "ci95": [
+              4.84243,
+              10.404319
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": 0.040577,
+            "ci95_halfwidth": 0.007464,
+            "ci95": [
+              0.033113,
+              0.048041
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 83.150632,
+            "ci95_halfwidth": 8.787405,
+            "ci95": [
+              74.363226,
+              91.938037
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.965714,
+            "ci95_halfwidth": 0.0448,
+            "ci95": [
+              0.920914,
+              1.010514
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.88,
+            "ci95_halfwidth": 0.1568,
+            "ci95": [
+              0.7232,
+              1.0368
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.42425,
+            "ci95_halfwidth": 0.033215,
+            "ci95": [
+              0.391035,
+              0.457465
+            ],
+            "n": 5
+          }
+        },
+        "axis_pk": {
+          "csplus_pct": {
+            "mean": -70.471712,
+            "ci95_halfwidth": 0.006761,
+            "ci95": [
+              -70.478472,
+              -70.464951
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -8.803753,
+            "ci95_halfwidth": 1.837344,
+            "ci95": [
+              -10.641097,
+              -6.966409
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 8.393027,
+            "ci95_halfwidth": 1.802234,
+            "ci95": [
+              6.590793,
+              10.195261
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": 0.046445,
+            "ci95_halfwidth": 0.004385,
+            "ci95": [
+              0.04206,
+              0.05083
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 89.785842,
+            "ci95_halfwidth": 6.908073,
+            "ci95": [
+              82.87777,
+              96.693915
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.988571,
+            "ci95_halfwidth": 0.0224,
+            "ci95": [
+              0.966171,
+              1.010971
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.96,
+            "ci95_halfwidth": 0.0784,
+            "ci95": [
+              0.8816,
+              1.0384
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.438526,
+            "ci95_halfwidth": 0.010834,
+            "ci95": [
+              0.427692,
+              0.449361
+            ],
+            "n": 5
+          }
+        },
+        "axis_q2": {
+          "csplus_pct": {
+            "mean": -70.449089,
+            "ci95_halfwidth": 0.061117,
+            "ci95": [
+              -70.510205,
+              -70.387972
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -10.884536,
+            "ci95_halfwidth": 4.211621,
+            "ci95": [
+              -15.096157,
+              -6.672915
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 7.691433,
+            "ci95_halfwidth": 3.120555,
+            "ci95": [
+              4.570878,
+              10.811989
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": 0.044308,
+            "ci95_halfwidth": 0.005591,
+            "ci95": [
+              0.038716,
+              0.049899
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 87.699102,
+            "ci95_halfwidth": 8.77841,
+            "ci95": [
+              78.920692,
+              96.477513
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.988571,
+            "ci95_halfwidth": 0.0224,
+            "ci95": [
+              0.966171,
+              1.010971
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.96,
+            "ci95_halfwidth": 0.0784,
+            "ci95": [
+              0.8816,
+              1.0384
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.420786,
+            "ci95_halfwidth": 0.03667,
+            "ci95": [
+              0.384116,
+              0.457457
+            ],
+            "n": 5
+          }
+        },
+        "axis_q4": {
+          "csplus_pct": {
+            "mean": -70.449089,
+            "ci95_halfwidth": 0.061117,
+            "ci95": [
+              -70.510205,
+              -70.387972
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -10.884536,
+            "ci95_halfwidth": 4.211621,
+            "ci95": [
+              -15.096157,
+              -6.672915
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 7.691433,
+            "ci95_halfwidth": 3.120555,
+            "ci95": [
+              4.570878,
+              10.811989
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": 0.044308,
+            "ci95_halfwidth": 0.005591,
+            "ci95": [
+              0.038716,
+              0.049899
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 87.699102,
+            "ci95_halfwidth": 8.77841,
+            "ci95": [
+              78.920692,
+              96.477513
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.988571,
+            "ci95_halfwidth": 0.0224,
+            "ci95": [
+              0.966171,
+              1.010971
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.96,
+            "ci95_halfwidth": 0.0784,
+            "ci95": [
+              0.8816,
+              1.0384
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.420786,
+            "ci95_halfwidth": 0.03667,
+            "ci95": [
+              0.384116,
+              0.457457
+            ],
+            "n": 5
+          }
+        },
+        "real_maps_stored_gain": {
+          "csplus_pct": {
+            "mean": -70.449089,
+            "ci95_halfwidth": 0.061117,
+            "ci95": [
+              -70.510205,
+              -70.387972
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -10.884536,
+            "ci95_halfwidth": 4.211621,
+            "ci95": [
+              -15.096157,
+              -6.672915
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 7.691433,
+            "ci95_halfwidth": 3.120555,
+            "ci95": [
+              4.570878,
+              10.811989
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": 0.044308,
+            "ci95_halfwidth": 0.005591,
+            "ci95": [
+              0.038716,
+              0.049899
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 87.699102,
+            "ci95_halfwidth": 8.77841,
+            "ci95": [
+              78.920692,
+              96.477513
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.988571,
+            "ci95_halfwidth": 0.0224,
+            "ci95": [
+              0.966171,
+              1.010971
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.96,
+            "ci95_halfwidth": 0.0784,
+            "ci95": [
+              0.8816,
+              1.0384
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.420786,
+            "ci95_halfwidth": 0.03667,
+            "ci95": [
+              0.384116,
+              0.457457
+            ],
+            "n": 5
+          }
+        },
+        "baseline_random_gain": {
+          "csplus_pct": {
+            "mean": -5.047306,
+            "ci95_halfwidth": 1.103449,
+            "ci95": [
+              -6.150755,
+              -3.943857
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -4.811498,
+            "ci95_halfwidth": 1.365333,
+            "ci95": [
+              -6.176831,
+              -3.446165
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 1.13752,
+            "ci95_halfwidth": 0.395662,
+            "ci95": [
+              0.741858,
+              1.533182
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": 0.000338,
+            "ci95_halfwidth": 0.003522,
+            "ci95": [
+              -0.003184,
+              0.00386
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": -1.157562,
+            "ci95_halfwidth": 5.06768,
+            "ci95": [
+              -6.225242,
+              3.910118
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": -0.04,
+            "ci95_halfwidth": 0.57916,
+            "ci95": [
+              -0.61916,
+              0.53916
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.44,
+            "ci95_halfwidth": 0.19204,
+            "ci95": [
+              0.24796,
+              0.63204
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 1.065486,
+            "ci95_halfwidth": 0.15607,
+            "ci95": [
+              0.909415,
+              1.221556
+            ],
+            "n": 5
+          }
+        },
+        "baseline_incompetent": {
+          "csplus_pct": {
+            "mean": -70.415593,
+            "ci95_halfwidth": 0.005877,
+            "ci95": [
+              -70.421471,
+              -70.409716
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -15.024215,
+            "ci95_halfwidth": 0.780091,
+            "ci95": [
+              -15.804307,
+              -14.244124
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 4.699877,
+            "ci95_halfwidth": 0.242039,
+            "ci95": [
+              4.457838,
+              4.941917
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": 0.095591,
+            "ci95_halfwidth": 0.004084,
+            "ci95": [
+              0.091507,
+              0.099675
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 91.390845,
+            "ci95_halfwidth": 6.413062,
+            "ci95": [
+              84.977783,
+              97.803906
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.977143,
+            "ci95_halfwidth": 0.027434,
+            "ci95": [
+              0.949709,
+              1.004577
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.92,
+            "ci95_halfwidth": 0.09602,
+            "ci95": [
+              0.82398,
+              1.01602
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.452729,
+            "ci95_halfwidth": 0.01748,
+            "ci95": [
+              0.435249,
+              0.470209
+            ],
+            "n": 5
+          }
+        }
+      },
+      "retention": {
+        "full_csplus_pct": {
+          "mean": -70.449089,
+          "ci95_halfwidth": 0.061117,
+          "ci95": [
+            -70.510205,
+            -70.387972
+          ],
+          "n": 5
+        },
+        "combined_fp_csplus_pct": {
+          "mean": -70.413292,
+          "ci95_halfwidth": 0.008187,
+          "ci95": [
+            -70.421479,
+            -70.405105
+          ],
+          "n": 5
+        },
+        "combined_2bit_csplus_pct": {
+          "mean": -70.413292,
+          "ci95_halfwidth": 0.008187,
+          "ci95": [
+            -70.421479,
+            -70.405105
+          ],
+          "n": 5
+        },
+        "combined_4bit_csplus_pct": {
+          "mean": -70.413292,
+          "ci95_halfwidth": 0.008187,
+          "ci95": [
+            -70.421479,
+            -70.405105
+          ],
+          "n": 5
+        },
+        "combined_4bit_frombytes_csplus_pct": {
+          "mean": -70.413292,
+          "ci95_halfwidth": 0.008187,
+          "ci95": [
+            -70.421479,
+            -70.405105
+          ],
+          "n": 5
+        },
+        "combined_4bit_vs_full": {
+          "A_mean": -70.413292,
+          "B_mean": -70.449089,
+          "mean_diff_A_minus_B": 0.035797,
+          "ci95": [
+            -0.033361,
+            0.104954
+          ],
+          "direction": "TIE (CI includes 0)"
+        },
+        "frombytes_vs_preserialization": {
+          "A_mean": -70.413292,
+          "B_mean": -70.413292,
+          "mean_diff_A_minus_B": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "direction": "TIE (CI includes 0)"
+        }
+      },
+      "generalization": {
+        "full_overlap_graded": true,
+        "combined_4bit_frombytes_overlap_graded": true,
+        "combined_4bit_frombytes_spearman": {
+          "mean": 0.954286,
+          "ci95_halfwidth": 0.041907,
+          "ci95": [
+            0.912379,
+            0.996192
+          ],
+          "n": 5
+        },
+        "combined_4bit_frombytes_mean_gen_frac": {
+          "mean": 0.428766,
+          "ci95_halfwidth": 0.01464,
+          "ci95": [
+            0.414126,
+            0.443406
+          ],
+          "n": 5
+        },
+        "frombytes_slope_vs_full": {
+          "A_mean": 94.229397,
+          "B_mean": 87.699102,
+          "mean_diff_A_minus_B": 6.530295,
+          "ci95": [
+            -2.396017,
+            15.456607
+          ],
+          "direction": "TIE (CI includes 0)"
+        },
+        "frombytes_gen_frac_vs_full": {
+          "A_mean": 0.428766,
+          "B_mean": 0.420786,
+          "mean_diff_A_minus_B": 0.00798,
+          "ci95": [
+            -0.038896,
+            0.054856
+          ],
+          "direction": "TIE (CI includes 0)"
+        }
+      },
+      "composition": {
+        "csplus_pct": {
+          "combined_4bit_minus_full": {
+            "A_mean": -70.413292,
+            "B_mean": -70.449089,
+            "mean_diff_A_minus_B": 0.035797,
+            "ci95": [
+              -0.033361,
+              0.104954
+            ],
+            "direction": "TIE (CI includes 0)"
+          },
+          "individual_axis_gaps": {
+            "axis_km": {
+              "A_mean": -70.418127,
+              "B_mean": -70.449089,
+              "mean_diff_A_minus_B": 0.030962,
+              "ci95": [
+                -0.028602,
+                0.090526
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "axis_pk": {
+              "A_mean": -70.471712,
+              "B_mean": -70.449089,
+              "mean_diff_A_minus_B": -0.022623,
+              "ci95": [
+                -0.081402,
+                0.036156
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "axis_q4": {
+              "A_mean": -70.449089,
+              "B_mean": -70.449089,
+              "mean_diff_A_minus_B": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "axis_npu_state": {
+              "mean_diff_A_minus_B": 0.0,
+              "direction": "TIE (read protocol re-inits; gap==0)"
+            }
+          },
+          "max_individual_abs_gap": 0.030962,
+          "sum_individual_abs_gap": 0.053585,
+          "combined_abs_gap": 0.035797,
+          "combined_ties_full": true,
+          "harmful_interaction": false,
+          "composes_cleanly": true
+        },
+        "specificity": {
+          "combined_4bit_minus_full": {
+            "A_mean": 7.874899,
+            "B_mean": 7.691433,
+            "mean_diff_A_minus_B": 0.183466,
+            "ci95": [
+              -2.296011,
+              2.662942
+            ],
+            "direction": "TIE (CI includes 0)"
+          },
+          "individual_axis_gaps": {
+            "axis_km": {
+              "A_mean": 7.623374,
+              "B_mean": 7.691433,
+              "mean_diff_A_minus_B": -0.068059,
+              "ci95": [
+                -0.872162,
+                0.736044
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "axis_pk": {
+              "A_mean": 8.393027,
+              "B_mean": 7.691433,
+              "mean_diff_A_minus_B": 0.701593,
+              "ci95": [
+                -2.139745,
+                3.542932
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "axis_q4": {
+              "A_mean": 7.691433,
+              "B_mean": 7.691433,
+              "mean_diff_A_minus_B": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "axis_npu_state": {
+              "mean_diff_A_minus_B": 0.0,
+              "direction": "TIE (read protocol re-inits; gap==0)"
+            }
+          },
+          "max_individual_abs_gap": 0.701593,
+          "sum_individual_abs_gap": 0.769652,
+          "combined_abs_gap": 0.183466,
+          "combined_ties_full": true,
+          "harmful_interaction": false,
+          "composes_cleanly": true
+        },
+        "mean_gen_frac": {
+          "combined_4bit_minus_full": {
+            "A_mean": 0.428766,
+            "B_mean": 0.420786,
+            "mean_diff_A_minus_B": 0.00798,
+            "ci95": [
+              -0.038896,
+              0.054856
+            ],
+            "direction": "TIE (CI includes 0)"
+          },
+          "individual_axis_gaps": {
+            "axis_km": {
+              "A_mean": 0.42425,
+              "B_mean": 0.420786,
+              "mean_diff_A_minus_B": 0.003464,
+              "ci95": [
+                -0.005949,
+                0.012876
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "axis_pk": {
+              "A_mean": 0.438526,
+              "B_mean": 0.420786,
+              "mean_diff_A_minus_B": 0.01774,
+              "ci95": [
+                -0.022439,
+                0.057919
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "axis_q4": {
+              "A_mean": 0.420786,
+              "B_mean": 0.420786,
+              "mean_diff_A_minus_B": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "axis_npu_state": {
+              "mean_diff_A_minus_B": 0.0,
+              "direction": "TIE (read protocol re-inits; gap==0)"
+            }
+          },
+          "max_individual_abs_gap": 0.01774,
+          "sum_individual_abs_gap": 0.021204,
+          "combined_abs_gap": 0.00798,
+          "combined_ties_full": true,
+          "harmful_interaction": false,
+          "composes_cleanly": true
+        },
+        "gradient_slope": {
+          "combined_4bit_minus_full": {
+            "A_mean": 94.229397,
+            "B_mean": 87.699102,
+            "mean_diff_A_minus_B": 6.530295,
+            "ci95": [
+              -2.396017,
+              15.456607
+            ],
+            "direction": "TIE (CI includes 0)"
+          },
+          "individual_axis_gaps": {
+            "axis_km": {
+              "A_mean": 83.150632,
+              "B_mean": 87.699102,
+              "mean_diff_A_minus_B": -4.54847,
+              "ci95": [
+                -10.4021,
+                1.305159
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "axis_pk": {
+              "A_mean": 89.785842,
+              "B_mean": 87.699102,
+              "mean_diff_A_minus_B": 2.08674,
+              "ci95": [
+                -5.466443,
+                9.639923
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "axis_q4": {
+              "A_mean": 87.699102,
+              "B_mean": 87.699102,
+              "mean_diff_A_minus_B": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "axis_npu_state": {
+              "mean_diff_A_minus_B": 0.0,
+              "direction": "TIE (read protocol re-inits; gap==0)"
+            }
+          },
+          "max_individual_abs_gap": 4.54847,
+          "sum_individual_abs_gap": 6.63521,
+          "combined_abs_gap": 6.530295,
+          "combined_ties_full": true,
+          "harmful_interaction": false,
+          "composes_cleanly": true
+        },
+        "overall_clean_composition": true,
+        "retention_metric": "csplus_pct",
+        "generalization_metrics": [
+          "mean_gen_frac",
+          "gradient_slope"
+        ]
+      },
+      "baselines": {
+        "combined_vs_random_gain": {
+          "specificity": {
+            "A_mean": 7.874899,
+            "B_mean": 1.13752,
+            "mean_diff_A_minus_B": 6.737379,
+            "ci95": [
+              5.481753,
+              7.993005
+            ],
+            "direction": "A>B (CI excludes 0)"
+          },
+          "discrimination": {
+            "A_mean": 0.041193,
+            "B_mean": 0.000338,
+            "mean_diff_A_minus_B": 0.040855,
+            "ci95": [
+              0.036843,
+              0.044867
+            ],
+            "direction": "A>B (CI excludes 0)"
+          }
+        },
+        "combined_vs_incompetent": {
+          "specificity": {
+            "A_mean": 7.874899,
+            "B_mean": 4.699877,
+            "mean_diff_A_minus_B": 3.175022,
+            "ci95": [
+              1.790622,
+              4.559421
+            ],
+            "direction": "A>B (CI excludes 0)"
+          }
+        },
+        "wrong_sign_csplus_of_5": {
+          "full": 0,
+          "combined_fp": 0,
+          "combined_4bit": 0,
+          "baseline_random_gain": 0,
+          "baseline_incompetent": 0,
+          "n_seeds": 5
+        },
+        "beats_random_gain": true,
+        "beats_incompetent": true,
+        "wrong_sign_ok": true
+      },
+      "serialization_fidelity": [
+        {
+          "seed": 0,
+          "blob_bytes": 24449,
+          "n_changed": 550,
+          "pk_regen_bit_exact": true,
+          "km_regen_bit_exact": true,
+          "gain_bit_exact": true,
+          "w0_bit_exact": true,
+          "frombytes_kc_codes_match_cache": true
+        },
+        {
+          "seed": 1,
+          "blob_bytes": 24428,
+          "n_changed": 540,
+          "pk_regen_bit_exact": true,
+          "km_regen_bit_exact": true,
+          "gain_bit_exact": true,
+          "w0_bit_exact": true,
+          "frombytes_kc_codes_match_cache": true
+        },
+        {
+          "seed": 2,
+          "blob_bytes": 24436,
+          "n_changed": 544,
+          "pk_regen_bit_exact": true,
+          "km_regen_bit_exact": true,
+          "gain_bit_exact": true,
+          "w0_bit_exact": true,
+          "frombytes_kc_codes_match_cache": true
+        },
+        {
+          "seed": 3,
+          "blob_bytes": 24373,
+          "n_changed": 514,
+          "pk_regen_bit_exact": true,
+          "km_regen_bit_exact": true,
+          "gain_bit_exact": true,
+          "w0_bit_exact": true,
+          "frombytes_kc_codes_match_cache": true
+        },
+        {
+          "seed": 4,
+          "blob_bytes": 24441,
+          "n_changed": 546,
+          "pk_regen_bit_exact": true,
+          "km_regen_bit_exact": true,
+          "gain_bit_exact": true,
+          "w0_bit_exact": true,
+          "frombytes_kc_codes_match_cache": true
+        }
+      ],
+      "size_info": {
+        "minimal_2bit_bytes": 24312,
+        "minimal_2bit_n_changed": 550,
+        "minimal_4bit_bytes": 24449,
+        "minimal_4bit_n_changed": 550
+      },
+      "per_seed": [
+        {
+          "seed": 0,
+          "csplus_sparseness_competent": 0.0682
+        },
+        {
+          "seed": 1,
+          "csplus_sparseness_competent": 0.067
+        },
+        {
+          "seed": 2,
+          "csplus_sparseness_competent": 0.0675
+        },
+        {
+          "seed": 3,
+          "csplus_sparseness_competent": 0.0637
+        },
+        {
+          "seed": 4,
+          "csplus_sparseness_competent": 0.0677
+        }
+      ]
+    },
+    "magnitude_dependent": {
+      "arm_blocks": {
+        "full": {
+          "csplus_pct": {
+            "mean": -7.146074,
+            "ci95_halfwidth": 3.039606,
+            "ci95": [
+              -10.185679,
+              -4.106468
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -1.910127,
+            "ci95_halfwidth": 0.731223,
+            "ci95": [
+              -2.64135,
+              -1.178904
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 5.835186,
+            "ci95_halfwidth": 5.437331,
+            "ci95": [
+              0.397855,
+              11.272517
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": 0.001703,
+            "ci95_halfwidth": 0.00852,
+            "ci95": [
+              -0.006817,
+              0.010223
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 7.962244,
+            "ci95_halfwidth": 5.921829,
+            "ci95": [
+              2.040415,
+              13.884073
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.577143,
+            "ci95_halfwidth": 0.497865,
+            "ci95": [
+              0.079278,
+              1.075008
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.72,
+            "ci95_halfwidth": 0.1568,
+            "ci95": [
+              0.5632,
+              0.8768
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.615201,
+            "ci95_halfwidth": 0.263466,
+            "ci95": [
+              0.351735,
+              0.878667
+            ],
+            "n": 5
+          }
+        },
+        "combined_fp": {
+          "csplus_pct": {
+            "mean": 0.292666,
+            "ci95_halfwidth": 2.981512,
+            "ci95": [
+              -2.688846,
+              3.274178
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -0.042225,
+            "ci95_halfwidth": 0.933236,
+            "ci95": [
+              -0.975462,
+              0.891011
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 7.474407,
+            "ci95_halfwidth": 10.392483,
+            "ci95": [
+              -2.918076,
+              17.866889
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": 0.000144,
+            "ci95_halfwidth": 0.003492,
+            "ci95": [
+              -0.003348,
+              0.003637
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 0.06133,
+            "ci95_halfwidth": 3.782255,
+            "ci95": [
+              -3.720925,
+              3.843585
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.131429,
+            "ci95_halfwidth": 0.360146,
+            "ci95": [
+              -0.228717,
+              0.491574
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.52,
+            "ci95_halfwidth": 0.09602,
+            "ci95": [
+              0.42398,
+              0.61602
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.095014,
+            "ci95_halfwidth": 0.775957,
+            "ci95": [
+              -0.680943,
+              0.870972
+            ],
+            "n": 5
+          }
+        },
+        "combined_2bit": {
+          "csplus_pct": {
+            "mean": 1.144137,
+            "ci95_halfwidth": 3.932731,
+            "ci95": [
+              -2.788594,
+              5.076869
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": 0.228052,
+            "ci95_halfwidth": 0.755998,
+            "ci95": [
+              -0.527946,
+              0.98405
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 19.566428,
+            "ci95_halfwidth": 24.510728,
+            "ci95": [
+              -4.9443,
+              44.077156
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": -0.000216,
+            "ci95_halfwidth": 0.004358,
+            "ci95": [
+              -0.004574,
+              0.004143
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": -1.273258,
+            "ci95_halfwidth": 4.410415,
+            "ci95": [
+              -5.683673,
+              3.137156
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": -0.005714,
+            "ci95_halfwidth": 0.422939,
+            "ci95": [
+              -0.428653,
+              0.417225
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.48,
+            "ci95_halfwidth": 0.09602,
+            "ci95": [
+              0.38398,
+              0.57602
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.145138,
+            "ci95_halfwidth": 0.517449,
+            "ci95": [
+              -0.372312,
+              0.662587
+            ],
+            "n": 5
+          }
+        },
+        "combined_4bit": {
+          "csplus_pct": {
+            "mean": -0.471071,
+            "ci95_halfwidth": 3.244425,
+            "ci95": [
+              -3.715496,
+              2.773354
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -0.094725,
+            "ci95_halfwidth": 0.861537,
+            "ci95": [
+              -0.956263,
+              0.766812
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 9.212223,
+            "ci95_halfwidth": 12.034981,
+            "ci95": [
+              -2.822759,
+              21.247204
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": 0.000632,
+            "ci95_halfwidth": 0.003667,
+            "ci95": [
+              -0.003035,
+              0.004299
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 1.205759,
+            "ci95_halfwidth": 4.155892,
+            "ci95": [
+              -2.950133,
+              5.361651
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.211429,
+            "ci95_halfwidth": 0.466383,
+            "ci95": [
+              -0.254954,
+              0.677811
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.48,
+            "ci95_halfwidth": 0.09602,
+            "ci95": [
+              0.38398,
+              0.57602
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.234766,
+            "ci95_halfwidth": 0.426618,
+            "ci95": [
+              -0.191853,
+              0.661384
+            ],
+            "n": 5
+          }
+        },
+        "combined_2bit_frombytes": {
+          "csplus_pct": {
+            "mean": 1.144137,
+            "ci95_halfwidth": 3.932731,
+            "ci95": [
+              -2.788594,
+              5.076869
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": 0.228052,
+            "ci95_halfwidth": 0.755998,
+            "ci95": [
+              -0.527946,
+              0.98405
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 19.566428,
+            "ci95_halfwidth": 24.510728,
+            "ci95": [
+              -4.9443,
+              44.077156
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": -0.000216,
+            "ci95_halfwidth": 0.004358,
+            "ci95": [
+              -0.004574,
+              0.004143
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": -1.273258,
+            "ci95_halfwidth": 4.410415,
+            "ci95": [
+              -5.683673,
+              3.137156
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": -0.005714,
+            "ci95_halfwidth": 0.422939,
+            "ci95": [
+              -0.428653,
+              0.417225
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.48,
+            "ci95_halfwidth": 0.09602,
+            "ci95": [
+              0.38398,
+              0.57602
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.145138,
+            "ci95_halfwidth": 0.517449,
+            "ci95": [
+              -0.372312,
+              0.662587
+            ],
+            "n": 5
+          }
+        },
+        "combined_4bit_frombytes": {
+          "csplus_pct": {
+            "mean": -0.471071,
+            "ci95_halfwidth": 3.244425,
+            "ci95": [
+              -3.715496,
+              2.773354
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -0.094725,
+            "ci95_halfwidth": 0.861537,
+            "ci95": [
+              -0.956263,
+              0.766812
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 9.212223,
+            "ci95_halfwidth": 12.034981,
+            "ci95": [
+              -2.822759,
+              21.247204
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": 0.000632,
+            "ci95_halfwidth": 0.003667,
+            "ci95": [
+              -0.003035,
+              0.004299
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 1.205759,
+            "ci95_halfwidth": 4.155892,
+            "ci95": [
+              -2.950133,
+              5.361651
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.211429,
+            "ci95_halfwidth": 0.466383,
+            "ci95": [
+              -0.254954,
+              0.677811
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.48,
+            "ci95_halfwidth": 0.09602,
+            "ci95": [
+              0.38398,
+              0.57602
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.234766,
+            "ci95_halfwidth": 0.426618,
+            "ci95": [
+              -0.191853,
+              0.661384
+            ],
+            "n": 5
+          }
+        },
+        "axis_km": {
+          "csplus_pct": {
+            "mean": 0.370651,
+            "ci95_halfwidth": 2.080017,
+            "ci95": [
+              -1.709367,
+              2.450668
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -0.443021,
+            "ci95_halfwidth": 0.435661,
+            "ci95": [
+              -0.878681,
+              -0.00736
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 8.960787,
+            "ci95_halfwidth": 5.948799,
+            "ci95": [
+              3.011988,
+              14.909587
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": -0.002984,
+            "ci95_halfwidth": 0.009057,
+            "ci95": [
+              -0.012042,
+              0.006073
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 1.799036,
+            "ci95_halfwidth": 5.234615,
+            "ci95": [
+              -3.435578,
+              7.033651
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.097143,
+            "ci95_halfwidth": 0.514956,
+            "ci95": [
+              -0.417814,
+              0.612099
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.48,
+            "ci95_halfwidth": 0.09602,
+            "ci95": [
+              0.38398,
+              0.57602
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.175699,
+            "ci95_halfwidth": 0.527125,
+            "ci95": [
+              -0.351425,
+              0.702824
+            ],
+            "n": 5
+          }
+        },
+        "axis_pk": {
+          "csplus_pct": {
+            "mean": -7.107844,
+            "ci95_halfwidth": 1.792659,
+            "ci95": [
+              -8.900504,
+              -5.315185
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -0.944165,
+            "ci95_halfwidth": 1.221466,
+            "ci95": [
+              -2.165631,
+              0.277301
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 4.69681,
+            "ci95_halfwidth": 0.997006,
+            "ci95": [
+              3.699804,
+              5.693816
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": 0.005411,
+            "ci95_halfwidth": 0.004451,
+            "ci95": [
+              0.00096,
+              0.009862
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 8.55241,
+            "ci95_halfwidth": 5.184094,
+            "ci95": [
+              3.368316,
+              13.736503
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.497143,
+            "ci95_halfwidth": 0.238641,
+            "ci95": [
+              0.258501,
+              0.735784
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.64,
+            "ci95_halfwidth": 0.146673,
+            "ci95": [
+              0.493327,
+              0.786673
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.544614,
+            "ci95_halfwidth": 0.056656,
+            "ci95": [
+              0.487958,
+              0.60127
+            ],
+            "n": 5
+          }
+        },
+        "axis_q2": {
+          "csplus_pct": {
+            "mean": -6.487055,
+            "ci95_halfwidth": 3.603106,
+            "ci95": [
+              -10.09016,
+              -2.883949
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -1.872582,
+            "ci95_halfwidth": 0.827266,
+            "ci95": [
+              -2.699848,
+              -1.045316
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 5.728119,
+            "ci95_halfwidth": 5.327149,
+            "ci95": [
+              0.400969,
+              11.055268
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": 0.001222,
+            "ci95_halfwidth": 0.008962,
+            "ci95": [
+              -0.00774,
+              0.010184
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 6.996018,
+            "ci95_halfwidth": 5.94006,
+            "ci95": [
+              1.055957,
+              12.936078
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.428571,
+            "ci95_halfwidth": 0.43952,
+            "ci95": [
+              -0.010948,
+              0.868091
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.64,
+            "ci95_halfwidth": 0.146673,
+            "ci95": [
+              0.493327,
+              0.786673
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.712746,
+            "ci95_halfwidth": 0.375772,
+            "ci95": [
+              0.336974,
+              1.088518
+            ],
+            "n": 5
+          }
+        },
+        "axis_q4": {
+          "csplus_pct": {
+            "mean": -7.85447,
+            "ci95_halfwidth": 3.106363,
+            "ci95": [
+              -10.960833,
+              -4.748107
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -1.975862,
+            "ci95_halfwidth": 0.729976,
+            "ci95": [
+              -2.705838,
+              -1.245886
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 5.753906,
+            "ci95_halfwidth": 4.84788,
+            "ci95": [
+              0.906026,
+              10.601786
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": 0.002212,
+            "ci95_halfwidth": 0.008495,
+            "ci95": [
+              -0.006283,
+              0.010707
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 8.770692,
+            "ci95_halfwidth": 5.996381,
+            "ci95": [
+              2.77431,
+              14.767073
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.622857,
+            "ci95_halfwidth": 0.517629,
+            "ci95": [
+              0.105228,
+              1.140486
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.72,
+            "ci95_halfwidth": 0.1568,
+            "ci95": [
+              0.5632,
+              0.8768
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.583015,
+            "ci95_halfwidth": 0.223657,
+            "ci95": [
+              0.359358,
+              0.806672
+            ],
+            "n": 5
+          }
+        },
+        "real_maps_stored_gain": {
+          "csplus_pct": {
+            "mean": -7.146074,
+            "ci95_halfwidth": 3.039606,
+            "ci95": [
+              -10.185679,
+              -4.106468
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -1.910127,
+            "ci95_halfwidth": 0.731223,
+            "ci95": [
+              -2.64135,
+              -1.178904
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 5.835186,
+            "ci95_halfwidth": 5.437331,
+            "ci95": [
+              0.397855,
+              11.272517
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": 0.001703,
+            "ci95_halfwidth": 0.00852,
+            "ci95": [
+              -0.006817,
+              0.010223
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 7.962244,
+            "ci95_halfwidth": 5.921829,
+            "ci95": [
+              2.040415,
+              13.884073
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.577143,
+            "ci95_halfwidth": 0.497865,
+            "ci95": [
+              0.079278,
+              1.075008
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.72,
+            "ci95_halfwidth": 0.1568,
+            "ci95": [
+              0.5632,
+              0.8768
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.615201,
+            "ci95_halfwidth": 0.263466,
+            "ci95": [
+              0.351735,
+              0.878667
+            ],
+            "n": 5
+          }
+        },
+        "baseline_random_gain": {
+          "csplus_pct": {
+            "mean": 2.695935,
+            "ci95_halfwidth": 0.414113,
+            "ci95": [
+              2.281823,
+              3.110048
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": 2.786136,
+            "ci95_halfwidth": 0.991311,
+            "ci95": [
+              1.794825,
+              3.777447
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 1.114162,
+            "ci95_halfwidth": 0.449014,
+            "ci95": [
+              0.665149,
+              1.563176
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": 0.000287,
+            "ci95_halfwidth": 0.002955,
+            "ci95": [
+              -0.002669,
+              0.003242
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 1.776199,
+            "ci95_halfwidth": 3.346955,
+            "ci95": [
+              -1.570756,
+              5.123155
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": 0.337143,
+            "ci95_halfwidth": 0.34448,
+            "ci95": [
+              -0.007337,
+              0.681623
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.56,
+            "ci95_halfwidth": 0.146673,
+            "ci95": [
+              0.413327,
+              0.706673
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 1.116055,
+            "ci95_halfwidth": 0.158228,
+            "ci95": [
+              0.957827,
+              1.274283
+            ],
+            "n": 5
+          }
+        },
+        "baseline_incompetent": {
+          "csplus_pct": {
+            "mean": -1.701001,
+            "ci95_halfwidth": 0.919397,
+            "ci95": [
+              -2.620398,
+              -0.781603
+            ],
+            "n": 5
+          },
+          "csminus_pct": {
+            "mean": -0.490505,
+            "ci95_halfwidth": 0.925703,
+            "ci95": [
+              -1.416209,
+              0.435198
+            ],
+            "n": 5
+          },
+          "specificity": {
+            "mean": 14.762831,
+            "ci95_halfwidth": 26.249385,
+            "ci95": [
+              -11.486554,
+              41.012216
+            ],
+            "n": 5
+          },
+          "discrimination": {
+            "mean": -0.011331,
+            "ci95_halfwidth": 0.006809,
+            "ci95": [
+              -0.018141,
+              -0.004522
+            ],
+            "n": 5
+          },
+          "gradient_slope": {
+            "mean": 1.197733,
+            "ci95_halfwidth": 4.106858,
+            "ci95": [
+              -2.909125,
+              5.304591
+            ],
+            "n": 5
+          },
+          "gradient_spearman": {
+            "mean": -0.005714,
+            "ci95_halfwidth": 0.516416,
+            "ci95": [
+              -0.52213,
+              0.510702
+            ],
+            "n": 5
+          },
+          "monotonicity_frac": {
+            "mean": 0.48,
+            "ci95_halfwidth": 0.199882,
+            "ci95": [
+              0.280118,
+              0.679882
+            ],
+            "n": 5
+          },
+          "mean_gen_frac": {
+            "mean": 0.115238,
+            "ci95_halfwidth": 0.696157,
+            "ci95": [
+              -0.580919,
+              0.811395
+            ],
+            "n": 5
+          }
+        }
+      },
+      "retention": {
+        "full_csplus_pct": {
+          "mean": -7.146074,
+          "ci95_halfwidth": 3.039606,
+          "ci95": [
+            -10.185679,
+            -4.106468
+          ],
+          "n": 5
+        },
+        "combined_fp_csplus_pct": {
+          "mean": 0.292666,
+          "ci95_halfwidth": 2.981512,
+          "ci95": [
+            -2.688846,
+            3.274178
+          ],
+          "n": 5
+        },
+        "combined_2bit_csplus_pct": {
+          "mean": 1.144137,
+          "ci95_halfwidth": 3.932731,
+          "ci95": [
+            -2.788594,
+            5.076869
+          ],
+          "n": 5
+        },
+        "combined_4bit_csplus_pct": {
+          "mean": -0.471071,
+          "ci95_halfwidth": 3.244425,
+          "ci95": [
+            -3.715496,
+            2.773354
+          ],
+          "n": 5
+        },
+        "combined_4bit_frombytes_csplus_pct": {
+          "mean": -0.471071,
+          "ci95_halfwidth": 3.244425,
+          "ci95": [
+            -3.715496,
+            2.773354
+          ],
+          "n": 5
+        },
+        "combined_4bit_vs_full": {
+          "A_mean": -0.471071,
+          "B_mean": -7.146074,
+          "mean_diff_A_minus_B": 6.675003,
+          "ci95": [
+            3.143151,
+            10.206855
+          ],
+          "direction": "A>B (CI excludes 0)"
+        },
+        "frombytes_vs_preserialization": {
+          "A_mean": -0.471071,
+          "B_mean": -0.471071,
+          "mean_diff_A_minus_B": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "direction": "TIE (CI includes 0)"
+        }
+      },
+      "generalization": {
+        "full_overlap_graded": true,
+        "combined_4bit_frombytes_overlap_graded": false,
+        "combined_4bit_frombytes_spearman": {
+          "mean": 0.211429,
+          "ci95_halfwidth": 0.466383,
+          "ci95": [
+            -0.254954,
+            0.677811
+          ],
+          "n": 5
+        },
+        "combined_4bit_frombytes_mean_gen_frac": {
+          "mean": 0.234766,
+          "ci95_halfwidth": 0.426618,
+          "ci95": [
+            -0.191853,
+            0.661384
+          ],
+          "n": 5
+        },
+        "frombytes_slope_vs_full": {
+          "A_mean": 1.205759,
+          "B_mean": 7.962244,
+          "mean_diff_A_minus_B": -6.756484,
+          "ci95": [
+            -14.545661,
+            1.032692
+          ],
+          "direction": "TIE (CI includes 0)"
+        },
+        "frombytes_gen_frac_vs_full": {
+          "A_mean": 0.234766,
+          "B_mean": 0.615201,
+          "mean_diff_A_minus_B": -0.380435,
+          "ci95": [
+            -0.741064,
+            -0.019806
+          ],
+          "direction": "B>A (CI excludes 0)"
+        }
+      },
+      "composition": {
+        "csplus_pct": {
+          "combined_4bit_minus_full": {
+            "A_mean": -0.471071,
+            "B_mean": -7.146074,
+            "mean_diff_A_minus_B": 6.675003,
+            "ci95": [
+              3.143151,
+              10.206855
+            ],
+            "direction": "A>B (CI excludes 0)"
+          },
+          "individual_axis_gaps": {
+            "axis_km": {
+              "A_mean": 0.370651,
+              "B_mean": -7.146074,
+              "mean_diff_A_minus_B": 7.516724,
+              "ci95": [
+                3.143868,
+                11.88958
+              ],
+              "direction": "A>B (CI excludes 0)"
+            },
+            "axis_pk": {
+              "A_mean": -7.107844,
+              "B_mean": -7.146074,
+              "mean_diff_A_minus_B": 0.038229,
+              "ci95": [
+                -3.757562,
+                3.834021
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "axis_q4": {
+              "A_mean": -7.85447,
+              "B_mean": -7.146074,
+              "mean_diff_A_minus_B": -0.708396,
+              "ci95": [
+                -0.895197,
+                -0.521595
+              ],
+              "direction": "B>A (CI excludes 0)"
+            },
+            "axis_npu_state": {
+              "mean_diff_A_minus_B": 0.0,
+              "direction": "TIE (read protocol re-inits; gap==0)"
+            }
+          },
+          "max_individual_abs_gap": 7.516724,
+          "sum_individual_abs_gap": 8.263349,
+          "combined_abs_gap": 6.675003,
+          "combined_ties_full": false,
+          "harmful_interaction": false,
+          "composes_cleanly": true
+        },
+        "specificity": {
+          "combined_4bit_minus_full": {
+            "A_mean": 9.212223,
+            "B_mean": 5.835186,
+            "mean_diff_A_minus_B": 3.377036,
+            "ci95": [
+              -10.645066,
+              17.399138
+            ],
+            "direction": "TIE (CI includes 0)"
+          },
+          "individual_axis_gaps": {
+            "axis_km": {
+              "A_mean": 8.960787,
+              "B_mean": 5.835186,
+              "mean_diff_A_minus_B": 3.125601,
+              "ci95": [
+                -4.70333,
+                10.954532
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "axis_pk": {
+              "A_mean": 4.69681,
+              "B_mean": 5.835186,
+              "mean_diff_A_minus_B": -1.138377,
+              "ci95": [
+                -6.700706,
+                4.423953
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "axis_q4": {
+              "A_mean": 5.753906,
+              "B_mean": 5.835186,
+              "mean_diff_A_minus_B": -0.081281,
+              "ci95": [
+                -0.708364,
+                0.545802
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "axis_npu_state": {
+              "mean_diff_A_minus_B": 0.0,
+              "direction": "TIE (read protocol re-inits; gap==0)"
+            }
+          },
+          "max_individual_abs_gap": 3.125601,
+          "sum_individual_abs_gap": 4.345259,
+          "combined_abs_gap": 3.377036,
+          "combined_ties_full": true,
+          "harmful_interaction": false,
+          "composes_cleanly": true
+        },
+        "mean_gen_frac": {
+          "combined_4bit_minus_full": {
+            "A_mean": 0.234766,
+            "B_mean": 0.615201,
+            "mean_diff_A_minus_B": -0.380435,
+            "ci95": [
+              -0.741064,
+              -0.019806
+            ],
+            "direction": "B>A (CI excludes 0)"
+          },
+          "individual_axis_gaps": {
+            "axis_km": {
+              "A_mean": 0.175699,
+              "B_mean": 0.615201,
+              "mean_diff_A_minus_B": -0.439501,
+              "ci95": [
+                -0.999985,
+                0.120982
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "axis_pk": {
+              "A_mean": 0.544614,
+              "B_mean": 0.615201,
+              "mean_diff_A_minus_B": -0.070587,
+              "ci95": [
+                -0.354828,
+                0.213654
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "axis_q4": {
+              "A_mean": 0.583015,
+              "B_mean": 0.615201,
+              "mean_diff_A_minus_B": -0.032186,
+              "ci95": [
+                -0.074117,
+                0.009746
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "axis_npu_state": {
+              "mean_diff_A_minus_B": 0.0,
+              "direction": "TIE (read protocol re-inits; gap==0)"
+            }
+          },
+          "max_individual_abs_gap": 0.439501,
+          "sum_individual_abs_gap": 0.542274,
+          "combined_abs_gap": 0.380435,
+          "combined_ties_full": false,
+          "harmful_interaction": false,
+          "composes_cleanly": true
+        },
+        "gradient_slope": {
+          "combined_4bit_minus_full": {
+            "A_mean": 1.205759,
+            "B_mean": 7.962244,
+            "mean_diff_A_minus_B": -6.756484,
+            "ci95": [
+              -14.545661,
+              1.032692
+            ],
+            "direction": "TIE (CI includes 0)"
+          },
+          "individual_axis_gaps": {
+            "axis_km": {
+              "A_mean": 1.799036,
+              "B_mean": 7.962244,
+              "mean_diff_A_minus_B": -6.163207,
+              "ci95": [
+                -14.403184,
+                2.076769
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "axis_pk": {
+              "A_mean": 8.55241,
+              "B_mean": 7.962244,
+              "mean_diff_A_minus_B": 0.590166,
+              "ci95": [
+                -6.471959,
+                7.652291
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "axis_q4": {
+              "A_mean": 8.770692,
+              "B_mean": 7.962244,
+              "mean_diff_A_minus_B": 0.808448,
+              "ci95": [
+                0.514534,
+                1.102362
+              ],
+              "direction": "A>B (CI excludes 0)"
+            },
+            "axis_npu_state": {
+              "mean_diff_A_minus_B": 0.0,
+              "direction": "TIE (read protocol re-inits; gap==0)"
+            }
+          },
+          "max_individual_abs_gap": 6.163207,
+          "sum_individual_abs_gap": 7.561821,
+          "combined_abs_gap": 6.756484,
+          "combined_ties_full": true,
+          "harmful_interaction": false,
+          "composes_cleanly": true
+        },
+        "overall_clean_composition": true,
+        "retention_metric": "csplus_pct",
+        "generalization_metrics": [
+          "mean_gen_frac",
+          "gradient_slope"
+        ]
+      },
+      "baselines": {
+        "combined_vs_random_gain": {
+          "specificity": {
+            "A_mean": 9.212223,
+            "B_mean": 1.114162,
+            "mean_diff_A_minus_B": 8.09806,
+            "ci95": [
+              -4.127901,
+              20.324021
+            ],
+            "direction": "TIE (CI includes 0)"
+          },
+          "discrimination": {
+            "A_mean": 0.000632,
+            "B_mean": 0.000287,
+            "mean_diff_A_minus_B": 0.000345,
+            "ci95": [
+              -0.001531,
+              0.002222
+            ],
+            "direction": "TIE (CI includes 0)"
+          }
+        },
+        "combined_vs_incompetent": {
+          "specificity": {
+            "A_mean": 9.212223,
+            "B_mean": 14.762831,
+            "mean_diff_A_minus_B": -5.550608,
+            "ci95": [
+              -34.789813,
+              23.688596
+            ],
+            "direction": "TIE (CI includes 0)"
+          }
+        },
+        "wrong_sign_csplus_of_5": {
+          "full": 0,
+          "combined_fp": 2,
+          "combined_4bit": 2,
+          "baseline_random_gain": 5,
+          "baseline_incompetent": 0,
+          "n_seeds": 5
+        },
+        "beats_random_gain": false,
+        "beats_incompetent": false,
+        "wrong_sign_ok": false
+      },
+      "serialization_fidelity": [
+        {
+          "seed": 0,
+          "blob_bytes": 24448,
+          "n_changed": 550,
+          "pk_regen_bit_exact": true,
+          "km_regen_bit_exact": true,
+          "gain_bit_exact": true,
+          "w0_bit_exact": true,
+          "frombytes_kc_codes_match_cache": true
+        },
+        {
+          "seed": 1,
+          "blob_bytes": 24427,
+          "n_changed": 540,
+          "pk_regen_bit_exact": true,
+          "km_regen_bit_exact": true,
+          "gain_bit_exact": true,
+          "w0_bit_exact": true,
+          "frombytes_kc_codes_match_cache": true
+        },
+        {
+          "seed": 2,
+          "blob_bytes": 24435,
+          "n_changed": 544,
+          "pk_regen_bit_exact": true,
+          "km_regen_bit_exact": true,
+          "gain_bit_exact": true,
+          "w0_bit_exact": true,
+          "frombytes_kc_codes_match_cache": true
+        },
+        {
+          "seed": 3,
+          "blob_bytes": 24372,
+          "n_changed": 514,
+          "pk_regen_bit_exact": true,
+          "km_regen_bit_exact": true,
+          "gain_bit_exact": true,
+          "w0_bit_exact": true,
+          "frombytes_kc_codes_match_cache": true
+        },
+        {
+          "seed": 4,
+          "blob_bytes": 24440,
+          "n_changed": 546,
+          "pk_regen_bit_exact": true,
+          "km_regen_bit_exact": true,
+          "gain_bit_exact": true,
+          "w0_bit_exact": true,
+          "frombytes_kc_codes_match_cache": true
+        }
+      ],
+      "size_info": {
+        "minimal_2bit_bytes": 24311,
+        "minimal_2bit_n_changed": 550,
+        "minimal_4bit_bytes": 24448,
+        "minimal_4bit_n_changed": 550
+      },
+      "per_seed": [
+        {
+          "seed": 0,
+          "csplus_sparseness_competent": 0.0682
+        },
+        {
+          "seed": 1,
+          "csplus_sparseness_competent": 0.067
+        },
+        {
+          "seed": 2,
+          "csplus_sparseness_competent": 0.0675
+        },
+        {
+          "seed": 3,
+          "csplus_sparseness_competent": 0.0637
+        },
+        {
+          "seed": 4,
+          "csplus_sparseness_competent": 0.0677
+        }
+      ]
+    }
+  },
+  "headline": {
+    "retention": "combined-minimal CS+ readout (generic-world, both identities dropped + trained consistent, sparse 4-bit gain, reconstructed FROM BYTES in a fresh sim) vs the full checkpoint: full=-70.45% combined_4bit=-70.41% (TIE (CI includes 0)); from-bytes == pre-serialization (TIE (CI includes 0))",
+    "generalization": "the from-bytes reconstruction is overlap-graded=True (Spearman 0.95); slope vs full TIE (CI includes 0), gen_frac vs full TIE (CI includes 0)",
+    "composition": "clean -- combined-minimal gap vs full is not materially larger than the worst single-axis gap (see composition.*.harmful_interaction); the independently-found frontiers COMPOSE.",
+    "baselines": "beats random-reinit gain=True, beats incompetent generic=True, wrong-sign CS+=0/5",
+    "size": "serialized combined-minimal (4-bit) = 24449 bytes; 10.8x smaller than the compact full checkpoint (edge-sparse), 182.7x smaller than the dense full checkpoint",
+    "spotcheck_rule": "magnitude_dependent (noisy v2.1): combined_4bit CS+=-0.47%, composition clean=True, beats_random=False -- reported as a spot-check, negatives preserved"
+  },
+  "honesty": {
+    "generic_world_vs_real_maps": "the combined MINIMAL checkpoint is the GENERIC-WORLD consistent one (both PN->KC and KC->MBON identities regenerated from seeds + trained consistently); the real-maps+stored-gains variant has IDENTICAL behaviour to full and is kept only to isolate the SIZE difference (identity bits), not as a separate minimal claim",
+    "competent_generic_discipline": "matched class (per-column claw count + per-column contact value pool), trained the same way; the incompetent non-sparse/under-matched generic is the required control the minimal must beat on specificity",
+    "quantization_2bit_vs_4bit": "sparse deltas vs naive are quantized; 2-bit keeps DIRECTION (coarse magnitude, CHKPT01), 4-bit recovers MAGNITUDE (CHKPT03); untouched synapses stay EXACTLY naive (g=1), so sparsity is real",
+    "npu_state_gap_zero": "the readout re-inits NPU dynamic state before each odor (CHKPT01 (a)), so the NPU-state-drop axis contributes a structurally ZERO gap to the composition -- stated, not assumed",
+    "simconfig_scope": "the MB circuit uses ONE shared SimConfig operating point, not per-cell AdEx fits; we apply the CHKPT02 per-param quantization PHILOSOPHY to those shared params and state this scope honestly -- it is NOT a per-neuron NPU checkpoint",
+    "no_refit_no_leakage": "nothing is fit to a target then scored against it; generics are regenerated from class stats + seeds and trained with the frozen protocol; generalization is read on held-out unseen odors; the from-bytes reconstruction recomputes KC codes in a fresh spiking sim",
+    "spotcheck_rule_noisy": "magnitude_dependent is the v2.1 bidirectional candidate, weak/noisy on this compartment (PL04/CHKPT01/CHKPT03) -- reported as a spot-check, negatives preserved"
+  },
+  "runtime_s": 260.57,
+  "status": "completed"
+}

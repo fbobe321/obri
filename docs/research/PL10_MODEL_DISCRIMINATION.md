@@ -145,5 +145,5 @@ universal reward.
 Runner: `experiments/EXP-PL10/run_pl10.py` · results: `experiments/EXP-PL10/results_pl10.json`
 · tests: `tests/test_pl10.py`. Reuses **read-only**: `experiments/EXP-PL09/unified_rule.py`
 (PL09 STDP kernel anchor), `experiments/EXP-PL08/run_pl08.py` (PL08 two-pathway anchor),
-`obri/circuits/plastic_synapse.py` (base candidate). Runtime ≈ 0.75 s on CPU
+`projectv/circuits/plastic_synapse.py` (base candidate). Runtime ≈ 0.75 s on CPU
 (`torch.set_num_threads(1)`).

@@ -1,0 +1,273 @@
+{
+  "_about": "ORKB PRIMARY-SOURCE extraction for the #8 target (Wave 8, FINAL in the owner's 8-source sequence Shiu->Randi->Creamer->neuropeptide->CeNGEN->OpenWorm->Izquierdo->MAMMALIAN): the MAMMALIAN measured-synaptic-weight / functional-connectomics primary sources, ingested as REFERENCE / measured-weight EXEMPLARS that ground OBRI's forward direction. INVERTED GUARDRAIL vs the pure worm MODEL layers (OpenWorm Wave 6, Izquierdo Wave 7): mammalian sources include genuinely MEASURED data, so a NONZERO MEASURED provenance_type count is EXPECTED and CORRECT here. The discipline is the OPPOSITE: tag MEASURED where the paper reports measured biology (multipatch connection probability + PSP amplitude + short-term plasticity; co-registered EM structure + calcium function; chronic longitudinal functional responses), and tag INFERRED / LITERATURE-INTERPRETED where it does not (EM-predicted synaptic weight; slice-to-network-function inference; the static-weight modeling assumption), keeping the two cleanly separated -- NO under-tagging measured data as inferred, and NO over-tagging model/inferred results as measured. Produced by the reusable primary-source pipeline (orkb/ingest_mammalian.py -> orkb/ingest_shiu2024.py, proven VERBATIM on Shiu 2024 + Randi 2023 + Creamer 2024 + neuropeptide 2023 + CeNGEN/NeuroPAL 2021 + OpenWorm 2024 + Izquierdo-Beer 2013-2021). EXTRACTED FACTS + METADATA ONLY (no bulk data, no paper text, no aisynphys SQLite / CAVE / Dryad payload bulk-ingested; the measured datasets are indexed as METADATA only). BINDING CONTEXT: the OBRI mammalian single-neuron experimental leg is CLOSED (owner-authorized; docs/OBRI_DIRECTOR_DECISION_2026-11-25_MAMM_LEG_CLOSED.md). This ingestion does NOT reopen mammalian experiments and launches NO experiment; it ingests the mammalian literature + its measured-vs-inferred provenance as the measured-functional-property EXEMPLAR class that OBRI's strategic pivot (same-animal MEASURED functional weights) and the B1 initiative name as the leading direction. CROSS-SPECIES GUARDRAIL (load-bearing): these mammalian measured weights EXEMPLIFY the measured-functional-property class the worm convergent-negative identifies as UNTESTED/missing; they do NOT resolve the C. elegans worm gap (different species, different circuit) -- that scoping is kept explicit in every synthesis claim.",
+  "_provenance": {
+    "sources_and_access": "FOUR mammalian primary sources picked for the measured-synaptic-weight / functional-connectomics exemplar role (OBRI bio-reconstruction-gap analysis, docs/bio_reconstruction_gap). THREE are FULLY OPEN ACCESS (CC-BY) in PMC and were read in FULL TEXT via the SANCTIONED NCBI E-utilities efetch API (db=pmc): Seeman et al. 2018 eLife PMC6158007 (CC-BY, ~255KB), Marks & Goard 2021 Nature Communications PMC8397766 (CC-BY, ~201KB), MICrONS Consortium 2025 Nature PMC11981939 (CC-BY, ~300KB). The FOURTH -- Campagnola et al. 2022 Science (PMC9970277, DOI 10.1126/science.abj5861) -- is NOT in the PMC OA subset (Europe PMC isOpenAccess=N, license=none); its full text was therefore NOT fetched and NOT bypassed; it is ingested ABSTRACT-ONLY from the lawfully-public Europe PMC abstract (which itself reports the MEASURED synaptic strength/variability/short-term-plasticity findings), flagged in-record as abstract-only/non-OA. NO paywall / anti-bot control bypassed on any paper. Metadata from Crossref + Europe PMC public REST APIs. Measured datasets (Allen Synaptic Physiology aisynphys; MICrONS CAVE/BossDB; Marks & Goard Dryad 10.25349/D9M606) indexed as METADATA ONLY (0 bytes bulk-ingested).",
+    "seeman2018_doi": "10.7554/eLife.37349", "seeman2018_pmid": "30256194", "seeman2018_pmcid": "PMC6158007",
+    "seeman2018_venue": "eLife 7:e37349 (2018); Seeman SC, Campagnola L (co-first), ... Jarsky T (corresp); Allen Institute for Brain Science; CC-BY; isOpenAccess=Y.",
+    "campagnola2022_doi": "10.1126/science.abj5861", "campagnola2022_pmid": "35271334", "campagnola2022_pmcid": "PMC9970277",
+    "campagnola2022_venue": "Science 375(6585):eabj5861 (2022); Campagnola L, Seeman SC, ... et al.; Allen Institute Synaptic Physiology. NOT in PMC OA subset (isOpenAccess=N; license=none) -- ABSTRACT-ONLY ingest; full text NOT fetched.",
+    "microns2025_doi": "10.1038/s41586-025-08790-w", "microns2025_pmid": "40205214", "microns2025_pmcid": "PMC11981939",
+    "microns2025_venue": "Nature 640:435-447 (2025); The MICrONS Consortium; CC-BY; isOpenAccess=Y.",
+    "marksgoard2021_doi": "10.1038/s41467-021-25436-3", "marksgoard2021_pmid": "34453051", "marksgoard2021_pmcid": "PMC8397766",
+    "marksgoard2021_venue": "Nature Communications 12:5169 (2021); Marks TD, Goard MJ; UC Santa Barbara; CC-BY; isOpenAccess=Y. Data: Dryad 10.25349/D9M606 (CC0).",
+    "measured_datasets": "Allen Synaptic Physiology (aisynphys) measured multipatch connection-probability + PSP-amplitude + short-term-plasticity dataset (open; Campagnola 2022 primary pub); MICrONS co-registered EM reconstruction (>200,000 cells, ~0.5 billion synapses) + dense calcium imaging (~75,000 neurons), awake mouse visual cortex (open via CAVE/BossDB; MICrONS 2025 primary pub); Marks & Goard chronic 2-photon V1 longitudinal imaging (open via Dryad 10.25349/D9M606, CC0). METADATA ONLY (0 bytes bulk-ingested).",
+    "fulltext_content_hash": null,
+    "fulltext_content_hash_note": "Not snapshot-hashed this wave (fetched via NCBI efetch render + Crossref/Europe-PMC REST metadata, not a pinned snapshot). Re-fetchable from the PMCIDs above; recorded honestly as null, not faked (same stance as prior waves).",
+    "retrieved_at": "2026-11-25",
+    "extraction_locator_convention": "'PMC6158007 <SECTION>' / 'PMC8397766 <SECTION>' / 'PMC11981939 <SECTION>' anchors a fact into the open-access full text by section, verified in the fetched efetch XML. 'PMC9970277 ABSTRACT' marks the abstract-only (non-OA) Campagnola Science paper. The MEASURED-vs-INFERRED tagging is the point of this wave: measured multipatch weights/dynamics, co-registered EM+calcium, and chronic longitudinal responses are tagged MEASURED; the EM-predicted synaptic weight, the slice-to-network-function inference, and the static-weight modeling assumption are tagged INFERRED / LITERATURE-INTERPRETED; the cross-species EXEMPLAR-not-resolution scoping is bound into the synthesis claims."
+  },
+
+  "publications": [
+    {
+      "id": "10.7554/eLife.37349",
+      "type": "paper",
+      "doi": "10.7554/eLife.37349",
+      "title": "Sparse recurrent excitatory connectivity in the microcircuit of the adult mouse and human cortex (Seeman, Campagnola et al.) - multipatch electrophysiology MEASURES recurrent excitatory connection probability, EPSP amplitude (strength) and kinetics in adult mouse and human cortex (Allen Institute Synaptic Physiology pipeline)",
+      "year": "2018",
+      "venue": "eLife 7:e37349 (PMID 30256194; PMC6158007; open access, CC-BY)",
+      "license": "CC-BY (eLife open access; PMC6158007, isOpenAccess=Y).",
+      "source_api": "crossref+europepmc+ncbi-efetch",
+      "retrieved_at": "2026-11-25",
+      "authors": ["Seeman, Stephanie C.", "Campagnola, Luke", "Davoudian, Pasha A.", "Murphy, Gabe", "Koch, Christof", "Zeng, Hongkui", "Jarsky, Tim"],
+      "citing_files": ["docs/ORKB_PRIMARY_SOURCE_MAMMALIAN.md", "orkb/seed/mammalian_primary_source.json"]
+    },
+    {
+      "id": "10.1126/science.abj5861",
+      "type": "paper",
+      "doi": "10.1126/science.abj5861",
+      "title": "Local connectivity and synaptic dynamics in mouse and human neocortex (Campagnola, Seeman et al.) - the canonical Allen Synaptic Physiology resource: multipatch paired recordings MEASURE connection probability, synaptic strength and short-term plasticity across cell subclasses in mouse and human cortex; ABSTRACT-ONLY in ORKB (not in the PMC open-access subset)",
+      "year": "2022",
+      "venue": "Science 375(6585):eabj5861 (PMID 35271334; PMC9970277; NOT in PMC OA subset -- isOpenAccess=N; abstract-only)",
+      "license": "Not open access (Europe PMC isOpenAccess=N; license=none). Abstract-only ingest from the lawfully-public Europe PMC abstract; full text NOT fetched. The abstract itself reports the MEASURED synaptic strength/variability/short-term-plasticity findings.",
+      "source_api": "crossref+europepmc",
+      "retrieved_at": "2026-11-25",
+      "authors": ["Campagnola, Luke", "Seeman, Stephanie C.", "Chartrand, Thomas", "Murphy, Gabe", "Zeng, Hongkui", "Jarsky, Tim"],
+      "citing_files": ["docs/ORKB_PRIMARY_SOURCE_MAMMALIAN.md", "orkb/seed/mammalian_primary_source.json"]
+    },
+    {
+      "id": "10.1038/s41586-025-08790-w",
+      "type": "paper",
+      "doi": "10.1038/s41586-025-08790-w",
+      "title": "Functional connectomics spanning multiple areas of mouse visual cortex (The MICrONS Consortium) - dense calcium imaging of ~75,000 neurons (MEASURED function) co-registered with an electron-microscopy reconstruction of >200,000 cells and ~0.5 billion synapses (MEASURED structure) in one awake mouse: the mammalian same-tissue structure-and-function analog",
+      "year": "2025",
+      "venue": "Nature 640:435-447 (PMID 40205214; PMC11981939; open access, CC-BY)",
+      "license": "CC-BY (Nature Portfolio open access; PMC11981939, isOpenAccess=Y).",
+      "source_api": "crossref+europepmc+ncbi-efetch",
+      "retrieved_at": "2026-11-25",
+      "authors": ["The MICrONS Consortium"],
+      "citing_files": ["docs/ORKB_PRIMARY_SOURCE_MAMMALIAN.md", "orkb/seed/mammalian_primary_source.json"]
+    },
+    {
+      "id": "10.1038/s41467-021-25436-3",
+      "type": "paper",
+      "doi": "10.1038/s41467-021-25436-3",
+      "title": "Stimulus-dependent representational drift in primary visual cortex (Marks & Goard) - chronic 2-photon imaging of mouse V1 over weeks MEASURES that grating responses are stable across sessions while naturalistic-movie responses undergo progressive representational drift: measured longitudinal functional variability",
+      "year": "2021",
+      "venue": "Nature Communications 12:5169 (PMID 34453051; PMC8397766; open access, CC-BY; data Dryad 10.25349/D9M606 CC0)",
+      "license": "CC-BY (Nature Communications open access; PMC8397766, isOpenAccess=Y). Data CC0 (Dryad 10.25349/D9M606).",
+      "source_api": "crossref+europepmc+ncbi-efetch",
+      "retrieved_at": "2026-11-25",
+      "authors": ["Marks, Tyler D.", "Goard, Michael J."],
+      "citing_files": ["docs/ORKB_PRIMARY_SOURCE_MAMMALIAN.md", "orkb/seed/mammalian_primary_source.json"]
+    }
+  ],
+
+  "datasets": [
+    {
+      "id": "RESOURCE:allen_synaptic_physiology",
+      "name": "Allen Institute Synaptic Physiology dataset (aisynphys) - MEASURED multipatch paired-recording connection probability + PSP amplitude (strength) + short-term plasticity dynamics between identified cell subclasses in mouse and human neocortex. The canonical MEASURED-functional-synaptic-weight resource (OBRI H1 route).",
+      "repo_url": "https://github.com/AllenInstitute/aisynphys",
+      "species_strain": "Mus musculus (adult, primary visual cortex) + Homo sapiens (ex-vivo neurosurgical cortical slices); identified excitatory/inhibitory cell subclasses",
+      "modality": "MEASURED synaptic physiology. Multipatch (up to octuple) whole-cell electrophysiology with two-photon optogenetics; directly measured pairwise connection probability, synaptic strength (PSP/EPSP amplitude), latency/kinetics and short-term plasticity. MEASURED functional synaptic weights -- the F4 class -- NOT EM-predicted and NOT model-fit. Open analysis platform + dataset (aisynphys).",
+      "availability": "downloadable",
+      "access_conditions": "Open Allen SynPhys analysis platform + dataset (aisynphys SQLite + Python API). METADATA ONLY in ORKB (0 bytes of the measured dataset bulk-ingested).",
+      "license": "Primary publications CC-BY (Seeman 2018 PMC6158007) and non-OA (Campagnola 2022 Science); dataset/platform under the Allen Institute terms (not asserted here; not bulk-fetched).",
+      "primary_pub_doi": "10.1126/science.abj5861"
+    },
+    {
+      "id": "RESOURCE:microns_functional_connectomics",
+      "name": "MICrONS co-registered functional connectomics dataset - MEASURED dense calcium imaging (~75,000 neurons, awake mouse visual cortex) co-registered with a MEASURED electron-microscopy reconstruction (>200,000 cells, ~0.5 billion synapses). Same-tissue measured structure + measured function; per-connection functional synaptic weight remains EM-predicted (INFERRED).",
+      "repo_url": "https://www.microns-explorer.org",
+      "species_strain": "Mus musculus (one awake mouse; primary visual cortex VISp + higher visual areas VISrl/VISal/VISlm)",
+      "modality": "MEASURED structure (serial-section EM reconstruction; cells, dendrites, axons, synapses) + MEASURED function (dense two-photon calcium imaging under natural + synthetic stimuli), co-registered in the SAME tissue. The synaptic WEIGHT per connection is INFERRED from EM (synapse size/number as proxy), NOT a measured functional weight.",
+      "availability": "downloadable",
+      "access_conditions": "Open via CAVE / BossDB / MICrONS Explorer. METADATA ONLY in ORKB (0 bytes of the measured dataset bulk-ingested).",
+      "license": "Primary publication CC-BY (PMC11981939); dataset under the MICrONS/CAVE open-data terms (not asserted here; not bulk-fetched).",
+      "primary_pub_doi": "10.1038/s41586-025-08790-w"
+    },
+    {
+      "id": "RESOURCE:marks_goard_v1_drift",
+      "name": "Marks & Goard chronic V1 longitudinal 2-photon dataset - MEASURED chronic two-photon imaging of mouse V1 populations across weeks; measured stimulus-dependent representational drift (grating responses stable, naturalistic-movie responses drift). Measured longitudinal functional variability.",
+      "repo_url": "https://doi.org/10.25349/D9M606",
+      "species_strain": "Mus musculus (primary visual cortex V1; chronic across weeks)",
+      "modality": "MEASURED longitudinal function. Chronic 2-photon calcium imaging of the same V1 populations across sessions/weeks; measured representational stability (gratings) vs progressive drift (naturalistic movies) and changes in local population correlation structure. Measured functional change over time -- NOT a model prediction.",
+      "availability": "downloadable",
+      "access_conditions": "Open via Dryad 10.25349/D9M606 (CC0). METADATA ONLY in ORKB (0 bytes bulk-ingested).",
+      "license": "Primary publication CC-BY (PMC8397766); data CC0 (Dryad 10.25349/D9M606).",
+      "primary_pub_doi": "10.1038/s41467-021-25436-3"
+    }
+  ],
+
+  "models": [],
+  "experiments": [],
+  "reviews": [],
+
+  "claims": [
+    {
+      "id": "CLM-SYNPHYS-MEASURED-STRENGTH-DYNAMICS",
+      "statement": "[MEASURED] The Allen Synaptic Physiology multipatch pipeline (Campagnola et al. 2022, Science) directly MEASURES local connectivity and synaptic dynamics in mouse AND human neocortex: paired whole-cell recordings yield measured connection probability, synaptic STRENGTH (PSP amplitude) and short-term plasticity DYNAMICS between identified cell subclasses. Measured findings: excitatory-synapse dynamics align with the postsynaptic subclass; inhibitory dynamics partly align with the presynaptic subclass; synaptic properties are heterogeneous in most subclass-to-subclass connections along two axes -- STRENGTH and VARIABILITY -- and human excitatory-to-excitatory dynamics are distinct from mouse. This is MEASURED functional-synaptic-weight biology (the F4 class), not an EM prediction and not a model fit. [Ingested ABSTRACT-ONLY: this Science paper is NOT in the PMC OA subset; the measured findings are reported in the lawfully-public abstract; full text not fetched.]",
+      "publication_id": "10.1126/science.abj5861",
+      "provenance_type": "MEASURED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC9970277", "locator": "ABSTRACT (full text NOT in PMC OA subset; isOpenAccess=N; abstract-only): 'We present a unique, extensive, and open synaptic physiology analysis platform and dataset ... The dynamics of excitatory synapses align with the postsynaptic cell subclass, whereas inhibitory synapse dynamics partly align with presynaptic cell subclass ... The two main axes of heterogeneity are strength and variability ... In the human cortex, excitatory-to-excitatory synaptic dynamics are distinct from those in the mouse cortex'"}
+      ]
+    },
+    {
+      "id": "CLM-SEEMAN-MEASURED-CONNECTIVITY",
+      "statement": "[MEASURED] Seeman, Campagnola et al. 2018 (eLife) MEASURE recurrent excitatory microcircuit connectivity in adult mouse and human cortex using multipatch electrophysiology (up to octuple whole-cell, supplemented with two-photon optogenetics): directly measured connection probability (within ~100 um), EPSP amplitude (strength) and kinetics between excitatory cell classes. The measured result is SPARSE recurrent excitatory connectivity. This is measured pairwise connectivity + synaptic strength, not inferred from anatomy alone.",
+      "publication_id": "10.7554/eLife.37349",
+      "provenance_type": "MEASURED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC6158007", "locator": "Title + Introduction ('a pipeline project using multipatch electrophysiology, supplemented with two-photon optogenetics, to characterize connectivity and synaptic signaling between classes of neurons in adult mouse primary visual cortex') + Results/Figure 1 (measured Connection probability (%) within 100 um; Strength = EPSP amplitude; Kinetics)"}
+      ]
+    },
+    {
+      "id": "CLM-MICRONS-MEASURED-STRUCT-FUNC",
+      "statement": "[MEASURED] The MICrONS Consortium 2025 (Nature) provides a co-registered functional connectomics dataset: dense two-photon CALCIUM imaging of ~75,000 neurons (MEASURED functional responses to natural and synthetic stimuli) in primary + higher visual areas of one awake mouse, CO-REGISTERED with a serial-section ELECTRON-MICROSCOPY reconstruction containing >200,000 cells and ~0.5 billion synapses (MEASURED structure). This is measured structure AND measured function in the SAME tissue -- the mammalian analog of the same-animal direction.",
+      "publication_id": "10.1038/s41586-025-08790-w",
+      "provenance_type": "MEASURED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC11981939", "locator": "Abstract ('the MICrONS functional connectomics dataset with dense calcium imaging of around 75,000 neurons in primary visual cortex (VISp) and higher visual areas ... in an awake mouse ... co-registered with an electron microscopy reconstruction containing more than 200,000 cells and 0.5 billion synapses')"}
+      ]
+    },
+    {
+      "id": "CLM-MARKS-GOARD-MEASURED-DRIFT",
+      "statement": "[MEASURED] Marks & Goard 2021 (Nature Communications) MEASURE, via chronic 2-photon imaging of mouse V1 populations over weeks, that representational stability is STIMULUS-DEPENDENT: responses to gratings are highly stable across sessions, while responses to naturalistic movies undergo progressive representational DRIFT, accompanied by differential changes in local population correlation structure. This is a measured longitudinal functional property (measured functional variability over time), not a model prediction.",
+      "publication_id": "10.1038/s41467-021-25436-3",
+      "provenance_type": "MEASURED",
+      "evidence_class": "cross_session_biological_generalization",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC8397766", "locator": "Abstract + Results ('We performed chronic 2-photon imaging of mouse V1 populations to directly compare the representational stability of artificial versus naturalistic visual stimuli over weeks. Responses to gratings were highly stable across sessions. However, neural responses to naturalistic movies exhibited progressive representational drift across sessions ... differential changes in local population correlation structure')"}
+      ]
+    },
+    {
+      "id": "CLM-MICRONS-WEIGHT-INFERRED",
+      "statement": "[INFERRED -- the measured-vs-inferred split for MICrONS] Although MICrONS co-registers MEASURED EM structure with MEASURED calcium function in the same tissue, the per-connection functional SYNAPTIC WEIGHT is NOT directly measured: synaptic strength in MICrONS is INFERRED from the EM reconstruction (synapse size / number as a proxy for efficacy). So the quantity OBRI treats as the binding reconstruction gap -- the measured functional weight -- remains INFERRED in MICrONS (EM contacts != measured weight), even though structure and activity are both measured. This is the clean honesty separation: consumes measured structure + measured activity, but the weight is inferred.",
+      "publication_id": "10.1038/s41586-025-08790-w",
+      "provenance_type": "INFERRED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC11981939", "locator": "Abstract/Methods (EM reconstruction yields synapses and cell-to-cell connectivity; per-connection functional efficacy is not a voltage/current measurement -- synaptic weight is EM-predicted/inferred, not measured). Cross-ref OBRI BWSI: EM contacts != functional weight; expression != weight."},
+        {"path": "docs/bio_reconstruction_gap/BIO_RECONSTRUCTION_GAP.md", "locator": "MICrONS listed as struct<->func but 'weight still EM-predicted' -- the measured-vs-inferred boundary that keeps MICrONS's weight INFERRED"}
+      ]
+    },
+    {
+      "id": "CLM-SYNPHYS-CONSUMES-MEASURES-ASSUMES-NETWORK",
+      "statement": "[measured-vs-inferred dependency trace for Allen SynPhys] CONSUMES/MEASURES: the Allen SynPhys platform (Seeman 2018; Campagnola 2022) MEASURES pairwise connection probability, PSP amplitude (strength) and short-term plasticity in ex-vivo cortical SLICES. ASSUMES/INFERS (a separate layer, NOT measured here): any step from these measured slice-level pairwise weights to in-vivo NETWORK-LEVEL function is an inference the measured dataset does not itself certify -- measured pairwise efficacy does not equal a held-out network-dynamics prediction. The measured functional weights are the exemplar quantity; the slice->network-function bridge is the inferred layer kept separate.",
+      "publication_id": "10.1126/science.abj5861",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC9970277", "locator": "ABSTRACT (measured platform + dataset of connection probability/strength/dynamics in slices; principles relate cell type to synaptic properties) -- the measured slice-level layer"},
+        {"path": "PMC6158007", "locator": "Discussion (measured sparse recurrent connectivity in slices; network-level functional consequences are interpretive, not directly measured in-vivo here) -- the separated inferred network layer"}
+      ]
+    },
+    {
+      "id": "CLM-MARKS-GOARD-STATIC-WEIGHT-ASSUMPTION",
+      "statement": "[LITERATURE-INTERPRETED -- the inferred-assumption layer for Marks & Goard] The measured stimulus-dependent drift (CLM-MARKS-GOARD-MEASURED-DRIFT) shows that the common MODELING ASSUMPTION of static/time-invariant synaptic weights is an INFERENCE, not a measurement: measured longitudinal data reveal that functional representations change over weeks in a stimulus-dependent way. This bears on OBRI's F5 (internal state / learning / plasticity) and F8 (slow processes / longitudinal) axes and on the individual-persistence question (whether a single checkpoint of weights suffices), but it is an interpretation of the measured drift, not a new measurement.",
+      "publication_id": "10.1038/s41467-021-25436-3",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC8397766", "locator": "Discussion ('representational stability in V1 is stimulus-dependent and may relate to differences in preexisting circuit architecture of co-tuned neurons') -- interpreting the measured drift against a static-representation assumption"}
+      ]
+    },
+    {
+      "id": "CLM-MAMM-MEASURED-WEIGHT-EXEMPLAR",
+      "statement": "[LITERATURE-INTERPRETED synthesis -- the OBRI forward-path grounding] These mammalian sources are MEASURED-functional-property EXEMPLARS of exactly the class OBRI's strategic pivot and the B1 initiative name as the leading direction: Allen SynPhys (Seeman 2018; Campagnola 2022) provides MEASURED functional synaptic weights + short-term-plasticity dynamics (the F4 class); MICrONS 2025 provides same-tissue MEASURED structure + MEASURED function (the same-animal analog, with the weight itself still EM-inferred); Marks & Goard 2021 provides MEASURED longitudinal functional variability. They exemplify the measured functional property that the SCOPED worm convergent-negative identifies as UNTESTED/missing -- a measured functional weight paired with whole-circuit function. Ingested as REFERENCE exemplars only (the OBRI mammalian single-neuron experimental leg is CLOSED; no experiment launched).",
+      "publication_id": "10.1126/science.abj5861",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC9970277", "locator": "ABSTRACT (measured connection probability + strength + dynamics = measured functional synaptic weights; the F4 exemplar quantity)"},
+        {"path": "docs/OBRI_DIRECTOR_DECISION_2026-11-25_STRATEGIC_PIVOT.md", "locator": "same-animal MEASURED functional weights named the leading direction; measured function is the missing quantity"},
+        {"path": "docs/OBRI_DIRECTOR_DECISION_2026-11-25_MAMM_LEG_CLOSED.md", "locator": "mammalian single-neuron experimental leg CLOSED; mammalian retained as Tier-B reference / longer-term roadmap, not reopened"}
+      ]
+    },
+    {
+      "id": "CLM-MAMM-CROSS-SPECIES-SCOPING",
+      "statement": "[LITERATURE-INTERPRETED -- CROSS-SPECIES GUARDRAIL, load-bearing] These mammalian measured weights EXEMPLIFY the measured-functional-property class but DO NOT RESOLVE the C. elegans worm reconstruction gap. The scoping is explicit: (a) different SPECIES (mouse/human cortex vs C. elegans) and different CIRCUIT (neocortical microcircuit / mouse visual cortex vs the whole worm nervous system); (b) measured in cortical slices / visual cortex, NOT in the worm; (c) the SCOPED worm convergent-negative is about C. elegans across-animal INFERRED structure, and whether MEASURED functional weights would succeed IN THE WORM remains UNTESTED. Therefore the relation to the worm negative is EXEMPLAR-of-the-missing-class, NOT resolution. No claim here asserts that mammalian measured weights close the worm gap.",
+      "publication_id": "10.1038/s41586-025-08790-w",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "sources": [
+        {"path": "docs/OBRI_CONVERGENT_SYNTHESIS_REVIEW.md", "locator": "scoped conclusion binds the worm negative to C. elegans across-animal INFERRED properties; MEASURED functional weights UNTESTED -- so a cross-species measured exemplar cannot be read as resolving it", "commit_hash": "3c187eb"},
+        {"path": "docs/OBRI_DIRECTOR_DECISION_2026-11-25_MAMM_LEG_CLOSED.md", "locator": "worm establishes reconstruction methods; mammalian tests generalization to human-relevant biology once the discriminating measurement is available -- complementary, not a worm-gap resolution"}
+      ]
+    }
+  ],
+
+  "relationships": [
+    {"from_type": "claim", "from_id": "CLM-SYNPHYS-MEASURED-STRENGTH-DYNAMICS", "to_type": "publication", "to_id": "10.1126/science.abj5861", "relation": "depends_on", "evidence_ref": "Source of the measured synaptic-strength/variability/short-term-plasticity findings: Campagnola et al. 2022 Science (abstract-only; non-OA). The measured biology is reported in the lawfully-public abstract."},
+    {"from_type": "claim", "from_id": "CLM-SYNPHYS-MEASURED-STRENGTH-DYNAMICS", "to_type": "dataset", "to_id": "RESOURCE:allen_synaptic_physiology", "relation": "depends_on", "evidence_ref": "The measured connection probability + PSP amplitude + short-term plasticity is the Allen SynPhys (aisynphys) measured multipatch dataset (metadata-only in ORKB)."},
+    {"from_type": "claim", "from_id": "CLM-SYNPHYS-MEASURED-STRENGTH-DYNAMICS", "to_type": "mechanism", "to_id": "F4", "relation": "supports", "evidence_ref": "Measured synaptic STRENGTH (PSP amplitude) + short-term-plasticity dynamics are the OBRI F4 functional-synaptic-weight axis (efficacy != count; STP/STD; release prob) -- here MEASURED, the exemplar quantity."},
+    {"from_type": "claim", "from_id": "CLM-SEEMAN-MEASURED-CONNECTIVITY", "to_type": "publication", "to_id": "10.7554/eLife.37349", "relation": "depends_on", "evidence_ref": "Source of the measured multipatch recurrent-connectivity + EPSP-amplitude result: Seeman, Campagnola et al. 2018 (open access PMC6158007), read in full text via NCBI efetch."},
+    {"from_type": "claim", "from_id": "CLM-SEEMAN-MEASURED-CONNECTIVITY", "to_type": "dataset", "to_id": "RESOURCE:allen_synaptic_physiology", "relation": "depends_on", "evidence_ref": "The measured mouse/human multipatch connectivity + strength is part of the Allen SynPhys measured dataset."},
+    {"from_type": "claim", "from_id": "CLM-SEEMAN-MEASURED-CONNECTIVITY", "to_type": "mechanism", "to_id": "F4", "relation": "supports", "evidence_ref": "Measured EPSP amplitude (strength) between excitatory classes = the OBRI F4 functional-synaptic-weight axis, MEASURED."},
+    {"from_type": "claim", "from_id": "CLM-MICRONS-MEASURED-STRUCT-FUNC", "to_type": "publication", "to_id": "10.1038/s41586-025-08790-w", "relation": "depends_on", "evidence_ref": "Source of the measured co-registered EM + calcium dataset: MICrONS Consortium 2025 (open access PMC11981939), read in full text via NCBI efetch."},
+    {"from_type": "claim", "from_id": "CLM-MICRONS-MEASURED-STRUCT-FUNC", "to_type": "dataset", "to_id": "RESOURCE:microns_functional_connectomics", "relation": "depends_on", "evidence_ref": "The measured calcium function + measured EM structure is the MICrONS co-registered dataset (metadata-only in ORKB)."},
+    {"from_type": "claim", "from_id": "CLM-MICRONS-MEASURED-STRUCT-FUNC", "to_type": "mechanism", "to_id": "F4", "relation": "supports", "evidence_ref": "Same-tissue measured structure + measured function is the substrate for the F4 functional-weight question (though the weight itself stays EM-inferred -- see CLM-MICRONS-WEIGHT-INFERRED)."},
+    {"from_type": "claim", "from_id": "CLM-MARKS-GOARD-MEASURED-DRIFT", "to_type": "publication", "to_id": "10.1038/s41467-021-25436-3", "relation": "depends_on", "evidence_ref": "Source of the measured longitudinal drift result: Marks & Goard 2021 (open access PMC8397766), read in full text via NCBI efetch."},
+    {"from_type": "claim", "from_id": "CLM-MARKS-GOARD-MEASURED-DRIFT", "to_type": "dataset", "to_id": "RESOURCE:marks_goard_v1_drift", "relation": "depends_on", "evidence_ref": "The measured chronic V1 drift is the Marks & Goard longitudinal 2-photon dataset (Dryad 10.25349/D9M606; metadata-only in ORKB)."},
+    {"from_type": "claim", "from_id": "CLM-MARKS-GOARD-MEASURED-DRIFT", "to_type": "mechanism", "to_id": "F5", "relation": "supports", "evidence_ref": "Measured representational drift is a measured internal-state / plasticity change over time = the OBRI F5 axis (internal state / learning / plasticity)."},
+    {"from_type": "claim", "from_id": "CLM-MICRONS-WEIGHT-INFERRED", "to_type": "claim", "to_id": "CLM-MICRONS-MEASURED-STRUCT-FUNC", "relation": "depends_on", "evidence_ref": "The measured-vs-inferred split: MICrONS consumes measured structure + measured function (parent), but the per-connection functional WEIGHT is INFERRED (EM-predicted), not measured."},
+    {"from_type": "claim", "from_id": "CLM-MICRONS-WEIGHT-INFERRED", "to_type": "mechanism", "to_id": "F4", "relation": "supports", "evidence_ref": "MICrONS's EM-predicted weight is the INFERRED side of the F4 functional-weight axis -- the honesty boundary that keeps a structure+function dataset from being read as a measured-weight resource."},
+    {"from_type": "claim", "from_id": "CLM-SYNPHYS-CONSUMES-MEASURES-ASSUMES-NETWORK", "to_type": "claim", "to_id": "CLM-SYNPHYS-MEASURED-STRENGTH-DYNAMICS", "relation": "depends_on", "evidence_ref": "The consumes/measures-vs-assumes trace rests on the measured slice-level SynPhys weights (parent); the slice->network-function bridge is the separated inferred layer."},
+    {"from_type": "claim", "from_id": "CLM-SYNPHYS-CONSUMES-MEASURES-ASSUMES-NETWORK", "to_type": "claim", "to_id": "CLM-SEEMAN-MEASURED-CONNECTIVITY", "relation": "depends_on", "evidence_ref": "... and on the measured Seeman slice-level connectivity; both measure pairwise slice efficacy, not in-vivo network dynamics."},
+    {"from_type": "claim", "from_id": "CLM-MARKS-GOARD-STATIC-WEIGHT-ASSUMPTION", "to_type": "claim", "to_id": "CLM-MARKS-GOARD-MEASURED-DRIFT", "relation": "depends_on", "evidence_ref": "The static-weight-assumption interpretation rests on the measured drift result (parent); the interpretation is literature-interpreted, not a new measurement."},
+    {"from_type": "claim", "from_id": "CLM-MARKS-GOARD-STATIC-WEIGHT-ASSUMPTION", "to_type": "mechanism", "to_id": "F5", "relation": "supports", "evidence_ref": "The time-varying-weights reading maps onto the OBRI F5 internal-state / plasticity axis (a single static checkpoint may not suffice)."},
+    {"from_type": "claim", "from_id": "CLM-MAMM-MEASURED-WEIGHT-EXEMPLAR", "to_type": "claim", "to_id": "CLM-SYNPHYS-MEASURED-STRENGTH-DYNAMICS", "relation": "depends_on", "evidence_ref": "The measured-weight-exemplar synthesis rests on the measured SynPhys functional weights."},
+    {"from_type": "claim", "from_id": "CLM-MAMM-MEASURED-WEIGHT-EXEMPLAR", "to_type": "claim", "to_id": "CLM-MICRONS-MEASURED-STRUCT-FUNC", "relation": "depends_on", "evidence_ref": "... and on the MICrONS same-tissue measured structure + function (the same-animal analog)."},
+    {"from_type": "claim", "from_id": "CLM-MAMM-MEASURED-WEIGHT-EXEMPLAR", "to_type": "claim", "to_id": "CLM-MARKS-GOARD-MEASURED-DRIFT", "relation": "depends_on", "evidence_ref": "... and on the Marks & Goard measured longitudinal functional variability."},
+    {"from_type": "claim", "from_id": "CLM-MAMM-MEASURED-WEIGHT-EXEMPLAR", "to_type": "mechanism", "to_id": "F4", "relation": "supports", "evidence_ref": "The exemplar class is the OBRI F4 functional-synaptic-weight axis: these mammalian sources instantiate measured functional weights, the quantity OBRI names as the binding gap."},
+    {"from_type": "claim", "from_id": "CLM-MAMM-MEASURED-WEIGHT-EXEMPLAR", "to_type": "claim", "to_id": "CLM-B1-FEASIBILITY", "relation": "supports", "evidence_ref": "These measured mammalian weights exemplify the measured-functional-weights frontier the B1 initiative targets (acquire measured functional synaptic strengths, incorporate, test held-out prediction). EXEMPLAR grounding only -- not an experiment and not a resolution."},
+    {"from_type": "claim", "from_id": "CLM-MAMM-MEASURED-WEIGHT-EXEMPLAR", "to_type": "claim", "to_id": "CLM-WORM-CONVERGENT-NEGATIVE-SCOPED", "relation": "supports", "evidence_ref": "MEASURED-WEIGHT-EXEMPLAR semantics: the mammalian measured functional weights are the KIND of measured functional property the SCOPED worm convergent-negative identifies as UNTESTED/missing. This 'supports' is exemplification of the missing class, NOT a claim that mammalian weights resolve the worm gap (see CLM-MAMM-CROSS-SPECIES-SCOPING)."},
+    {"from_type": "claim", "from_id": "CLM-MAMM-MEASURED-WEIGHT-EXEMPLAR", "to_type": "claim", "to_id": "CLM-WORM-RECEPTORSIGN-NOGO", "relation": "supports", "evidence_ref": "The worm receptor-sign NO-GO bounds INFERRED properties; the mammalian measured weights exemplify the MEASURED functional property that the worm program still lacks -- complementary, cross-species exemplar."},
+    {"from_type": "claim", "from_id": "CLM-MAMM-MEASURED-WEIGHT-EXEMPLAR", "to_type": "experiment", "to_id": "EXP-WORM", "relation": "supports", "evidence_ref": "Links the mammalian measured-weight exemplar class to the OBRI EXP-WORM biofidelity program (which tests which measured/inferred properties improve held-out prediction) -- exemplar grounding, no mammalian experiment launched."},
+    {"from_type": "claim", "from_id": "CLM-MAMM-CROSS-SPECIES-SCOPING", "to_type": "claim", "to_id": "CLM-MAMM-MEASURED-WEIGHT-EXEMPLAR", "relation": "depends_on", "evidence_ref": "The cross-species guardrail scopes the exemplar claim: EXEMPLIFIES the measured class but does NOT resolve the worm gap."},
+    {"from_type": "claim", "from_id": "CLM-MAMM-CROSS-SPECIES-SCOPING", "to_type": "claim", "to_id": "CLM-WORM-CONVERGENT-NEGATIVE-SCOPED", "relation": "depends_on", "evidence_ref": "CROSS-SPECIES SCOPING (NON-resolution): the worm convergent-negative is scoped to C. elegans across-animal INFERRED structure; mammalian measured weights (different species/circuit, measured in cortex/visual cortex not the worm) do NOT close it -- whether measured weights succeed IN THE WORM is UNTESTED. depends_on marks the scoping bound; deliberately NOT 'supports' (no over-claim of resolution)."},
+    {"from_type": "dataset", "from_id": "RESOURCE:allen_synaptic_physiology", "to_type": "publication", "to_id": "10.1126/science.abj5861", "relation": "depends_on", "evidence_ref": "RESOURCE:allen_synaptic_physiology is the measured multipatch dataset/platform of Campagnola et al. 2022 (and Seeman et al. 2018)."},
+    {"from_type": "dataset", "from_id": "RESOURCE:microns_functional_connectomics", "to_type": "publication", "to_id": "10.1038/s41586-025-08790-w", "relation": "depends_on", "evidence_ref": "RESOURCE:microns_functional_connectomics is the co-registered EM + calcium dataset of the MICrONS Consortium 2025."},
+    {"from_type": "dataset", "from_id": "RESOURCE:marks_goard_v1_drift", "to_type": "publication", "to_id": "10.1038/s41467-021-25436-3", "relation": "depends_on", "evidence_ref": "RESOURCE:marks_goard_v1_drift is the chronic longitudinal V1 dataset of Marks & Goard 2021 (Dryad 10.25349/D9M606)."}
+  ]
+}

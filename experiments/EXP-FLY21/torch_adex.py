@@ -4,7 +4,7 @@ AdEx beats LIF out-of-distribution) MATTERS at the CIRCUIT level or washes out.
 
 WHAT THIS IS
   * REAL STRUCTURE: connectivity (W_PN_KC, W_KC_MBON) is extracted from the FlyWire/Shiu
-    630 connectome via obri.circuits.mushroom_body.extract_circuit (contact counts,
+    630 connectome via projectv.circuits.mushroom_body.extract_circuit (contact counts,
     excitatory feed-forward). We keep the real wiring, the real signs, the same synaptic
     weights and the same inputs for BOTH neuron models.
   * MODELLED DYNAMICS: the point-neuron membrane dynamics are a model. We re-use the

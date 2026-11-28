@@ -46,11 +46,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from obri.living import nwb_loader, reconstruction as rec    # noqa: E402
-from obri.cellular import traces                             # noqa: E402
-from obri.validation import functional as fn                 # noqa: E402
-from obri.experiments import ExperimentRegistry, Scorecard   # noqa: E402
-from obri.validation.fitting import fit_spike_model          # noqa: E402
+from projectv.living import nwb_loader, reconstruction as rec    # noqa: E402
+from projectv.cellular import traces                             # noqa: E402
+from projectv.validation import functional as fn                 # noqa: E402
+from projectv.experiments import ExperimentRegistry, Scorecard   # noqa: E402
+from projectv.validation.fitting import fit_spike_model          # noqa: E402
 
 # default cell 676839274; override with argv[1] (a DANDI 000023 filename) to test
 # cross-cell robustness of the findings (PRD §11 autonomous continuation).
@@ -121,7 +121,7 @@ def main() -> int:
 
     # bounds for the derivative-free (differential-evolution) spike-count fit —
     # the integer-count objective has no usable gradient, so gradient methods
-    # stall at the seed (see obri/validation/fitting.py).
+    # stall at the seed (see projectv/validation/fitting.py).
     LIF_B = list(zip([EL + 2, vr - 10, 0.5], [EL + 45, vr + 5, 20.0]))
     ADEX_B = list(zip([EL + 2, vr - 10, 0.5, 0.0, 0.0, 10.0],
                       [EL + 45, vr + 5, 8.0, 10.0, 400.0, 600.0]))

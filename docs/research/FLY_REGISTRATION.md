@@ -15,7 +15,7 @@ result, reported with baselines + uncertainty.
 > neural + observation parameters (no fitting, no added free parameters)** and ask the key
 > question: **does anatomy improve agreement over an anatomy-scrambled baseline?**
 
-## 1. Connectome side — neuron → region (`obri/living/fly_atlas.py`)
+## 1. Connectome side — neuron → region (`projectv/living/fly_atlas.py`)
 The Shiu model's files (`external/shiu/*completeness*.csv`, `*connectivity*.parquet`) carry
 **only FlyWire root IDs + edges + a sign** — no region, neuropil, or coordinate. We attach the
 **public FlyWire neuron-annotation table** (Schlegel et al., *Nature* 2024; extended Berg et al.

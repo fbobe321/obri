@@ -1,0 +1,125 @@
+{
+  "schema": "OBRI Candidate Biological Checkpoint Schema",
+  "version": "0.1-candidate",
+  "status": "CANDIDATE — derived from in-silico modelling (Question B) + literature synthesis. Biological validity of every field is DATA-BLOCKED (Question A). Not a validated biological specification.",
+  "compiled": "2026-11-17",
+  "program": "BWSI Phase II (BWSI-08 integration of BWSI-01..07 + independent review)",
+  "honesty_boundary": "Every field's evidence is one of {in_silico, literature, data_blocked}. A field is MANDATORY-for-behaviour only on in-silico evidence; NO field is promoted to a mandatory BIOLOGICAL requirement without biological evidence (none exists yet). No mind-upload / captured-a-mind / read-a-brain's-weights claim. Synthetic storage locations are NOT asserted to be where real memories live.",
+  "evidence_legend": {
+    "in_silico": "established by OBRI in-silico experiment on a MODELLED circuit (sufficiency/identifiability)",
+    "literature": "supported by external peer-reviewed literature (BWSI-05 verified sources)",
+    "data_blocked": "requires biological measurement that does not yet exist; the validity gap"
+  },
+  "reusable_processing_library": {
+    "note": "Model TYPES + default params shared across individuals; NOT individual-specific. The checkpoint references a library version.",
+    "neuron_model_NPU": {
+      "description": "Point-neuron spiking model (LIF/AdEx ladder).",
+      "biological_justification": "Reproduces f-I, threshold, adaptation of the modelled cells.",
+      "acquisition_method": "per-neuron: passive core + vth (rheobase/f-I) + DeltaT (phase-plane); adaptation coarse (CHKPT05/02).",
+      "required_precision": "vth ~10 bits, DeltaT ~8 bits, per-neuron; vreset ~1 bit; adaptation a coarse pair (input-class-relative).",
+      "measurement_uncertainty": "identifiability degeneracy is a bit-budget not a deletion licence (CHKPT02).",
+      "evidence_level": "in_silico (HUM10/NI04/CHKPT02); biological validity data_blocked",
+      "known_reconstruction_failures": "degenerate params break held-out I/O if deleted under no-refit restore; one high-cost human cell reconstructs poorly (CHKPT02)."
+    },
+    "synapse_model_SPU": {
+      "description": "Synapse model that MUST support pre/post decomposition, not a single scalar.",
+      "biological_justification": "BWSI-03: a scalar effective weight is insufficient for the nonlinear spiking readout AND for continued learning under a presynaptically-read (Davidson) rule; separate presynaptic release x postsynaptic gain (W2) is the threshold.",
+      "acquisition_method": "postsynaptic gain from receptor count/geometry (structurally measurable); presynaptic release from live triggering (flash/zap-and-freeze) — NOT static.",
+      "required_precision": "learned gain >=2 bits for sign, >=4 bits for magnitude (CHKPT01/BWSI-03).",
+      "measurement_uncertainty": "release factor has NO demonstrated static structural correlate (BWSI-05 U2); not recoverable from preserved structure even with living calibration under realistic release variance (BWSI-04 corrected).",
+      "evidence_level": "in_silico (BWSI-03); literature (BWSI-05); release-recovery data_blocked",
+      "known_reconstruction_failures": "scalar-only W1 diverges on continued learning for the Davidson rule; static-only reconstruction plateaus below sufficiency (BWSI-04)."
+    },
+    "dendritic_integration": {
+      "description": "Dendritic location / local integration term.",
+      "biological_justification": "Required only for morphologically-extended neurons; OPTIONAL for point-neuron readouts.",
+      "acquisition_method": "morphology (structurally measurable).",
+      "required_precision": "n/a in tested circuits",
+      "measurement_uncertainty": "untested",
+      "evidence_level": "in_silico ARCHITECTURAL NULL in tested point-neuron MBON (BWSI-07 F) — not established as a store/process here; a morphologically-extended model would be needed to test it",
+      "known_reconstruction_failures": "none observed because nothing consumes it in the tested circuit (honest null, not evidence of irrelevance in general)."
+    },
+    "plasticity_rule": {
+      "description": "Local, DA-gated plasticity rule (three_factor / magnitude_dependent).",
+      "biological_justification": "Required to CONTINUE learning (not to restore a prior memory).",
+      "acquisition_method": "rule params + eligibility traces.",
+      "required_precision": "discardable for readout of an already-trained circuit; indispensable for further learning (CHKPT01/BWSI-07 D).",
+      "measurement_uncertainty": "the noisy magnitude_dependent rule does not yield a clean/composing minimal checkpoint (preserved negative).",
+      "evidence_level": "in_silico (CHKPT01/BWSI-07); biological data_blocked",
+      "known_reconstruction_failures": "ablating the rule params prevents continued learning while leaving restore intact (BWSI-07 restore!=continue)."
+    },
+    "neuromodulation": {
+      "description": "DAN->MBON dopamine valence assignment per compartment.",
+      "biological_justification": "Sets the sign/gate of learning; essential to CONTINUE learning, unnecessary to RESTORE a prior memory.",
+      "acquisition_method": "connectome DAN identity (PAM/PPL1) + valence.",
+      "required_precision": "compartment-level valence.",
+      "measurement_uncertainty": "dopamine != universal reward; no human->fly transfer.",
+      "evidence_level": "in_silico (BWSI-07 dopamine-ablation); literature (Aso/Handler)",
+      "known_reconstruction_failures": "dopamine ablation zeros new weight change while prior memory restores fine (BWSI-07)."
+    }
+  },
+  "individual_specific_checkpoint": {
+    "connectivity": {
+      "mandatory": true,
+      "description": "The wiring that maps inputs to codes and localizes the memory.",
+      "biological_justification": "PN->KC maps unseen inputs to codes (generalization); the connectivity LOCALIZES which synapse holds the learned change (BWSI-07 C: preserving connectivity+gain-multiset but delocalizing loses the memory).",
+      "acquisition_method": "EM connectomics (structurally well preserved + measurable, incl. human-scale — BWSI-05 S22-24).",
+      "required_precision": "matched-class SPEC + contact VALUES + a CONSISTENT realization; exact edge IDENTITY is discardable (store a seed) at BOTH stages (CHKPT01/CHKPT03).",
+      "measurement_uncertainty": "EM contact count != functional weight (the load-bearing caveat); a mismatched wiring realization at restore collapses retention (CHKPT03 T2).",
+      "evidence_level": "in_silico (CHKPT01/03) + literature preserved (BWSI-05)",
+      "known_reconstruction_failures": "delocalizing the gain destroys the memory even with connectivity intact (BWSI-07 C)."
+    },
+    "functional_synaptic_parameters": {
+      "mandatory": true,
+      "description": "Per-synapse postsynaptic gain AND presynaptic release factor (the W2 decomposition).",
+      "biological_justification": "BWSI-03: both are needed for robust reconstruction (spiking readout + continued learning).",
+      "acquisition_method": "postsynaptic: receptor count/geometry (static, measurable); RELEASE: live triggering only.",
+      "required_precision": "gain >=2/>=4 bits (sign/magnitude).",
+      "measurement_uncertainty": "THE CRITICAL GAP: no DEMONSTRATED static structural correlate of release exists in the current literature (BWSI-05 U2), and under a modelled irreducible-release-variance ASSUMPTION it is not recoverable even with living calibration (BWSI-04 corrected F02). SCOPE: this does NOT establish that REAL release probability lacks a recoverable molecular/structural signature (active-zone protein stoichiometry e.g. RIM/Munc13/Bassoon, docked-vesicle count, Cav density, cleft geometry) -- whether such a signature exists and survives preservation is OPEN and is exactly BWSI-06's target.",
+      "evidence_level": "postsynaptic: in_silico + literature; RELEASE factor: data_blocked and OPEN (not demonstrated either way; BWSI-06 is designed to test recoverability, not assume the null)",
+      "known_reconstruction_failures": "static-only reconstruction recovers the gain PATTERN but not functional MAGNITUDE; never reaches sufficiency (BWSI-04)."
+    },
+    "learned_modifications": {
+      "mandatory": true,
+      "description": "The sparse learned-gain deltas = the memory trace.",
+      "biological_justification": "Carries association/retention/generalization; perturbing it does NOT self-recover = the decisive persistent-memory marker (BWSI-07 recovery asymmetry).",
+      "acquisition_method": "before/after synaptic efficacy change (needs functional measurement).",
+      "required_precision": "sparse (~7% of synapses change) deltas; >=2 bits sign / >=4 bits magnitude (CHKPT01).",
+      "measurement_uncertainty": "requires the release-inclusive functional weight; same data_blocked gap.",
+      "evidence_level": "in_silico (CHKPT01/BWSI-07); biological data_blocked",
+      "known_reconstruction_failures": "random-reinit / delocalization destroys discrimination (BWSI-07 B/C)."
+    },
+    "cell_operating_points": {
+      "mandatory": false,
+      "description": "Intrinsic excitability / NPU operating point.",
+      "biological_justification": "GATES the EXPRESSED magnitude of the memory (sign-preserving); carries NONE of the memory itself (BWSI-07 E).",
+      "acquisition_method": "live electrophysiology (f-I); not a static structural read.",
+      "required_precision": "moderate — sets expression scale, not the stored association.",
+      "measurement_uncertainty": "a transient excitability shift self-recovers; near-silencing collapses expression without erasing the memory.",
+      "evidence_level": "in_silico (BWSI-07 E)",
+      "known_reconstruction_failures": "none for the stored memory; wrong operating point mis-scales the expressed response."
+    },
+    "persistent_molecular_cellular_states": {
+      "mandatory": "conditional",
+      "description": "The molecular substrate that physically holds the learned gain.",
+      "biological_justification": "The physical basis of the learned_modifications field.",
+      "acquisition_method": "molecular imaging/labeling (identity+location preserved; FUNCTIONAL/phospho state NOT demonstrated — BWSI-05 U3).",
+      "required_precision": "unknown biologically.",
+      "measurement_uncertainty": "molecular identity != activity/plasticity state; no method demonstrably preserves the functional plasticity state (BWSI-05).",
+      "evidence_level": "data_blocked (modelled as the gain substrate in silico; real mapping unknown)",
+      "known_reconstruction_failures": "n/a in silico (we store the gain directly); the biological substrate->gain map is unmeasured."
+    },
+    "relevant_dynamic_state": {
+      "mandatory": false,
+      "description": "Momentary electrical + short-term synaptic state (membrane V, conductances, eligibility/Ca traces).",
+      "biological_justification": "TEMPORARY computational state; self-recovers after a transient hit (BWSI-07 A/D).",
+      "acquisition_method": "live snapshot only (not preserved, not needed for reset-reads).",
+      "required_precision": "DISCARDABLE for restoring a prior memory (re-equilibrates); fast membrane V needed only for mid-trajectory continuation (CHKPT02/BWSI-01 B3).",
+      "measurement_uncertainty": "n/a (explicitly not required for the stored memory).",
+      "evidence_level": "in_silico (BWSI-01 B3 / BWSI-07 A/D)",
+      "known_reconstruction_failures": "none for stored memory; required only for exact mid-trajectory restart."
+    }
+  },
+  "critical_measurement_gap": "The functional_synaptic_parameters RELEASE factor (and hence the full functional weight / learned_modifications magnitude) is the single field whose recoverability from preserved tissue is UNRESOLVED. It is the bottleneck in BWSI-04 (under a modelled no-structural-correlate ASSUMPTION), the 'not demonstrated by any method' row in BWSI-05 (a gap in the literature, NOT a proof of no signature), and the primary target of the BWSI-06 wet-lab design. IMPORTANT: 'not demonstrated' != 'no recoverable signature exists' -- BWSI-06 must TEST whether real release has a molecular/structural signature (active-zone stoichiometry, vesicle/docking, Cav density, cleft geometry) that survives preservation, rather than assume the null. Resolving this is the highest-value next biological step.",
+  "what_this_schema_does_not_establish": "It does NOT establish that a real neuron/synapse IS captured by these fields, that preserved tissue exposes them, or that any memory can be read from preserved tissue. It is a candidate derived from modelling + literature; biological validity is data_blocked."
+}

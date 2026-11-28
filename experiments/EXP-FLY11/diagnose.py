@@ -13,7 +13,7 @@ and quantify how much of the prediction gap is attributable to each of three cau
 The VALIDATED sugar->SEZ case (EXP-FLY07 / FLY02) is the POSITIVE CONTROL that anchors
 "registration works when the drive + readout are right". All analyses reuse EXISTING committed
 artifacts (drive spike parquets, the FLY09 observed per-region walk-rest differential, the FLY08d
-loom per-voxel evoked matrix) + the SAME pipeline (obri.living.calcium_obs / fly_atlas). No
+loom per-voxel evoked matrix) + the SAME pipeline (projectv.living.calcium_obs / fly_atlas). No
 new streaming; no fitting; no manufactured positive.
 
 Run: .venv/bin/python experiments/EXP-FLY11/diagnose.py
@@ -33,8 +33,8 @@ sys.path.insert(0, ROOT)
 RES = os.path.join(ROOT, "results", "fly")
 HERE = os.path.dirname(__file__)
 
-from obri.living import calcium_obs as co   # noqa: E402
-from obri.living import fly_atlas as fa      # noqa: E402
+from projectv.living import calcium_obs as co   # noqa: E402
+from projectv.living import fly_atlas as fa      # noqa: E402
 
 GRID = (3, 3, 3)
 N_REG = int(np.prod(GRID))

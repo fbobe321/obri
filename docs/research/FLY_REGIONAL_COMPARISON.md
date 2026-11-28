@@ -13,7 +13,7 @@ reported honestly.
 > segmentation**. All comparisons are **population/regional (R1–R2)**. **No same-individual (R4)
 > or per-neuron correspondence is claimed.** A weak result is expected and is the honest result.
 
-## 1. Spike→GCaMP6f forward observation model (`obri/living/calcium_obs.py`)
+## 1. Spike→GCaMP6f forward observation model (`projectv/living/calcium_obs.py`)
 Reusable, documented, **parameter-fixed** forward model — spikes → predicted fluorescence. It is
 **never fit to the recording** and has no knobs tuned to reduce neural-model error, so any
 mismatch reflects the neural model / inter-individual / condition differences, not a laundered
@@ -39,7 +39,7 @@ transform (PRD §4.4, §22).
   neurons @ 150 Hz, 2×1 s trials; EXP-FLY02 output `results/fly/sugarR_bounded_n2.parquet`,
   394 neurons fire). Each neuron's spikes → forward model → peak `dF/F0`.
 - **Observed:** bounded **streamed** slice of DANDI 000727 `sub-fly-089` (66.6 GB NWB) via
-  `obri/living/fly_nwb.py` — **3 z-planes × 152 volumes × down-sampled XY, 25 HTTP range
+  `projectv/living/fly_nwb.py` — **3 z-planes × 152 volumes × down-sampled XY, 25 HTTP range
   requests, nothing downloaded.** Per-voxel `dF/F0` (F0 = temporal median); voxels pooled into
   **192 regional super-pixels** (8×8 grid × 3 planes) for real-SNR regional traces.
 - **Baselines:** temporally **shuffled** traces (destroys autocorrelation) and single-voxel

@@ -1,0 +1,202 @@
+{
+  "experiment": "EXP-BWSI06",
+  "title": "Living-to-Preserved Synapse Ground Truth — wet-lab-ready measurement specification",
+  "program": "OBRI / BWSI Phase II (P0, biological-validation DESIGN)",
+  "compiled": "2026-11-17",
+  "evidence_class": "experiment_design",
+  "e3_biological": "not_evaluable",
+  "companion_doc": "docs/research/BWSI06_LIVING_TO_PRESERVED_DESIGN.md",
+  "builds_on": {
+    "BWSI05_matrix": "docs/research/BWSI05_PRESERVATION_MATRIX.md",
+    "BWSI05_sources": "experiments/EXP-BWSI05/preservation_sources.json (S01-S27, DOIs Crossref-verified 2026-11-17)",
+    "BWSI03_decomposition": "docs/research/BWSI03_WEIGHT_DECOMPOSITION.md"
+  },
+  "honesty_boundary": "Experiment DESIGN only. Nothing run; no data; no OBRI biological-validity claim; no mind-upload / read-a-brain's-weights / captured-a-memory claim. Purpose is to make Question A (does preserved tissue expose living functional weight) eventually TESTABLE; Question A is NOT answered and remains DATA-BLOCKED. Targets BWSI-05 gap U7 (no same-synapse alive->preserved weight validation exists). Collaborator listing is literature-grounded, NOT outreach; correspondence owner-gated (drafts only, not sent). Effect sizes in sample-size reasoning are ASSUMED and flagged; none fabricated.",
+  "governance": {
+    "is_design_only": true,
+    "authorization_to_run_human_or_animal_experiments": false,
+    "biological_validity_claimed": false,
+    "question_A_status": "data_blocked",
+    "outreach_performed": false,
+    "collaborator_listing_is_outreach": false,
+    "negatives_preserved": true,
+    "independent_review_required": true
+  },
+  "question": "Do preserved synaptic properties predict a synapse's PRIOR LIVING functional strength, and which weight components (per BWSI-03: pre/post, with release probability the hard target) survive preservation vs not?",
+  "preparation": {
+    "recommended_strategy": "staged two-tier; run Tier 1 first to establish+validate the re-identification and structure->function pipeline, then extend",
+    "tiers": [
+      {
+        "tier": 1,
+        "role": "method-establishing (recommended first)",
+        "prep": "dissociated rodent hippocampal neurons on photo-etched gridded CLEM substrates (incl. autaptic/micro-island pairs for quantal analysis)",
+        "why": "only regime where every pipeline leg is individually demonstrated in BWSI-05; maximal optical access; direct W1 (unitary EPSC) + W2 (Pr,N,q quantal decomposition); most mature same-sample CLEM relocation; the only demonstrated live-function->preservation pipeline (flash/zap-and-freeze, S15/S17) runs here; S11/S12 calibration regime",
+        "tradeoff_cost": "NOT a circuit with behaviour/memory; plasticity is cellular not associative; cannot test learned-response preservation (M5)",
+        "anchors": ["S05", "S11", "S12", "S15", "S17"]
+      },
+      {
+        "tier": 2,
+        "role": "circuit validity",
+        "prep": "organotypic hippocampal slice culture",
+        "why": "near-native circuit; chronic same-spine imaging through structural plasticity; connected-pair recordings; 2-photon uncaging (S12 regime); LTP/LTD",
+        "tradeoff_cost": "re-identification in denser neuropil harder; requires NIRB fiducials + sparse labelling; fixation artifacts (S02,S03,S04) bite harder -> mandates cryo/HPF control arm",
+        "anchors": ["S02", "S03", "S04", "S12"]
+      },
+      {
+        "tier": 3,
+        "role": "behavioural-memory arm",
+        "prep": "Drosophila mushroom-body KC->MBON compartment (OBRI's modelled circuit, FlyWire gamma1pedc)",
+        "why": "only arm tied to a genuine associative memory and to OBRI's own model; genetically identified stereotyped connectome; per-bouton calcium plasticity measured in vivo (Davidson & Hige 2023); whole-brain EM exists",
+        "tradeoff_cost": "functional readout is a presynaptic bouton-calcium PROXY not direct postsynaptic EPSC; single KC->MBON ephys impractical; same-brain in-vivo->EM single-synapse-weight relocation at the frontier, unestablished",
+        "anchors": ["Davidson_Hige_2023"]
+      }
+    ],
+    "alternatives_deprioritised": [
+      {"prep": "acute rodent slices", "why_not": "short viable window; per-synapse alive->EM re-ID hardest"},
+      {"prep": "in-vivo cortex (CLEM lineage S19-S21)", "why_not": "function is CELL-level only; this IS the unclosed gap, not a fix"},
+      {"prep": "cultured connected pairs", "why_not": "subset of Tier 1; folded in as quantal-analysis config"},
+      {"prep": "NMJ (fly/worm, S16)", "why_not": "not CNS; weak transfer to learned-memory circuits"}
+    ]
+  },
+  "reidentification_strategy": {
+    "crux": "same synapse functionally characterised alive must be relocated in preserved tissue; BWSI-05 CLEM state of the art (S19-S21) stops at CELL level; U7 gap",
+    "methods": [
+      "photo-etched finder-grid coverslips: absolute XY frame shared by live microscope and EM (Tier 1)",
+      "sparse fluorescent labelling for unique identity + optical pre-measurement: SEP-GluA1 (surface AMPA number) and vGlut/synaptophysin-pHluorin (release)",
+      "near-infrared branding (NIRB) fiducials surviving fixation, appearing in EM (Tier 2/3)",
+      "endogenous (soma/vasculature) + bead landmarks; serial-section z-registration; automated correlative-registration software",
+      "flash/zap-and-freeze for transient release/docking state (S15,S17): same sample, HPF at defined ms delay -> yields a transient INSTANT, not a stored weight"
+    ],
+    "relocation_is_primary_gated_metric": {
+      "report": ["fraction relocated", "XY/Z registration error (nm)", "false-match rate vs decoy synapses"],
+      "gate": "if relocation fails, weight-prediction metrics are not_evaluable"
+    },
+    "honest_status": "no published pipeline has relocated a functionally-weight-characterised SINGLE synapse through preservation and read its weight back (U7); single-synapse-scale success is UNESTABLISHED and is the primary methodological risk (R1)"
+  },
+  "sequence": [
+    "1 select circuit (Tier 1 -> 2 -> 3) on re-identification-capable substrate",
+    "2 measure function ALIVE per synapse: unitary EPSC (W1); quantal Pr,N,q (W2); uncaging current; SEP-GluA1/pHluorin; (Tier3 in-vivo bouton calcium)",
+    "3 record stimulus-response + short-term plasticity (paired-pulse, trains -> u,x of W4)",
+    "4 induce + record plasticity before/after conditioning; per-synapse sign+magnitude on changed subset (~7%)",
+    "5 preserve SAME tissue: HPF/cryo primary + paired chemical-fixation arm + fixation-delay series",
+    "6 relocate recorded synapses; log relocation metrics",
+    "7 image structure (EM/FIB-SEM: spine/PSD/AZ vol, docked-vesicle count) + markers (SDS-FRL/array-tomo/ExM: identity+count only)",
+    "8 infer functional params: fit structure+marker->function map on TRAINING synapse split only (BWSI-04 anti-leakage)",
+    "9 compare predictions to WITHHELD living recordings; score M1-M8 vs population-average + anatomy-only baselines"
+  ],
+  "instruments": [
+    "patch-clamp rig (paired/autaptic)",
+    "2-photon microscope + glutamate-uncaging laser",
+    "confocal/spinning-disk (SEP-GluA1 / pHluorin)",
+    "optogenetic stimulation (flash-and-freeze)",
+    "in-vivo 2-photon (Tier 3)",
+    "high-pressure freezer + freeze-substitution",
+    "chemical-fixation / en-bloc staining / resin line",
+    "NIRB-capable laser",
+    "serial-section or FIB-SEM",
+    "SDS-FRL freeze-fracture replica line + immunogold",
+    "array-tomography / ExM super-resolution optics",
+    "correlative-registration + segmentation compute pipeline"
+  ],
+  "instrument_spec_note": "exact instrument model specs left to executing lab; NOT invented here. Resolution TARGETS below tie to BWSI-05 achievable-per-modality.",
+  "resolution_targets": [
+    {"quantity": "connectivity / synapse location", "modality": "EM / FIB-SEM", "target": "~4 nm in-plane", "anchor": ["S22", "S23", "S24"]},
+    {"quantity": "spine/PSD/AZ morphology", "modality": "EM (cryo preferred)", "target": "nm; cryo near-native", "anchor": ["S02", "S03", "S13", "S18"]},
+    {"quantity": "AMPA-receptor count", "modality": "SDS-FRL immunogold", "target": "~20-30 nm, ~1 gold/receptor", "anchor": ["S11"]},
+    {"quantity": "molecular identity/location", "modality": "array tomography / ExM / MAP", "target": "~60-200 nm", "anchor": ["S05", "S06", "S07", "S08", "S09"]},
+    {"quantity": "docked-vesicle / release state", "modality": "time-resolved HPF", "target": "nm + ms (live-triggered only)", "anchor": ["S15", "S16", "S17"]},
+    {"quantity": "live unitary weight / Pr,N,q", "modality": "patch + quantal analysis", "target": "single-connection", "anchor": ["S12"]},
+    {"quantity": "relocation registration", "modality": "CLEM pipeline", "target": "<= synapse spacing; report achieved", "anchor": ["S19", "S20", "S21"]}
+  ],
+  "controls": [
+    {"control": "cryo/HPF vs chemical-fixation paired arm", "purpose": "measure fixation geometry bias (ECS ~6x, spine-neck) as covariate", "anchor": ["S02", "S03"]},
+    {"control": "fixation-delay / agonal-interval series", "purpose": "bound antemortem signal vs death artifact (PSD thickening +23-90%)", "anchor": ["S04"]},
+    {"control": "transient-state (multi-delay flash/zap-and-freeze)", "purpose": "define M2 ceiling; docked state is an instant not a weight", "anchor": ["S15", "S16", "S17"]},
+    {"control": "decoy / distractor synapses", "purpose": "false-match + false-discovery rate (BWSI-04 adversarial decoys)"},
+    {"control": "marker-specificity (label omission, KO-validated epitopes)", "purpose": "per-marker retention efficiency", "anchor": ["S05", "S10"]},
+    {"control": "leakage/circularity (disjoint fit/score splits, sealed withheld recordings, pre-registration, independent review)", "purpose": "prevent hidden refit / circular reconstruction (PRD §9)"},
+    {"control": "population-average + anatomy-only baselines on same splits", "purpose": "PL18 baseline discipline"}
+  ],
+  "metrics": [
+    {"id": "M1", "name": "functional-weight prediction error", "predictor": "spine/PSD vol + receptor count + markers", "target_withheld": "unitary EPSC / uncaging current", "scoring": ["held-out Spearman rho", "normalized RMSE", "90% prediction interval"], "baselines": ["population-average", "anatomy-only"], "success": "beat BOTH baselines on held-out synapses"},
+    {"id": "M2", "name": "release-probability prediction", "predictor": "AZ area, docked-vesicle count, Bassoon/RIM/Munc13", "target_withheld": "Pr from quantal analysis", "scoring": ["rho", "calibration slope"], "baselines": ["AZ-area-only"], "expected_result": "DESIGNED HARD NEGATIVE (S15-S17, U2): expect ~baseline; quantify the failure; a null is a reportable result"},
+    {"id": "M3", "name": "postsynaptic-response prediction", "predictor": "AMPA-receptor count (SDS-FRL/SEP), PSD area", "target_withheld": "quantal size q / uncaging current", "scoring": ["rho", "RMSE"], "baselines": ["PSD-area-only"], "expected_result": "EXPECTED STRONGEST link (S11)"},
+    {"id": "M4", "name": "plasticity prediction", "predictor": "before/after markers on changed subset", "target_withheld": "sign + magnitude of delta-EPSC", "scoring": ["sign accuracy vs chance", "magnitude rho"], "baselines": ["predict no change"], "ties_to": "BWSI-03: >=2 bits sign, >=4 bits magnitude"},
+    {"id": "M5", "name": "learned-response preservation", "predictor": "preserved-inferred weight matrix", "target_withheld": "withheld learned circuit/behavioural response", "scoring": ["behavioural-discrimination recovery vs naive (BWSI-04 round-trip on REAL inferred weights)"], "baselines": ["random-reinit circuit"], "applies_to": ["Tier2", "Tier3"]},
+    {"id": "M6", "name": "between-synapse variability", "predictor": "full preserved state", "target_withheld": "distribution/rank-order of living weights", "scoring": ["rank rho", "variance-explained"], "note": "tests Bartol ~4.7-bit claim (S13) rather than assuming it"},
+    {"id": "M7", "name": "within-preparation generalization", "predictor": "map fit on synapse subset", "target_withheld": "held-out synapses same prep", "scoring": ["held-out rho", "delta-RMSE train->test"], "note": "guards against refitting (BWSI-04 safeguard)"},
+    {"id": "M8", "name": "across-preparation generalization", "predictor": "map fit on preps 1..k", "target_withheld": "unseen prep k+1", "scoring": ["held-out rho", "degradation vs within-prep"], "note": "the real test of a transferable structure->function law"}
+  ],
+  "primary_success_criterion": {
+    "a_postsynaptic": "M1(partial)+M3 beat both baselines within AND across preparations (M7,M8) -> transferable structure->postsynaptic-weight law",
+    "b_release": "M2 EXPECTED TO FAIL; job is to QUANTIFY the failure (null M2 confirms BWSI-05 U2 with same-synapse data)",
+    "c_sufficiency": "M5 tests whether recoverable components reinstate the learned response (links BWSI-03 W1/W2 sufficiency)"
+  },
+  "metadata_schema": {
+    "per_synapse_fields": [
+      "synapse_uid", "preparation_tier", "substrate", "grid_coordinates", "nirb_fiducial_ids",
+      "epsc_unitary", "Pr", "N_quantal_content", "q_quantal_size", "uncaging_current", "stp_u", "stp_x",
+      "conditioning_protocol", "delta_sign", "delta_magnitude",
+      "preservation_arm", "fixation_delay_s",
+      "relocation_status", "registration_error_nm", "match_confidence",
+      "spine_volume", "psd_area", "az_area", "docked_vesicle_count",
+      "molecular_markers", "marker_counts", "marker_retention_efficiency",
+      "split_label", "withheld_flag",
+      "predicted_values", "actual_values", "per_metric_scores",
+      "evidence_tag", "verification_tag"
+    ],
+    "governance_fields": {"is_design_only": true, "biological_validity_claimed": false, "question_A_status": "data_blocked"}
+  },
+  "dataset_format": "per-synapse records (JSON/Parquet) linked to EM/optical volumes (standard neuro-imaging containers); split labels + withheld flags stored with data",
+  "analysis_protocol": [
+    "1 relocate + gate on registration metrics (fail -> metrics not_evaluable)",
+    "2 fit structure+marker->function map on TRAINING synapse split only",
+    "3 predict withheld living quantities",
+    "4 score M1-M8 vs population-average + anatomy-only baselines; held-out + across-prep splits",
+    "5 mixed-effects models with preparation as random effect (within-prep correlation)",
+    "6 report negatives (expected M2 null) + per-arm fixation effects",
+    "7 independent review for leakage/circularity before any claim"
+  ],
+  "sample_size": {
+    "discipline": "statistical-power under ASSUMED effect sizes, by analogy to OBRI in-silico precedents (PL17, HUM10); NOT measured biological effect sizes; NONE fabricated",
+    "precedents": {
+      "PL17": "weight-sign partial-corr statistic power ~1.0 at N~263 synapses (Davidson-compartment scale); receptor-KO lobe statistic needs N>=20 units at sigma=0.02",
+      "HUM10": "parameter identifiability at n=4 cells, flagged as small"
+    },
+    "primary_unit": "synapse (~tens-hundreds per preparation)",
+    "assumed_rho_to_n_synapses_two_sided_alpha0.05_power0.8_fisher_z": {
+      "0.3_weak": 85,
+      "0.5_moderate": 29,
+      "0.7_strong": 13,
+      "note": "rho values are ASSUMPTIONS flagged as such (true structural-proxy correlation is what the experiment measures); planning anchored at rho~0.5 per S11/S12 scattered proxies; the Fisher-z arithmetic is standard, not a biological number"
+    },
+    "within_preparation_M7": "~3-5 preparations x ~100 synapses each clears rho~0.5 for postsynaptic metrics with margin for relocation attrition (R7)",
+    "across_preparation_M8": ">=8 preparations/animals (mirrors PL17 N>=20 harder arm; HUM10 n=4 too small) to fit preparation as random effect and estimate across-prep law",
+    "plasticity_M4": "changed subset ~7% (BWSI-03/CHKPT) carries the signal -> inflate total synapse budget ~10-15x so changed subset alone reaches rho~0.5",
+    "clustering": "synapses within a prep correlated -> effective N < nominal; inflate by design-effect under ASSUMED ICC (flagged); use mixed-effects",
+    "M2_release_probability": "powered to DETECT A NULL (tight upper bound on rho(Pr,structure)); needs comparable-or-larger N than M1/M3",
+    "all_effect_sizes_flagged_assumed": true
+  },
+  "risks": [
+    {"id": "R1", "risk": "re-identification failure (the crux, U7)", "mitigation": "grid + NIRB + sparse labelling; relocation accuracy gated as primary metric before any weight claim; if it fails M1-M8 are not_evaluable"},
+    {"id": "R2", "risk": "release-probability structural invisibility (U2, S15-S17)", "mitigation": "NOT fixable; designed in as M2 expected negative; measured functionally alive so failure is quantified"},
+    {"id": "R3", "risk": "fixation / agonal artifacts (S02-S04)", "mitigation": "cryo-vs-chem paired arm + fixation-delay series as covariates"},
+    {"id": "R4", "risk": "size<->weight mapping may not survive preservation (U1, S12/S13)", "mitigation": "the experiment is the test; a null result is itself the finding"},
+    {"id": "R5", "risk": "molecular functional-state loss (U3)", "mitigation": "restrict predictors + claims to identity/count, not activity/phospho"},
+    {"id": "R6", "risk": "leakage / circularity (BWSI-04 safeguard)", "mitigation": "disjoint fit/score splits; sealed withheld recordings; pre-registration; independent review"},
+    {"id": "R7", "risk": "throughput / attrition (CLEM low-throughput)", "mitigation": "budget relocation attrition into sample sizes (section sample_size)"}
+  ],
+  "candidate_collaborators": {
+    "nature": "literature-grounded DESIGN listing of groups whose PUBLISHED methods each cover one pipeline leg; NOT outreach; correspondence owner-gated (drafts only, not sent)",
+    "groups": [
+      {"leg": "live-function->preservation (flash/zap-and-freeze)", "authors": ["Watanabe (S15,S17)", "Jorgensen (S15,S16)"]},
+      {"leg": "CLEM / functional connectomics", "authors": ["Reid, Lee, Bock, MICrONS Consortium (S19-S21)", "Lichtman, Helmstaedter, Kasthuri (S22-S24)"]},
+      {"leg": "molecular multiplexing on preserved tissue", "authors": ["Micheva & Smith array tomography (S05)", "Boyden ExM (S06-S08)", "Chung MAP (S09)"]},
+      {"leg": "single-synapse receptor counting", "authors": ["Shigemoto SDS-FRL (S11)"]},
+      {"leg": "spine-volume<->current calibration / 2-photon uncaging", "authors": ["Kasai/Matsuzaki (S12)", "Harris, Sejnowski, Bartol (S13)"]},
+      {"leg": "near-native cryo structure / fixation artifacts", "authors": ["Knott (S02,S03)", "Zuber, Dubochet (S14,S27)"]},
+      {"leg": "Drosophila MB behavioural-memory arm", "authors": ["Hige & Davidson (eNeuro 2023, doi 10.1523/ENEURO.0275-23.2023)", "Aso/Rubin (MB split-GAL4)", "FlyWire/hemibrain connectome groups"]}
+    ]
+  },
+  "citation_policy": "All anchors reference BWSI-05 verified sources (experiments/EXP-BWSI05/preservation_sources.json, DOIs Crossref-verified 2026-11-17) plus project-verified Davidson & Hige 2023 (doi 10.1523/ENEURO.0275-23.2023). No invented DOIs or numbers. Assumed effect sizes flagged explicitly."
+}

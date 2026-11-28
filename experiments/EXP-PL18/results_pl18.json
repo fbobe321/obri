@@ -9,8 +9,8 @@
   "frozen_reused_readonly": [
     "EXP-PL02/run_pl02.py",
     "EXP-PL08/run_pl08.py",
-    "obri/circuits/mushroom_body.py",
-    "obri/circuits/plastic_synapse.py"
+    "projectv/circuits/mushroom_body.py",
+    "projectv/circuits/plastic_synapse.py"
   ],
   "n_seeds": 16,
   "real_kc_mbon_class_stats": {

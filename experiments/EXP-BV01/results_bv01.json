@@ -28,12 +28,12 @@
     "source": "summary_encoded",
     "fidelity": "summary",
     "banner": "Stahl target: source=summary_encoded fidelity=summary -> SUMMARY-LEVEL encoded target (NOT raw-trace-validated)",
-    "auto_ingests_real_data": "YES \u2014 load_stahl_target() uses obri/living/stahl_loader.py if present; else the encoded summary",
+    "auto_ingests_real_data": "YES \u2014 load_stahl_target() uses projectv/living/stahl_loader.py if present; else the encoded summary",
     "provenance": {
       "encoded_by": "EXP-BV01 biological-validation agent",
       "encoded_from": "published summary (Stahl 2022 eLife) + OBRI data audit docs/research/FLY_PLASTICITY_DATA.md + data-manifests/stahl2022_dryad.yaml",
       "raw_data_status": "NON-PUBLIC (doi:10.5061/dryad.dfn2z353h: 0 versions, download 401, landing 404, verified 2026-11-13)",
-      "auto_ingest": "If obri/living/stahl_loader.py later exposes a real loader (load_stahl_target / stahl_target / StahlTarget / TARGET) returning a dict with 'compartments' and 'appetitive', EXP-BV01 uses THAT (fidelity='raw' or whatever it declares) and this summary file is bypassed. Same scoring runs on either."
+      "auto_ingest": "If projectv/living/stahl_loader.py later exposes a real loader (load_stahl_target / stahl_target / StahlTarget / TARGET) returning a dict with 'compartments' and 'appetitive', EXP-BV01 uses THAT (fidelity='raw' or whatever it declares) and this summary file is bypassed. Same scoring runs on either."
     }
   },
   "encoded_vs_predicted": {
@@ -340,5 +340,5 @@
     "missing_measurement": "Paired, SAME-conditioning, SAME-compartment measurement of (i) presynaptic ACh release AND (ii) KC->MBON efficacy / MBON output, to establish whether Stahl's graded release plasticity is the SAME variable as the postsynaptic efficacy the model learns (PL13's single most decisive datum). Plus the raw per-compartment CS+:CS- release ratios (the non-public Dryad deposit) to upgrade this test from summary to raw."
   },
   "headline": "ZERO-SHOT, SUMMARY-LEVEL: the frozen unified rule does NOT predict Stahl's spatial gradient (Q3 FAIL: slope +0.0347 vs required negative; non-monotone; bootstrap P(slope<0)=0.00) nor the held-out aversive gamma2-gamma3 localized reversal (Q4 FAIL). It is numerically stable under both valences (Q7 PASS). Direction/magnitude are PARTIAL and driven by the ENCODED sign + non-monotone real bouton geometry. It does NOT beat simpler baselines on the gradient (all miss); its real edge is a different measurement (within-compartment bidirectional split). This confirms & quantifies PL07's negative. A failed prediction that localizes a wrong assumption (contacts->Ca == contacts->w0) is a VALID validation outcome (\u00a78).",
-  "runtime_s": 0.38
+  "runtime_s": 0.54
 }

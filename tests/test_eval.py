@@ -1,8 +1,8 @@
 import numpy as np
 
-from obri.connectome import generators
-from obri.connectome.graph import Connectome, Synapse
-from obri.eval import (
+from projectv.connectome import generators
+from projectv.connectome.graph import Connectome, Synapse
+from projectv.eval import (
     graph_edit_distance_approx,
     motif_counts,
     motif_preservation,

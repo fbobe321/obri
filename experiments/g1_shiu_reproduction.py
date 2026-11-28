@@ -40,8 +40,8 @@ SHIU_DIR = os.path.join(ROOT, "external", "Drosophila_brain_model")
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from obri.experiments import ExperimentRegistry, Scorecard  # noqa: E402
-from obri.provenance import Manifest, Artifact  # noqa: E402
+from projectv.experiments import ExperimentRegistry, Scorecard  # noqa: E402
+from projectv.provenance import Manifest, Artifact  # noqa: E402
 
 # The 21 sugar-sensing neurons activated in the reference example (FlyWire IDs).
 NEU_SUGAR = [

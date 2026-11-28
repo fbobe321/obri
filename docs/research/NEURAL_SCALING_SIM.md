@@ -17,7 +17,7 @@
 
 ## 0. Headline
 
-- Combined EXP-NSE01 (`obri/scaling/graph_expand.py`, deterministic connectome
+- Combined EXP-NSE01 (`projectv/scaling/graph_expand.py`, deterministic connectome
   expansion) with EXP-FLY04b (`experiments/EXP-FLY04b/torch_lif.py`, the Brian2-
   validated vectorized torch LIF) to **actually simulate** the scaled fly networks on
   an internal CUDA GPU host. The two growth rules (circuit **replication** and

@@ -9,10 +9,10 @@ sustained stimulation.
 import numpy as np
 import pytest
 
-from obri.living.reconstruction import Passive
-from obri.synapses import chemical, circuit
-from obri.synapses.chemical import TsodyksMarkram
-from obri.circuits import Network, IntegratedNeuron
+from projectv.living.reconstruction import Passive
+from projectv.synapses import chemical, circuit
+from projectv.synapses.chemical import TsodyksMarkram
+from projectv.circuits import Network, IntegratedNeuron
 
 P = Passive(rin_Mohm=200.0, tau_ms=12.0, vrest_mV=-65.0)
 
@@ -53,7 +53,7 @@ def test_conductance_nonnegative():
 
 
 def test_stdp_weight_within_bounds():
-    from obri.synapses.plasticity import STDP
+    from projectv.synapses.plasticity import STDP
     s = STDP(w0=0.5, w_min=0.0, w_max=1.0, A_plus=0.5, A_minus=0.5)
     rng = np.random.default_rng(0)
     for k in range(2000):

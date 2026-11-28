@@ -2,7 +2,7 @@
 
 Locks in the qualitative findings (no per-point fitting is asserted): which mechanism does /
 does not reproduce Handler's timing->sign flip + the forward/reverse reversal across zero.
-The candidate rule in ``obri/circuits/plastic_synapse.py`` is used READ-ONLY.
+The candidate rule in ``projectv/circuits/plastic_synapse.py`` is used READ-ONLY.
 """
 import os
 import sys
@@ -14,7 +14,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "experiments", "EXP-PL08"))
 
-from obri.circuits.plastic_synapse import PlasticityParams, make_rule  # noqa: E402
+from projectv.circuits.plastic_synapse import PlasticityParams, make_rule  # noqa: E402
 import run_pl08 as pl08  # noqa: E402
 
 

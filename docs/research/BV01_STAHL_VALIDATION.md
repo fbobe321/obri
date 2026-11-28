@@ -8,7 +8,7 @@
 transfer.** `torch.set_num_threads(1)`.
 
 > **The question (zero-shot, no refit).** Does the **FROZEN** unified plasticity rule
-> (`experiments/EXP-PL09/unified_rule.py` + `obri/circuits/plastic_synapse.py`, parameters
+> (`experiments/EXP-PL09/unified_rule.py` + `projectv/circuits/plastic_synapse.py`, parameters
 > asserted unchanged) **PREDICT** Stahl et al. 2022's compartment-graded GRAB-ACh release
 > plasticity — a **spatial gradient** (appetitive: potentiation proximal γ1 → depression distal
 > γ5, linear) with a **valence-dependent sign reversal** (aversive reverses in γ2–γ3; N≈27/27/12)
@@ -23,7 +23,7 @@ transfer.** `torch.set_num_threads(1)`.
 `experiments/EXP-BV01/` is a pipeline, not a one-off:
 
 - **`stahl_target.py`** — a clean INGESTION interface. `load_stahl_target(prefer="auto")` tries
-  the **real** loader `obri/living/stahl_loader.py` (owned by the data agent; imported
+  the **real** loader `projectv/living/stahl_loader.py` (owned by the data agent; imported
   read-only, never created/edited) via recognised entry points
   (`load_stahl_target` / `stahl_target` / `StahlTarget` / `TARGET`), and **falls back** to the
   encoded **summary** target. The result is normalised + validated to one schema; the **same
@@ -121,4 +121,4 @@ Pipeline: `experiments/EXP-BV01/run_bv01.py` · target interface: `experiments/E
 · encoded summary + provenance: `experiments/EXP-BV01/stahl_summary_target.json` · results:
 `experiments/EXP-BV01/results_bv01.json` · tests: `tests/test_bv01.py`. Reused **READ-ONLY**:
 `experiments/EXP-PL07/run_pl07.py`, `experiments/EXP-PL09/unified_rule.py`,
-`obri/circuits/{mushroom_body,plastic_synapse}.py`. No shared/other-agent file is edited.
+`projectv/circuits/{mushroom_body,plastic_synapse}.py`. No shared/other-agent file is edited.

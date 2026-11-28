@@ -4,8 +4,8 @@ Pipeline:
   1. Load spikes from the Shiu LIF 'sugarR' activation (external/shiu; via EXP-FLY02 output
      results/fly/sugarR_bounded_n2.parquet -- 21 right sugar neurons @150 Hz, 630 release).
   2. Forward-model spikes -> predicted GCaMP6f calcium at the REAL 1.88 Hz functional rate
-     (obri.living.calcium_obs). NO fitting to the recording.
-  3. Stream a BOUNDED slice of DANDI 000727 functional calcium (obri.living.fly_nwb;
+     (projectv.living.calcium_obs). NO fitting to the recording.
+  3. Stream a BOUNDED slice of DANDI 000727 functional calcium (projectv.living.fly_nwb;
      range requests only, nothing downloaded) and compute observed per-voxel calcium.
   4. Compare predicted vs observed on registration-FREE quantities, against mean & shuffled
      baselines, with bootstrap uncertainty.
@@ -32,8 +32,8 @@ sys.path.insert(0, ROOT)
 RES = os.path.join(ROOT, "results", "fly")
 os.makedirs(RES, exist_ok=True)
 
-from obri.living import calcium_obs as co   # noqa: E402
-from obri.living import fly_nwb as fn        # noqa: E402
+from projectv.living import calcium_obs as co   # noqa: E402
+from projectv.living import fly_nwb as fn        # noqa: E402
 
 SPIKES = os.path.join(RES, "sugarR_bounded_n2.parquet")
 T_RUN = 1.0            # s, Shiu trial duration (params t_run=1000 ms)

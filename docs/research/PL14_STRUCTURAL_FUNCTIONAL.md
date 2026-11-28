@@ -131,5 +131,5 @@ truly the **same** quantity. Until that datum lands, PL14 adjudicates nothing bi
 Mappings: `experiments/EXP-PL14/mappings.py` · runner/scorer: `experiments/EXP-PL14/run_pl14.py` ·
 results: `experiments/EXP-PL14/results_pl14.json` · tests: `tests/test_pl14.py`. Reused **READ-ONLY**:
 `experiments/EXP-BV01/{run_bv01,stahl_target}.py`, `experiments/EXP-PL07/run_pl07.py`,
-`experiments/EXP-PL09/unified_rule.py`, `obri/circuits/{mushroom_body,plastic_synapse}.py`. No
+`experiments/EXP-PL09/unified_rule.py`, `projectv/circuits/{mushroom_body,plastic_synapse}.py`. No
 frozen/other-agent file is edited; the BV01 baseline outcome is unchanged.

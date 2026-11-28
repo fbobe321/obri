@@ -2,9 +2,9 @@
 
 import numpy as np
 
-from obri.living.reconstruction import Passive
-from obri.cellular import traces
-from obri.validation.fitting import fit_spike_model
+from projectv.living.reconstruction import Passive
+from projectv.cellular import traces
+from projectv.validation.fitting import fit_spike_model
 
 
 def test_de_fit_moves_off_seed_and_recovers_counts():

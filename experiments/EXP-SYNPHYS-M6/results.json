@@ -1,0 +1,267 @@
+{
+  "design": {
+    "population": "pair.has_electrical=1 (significant electrical connections), joined to gap_junction + cells",
+    "primary_target": "log(coupling_coeff_pulse), positive subset",
+    "robustness_target": "coupling_coeff_pulse linear, ALL has_electrical=1 (keeps ~6% small-negative noise)",
+    "secondary_target": "log(junctional_conductance), positive subset",
+    "cv": "leave-experiments-out K=5 (SOLE primary), inner-CV lambda, group-bootstrap CI over experiments",
+    "models": "M0 null / M1 cell type (cre+cell_class, rare-cre collapse) / M2 +distance+layer / M3 +intrinsic ephys",
+    "leakage_guard": "no gap_junction-derived quantity is a predictor; chemical strength NOT used",
+    "seed": 20261126,
+    "nboot": 1000
+  },
+  "primary_log_coupling_coeff_pulse": {
+    "label": "log(coupling_coeff_pulse) | coupling>0",
+    "n": 292,
+    "n_experiments": 151,
+    "note": "PRIMARY. log of a ~log-normal strength; positive (significant) connections only.",
+    "models": {
+      "M0_null": {
+        "heldout_R2": -0.0079,
+        "incremental": -0.0079,
+        "ci95": [
+          -0.0339,
+          -0.0023
+        ]
+      },
+      "M1_celltype": {
+        "heldout_R2": -0.0213,
+        "incremental": -0.0134,
+        "ci95": [
+          -0.0877,
+          0.0288
+        ],
+        "seed_stability_R2": [
+          -0.0067,
+          0.0,
+          -0.0322,
+          -0.0152,
+          0.0023
+        ]
+      },
+      "M2_+dist_layer": {
+        "heldout_R2": 0.0515,
+        "incremental": 0.0728,
+        "ci95": [
+          -0.0381,
+          0.1212
+        ],
+        "seed_stability_R2": [
+          0.0449,
+          -0.0774,
+          0.0086,
+          0.0096,
+          0.0461
+        ]
+      },
+      "M3_+intrinsic": {
+        "heldout_R2": -0.0303,
+        "incremental": -0.0818,
+        "ci95": [
+          -0.211,
+          0.0959
+        ],
+        "seed_stability_R2": [
+          -0.2763,
+          -0.2556,
+          -0.0343,
+          0.0184,
+          -0.0175
+        ]
+      }
+    },
+    "best_heldout_R2": 0.0515,
+    "residual_fraction_unexplained": 0.9485
+  },
+  "robustness_linear_coupling_all": {
+    "label": "coupling_coeff_pulse (linear, all has_electrical=1)",
+    "n": 312,
+    "n_experiments": 156,
+    "note": "ROBUSTNESS. keeps 20 small-negative-coupling noise connections; linear target.",
+    "models": {
+      "M0_null": {
+        "heldout_R2": -0.0033,
+        "incremental": -0.0033,
+        "ci95": [
+          -0.0249,
+          0.0003
+        ]
+      },
+      "M1_celltype": {
+        "heldout_R2": -0.0274,
+        "incremental": -0.0241,
+        "ci95": [
+          -0.0671,
+          0.0001
+        ],
+        "seed_stability_R2": [
+          -0.0205,
+          -0.0144,
+          -0.029,
+          -0.0347,
+          0.0075
+        ]
+      },
+      "M2_+dist_layer": {
+        "heldout_R2": -0.0137,
+        "incremental": 0.0137,
+        "ci95": [
+          -0.0637,
+          0.0204
+        ],
+        "seed_stability_R2": [
+          -0.0269,
+          -0.0228,
+          -0.0098,
+          -0.0044,
+          0.0177
+        ]
+      },
+      "M3_+intrinsic": {
+        "heldout_R2": -0.222,
+        "incremental": -0.2083,
+        "ci95": [
+          -0.4675,
+          -0.0595
+        ],
+        "seed_stability_R2": [
+          -0.0085,
+          -0.0343,
+          -0.0045,
+          -0.0213,
+          0.0117
+        ]
+      }
+    },
+    "best_heldout_R2": -0.0033,
+    "residual_fraction_unexplained": 1.0
+  },
+  "secondary_log_junctional_conductance": {
+    "label": "log(junctional_conductance) | jc>0",
+    "n": 285,
+    "n_experiments": 149,
+    "note": "SECONDARY. absolute conductance (Siemens), positive subset.",
+    "models": {
+      "M0_null": {
+        "heldout_R2": -0.0042,
+        "incremental": -0.0042,
+        "ci95": [
+          -0.0346,
+          0.0005
+        ]
+      },
+      "M1_celltype": {
+        "heldout_R2": 0.1402,
+        "incremental": 0.1444,
+        "ci95": [
+          0.0362,
+          0.2266
+        ],
+        "seed_stability_R2": [
+          0.1095,
+          0.0996,
+          0.0609,
+          0.0593,
+          0.0815
+        ]
+      },
+      "M2_+dist_layer": {
+        "heldout_R2": 0.1921,
+        "incremental": 0.0519,
+        "ci95": [
+          0.0709,
+          0.287
+        ],
+        "seed_stability_R2": [
+          0.1794,
+          0.1706,
+          0.0974,
+          0.1583,
+          0.1485
+        ]
+      },
+      "M3_+intrinsic": {
+        "heldout_R2": 0.1531,
+        "incremental": -0.039,
+        "ci95": [
+          -0.0255,
+          0.297
+        ],
+        "seed_stability_R2": [
+          0.1681,
+          0.164,
+          -0.0155,
+          0.1916,
+          0.0939
+        ]
+      }
+    },
+    "best_heldout_R2": 0.1921,
+    "residual_fraction_unexplained": 0.8079
+  },
+  "variance_partition_coupling_coeff_pulse_log": {
+    "cell_class_pair": {
+      "n_groups": 3,
+      "n": 269,
+      "eta2_between": 0.0043,
+      "within_fraction": 0.9957,
+      "groups": {
+        "('in', 'in')": {
+          "n": 235,
+          "mean": -3.256,
+          "sd": 0.8761
+        },
+        "('in', 'mixed')": {
+          "n": 25,
+          "mean": -3.4089,
+          "sd": 0.6206
+        },
+        "('mixed', 'mixed')": {
+          "n": 9,
+          "mean": -3.084,
+          "sd": 0.6023
+        }
+      }
+    },
+    "cre_pair": {
+      "n_groups": 5,
+      "n": 280,
+      "eta2_between": 0.0414,
+      "within_fraction": 0.9586,
+      "groups": {
+        "('pvalb', 'pvalb')": {
+          "n": 166,
+          "mean": -3.3623,
+          "sd": 0.912
+        },
+        "('sst', 'sst')": {
+          "n": 64,
+          "mean": -3.0558,
+          "sd": 0.6023
+        },
+        "('pvalb', 'unknown')": {
+          "n": 19,
+          "mean": -3.5498,
+          "sd": 0.8904
+        },
+        "('unknown', 'unknown')": {
+          "n": 16,
+          "mean": -2.8712,
+          "sd": 0.7035
+        },
+        "('vip', 'vip')": {
+          "n": 15,
+          "mean": -3.1501,
+          "sd": 0.983
+        }
+      }
+    }
+  },
+  "side_facts": {
+    "has_electrical_and_has_synapse": 102,
+    "fraction_electrical_pairs_also_chemical": 0.327,
+    "negative_coupling_count": 20,
+    "meaning": "electrical+chemical co-occurrence reported only; chemical strength NOT used as a predictor"
+  },
+  "power_caveat": "N_primary=292 across 151 experiments \u2014 LOWER-POWERED than M4 weight (~2000) / M5 STP (~2045). CV R2 is noisy; read CI width + seed_stability_R2 spread before any conclusion."
+}

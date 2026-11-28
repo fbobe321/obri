@@ -59,10 +59,10 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from obri.circuits.mushroom_body import (  # noqa: E402  (read-only reuse)
+from projectv.circuits.mushroom_body import (  # noqa: E402  (read-only reuse)
     MBModel, MBParams, extract_circuit, make_odor, ANNOT_TSV, COMP_CSV,
 )
-from obri.circuits.plastic_synapse import (  # noqa: E402  (read-only reuse)
+from projectv.circuits.plastic_synapse import (  # noqa: E402  (read-only reuse)
     PlasticityParams, baseline_gain_weights, make_rule,
 )
 

@@ -1,0 +1,231 @@
+{
+  "review": "BWSI_PHASE2_INDEPENDENT_REVIEW",
+  "reviewer": "OBRI Agent F (independent)",
+  "date": "2026-11-17",
+  "scope": ["BWSI-03", "BWSI-04", "BWSI-05", "BWSI-06"],
+  "not_reviewed": ["BWSI-07 (still running)"],
+  "companion_doc": "docs/research/BWSI_PHASE2_INDEPENDENT_REVIEW.md",
+  "severity_counts": {"BLOCKER": 0, "MAJOR": 2, "MINOR": 7, "OK": 15},
+  "verdicts": {
+    "BWSI-03": "claims stand (W1->W2 dissociation mechanistically exact)",
+    "BWSI-04": "claims stand; two qualifications required (gain-scale prior; AZ->release coupling)",
+    "BWSI-05": "claims stand (numbers + DOIs verified; structural!=functional enforced)",
+    "BWSI-06": "claims stand (design-only; no fabricated specs/DOIs; effect sizes flagged)"
+  },
+  "verified_myself": {
+    "tests_rerun": ["tests/test_bwsi03.py", "tests/test_bwsi04.py"],
+    "tests_result": "10 passed",
+    "dois_checked_crossref": [
+      "10.1002/cne.21276 (S04 Tao-Cheng 2007)",
+      "10.7554/eLife.10778 (S13 Bartol 2015)",
+      "10.7554/eLife.05793 (S02 Korogod 2015)",
+      "10.1523/JNEUROSCI.2861-06.2007 (S11 Masugi-Tokita 2007)",
+      "10.1016/j.cryobiol.2015.09.003 (S01 Song & Fahy 2015, PMID 26408851)",
+      "10.1523/ENEURO.0275-23.2023 (Davidson & Hige 2023)"
+    ],
+    "numbers_verified": {
+      "PSD_delay_+70/90/23pct_S04": "EXACT vs source abstract",
+      "26_states_4.7_bits_S13": "EXACT vs source abstract",
+      "ECS_collapse_S02": "confirmed qualitatively (abstract)",
+      "SDS-FRL_AMPAR_S11": "confirmed (title/method)",
+      "fisher_z_sample_sizes_85_29_13": "recomputed 84.9/29.0/13.4 -> correct"
+    },
+    "leakage_paths_probed": "both BWSI-04 barriers + BWSI-03 key-set; calib_pairs confined to S4; byte-equality barrier catches planted latent; no path for a latent to a lower tier",
+    "numeric_probe": "trained-gain std on real gamma1pedc: three_factor 0.195 (0.186-0.201), magnitude_dependent 0.125; GAIN_PRIOR_SPREAD=0.19",
+    "result_json_vs_doc": "BWSI-03 and BWSI-04 result JSONs match their research-doc tables exactly"
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "experiment": "BWSI-04",
+      "check": "ground_truth_leakage / hidden_refitting / overfitting_to_morphology",
+      "severity": "MAJOR",
+      "title": "Gain-scale prior equals the true trained-gain std for the primary rule",
+      "evidence": "exp_bwsi04.py:149 GAIN_PRIOR_SPREAD=0.19 sets reconstructed gain magnitude in _recover_gain (:452-474, g=1+z*spread). Measured trained-gain std on real gamma1pedc = 0.195 (three_factor, 0.186-0.201 over 5 seeds) ~ the prior to 3%; magnitude_dependent 0.125 (mismatched). Consequence: S3==S4 for three_factor (both 0.76) because the prior already supplies the scale S4 would calibrate; doc framing 'scale prior-set (biased) until S4' (:458-459,:474) is inaccurate for the primary rule.",
+      "impact": "Structural-channel fidelities (S1-S3) are partly granted, not earned. Direction is CONSERVATIVE for the 'structure insufficient' headline (cannot manufacture it) and the positive S4 result does not depend on it.",
+      "recommended_action": "Justify GAIN_PRIOR_SPREAD as a known reusable-library population statistic AND disclose the numeric match for three_factor; OR show robustness by re-running with mismatched spreads (e.g. 0.10, 0.35); drop/qualify 'biased until S4' for three_factor. Gain-pattern (not scale) claims unaffected.",
+      "invalidates_headline": false
+    },
+    {
+      "id": "F02",
+      "experiment": "BWSI-04",
+      "check": "synthetic_measurement_assumptions",
+      "severity": "MAJOR",
+      "title": "The sole positive result rests on a favorable, undemonstrated AZ->release coupling",
+      "evidence": "p_rel = 0.72 + 0.50*(az-0.5) + 0.05*N(0,1) (exp_bwsi04.py:141-142 PREL_AZ_COEF=0.50, PREL_RANDOM_SD=0.05; make_latent:245-247). az is exposed near-cleanly as az_size at S3/S4 (:382-383, SIG_AZ_HI=0.08). So a measurable AZ feature explains ~80%+ of release variance with only 0.05 irreducible; S4's 32 calibration pairs recover the az->release slope (:538-543), producing the headline continued-learning 0.96 for Davidson. BWSI-05 Row H/U2 states release prob has NO demonstrated static structural correlate.",
+      "impact": "The in-silico positive claim ('limited living calibration closes continued learning') is contingent on a strong/low-noise/calibratable AZ->release link that the project's own literature review marks NOT-DEMONSTRATED. Disclosed as 'documented defaults, not fit to biology' (doc :148-150) -> qualification, not a hidden rig.",
+      "recommended_action": "Tie the S4-closes-continued headline explicitly to the AZ->release coupling assumption; add a PREL_AZ_COEF / PREL_RANDOM_SD sensitivity sweep showing where S4 stops working.",
+      "invalidates_headline": false
+    },
+    {
+      "id": "F03",
+      "experiment": "BWSI-04",
+      "check": "artificially_easy_inverse",
+      "severity": "MINOR",
+      "title": "S3<S5 boundedness partly enforced by the reconstruction, not purely information-limited",
+      "evidence": "Forward softplus*lognormal+additive (:342-345) vs inverse linear-in-log+rescale (:466-474) are different families and S3<S5 holds 10/10. But low-noise receptor_hi (SIG_REC_HI=0.06) carries gain magnitude; the reconstruction declines to exploit it and rescales to the fixed prior instead -> structural boundedness is partly a modelling choice.",
+      "impact": "Conservative direction; worth one sentence of disclosure.",
+      "recommended_action": "State that the structural bound is partly a reconstruction choice (fixed-prior rescale), not solely an information limit."
+    },
+    {
+      "id": "F04",
+      "experiment": "BWSI-04",
+      "check": "hidden_refitting",
+      "severity": "MINOR",
+      "title": "Dead code: func_efficacy collected but unused in S4 reconstruction",
+      "evidence": "reconstruct() S4 builds fe_c from pr['func_efficacy'] (:527,:529) but only fr_c (func_release) is used in the lstsq (:538-539). fe_c is never consumed.",
+      "impact": "No effect on results; but true per-synapse efficacy appearing in the code path invites a leakage concern on skim.",
+      "recommended_action": "Remove the unused func_efficacy collection from the S4 reconstruction."
+    },
+    {
+      "id": "F05",
+      "experiment": "BWSI-03",
+      "check": "statistical_uncertainty",
+      "severity": "MINOR",
+      "title": "Davidson W1->W2 continued-learning gap marginal at n=4 (CI crosses 0.90)",
+      "evidence": "result_bwsi03.json: magnitude_dependent continued W1 mean 0.855, 95% CI [0.769, 0.941], n=4 (one seed 0.972); sign-match 4/4 at both W1 and W2. The 0.90 bar is inside the CI.",
+      "impact": "Dichotomous 'W1 insufficient / W2 sufficient' not cleanly separated by fidelity at n=4. MECHANISM is proven exactly (test_bwsi03.py:109-154: W2 recovers bouton + theta to machine precision; W1 theta wrong; W1 error >10x W2).",
+      "recommended_action": "Raise Davidson continued-axis seeds to >=8, or restate the gap as mechanistically exact with fidelity-threshold separation marginal at n=4."
+    },
+    {
+      "id": "F06",
+      "experiment": "BWSI-05",
+      "check": "unsupported_molecular_claims / dataset_hygiene",
+      "severity": "MINOR",
+      "title": "Per-source machine-readable doi field populated on only 1/27",
+      "evidence": "preservation_sources.json: summary_counts.verified=27 and every source has verification='VERIFIED', but the structured doi field is non-null only for S01; the other 26 DOIs exist only inside the citation free-text (all resolve).",
+      "impact": "No correctness problem; a consumer reading source['doi'] gets null for 26 sources.",
+      "recommended_action": "Back-fill the per-source doi field from the citation strings."
+    },
+    {
+      "id": "F07",
+      "experiment": "BWSI-05",
+      "check": "unsupported_molecular_claims",
+      "severity": "MINOR",
+      "title": "SDS-FRL ~90-100% labeling efficiency is lineage-level, not necessarily in Masugi-Tokita 2007",
+      "evidence": "Doc cites ~90-100% efficiency (S11). SDS-FRL near-stoichiometric labeling is a property of the method lineage; the exact efficiency figure may derive from related method papers rather than S11 itself. Doc already caveats that deeper in-text values need full-text re-check.",
+      "impact": "Low; characterization is fair and marked VERIFIED-from-record.",
+      "recommended_action": "On citation, attribute the efficiency figure to the SDS-FRL method source if drawn from outside S11; otherwise leave as-is."
+    },
+    {
+      "id": "OK01",
+      "experiment": "BWSI-03",
+      "check": "ground_truth_leakage",
+      "severity": "OK",
+      "title": "Key-set barrier real; no latent reaches a level below its tier",
+      "evidence": "ALLOWED_KEYS + _assert_no_leakage (exp_bwsi03.py:183-224); W1 stores only product w_eff (:205); W1 reconstruction infers bouton from w_eff (:244); test_bwsi03.py:88-93 confirms illegal-key rejection."
+    },
+    {
+      "id": "OK02",
+      "experiment": "BWSI-04",
+      "check": "ground_truth_leakage",
+      "severity": "OK",
+      "title": "Two leakage barriers real and exercised; calib_pairs confined to S4",
+      "evidence": "_assert_no_leakage + assert_meas_has_no_latent (:419-440); ALLOWED_OBS confines calib_pairs to S4 (:286-299); forbidden set {g,p_rel,w0_true,bouton_true} (:301); byte-equality barrier catches a planted g (test_no_ground_truth_leakage)."
+    },
+    {
+      "id": "OK03",
+      "experiment": "BWSI-04",
+      "check": "adversarial_decoy",
+      "severity": "OK",
+      "title": "Decoy correlates but is not exploited",
+      "evidence": "decoy corr with true gain 0.44/0.31; decoy-only fidelity 0.0; reconstruct() output identical with decoy removed (test_decoy_correlated_but_not_exploited)."
+    },
+    {
+      "id": "OK04",
+      "experiment": "BWSI-04",
+      "check": "missing_baselines",
+      "severity": "OK",
+      "title": "S0 anatomy floor present and fails; S5 ceiling exact",
+      "evidence": "S0 fidelity 0 (sign 2/10 Davidson); S5 reconstructs functional weights bit-exactly (test_S0_floor_fails_and_S5_ceiling_exact)."
+    },
+    {
+      "id": "OK05",
+      "experiment": "BWSI-04",
+      "check": "multiple_independent_circuits",
+      "severity": "OK",
+      "title": "Second circuit is a genuinely independent topology",
+      "evidence": "build_generic_competent (generic_mb.py:66-80) randomises KC assignment with matched convergence + bouton distribution; 2 circuits x 5 seeds = 10 instances."
+    },
+    {
+      "id": "OK06",
+      "experiment": "BWSI-04",
+      "check": "unreported_negatives",
+      "severity": "OK",
+      "title": "Negatives surfaced",
+      "evidence": "three_factor no sufficient channel (best 0.76); retention <0.90 even at S4 both rules; S0 Davidson sign 2/10 -- all in doc Preserved negatives."
+    },
+    {
+      "id": "OK07",
+      "experiment": "BWSI-05",
+      "check": "unsupported_molecular_claims",
+      "severity": "OK",
+      "title": "Load-bearing numbers verify against sources",
+      "evidence": "PSD +70/90/23% (S04) and 26 states/4.7 bits (S13) EXACT vs abstracts; ECS collapse (S02) and SDS-FRL AMPAR (S11) confirmed; all sampled DOIs resolve with correct metadata."
+    },
+    {
+      "id": "OK08",
+      "experiment": "BWSI-05",
+      "check": "structural_vs_functional",
+      "severity": "OK",
+      "title": "Structural != functional genuinely enforced",
+      "evidence": "Every row separates measurable from not-demonstrated; Row H (functional weight) is an unbroken NOT-DEMONSTRATED and is named the decisive gap."
+    },
+    {
+      "id": "OK09",
+      "experiment": "BWSI-05",
+      "check": "citation_integrity",
+      "severity": "OK",
+      "title": "S01 attribution resolved honestly",
+      "evidence": "Cites Song & Fahy per PubMed PMID 26408851 + Crossref; notes but does not adopt secondary McIntyre & Fahy attribution."
+    },
+    {
+      "id": "OK10",
+      "experiment": "BWSI-06",
+      "check": "fabricated_specs_or_dois",
+      "severity": "OK",
+      "title": "No fabricated DOIs or instrument specs",
+      "evidence": "Only DOI in spec is verified Davidson & Hige 2023; other anchors reference BWSI-05 S-ids; instrument_spec_note restricts to identity-only; resolution targets tied to BWSI-05."
+    },
+    {
+      "id": "OK11",
+      "experiment": "BWSI-06",
+      "check": "assumed_effect_sizes_flagged",
+      "severity": "OK",
+      "title": "Effect sizes flagged ASSUMED; Fisher-z arithmetic correct",
+      "evidence": "governance.biological_validity_claimed=false, is_design_only=true; rho table flagged ASSUMED; sample sizes 85/29/13 recomputed correct; PL17/HUM10 precedents cited not fabricated."
+    },
+    {
+      "id": "OK12",
+      "experiment": "BWSI-06",
+      "check": "release_prob_designed_negative",
+      "severity": "OK",
+      "title": "M2 release-probability null is an honest designed negative",
+      "evidence": "M2 expected_result = DESIGNED HARD NEGATIVE; release measured functionally alive so the failure is quantified not assumed; consistent with BWSI-05 U2."
+    },
+    {
+      "id": "OK13",
+      "experiment": "BWSI-03",
+      "check": "richer_is_not_better",
+      "severity": "OK",
+      "title": "Complexity not inflated",
+      "evidence": "W3/W4/W5 reconstruct a rule behaviourally identical to W2 (test_richer_than_W2_adds_storage_not_fidelity); reported as a negative."
+    },
+    {
+      "id": "OK14",
+      "experiment": "BWSI-04",
+      "check": "doc_vs_data_integrity",
+      "severity": "OK",
+      "title": "Research doc tables match the committed result JSON",
+      "evidence": "Every BWSI-04 frontier/fidelity/diagnostic number in the doc matches result_bwsi04.json (re-read)."
+    },
+    {
+      "id": "OK15",
+      "experiment": "ALL",
+      "check": "honesty_boundary",
+      "severity": "OK",
+      "title": "Program honesty boundary maintained",
+      "evidence": "Every deliverable: in-silico/design only, Question A data-blocked, e3_biological not_evaluable, no mind-upload / read-a-brain's-weights claim."
+    }
+  ]
+}

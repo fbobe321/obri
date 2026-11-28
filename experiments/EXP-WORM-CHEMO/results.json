@@ -1,0 +1,83 @@
+{
+  "fit": {
+    "alpha": 0.4,
+    "w_gj": 2.0,
+    "train_resid": 0.02853829698104695
+  },
+  "grid_top": [
+    [
+      0.4,
+      2.0,
+      0.0285
+    ],
+    [
+      0.3,
+      2.0,
+      0.0284
+    ],
+    [
+      0.5,
+      2.0,
+      0.0283
+    ],
+    [
+      0.2,
+      2.0,
+      0.0282
+    ],
+    [
+      0.1,
+      1.0,
+      0.0279
+    ]
+  ],
+  "downstream_full": {
+    "n_test": 7,
+    "connectome_raw_median": -0.0023,
+    "connectome_resid_mean": 0.008,
+    "connectome_resid_ci95": [
+      -0.0176,
+      0.0324
+    ],
+    "baseline_stimmean_resid_mean": NaN,
+    "baseline_sensory_only_resid_mean": 0.0573,
+    "matched_random_resid_mean": 0.0133,
+    "matched_random_resid_p95": 0.0279,
+    "rank1_global_resid_mean": 0.0076,
+    "connectome_vs_sensoryonly_delta": -0.0493,
+    "beats_matched_random": false,
+    "beats_sensory_only": false,
+    "beats_rank1_global": true,
+    "raw_metric_connectome_vs_stimmean": [
+      -0.0023,
+      0.1438
+    ]
+  },
+  "downstream_core": {
+    "n_test": 7,
+    "connectome_raw_median": -0.0174,
+    "connectome_resid_mean": 0.0053,
+    "connectome_resid_ci95": [
+      -0.0196,
+      0.0289
+    ],
+    "baseline_stimmean_resid_mean": NaN,
+    "baseline_sensory_only_resid_mean": 0.0567,
+    "matched_random_resid_mean": 0.0145,
+    "matched_random_resid_p95": 0.029,
+    "rank1_global_resid_mean": 0.004,
+    "connectome_vs_sensoryonly_delta": -0.0513,
+    "beats_matched_random": false,
+    "beats_sensory_only": false,
+    "beats_rank1_global": true,
+    "raw_metric_connectome_vs_stimmean": [
+      -0.0174,
+      0.1259
+    ]
+  },
+  "male_secondary_exploratory": {
+    "n": 6,
+    "connectome_resid_mean": 0.0373
+  },
+  "verdict": "BOUNDED-NEGATIVE / NO-BEAT: connectome does not clearly beat baselines on the residualized metric -> preserve, strengthens measurement-limited finding, routes to B1"
+}

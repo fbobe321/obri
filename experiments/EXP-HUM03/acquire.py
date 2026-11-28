@@ -23,7 +23,7 @@ import time
 import urllib.request
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
-from obri.living.fly_nwb import list_assets, s3_url, _UA  # noqa: E402
+from projectv.living.fly_nwb import list_assets, s3_url, _UA  # noqa: E402
 
 DANDISET = "001336"
 VERSION = "0.250911.2228"

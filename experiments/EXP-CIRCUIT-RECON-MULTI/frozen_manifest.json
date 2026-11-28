@@ -1,0 +1,130 @@
+{
+  "experiment": "EXP-CIRCUIT-RECON-MULTI (B3)",
+  "frozen_date": "2026-11-27",
+  "prereg": "DESIGN.md REV2 (frozen pre-registration)",
+  "data_file": "data/analyzed/NetworkVariability_subset_fixedFrqs_20230221.xlsx (in Schneider2024_analyzed.zip)",
+  "data_sha256": "e3915578c506aa87e144b0573f1354baed8b09e804aeeda4d22ef2a0912e1e14",
+  "cohort": "set3 (25 preps x 6 conditions = 150 rows)",
+  "prep_ids": [
+    "137_130 I",
+    "137_132 I",
+    "137_132 II",
+    "137_133 II",
+    "137_134 I",
+    "137_134 II",
+    "137_135 I",
+    "137_135 II",
+    "137_136 I",
+    "137_136 II",
+    "137_140 II",
+    "137_141 I",
+    "137_141 II",
+    "137_143 I",
+    "137_143 II",
+    "137_144 I",
+    "137_144 II",
+    "137_145 I",
+    "137_145 II",
+    "137_146 I",
+    "137_146 II",
+    "137_148 II",
+    "137_149 II",
+    "137_150 I",
+    "137_150 II"
+  ],
+  "condition_ids": [
+    "n_0__intact",
+    "o_0__dec",
+    "p_3*10-8__Proc",
+    "q_3*10-8__Proc + CCAP",
+    "r_3*10-8__Proc + CCAP + RPCH",
+    "s_0__wash"
+  ],
+  "prep_is": "pathName (unique per preparation in set3)",
+  "measured_neurons": [
+    "PD",
+    "LP",
+    "PY"
+  ],
+  "phase_reference": "phaseOn_PD == 0 (AB/PD pacemaker defines phase 0)",
+  "latent_unobserved_nodes": [
+    "AB(merged into PD pacemaker unit)",
+    "IC",
+    "VD"
+  ],
+  "fixed_textbook_wiring_directed_signed_edges": [
+    {
+      "pre": "PD",
+      "post": "LP",
+      "sign": "-",
+      "type": "inhibition"
+    },
+    {
+      "pre": "PD",
+      "post": "PY",
+      "sign": "-",
+      "type": "inhibition"
+    },
+    {
+      "pre": "LP",
+      "post": "PD",
+      "sign": "-",
+      "type": "inhibition"
+    },
+    {
+      "pre": "PY",
+      "post": "LP",
+      "sign": "-",
+      "type": "inhibition"
+    }
+  ],
+  "absent_edges_among_measured": [
+    "LP->PY",
+    "PY->PD"
+  ],
+  "predictor_derivation_rule": "for target neuron i: incoming inhib edge j->i contributes phaseOff_j (release at presynaptic offset); outgoing inhib edge i->k contributes phaseOff_k (collective-consistency: postsynaptic offset reflects i onset). drop phaseOn_PD(==0) and withheld-neuron own features. all coupling coeffs sign-constrained >=0; free intercept.",
+  "connectome_predictors": {
+    "phaseOn_PY": [
+      "phaseOff_PD_extra",
+      "phaseOff_LP_extra"
+    ],
+    "phaseOff_PY": [
+      "phaseOff_PD_extra",
+      "phaseOff_LP_extra"
+    ],
+    "phaseOn_LP": [
+      "phaseOff_PD_extra",
+      "phaseOff_PY_extra"
+    ],
+    "phaseOff_LP": [
+      "phaseOff_PD_extra",
+      "phaseOff_PY_extra"
+    ]
+  },
+  "fit_shared_params": "few shared scalar coupling weights + intercept, fit once across TRAINING preps/conditions (NOT per-prep/per-condition). population-canonical.",
+  "targets": {
+    "phaseOn_PY": "PRIMARY (strongest)",
+    "phaseOn_LP": "secondary",
+    "phaseOff_LP": "secondary",
+    "phaseOff_PY": "PRE-LABELED UNDERPOWERED (not promotable)"
+  },
+  "primary_split": "leave-one-PREP-out (all 6 conditions in training; beat condition-mean AND shuffled-null)",
+  "secondary_split": "leave-one-CONDITION-out (unseen-neuromodulator; judged vs grand-mean + shuffled-null ONLY; condition-mean==grand-mean here)",
+  "baselines": {
+    "grand_mean": "floor",
+    "condition_mean": "decisive canonical bar (prep-out only)",
+    "shuffled_connectome_null": ">=30 topology/sign shuffles of subgraph",
+    "unconstrained_regression": "CEILING (context not a bar)"
+  },
+  "metric": "RMSE in cycle fraction, wrap-aware residual; Pearson r secondary",
+  "n_shuffles": 200,
+  "cluster_bootstrap": {
+    "B": 5000,
+    "group": "prep (pathName)",
+    "CI": "95% percentile"
+  },
+  "inconclusive_band": "+-0.02 (aggregate prep-grouped cluster-bootstrap CI half-width; frozen). any positive is AGGREGATE-ONLY, below per-(prep,condition) detection.",
+  "reliability_floor_proxy": "set1-derived (set2/set3 have ZERO within-(prep,condition) repeats): phaseOn_PY within-(baseprep,condition) pooled SD ~0.149 (design cited ~0.131). labeled proxy.",
+  "verdict_rule": "POSITIVE iff connectome beats BOTH condition-mean AND shuffled-null on phaseOn_PY prep-out, CI-separated and beyond inconclusive band; else NEGATIVE/INCONCLUSIVE.",
+  "seed": 20231127
+}

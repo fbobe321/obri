@@ -1,0 +1,20 @@
+{
+  "_comment": "OPTIONAL, LOW-PRIORITY staged recommendation from docs/LONGITUDINAL_WORM_SCOUT_2026-11-27.md (director longitudinal same-individual ask). NOT a launch. Fetch ONLY under supervisor approval. This is a CROSS-SPECIES methods testbed (mouse), NOT C. elegans biology: same-ANIMAL across states (pre-stress / post-stress / drug-rescue), population-level dF/F (cells NOT matched across sessions). Primary recommendation is analysis-first on ALREADY-HELD Allen VB2P matched-cell data (.research_data/allen_vb2p_meta + indiv_func_data); this entry is only a small population-level control if that analysis motivates one. Data -> .research_data, never committed. §A3 gate: source Zenodo 24453223, CC-BY-4.0, ~2.1 GB CSV, not held, not dup.",
+  "priority": "optional_low",
+  "requires_supervisor_approval": true,
+  "assets": [
+    {
+      "source": "zenodo",
+      "record": "24453223",
+      "title": "Cortical microcircuits and population-state organization in stress-induced behavioral persistence (longitudinal same-animal: 13 mice x pre/post-stress + drug-rescue)",
+      "url": "https://zenodo.org/records/24453223",
+      "license": "CC-BY-4.0",
+      "approx_gb": 2.1,
+      "format": "CSV (population dF/F, ~10 Hz grid)",
+      "same_animal_across_states": true,
+      "identified_single_neurons_tracked": false,
+      "why": "small, clean, same-ANIMAL-across-states control for the stable-individual-properties question; mammalian population-level testbed, NOT worm and NOT tracked single neurons; budget <=2.5 GB with size+sha256 verify + catalog append"
+    }
+  ],
+  "pending": []
+}

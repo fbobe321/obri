@@ -1,0 +1,186 @@
+{
+  "claims": [
+    {
+      "id": "CLM-SYNPHYS-RECOVERY-RECON",
+      "statement": "Per-connection MEASURED short-term plasticity, fit as a Tsodyks-Markram model on one stimulation regime, carries a small but experiment-cluster-robust held-out RECONSTRUCTION payoff for the withheld 4 s RECOVERY (tau_rec) regime over the connection's own nearest raw measurement: full 12-pulse profile dRMSE median +0.140 / mean +0.243 (95% CI [+0.214,+0.277], 87% positive), dr median +0.094 / mean +0.116 (95% CI [+0.099,+0.133], 70% positive), CI-separated across 615 experiments; survives Control B (zero data-quantity asymmetry, fit the SAME single own-nearest condition) dRMSE mean +0.168 / median +0.100 CI [+0.146,+0.190]. SCOPED: single-connection synaptic transmission only; aggregate-level only (below each connection's own reliability floor for 1129/1193 = 95% of connections); the win is MOSTLY per-pulse-shape regularization (clean TM shape vs a noisy ~5-repeat raw profile), NOT a large 2->4 s gap extrapolation; does NOT extend to the FREQUENCY axis (->100 Hz endpoint NEGATIVE/underpowered, dr -0.042 CI[-0.086,-0.001], 90% below detection); mammalian Allen SynPhys, does NOT transfer to C. elegans; reconstruction != function != whole-system.",
+      "experiment_id": "EXP-CIRCUIT-RECON",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "held_out_biological_prediction",
+      "review_status": "independently_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "classification": "MODEL-PREDICTED / held-out biological prediction / BOUNDED POSITIVE (aggregate, scoped) / independently reviewed (GO)",
+      "scope_caveats": "aggregate-only (95% below per-connection detection); mostly shape-regularization not long-gap extrapolation; recovery axis only (frequency axis negative); 2-neuron one-hop, NOT a circuit; mammalian cortex, no C. elegans transfer; detection-censored lower bound; no novelty on TM machinery (REPRODUCE Tsodyks-Markram / Campagnola 2022).",
+      "review_note": "Independent result-review GO (commit 78f5cf1); corroborated by the reviewer's independently-run Control B (dRMSE +0.176 CI[0.150,0.203]). First review-cleared reconstruction positive in EXP-RECON-01.",
+      "sources": [
+        {
+          "path": "experiments/EXP-CIRCUIT-RECON/BENCHMARK_RESULT.md",
+          "locator": "Sec 2b RECOVERY extrapolation -> BOUNDED POSITIVE (PASSED INDEPENDENT RESULT REVIEW, GO); Sec 2a FREQUENCY -> NEGATIVE/underpowered",
+          "commit_hash": "c39e943"
+        },
+        {
+          "path": "experiments/EXP-CIRCUIT-RECON/DESIGN.md",
+          "locator": "REV2 pre-registration (own-TM vs own-nearest-raw-measurement)"
+        }
+      ]
+    },
+    {
+      "id": "CLM-NEURON-RECON-INDIV-NEGATIVE",
+      "statement": "An individual mouse cortical neuron's apparent own-fit-AdEx advantage over a within-cre-line population template on held-out frozen-noise spike timing (full-run aggregate mean dGamma +0.066, cell-bootstrap 95% CI [0.014,0.133], 8/9 cells positive) does NOT survive an operating-point-matched control: once each within-type donor is gain-rescaled to fire the recipient's own spike COUNT on the recipient's rheobase-scaled stimulus, the advantage collapses to mean dGamma -0.002 (95% CI [-0.036,0.036], 4/9 positive, sign-test ns) and -0.009 on the rate-robust CI endpoint (95% CI [-0.048,0.035], 3/9 positive); the dominant Pvalb cell's raw +0.300 flips to -0.034. SCOPED NEGATIVE: individual single-neuron functional signal at the single-compartment somatic reduced-AdEx level is EXCITABILITY / operating-point (rheobase, f-I gain), NOT reconstructable fine spike-TIMING beyond cell type. Gamma conflates spike rate/count with timing under a cell-scaled stimulus, which created the artifact.",
+      "experiment_id": "EXP-NEURON-RECON",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "held_out_biological_prediction",
+      "review_status": "independently_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "classification": "MODEL-PREDICTED / held-out biological prediction / SCOPED NEGATIVE (strong claim closed) / independently reviewed (review NO-GO, operating-point control confirmed)",
+      "scope_caveats": "single-compartment, somatic, reduced AdEx; frozen-noise spike timing near fitted drive; 9 reliability-valid cells, 4 cre-lines; neither establishes nor refutes individual timing at finer resolution (multi-compartment/all-active ceiling = deferred follow-up); Split-A f-I extrapolation to strong drive also fails (honest F2 mismatch); not a circuit/in-vivo/identity claim.",
+      "review_note": "Independent adversarial review returned NO-GO on the strong positive (excitability/operating-point confound); the pre-stated operating-point-matched control (CONTROL_RESULT.md) decisively confirmed the scoped negative. No promotion.",
+      "sources": [
+        {
+          "path": "experiments/EXP-NEURON-RECON/CONTROL_RESULT.md",
+          "locator": "Sec 5 SCOPED NEGATIVE: E1 matched mean dGamma -0.002 CI[-0.036,0.036]; E2 CI -0.009 [-0.048,0.035]; Pvalb +0.300 -> -0.034",
+          "commit_hash": "0853a61"
+        },
+        {
+          "path": "experiments/EXP-NEURON-RECON/BENCHMARK_RESULT.md",
+          "locator": "Sec 3/6 full-run aggregate +0.066 CI[0.014,0.133] 8/9 (pre-control positive, flagged for review)",
+          "commit_hash": "59fb6cb"
+        },
+        {
+          "path": "experiments/EXP-NEURON-RECON/allactive/INDIV_RESULT.md",
+          "locator": "all-active individual-specificity: matched +0.030 CI[-0.007,0.069] sign-p0.50 (collapse); raw +0.062 CI-sep",
+          "commit_hash": "3caa50f"
+        }
+      ],
+      "all_active_extension": "EXTENDED to the ALL-ACTIVE (multi-compartment) model class (B1c, EXP-NEURON-RECON/allactive, prereg ca7357b frozen before scoring; depol-block matched-control correction 5a4b163 frozen mid-run before any matched \u0394 read; result 3caa50f; supervisor-audited reproduces exactly). The richer biophysical model class does NOT reconstruct the INDIVIDUAL either: own-all-active vs within-type all-active transplant on held-out frozen-noise timing gives RAW +0.062 CI[0.026,0.103] (20/27, CI-sep) but this COLLAPSES under the operating-point count-matched control to +0.030 CI[-0.007,0.069] (14/27, sign-p=0.50 exactly chance; drop-dominant +0.018 CI[-0.014,0.050]); the match even LIFTS the donor (mean matched-donor Gamma 0.179 vs raw 0.147) so the collapse is a STRONG negative. 166/166 within-type pairs, 845 all-active sims, 0 errors. Pvalb subgroup 4/4 positive (+0.135) reported as a hypothesis-generating NON-claim (n=4, CI incl 0, 3 pairs undershoot). CONCLUSION: at BOTH the reduced-AdEx AND the all-active multi-compartment levels, individual single-neuron specificity = EXCITABILITY/operating-point + cell TYPE, NOT reconstructable individual timing. Bounds (does not weaken) the model-class positive CLM-NEURON-ALLACTIVE-RECON-CONFIRMED: richer biophysics reconstructs TYPE/dynamics, not the INDIVIDUAL."
+    },
+    {
+      "id": "CLM-PYLORIC-CONNECTOME-SUFFICIENCY-NEGATIVE",
+      "statement": "The textbook-fixed crab (Cancer borealis) pyloric connectome, given the rest of the circuit's observed state, reconstructs the CANONICAL rhythm and the AVERAGE neuromodulatory shift (beats condition-mean CI-separated on 2/4 held-out targets (phaseOn_PY, phaseOn_LP; all 4 beat by point estimate and CI-separated vs GRAND-mean, but phaseOff_LP/phaseOff_PY condition-mean CIs cross 0 - corrected from an earlier 3/4 grand/condition conflation); primary phaseOn_PY leave-one-prep-out dRMSE -0.0542, cluster-boot 95% CI [-0.0710,-0.0350], essentially reaching the linear ceiling 0.0948 vs 0.0946) BUT FAILS the decisive shuffled-connectome null: for phaseOn_PY 47% of 200 topology/sign shuffles tie or beat the real wiring (real connectome sits mid-distribution, not the upper tail, not CI-separated from the null), and the connectome-implied 2-column predictor set is never uniquely best (phaseOn_PY rank 2/3 tie, phaseOn_LP 2/3 beaten, phaseOff_LP worst 3/3). CONCLUSION: connectome-sufficiency does NOT extend to prep/condition-specific collective-dynamics deviation beyond GENERIC triphasic phase coupling. Biological restatement of OBRI's convergent anatomy->function BINDING GAP: a shared population-canonical wiring diagram cannot set the individual prep/condition deviation of the collective rhythm without the measured intrinsic conductances + synaptic strengths it does not contain.",
+      "experiment_id": "EXP-CIRCUIT-RECON-MULTI",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "held_out_biological_prediction",
+      "review_status": "independently_reviewed_GO_WITH_QUALIFICATION",
+      "maturity": "reviewed_negative",
+      "polarity": "negative",
+      "classification": "MODEL-PREDICTED / held-out biological prediction / NEGATIVE - CONCLUSIVE-WITHIN-READOUT, discriminability INSTRUMENT-LIMITED (3-node) / pre-registered REV2, independently result-reviewed GO-WITH-QUALIFICATION",
+      "scope_caveats": "3-node extracellular readout (PD/LP/PY) only, so the shuffle space is small (REV2-pre-flagged); population-canonical (not individual/per-prep) wiring; collective-consistency missing-node completion, NOT ab-initio rhythm generation; crustacean STG only; reliability floor is a set1-derived proxy; phaseOff_PY pre-labeled underpowered; a richer readout (IC/VD, intracellular) could change discriminability. [REVIEW 3971f34] Discriminability is INSTRUMENT-LIMITED by construction (3-node/6-edge shuffle space, signal lives in adjacent-neuron phase so ~47% of shuffles inherit it) - the negative is CONCLUSIVE that the specific textbook wiring adds no identifiable payoff over generic coupling IN THIS 3-node extracellular readout, but is instrument-limited as evidence for general connectome-insufficiency; richer-readout extension is DATA-WALLED (Schneider2024 is 3 extracellular cells only). Additional caveat: leave-one-prep-out groups by pathName, so ~9 within-base-prep I/II replicate-recording pairs split across folds (recording-disjoint not fully base-prep-disjoint) - mild optimistic leakage that helps all models equally, making the decisive negative MORE conservative. Guard: the evidenced claim is the narrower within-3-node-readout statement, NOT general 'connectome insufficient for collective dynamics'.",
+      "review_note": "Independent result-review (RESULT_REVIEW.md, commit 3971f34) = GO-WITH-QUALIFICATION: pre-reg clean (REV2 b3cf9e2 19:23 before results f175faf 19:35), all primary numbers reproduce to the digit, two independent nulls agree. Caught + corrected a 3/4->2/4 condition-mean overcount (conservative direction) and a pathName fold-leakage caveat. Negative is CONCLUSIVE-WITHIN-READOUT. Now review-cleared + ORKB-ingestible.",
+      "sources": [
+        {
+          "path": "experiments/EXP-CIRCUIT-RECON-MULTI/BENCHMARK_RESULT.md",
+          "locator": "Sec 4 HONEST VERDICT NEGATIVE/INCONCLUSIVE: beats condition-mean but fails shuffled-connectome null (47% tie/beat); Sec 2 primary table",
+          "commit_hash": "820a445"
+        },
+        {
+          "path": "experiments/EXP-CIRCUIT-RECON-MULTI/DESIGN.md",
+          "locator": "REV2 pre-registration (leave-one-prep-out primary; shuffled-connectome null decisive bar; inconclusive band +/-0.02)"
+        }
+      ]
+    },
+    {
+      "id": "CLM-NEURON-ALLACTIVE-RECON-CONFIRMED",
+      "statement": "On 11 NEW non-Htr3a Allen mouse-cortical cells (disjoint from the 9 discovery and 30 held cells), the shipped biophysical multi-compartment all-active MODEL CLASS out-reconstructs a reduced single-compartment AdEx on held-out frozen-noise spike timing (gamma coincidence, Delta=3 ms): PRE-REGISTERED PRIMARY mean dGamma = +0.152, cell-bootstrap 95% CI [+0.061,+0.263], 10/11 positive, robust to dropping the dominant cell (+0.108 CI[+0.049,+0.175]); survives a long-square-refit-matched AdEx control (BOTH models fit on long-square, NEITHER sees the noise test) and a secondary population-template control (donor-available subset n=8/11, CI-separated). SECONDARY/EXPLORATORY: an Htr3a subgroup (n=8 new valid cells) OVERTURNS the earlier POST-HOC n=2 'Htr3a lacks the advantage' exception - Htr3a is also positive (+0.102 CI[+0.050,+0.159], 7/8), so the model-class effect BROADENS across cre lines (this refuted a frozen directional expectation, so it is exploratory, NOT a second confirmed prediction). All-19 aggregate +0.131 CI[+0.074,+0.201], 17/19 positive. SCOPED: MODEL-CLASS/morphology fidelity, NOT individual specificity (all-active is Allen's own current-step fit; individual-specificity 0%); timing-Gamma only; 11/19 per-cell deltas below individual MDE so the claim-bearing signal is the SUBGROUP-DIRECTIONAL effect, not any single-cell magnitude; single-compartment-vs-multicompartment comparison on somatic frozen-noise, mouse cortex, NEURON 9. Reconstruction != function != individual != whole-system.",
+      "experiment_id": "EXP-NEURON-RECON",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "held_out_biological_prediction",
+      "review_status": "independently_reviewed_GO_WITH_QUALIFICATION",
+      "maturity": "reviewed_confirmed",
+      "polarity": "positive",
+      "classification": "MODEL-PREDICTED / held-out biological prediction / BOUNDED POSITIVE (model-class, subgroup-directional) / PRE-REGISTERED OUT-OF-SAMPLE CONFIRMATION + independent adversarial review GO-WITH-QUALIFICATION",
+      "scope_caveats": "model-class/morphology fidelity NOT individual specificity (0%); timing-Gamma only; 11/19 per-cell below individual MDE (subgroup-directional claim); Htr3a arm is secondary/exploratory overturn (refuted frozen expectation), NOT co-primary; population-template control is donor-available subset n=8/11; all-active is Allen's shipped current-step fit (standard paradigm, noise held out regardless); single somatic frozen-noise, mouse cortex, NEURON 9; not a circuit/in-vivo/identity claim.",
+      "review_note": "Pre-registration FROZEN before scoring (freeze commit 67fd348 @21:35:06; result 9001986 @23:00:22; confirm-cell scores written 21:40-22:44, provably after freeze). Independent adversarial review (CONFIRM_REVIEW.md, commit fab8b80) = GO-WITH-QUALIFICATION: every pre-registered primary number reproduced to the digit, cell sets disjoint, no test leakage (fit=long-square, test=held-out Noise-2), control fair (AdEx reaches Gamma up to 1.0 on its own LS target then drops on noise = genuine reduced-class generalization gap, not sabotage). Qualification (applied): Htr3a=secondary exploratory overturn; template control=donor-available subset. Supersedes the post-hoc descriptive staging CLM-NEURON-ALLACTIVE-RECON-DESCRIPTIVE. This is OBRI's first reconstruction positive to survive BOTH a decisive confound control AND a pre-registered out-of-sample confirmation.",
+      "sources": [
+        {
+          "path": "experiments/EXP-NEURON-RECON/allactive/CONFIRM_RESULT.md",
+          "locator": "pre-registered primary non-Htr3a +0.152 CI[+0.061,+0.263] 10/11; Htr3a secondary +0.102",
+          "commit_hash": "9001986"
+        },
+        {
+          "path": "experiments/EXP-NEURON-RECON/allactive/CONFIRM_PREREG.md",
+          "locator": "frozen split + decision rule (primary=non-Htr3a, Option A, CI-separation)",
+          "commit_hash": "67fd348"
+        },
+        {
+          "path": "experiments/EXP-NEURON-RECON/allactive/CONFIRM_REVIEW.md",
+          "locator": "independent adversarial review GO-WITH-QUALIFICATION; all numbers re-derived",
+          "commit_hash": "fab8b80"
+        },
+        {
+          "path": "experiments/EXP-NEURON-RECON/allactive/REFIT_CONTROL_RESULT.md",
+          "locator": "refit-matched model-class control (discovery set) SURVIVED+STRENGTHENED",
+          "commit_hash": "ec29da1"
+        }
+      ],
+      "generalization_bound": "BOUNDED by B2-GENERALIZE (B2GEN_RESULT.md, frozen design 2b623c4): the model-class advantage is PROTOCOL-SPECIFIC (held-out frozen-noise spike timing) and does NOT generalize cross-protocol - predicting the WITHHELD ramp's dynamic rheobase, the all-active beats AdEx-LS on raw delta-err (+38pA CI[+5.9,+82.2]) BUT FAILS the mandatory static-step-rheobase accommodation gate (-2.4pA CI[-13.9,+10.1], not separated) + the 7/9 count + leave-one-out -> DOES-NOT-GENERALIZE. The in-regime advantage is largely excitability/absolute-rheobase, not a general cross-protocol reconstruction capability."
+    },
+    {
+      "id": "CLM-INDIV-SPECIFICITY-R2-CONFIRMED",
+      "statement": [
+        "CONFIRMED (first-in-series): head-direction tuning FINGERPRINTS in anterodorsal-thalamus HD cells (DANDI:001676, chronic 1P calcium, CellReg cross-session tracking) are INDIVIDUALLY SPECIFIC and PERSIST across sessions (~weeks) enough to re-identify individual cells above a pre-committed PD-matched, HD-shuffle-controlled floor. Established via a 5-stage fully pre-registered, independently-reviewed progression: discovery (sub-A0642) -> robust-PD-removal re-analysis (survives, ~2x) -> 2-subject/6-cohort replication + HD-shuffle artifact control (PASSED, HD-driven) -> richer graded-amplitude+multi-feature fingerprints (lift 0/6->4/6 cohorts over a conservative 5*SD + 1.5x-CI-lower floor) -> OUT-OF-SAMPLE CONFIRMATION on a 3rd score-blind-selected independent subject sub-A0667 with a de-novo rule FROZEN BEFORE scoring (freeze 2226a0c ancestor of result 1f97e24): ALL 3/3 within-subject cohorts clear the floor at point estimate AND CI-lower (folds 2.10/2.41/2.65x, z=41/55/140), HD-shuffle collapses on all 3 (1.13-1.31x < floor) -> genuinely HD-tuning-driven. Independent adversarial review PASSED (db5210f): freeze-before-score (git log -S), scorer byte-identity, subject independence, rule fairness (stricter than recommended; a null cannot pass), numbers, leakage all verified."
+      ],
+      "experiment_id": "EXP-LONGITUDINAL-INDIV",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "held_out_biological_analysis",
+      "review_status": "independently_adversarially_reviewed_GO (mandatory review PASSED)",
+      "maturity": "CONFIRMED_within_dataset_multi_subject_replication",
+      "polarity": "positive_confirmed",
+      "classification": "DATA-DRIVEN / held-out identity-persistence analysis / EXPLORATORY-POSITIVE (shape-beyond-PD individual re-identification) / independently adversarially re-analyzed (signal survives robust PD removal; frozen rule returned TRIVIAL + is mis-specified)",
+      "scope_caveats": "BINDING SCOPE: tuning-fingerprint IDENTITY PERSISTENCE = a NECESSARY CONDITION for individual reconstruction, NOT reconstruction, NOT identity, NOT consciousness. ONE dataset (DANDI:001676), one region (ADn), one modality (1P calcium), ONE independent confirmation subject (sub-A0667; discovery A0642 + richer-replication A0670); the 3 within-subject cohorts are a robustness check, NOT 3 independent replicates. Bounded non-HD amplitude residual disclosed (HD-shuffle 1.13-1.31x, sub-floor, cleaner on A0670). BROADER REPLICATION PENDING for any STRONG/GENERAL claim: more subjects, a 2nd dataset, other brain regions/modalities, longer intervals. This is 'first-in-series confirmed', not 'established general phenomenon'.",
+      "review_note": "Independent adversarial review (R2_001676_REVIEW.md, commit 45c37d5): robust-PD-removal re-run CONFIRMS shape-beyond-PD survives (~2x, not an argmax artifact); null/leakage clean; g3 frozen rule = FAIL(TRIVIAL) + mis-specified. First individual-specificity SIGNAL in the program, held at EXPLORATORY pending de-novo-frozen confirmation + replication + artifact control. Original run prereg 6cc8ab3/35fbab4, result 4af422c.",
+      "sources": [
+        {
+          "path": "experiments/EXP-LONGITUDINAL-INDIV/R2_001676_RESULT.md",
+          "locator": "FULL 0.118 / SHAPE 0.073 vs null 0.037",
+          "commit_hash": "4af422c"
+        },
+        {
+          "path": "experiments/EXP-LONGITUDINAL-INDIV/R2_001676_REVIEW.md",
+          "locator": "robust-PD re-run SHAPE ~2x survives; g3 FAIL; EXPLORATORY-POSITIVE",
+          "commit_hash": "45c37d5"
+        },
+        {
+          "path": "experiments/EXP-LONGITUDINAL-INDIV/R2_CONFIRM_RESULT.md",
+          "locator": "HD-shuffle control PASS; existence replicated 2 subj/6 cohorts z=16-80; magnitude fails de-novo floor -> NOT-CONFIRMED",
+          "commit_hash": "63ca39b"
+        },
+        {
+          "path": "experiments/EXP-LONGITUDINAL-INDIV/R2_RICHER_RESULT.md",
+          "locator": "richer fingerprint: 4/6 cohorts clear pre-committed floor (vs 0/6 shape-only), 2-subject replicated, HD-driven; NOT-CONFIRMED on frozen discovery-cohort clause",
+          "commit_hash": "873d193"
+        },
+        {
+          "path": "experiments/EXP-LONGITUDINAL-INDIV/R2_RICHER_REVIEW.md",
+          "locator": "governance: NOT-CONFIRMED stands (principled discovery-cohort clause); integrity clean; A0670 new-subject clean/HD-driven; route to CONFIRMED = fresh prereg new subject",
+          "commit_hash": "0b7dac9"
+        },
+        {
+          "path": "experiments/EXP-LONGITUDINAL-INDIV/R2_FRESH_RESULT.md",
+          "locator": "out-of-sample CONFIRMED on sub-A0667: 3/3 cohorts folds 2.10-2.65 at CI-lower; HD-shuffle collapse",
+          "commit_hash": "1f97e24"
+        },
+        {
+          "path": "experiments/EXP-LONGITUDINAL-INDIV/R2_FRESH_REVIEW.md",
+          "locator": "mandatory adversarial review GO; all kill-list items clean",
+          "commit_hash": "db5210f"
+        },
+        {
+          "path": "experiments/EXP-LONGITUDINAL-INDIV/R2_BROADEN_RESULT.md",
+          "locator": "5-subject within-dataset replication (2/2 new scorable subjects pass 3/3 cohorts, HD-driven)",
+          "commit_hash": "78488bc"
+        },
+        {
+          "path": "experiments/EXP-LONGITUDINAL-INDIV/R2_BROADEN_REVIEW.md",
+          "locator": "GO-WITH-QUAL: ceiling pre-disclosed score-blind, integrity clean; within-dataset not subject-general",
+          "commit_hash": "d2bdf06"
+        }
+      ],
+      "confirmation_update": "CONFIRMATION (prereg a071dc1 frozen before scoring; result 63ca39b) = NOT-CONFIRMED on magnitude, but confidence UP on EXISTENCE. (1) HD-shuffle ARTIFACT CONTROL PASSED: identity collapses to ~chance under HD-label shuffle (fold 1.02-1.14x vs 1.4-2.3x) -> signal is genuinely HD-TUNING-DRIVEN, not stable ROI bleed-through/motion/baseline. (2) EXISTENCE REPLICATED above the mismatched null across 2 SUBJECTS / 6 COHORTS (z=16-80), including independent new subject sub-A0670 (183x40, ~8wk, z=50). (3) MAGNITUDE FAILS the de-novo pre-registered floor (obs>null_mean+5*null_SD AND boot-CI-lower>=1.5x within-band chance): point folds 1.39-2.07x chance but CI-lower never clears 1.5x on ANY cohort -> NOT-CONFIRMED (not stretched). NET: the shape-beyond-PD individual-identity signal is REAL, replicated, and HD-driven, but MODEST (sub-threshold on a conservative magnitude bar). Open governance Q (flagged, not self-adjudicated): is 1.5x-on-CI-lower the right confirmation bar. Next principled step: richer graded-amplitude+multi-feature fingerprints to test if magnitude lifts over the SAME frozen bar.",
+      "richer_fingerprint_update": "RICHER-FINGERPRINT test (prereg 5140cb1 frozen before scoring; result 873d193; SAME pre-committed floor as a071dc1): graded-amplitude+multi-feature fingerprints produce a LARGE 2-subject-replicated LIFT - 4 of 6 cohorts now CLEAR the conservative floor (vs 0/6 shape-only), incl. the largest new-subject cohort sub-A0670 183x40 at z=90, and 2/3 cohorts in EACH subject; gate A (above null) passes everywhere z=21-92; HD-shuffle artifact control passes on all 6 (HD-driven). BUT the frozen CONFIRMED rule names the DISCOVERY cohort (A0642 465x20) which fails gate B (fold 1.39x, highest within-band chance) -> applied as written = NOT-CONFIRMED (PARTIAL). The modest-effect framing is SUPERSEDED: the signal is stronger than shape-only suggested. GOVERNANCE QUESTION UNDER INDEPENDENT REVIEW (not self-adjudicated): is 'discovery cohort must pass' the right gate given 4/6 incl. new-subject z=90 clear the floor. Honest caveat: retained amplitude is more artifact-susceptible on A0642 (shuffle residual 1.13-1.38) than A0670 (1.08-1.17). Status stays EXPLORATORY pending the review's governance adjudication; NOT promoted to CONFIRMED.",
+      "governance_review": "Independent governance+integrity review (R2_RICHER_REVIEW.md, 0b7dac9): NOT-CONFIRMED STANDS. Frozen CONFIRMED rule names the DISCOVERY cohort as a required conjunct; it fails gate B at the POINT estimate (1.39x<1.5x = genuine weakness, not CI-width); the discovery-vs-confirmation clause is a PRINCIPLED anti-overfitting guard -> honoring it is mandatory (unlike the earlier mis-specified g3). Relaxing it = forbidden goalpost-move. Integrity CLEAN: floor logic byte-identical to confirmation (verified by diff), freeze ordering a071dc1->5140cb1->873d193, leakage clean (predict-later-from-earlier; CellReg=label only; reliability feature within-session not circular). Amplitude-artifact caveat: 2 of 4 A0642 passes partly inflated by retained-amplitude non-HD channel (shuffle residual 1.13-1.38), BUT the NEW subject sub-A0670 is CLEAN (HD-shuffle collapses to 1.08-1.17, passes at point estimate z=90) = the strongest/cleanest evidence, genuinely HD-driven. FINAL STATUS: EXPLORATORY-POSITIVE, STRENGTHENED (real, 2-subject-replicated, HD-driven, richer-fingerprint lift 0/6->4/6 cohorts over a conservative floor) but NOT confirmable under the frozen criterion on these cohorts. ONLY disciplined route to CONFIRMED: a FRESH pre-registration with a de-novo rule frozen BEFORE a NEW unscored subject (must NOT re-use these 6 cohorts).",
+      "within_dataset_replication": "STRENGTHENED (R2-broaden, review d2bdf06 GO-WITH-QUALIFICATION): the confirmed HD-tuning individual-identity-persistence signal is now REPLICATED ACROSS 5 SUBJECTS WITHIN DANDI:001676 (A0642 discovery, A0670, A0667, A0668, A0662) under ONE pre-frozen rule (byte-identical scorer 5140cb1), HD-shuffle-controlled, all clearing floor A+B at the CI-lower. The 2 new subjects (A0668, A0662) were score-blind-selected with the structural >=8-session ceiling PRE-DISCLOSED (not post-hoc). NOT 'subject-general': all 5 are ONE dataset / region (ADn) / modality (1P calcium); 3 seven-session subjects are structurally untestable (not negative); signal strength is subject-variable (folds 2.17-3.20); a >=4/5-subject general bar is UNREACHABLE on this dataset. CROSS-DATASET / REGION / MODALITY generality remains PENDING (requires a different longitudinal tracked dataset).",
+      "cross_dataset_result": "CROSS-DATASET TEST on DANDI:001431 (ephys/V1/orientation) = NOT CONFIRMED-GENERAL. Independent review (R2_CROSSDATASET_INDREVIEW.md, c832614) = NO-GO/DOWNGRADE: the experiment's same-animal distractors were too easy; under RATE-MATCHED within-animal distractors the rate-normalized tuning-SHAPE identity FAILS the frozen gate B at every band (fold 2.03/1.65/1.58, CI-lower < floor; monotone decay from the unmatched 4.16x), i.e. the cross-dataset identifiability is MAINLY mean-firing-rate-carried, with only a small ~1.6-2.0x residual shape signal below the confirmation floor. Integrity clean (freeze-before-score, byte-identical gates, reproduced). CONSEQUENCE: the shape-beyond-nuisance individual-specificity confirmation remains WITHIN-DATASET (001676 only); 001431 is recorded as PARTIAL/rate-carried cross-dataset evidence; blanket 'general' NOT supported. Tracking-co-dependence caveat (re-identification partially re-tests the authors' spike-sorting). This is NOT goalpost-moving: 676 matched PD and shape won; 431 matched rate and shape failed."
+    }
+  ]
+}

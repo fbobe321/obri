@@ -20,7 +20,7 @@ sys.path.insert(0, ROOT)
 RES = os.path.join(ROOT, "results", "fly")
 os.makedirs(RES, exist_ok=True)
 
-from obri.living import fly_nwb as fn  # noqa: E402
+from projectv.living import fly_nwb as fn  # noqa: E402
 
 DS_1869 = dict(dandiset="001869", version="draft")
 ASSET_226 = "9a58bf7a-65ee-43e0-9ad7-2cc17a22f48e"  # sub-fly-226_ses-20240403-0.nwb (FLY08d session)

@@ -65,7 +65,7 @@ def gpu_info() -> list:
             gpus.append({"name": name, "mem_total_MiB": tot_f, "mem_used_MiB": used_f,
                          "mem_used_frac": round(used_f / tot_f, 2) if tot_f else None,
                          "util_pct": float(util),
-                         "available_for_obri": used_f / tot_f < 0.5 if tot_f else False})
+                         "available_for_projectv": used_f / tot_f < 0.5 if tot_f else False})
     return gpus
 
 
@@ -111,7 +111,7 @@ def main() -> int:
     for g in inv["gpus"]:
         print(f"GPU: {g['name']}  {g['mem_used_MiB']:.0f}/{g['mem_total_MiB']:.0f} MiB used "
               f"({g['mem_used_frac']}), util {g['util_pct']}%  "
-              f"{'AVAILABLE' if g['available_for_obri'] else 'BUSY (unrelated workload)'}")
+              f"{'AVAILABLE' if g['available_for_projectv'] else 'BUSY (unrelated workload)'}")
     d = inv["disk"]
     print(f"DISK {d.get('path')}: {d.get('free_GiB')}/{d.get('total_GiB')} GiB free")
     print(f"SSH-configured hosts (NOT probed): {inv['ssh_configured_hosts']}")

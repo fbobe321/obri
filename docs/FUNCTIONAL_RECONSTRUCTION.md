@@ -32,7 +32,7 @@ subthreshold sweeps, fit LIF, AdEx, and a linear baseline to an interleaved
 *fit* subset of suprathreshold amplitudes, and evaluate held-out amplitudes.
 Aggregated over all 9 cells (no cherry-picking). Code:
 `experiments/living_brain/exp_d05_human_neuron_twin.py`;
-models in `obri/living/reconstruction.py`.
+models in `projectv/living/reconstruction.py`.
 
 **Result (held-out f-I RMSE, Hz; lower is better):**
 
@@ -133,7 +133,7 @@ measurement — **not** neurons, sub-resolution detail, or memories.
 
 **Next for Track D:** EXP-D02 (personalized vs population prediction) needs
 image features — bounded next download (NSD stimuli subset or precomputed
-features). The acquisition pipeline + loader (`obri/living/nsd.py`) are in
+features). The acquisition pipeline + loader (`projectv/living/nsd.py`) are in
 place and reusable.
 
 ## 3. Status vs PRD V1.1 milestones
@@ -162,6 +162,6 @@ place and reusable.
 ## 5. Reproduce
 
 ```bash
-.venv/bin/python -c "from obri.living import dandi; print(len(dandi.list_assets('000023','0.210914.1900')),'assets')"
+.venv/bin/python -c "from projectv.living import dandi; print(len(dandi.list_assets('000023','0.210914.1900')),'assets')"
 .venv/bin/python experiments/living_brain/exp_d05_human_neuron_twin.py
 ```

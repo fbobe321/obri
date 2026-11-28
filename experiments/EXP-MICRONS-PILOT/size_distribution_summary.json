@@ -1,0 +1,34 @@
+{
+ "source": "BossDB open-data S3 (anonymous, no token): iarpa_microns/minnie/minnie65/synapse_graph/synapses_pni_2.csv",
+ "sampling": "bounded HTTP byte-range read, bytes 0-4,200,000 (~4.2 MB) of a 51,020,159,848-byte CSV; NOT a bulk download",
+ "n_synapses_in_sample": 27769,
+ "size_units": "cleft/PSD segmentation voxel count @ 8x8x40 nm (structural; NOT synaptic efficacy)",
+ "size_stats": {
+  "mean": 6836.9,
+  "median": 4364.0,
+  "sd": 7174.4,
+  "CV": 1.049,
+  "min": 160.0,
+  "max": 76556.0,
+  "skewness_raw": 2.31,
+  "p1": 204.0,
+  "p5": 480.0,
+  "p25": 2208.0,
+  "p50": 4364.0,
+  "p75": 8856.0,
+  "p95": 21708.0,
+  "p99": 33688.0,
+  "log_mean": 8.315,
+  "log_sd": 1.107,
+  "n_size_zero": 0
+ },
+ "within_neuron_in_contiguous_slice": {
+  "distinct_pre_pt_root_id": 27445,
+  "mean_syn_per_pre_neuron": 1.012,
+  "max_syn_per_pre_neuron": 5,
+  "pre_neurons_with_ge3_syn": 23,
+  "distinct_post_pt_root_id": 24588,
+  "max_syn_onto_one_post_neuron": 19,
+  "interpretation": "CSV is ordered by synapse id, so a contiguous byte-range samples ~1 synapse per neuron. Token-free within-neuron grouping is therefore impossible without scanning the full 51 GB file."
+ }
+}

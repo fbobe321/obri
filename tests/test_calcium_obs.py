@@ -7,7 +7,7 @@ functional rate; the transform is monotonic and saturating (no hidden free knobs
 import numpy as np
 import pytest
 
-from obri.living.calcium_obs import (
+from projectv.living.calcium_obs import (
     DANDI_000727_RATE_HZ,
     GCaMP6fParams,
     autocorr_timescale,

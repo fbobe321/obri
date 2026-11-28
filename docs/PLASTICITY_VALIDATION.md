@@ -46,7 +46,7 @@ DANDI 000399 mouse BTSP; human PAS/TMS (systems-level proxy, not synaptic).
 ## B3 — mechanism comparison (EXP-P01 + EXP-P01b DONE)
 
 Implemented and compared: pair-STDP, triplet-ready STDP traces, calcium-based
-Graupner-Brunel (`obri/synapses/plasticity.py`).
+Graupner-Brunel (`projectv/synapses/plasticity.py`).
 
 **EXP-P01b** (`experiments/biological_neuron/exp_p01b_sjostrom.py`) fit each
 model to the 10 measured Sjöström (frequency × timing) points (SEM-weighted),

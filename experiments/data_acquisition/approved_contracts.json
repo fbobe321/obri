@@ -1,0 +1,28 @@
+{
+ "_doc": "APPROVED FROZEN benchmark input-contracts (GPU_QUEUE_POLICY.md 'Data-triggered dispatch', PRD C3). data_trigger.py instantiates spec_template on newly-verified catalog data that matches dataset_prefix + required NWB structure. It fills ONLY {nwb_path} and {out_dir}; everything else is frozen. Add a contract only after its design clears review.",
+ "data_root": "${OBRI_DATA_DIR}/dandi",
+ "contracts": [
+  {
+   "contract_id": "worm_nwb_process_001075",
+   "approved_by": "GPU_QUEUE_POLICY.md INFRA class (processing of newly-acquired neural recordings; PRD C5)",
+   "dataset_prefix": "001075/",
+   "required_top_keys": ["processing", "general"],
+   "required_any_keys": ["stimulus", "intervals"],
+   "required_processing_modules": ["ophys"],
+   "frozen": true,
+   "spec_template": {
+    "workload_type": "worm_nwb_process",
+    "queue_class": "infra",
+    "cmd": [
+     "${ENV_PREFIX}/bin/python",
+     "experiments/data_acquisition/process_worm_nwb.py",
+     "{nwb_path}",
+     "{out_dir}"
+    ],
+    "cwd": "experiments/data_acquisition",
+    "out_dir": "experiments/data_acquisition/worm_derived",
+    "max_seconds": 600
+   }
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+  "_comment": "ORKB service auth config — COPY to orkb_service.config (gitignored) and replace the tokens. One token per client; the client NAME is used for per-client rate limiting + access logs. Generate a token with:  python3 -c 'import secrets;print(secrets.token_urlsafe(32))'",
+  "tokens": {
+    "obri-agent": "REPLACE_WITH_A_LONG_RANDOM_TOKEN",
+    "claude-code": "REPLACE_WITH_ANOTHER_LONG_RANDOM_TOKEN"
+  }
+}

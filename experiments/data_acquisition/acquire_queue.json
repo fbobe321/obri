@@ -1,0 +1,344 @@
+{
+ "_comment": "OBRI persistent LLM-free acquisition queue (owner directive 2026-11-26). 'assets' = active batch the worker downloads this run (processed-first, smallest-first, budget-paced). 'pending' = verified-open targets staged for later batches; move entries into 'assets' to acquire. Copper-boundary (Dryad 4707115) stays OUT (401 access-blocked). Data -> ${OBRI_DATA_DIR}/dandi, never committed.",
+ "assets": [
+  {
+   "dandiset": "000981",
+   "path": "sub-20220630-h6/sub-20220630-h6_ses-20220630_ophys.nwb",
+   "approx_mb": 1200,
+   "sex": "hermaphrodite",
+   "why": "smallest asset; NeuroPAL whole-brain ophys; processed-check on peek"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220630-h7/sub-20220630-h7_ses-20220630_ophys.nwb",
+   "approx_mb": 1232,
+   "sex": "hermaphrodite",
+   "why": "2nd smallest; same-session sibling of h6 (individual-variation pair)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220428-m1/sub-20220428-m1_ses-20220428_ophys.nwb",
+   "approx_mb": 1285,
+   "sex": "male",
+   "why": "smallest male; sex-dimorphism coverage"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220701-m1/sub-20220701-m1_ses-20220701_ophys.nwb",
+   "approx_mb": 1296,
+   "sex": "male",
+   "why": "2nd male; cross-session male pair"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220630-h2/sub-20220630-h2_ses-20220630_ophys.nwb",
+   "approx_mb": 1265.2,
+   "sex": "hermaphrodite",
+   "why": "expand both-sexes chemosensory corpus (smallest-first)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220403-m3/sub-20220403-m3_ses-20220403_ophys.nwb",
+   "approx_mb": 1307.3,
+   "sex": "male",
+   "why": "expand both-sexes chemosensory corpus (smallest-first)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220403-m1/sub-20220403-m1_ses-20220403_ophys.nwb",
+   "approx_mb": 1318.2,
+   "sex": "male",
+   "why": "expand both-sexes chemosensory corpus (smallest-first)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220701-m2/sub-20220701-m2_ses-20220701_ophys.nwb",
+   "approx_mb": 1322.7,
+   "sex": "male",
+   "why": "expand both-sexes chemosensory corpus (smallest-first)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220630-h3/sub-20220630-h3_ses-20220630_ophys.nwb",
+   "approx_mb": 1323.2,
+   "sex": "hermaphrodite",
+   "why": "expand both-sexes chemosensory corpus (smallest-first)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220630-h8/sub-20220630-h8_ses-20220630_ophys.nwb",
+   "approx_mb": 1368.2,
+   "sex": "hermaphrodite",
+   "why": "expand both-sexes chemosensory corpus (smallest-first)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220428-m3/sub-20220428-m3_ses-20220428_ophys.nwb",
+   "approx_mb": 1371.4,
+   "sex": "male",
+   "why": "expand both-sexes chemosensory corpus (smallest-first)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220327-h4/sub-20220327-h4_ses-20220327_ophys.nwb",
+   "approx_mb": 1439.1,
+   "sex": "hermaphrodite",
+   "why": "expand both-sexes chemosensory corpus (smallest-first)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220630-h4/sub-20220630-h4_ses-20220630_ophys.nwb",
+   "approx_mb": 1480.1,
+   "sex": "hermaphrodite",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220630-h5/sub-20220630-h5_ses-20220630_ophys.nwb",
+   "approx_mb": 1488.7,
+   "sex": "hermaphrodite",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220427-h8/sub-20220427-h8_ses-20220427_ophys.nwb",
+   "approx_mb": 1490.6,
+   "sex": "hermaphrodite",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20221014-m2/sub-20221014-m2_ses-20221014_ophys.nwb",
+   "approx_mb": 1525.5,
+   "sex": "male",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220427-h7/sub-20220427-h7_ses-20220427_ophys.nwb",
+   "approx_mb": 1598.0,
+   "sex": "hermaphrodite",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220427-h4/sub-20220427-h4_ses-20220427_ophys.nwb",
+   "approx_mb": 1607.7,
+   "sex": "hermaphrodite",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220427-h5/sub-20220427-h5_ses-20220427_ophys.nwb",
+   "approx_mb": 1608.1,
+   "sex": "hermaphrodite",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220403-h3/sub-20220403-h3_ses-20220403_ophys.nwb",
+   "approx_mb": 1645.1,
+   "sex": "hermaphrodite",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220428-m5/sub-20220428-m5_ses-20220428_ophys.nwb",
+   "approx_mb": 1673.8,
+   "sex": "male",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220701-m6/sub-20220701-m6_ses-20220701_ophys.nwb",
+   "approx_mb": 1738.7,
+   "sex": "male",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20221006-h1/sub-20221006-h1_ses-20221006_ophys.nwb",
+   "approx_mb": 1758.5,
+   "sex": "hermaphrodite",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220427-h11/sub-20220427-h11_ses-20220427_ophys.nwb",
+   "approx_mb": 1762.6,
+   "sex": "hermaphrodite",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220327-h2/sub-20220327-h2_ses-20220327_ophys.nwb",
+   "approx_mb": 1771.5,
+   "sex": "hermaphrodite",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20221014-m3/sub-20221014-m3_ses-20221014_ophys.nwb",
+   "approx_mb": 1791.3,
+   "sex": "male",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20221014-m4/sub-20221014-m4_ses-20221014_ophys.nwb",
+   "approx_mb": 1824.8,
+   "sex": "male",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20221014-m1/sub-20221014-m1_ses-20221014_ophys.nwb",
+   "approx_mb": 1846.7,
+   "sex": "male",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220427-h9/sub-20220427-h9_ses-20220427_ophys.nwb",
+   "approx_mb": 1850.3,
+   "sex": "hermaphrodite",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20221006-h2/sub-20221006-h2_ses-20221006_ophys.nwb",
+   "approx_mb": 1863.4,
+   "sex": "hermaphrodite",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220701-m5/sub-20220701-m5_ses-20220701_ophys.nwb",
+   "approx_mb": 1881.2,
+   "sex": "male",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220428-m6/sub-20220428-m6_ses-20220428_ophys.nwb",
+   "approx_mb": 1885.2,
+   "sex": "male",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220427-h2/sub-20220427-h2_ses-20220427_ophys.nwb",
+   "approx_mb": 1891.2,
+   "sex": "hermaphrodite",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220428-m4/sub-20220428-m4_ses-20220428_ophys.nwb",
+   "approx_mb": 1893.9,
+   "sex": "male",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220403-h2/sub-20220403-h2_ses-20220403_ophys.nwb",
+   "approx_mb": 1913.4,
+   "sex": "hermaphrodite",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220701-m4/sub-20220701-m4_ses-20220701_ophys.nwb",
+   "approx_mb": 1915.5,
+   "sex": "male",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220427-h6/sub-20220427-h6_ses-20220427_ophys.nwb",
+   "approx_mb": 1917.6,
+   "sex": "hermaphrodite",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220701-m3/sub-20220701-m3_ses-20220701_ophys.nwb",
+   "approx_mb": 1950.9,
+   "sex": "male",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20221014-m5/sub-20221014-m5_ses-20221014_ophys.nwb",
+   "approx_mb": 1977.3,
+   "sex": "male",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20221014-m6/sub-20221014-m6_ses-20221014_ophys.nwb",
+   "approx_mb": 1982.1,
+   "sex": "male",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220428-m2/sub-20220428-m2_ses-20220428_ophys.nwb",
+   "approx_mb": 1987.0,
+   "sex": "male",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220427-h3/sub-20220427-h3_ses-20220427_ophys.nwb",
+   "approx_mb": 2103.7,
+   "sex": "hermaphrodite",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220329-m10/sub-20220329-m10_ses-20220329_ophys.nwb",
+   "approx_mb": 2425.7,
+   "sex": "male",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220329-m9/sub-20220329-m9_ses-20220329_ophys.nwb",
+   "approx_mb": 2459.5,
+   "sex": "male",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220329-m8/sub-20220329-m8_ses-20220329_ophys.nwb",
+   "approx_mb": 2539.7,
+   "sex": "male",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220329-m6/sub-20220329-m6_ses-20220329_ophys.nwb",
+   "approx_mb": 2661.2,
+   "sex": "male",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  },
+  {
+   "dandiset": "000981",
+   "path": "sub-20220329-m7/sub-20220329-m7_ses-20220329_ophys.nwb",
+   "approx_mb": 2827.3,
+   "sex": "male",
+   "why": "complete 000981 (owner GO: all 47 assets)"
+  }
+ ],
+ "pending": [
+  {
+   "dandiset": "000692",
+   "note": "9 assets ~8.5-9.4 GB each (80.5 GB total). DANDI variableMeasured confirms ProcessingModule+PlaneSegmentation present (NOT raw-only), but raw-heavy 9GB/file = inefficient per-trace; lower priority than 000981's 1.2-2.8GB files. Download only if owner wants this corpus / after 000981."
+  },
+  {
+   "dandiset": "001623",
+   "note": "ACCESS-BLOCKED-FOR-ENDPOINT: open deposit raw-only (stimulus/presentation empty, 0/95 usable); derived data = owner-gated Kato-lab request, not here"
+  }
+ ]
+}

@@ -47,7 +47,7 @@ for p in (ROOT, HERE, os.path.join(ROOT, "experiments", "EXP-PL03"),
     if p not in sys.path:
         sys.path.insert(0, p)
 
-from obri.circuits.plastic_synapse import PlasticityParams, make_rule  # noqa: E402
+from projectv.circuits.plastic_synapse import PlasticityParams, make_rule  # noqa: E402
 from unified_rule import UnifiedPlasticityRule, TimingParams, make_unified  # noqa: E402
 import run_pl08 as pl08  # noqa: E402  (Handler delay sweep, read-only reuse)
 from synapse_ppr import ReleaseModel, fit_coupling_x  # noqa: E402  (PL03 release harness)

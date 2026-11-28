@@ -33,7 +33,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(__file__))
 
-from obri.circuits.plastic_synapse import (  # noqa: E402  (READ-ONLY reuse)
+from projectv.circuits.plastic_synapse import (  # noqa: E402  (READ-ONLY reuse)
     PlasticityParams, RULES, make_rule,
 )
 from synapse_ppr import (  # noqa: E402

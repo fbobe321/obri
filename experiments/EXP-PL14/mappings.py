@@ -68,7 +68,7 @@ if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
 # READ-ONLY reuse of the frozen baseline's own normaliser, so w0 is IDENTICAL to the frozen path.
-from obri.circuits.plastic_synapse import _col_normalise, baseline_gain_weights  # noqa: E402
+from projectv.circuits.plastic_synapse import _col_normalise, baseline_gain_weights  # noqa: E402
 
 
 # ---------------------------------------------------------------------------------------------

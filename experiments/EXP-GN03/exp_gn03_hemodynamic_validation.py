@@ -22,9 +22,9 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
-from obri.generative.hemodynamics import (  # noqa: E402
+from projectv.generative.hemodynamics import (  # noqa: E402
     BalloonParams, balloon_windkessel)
-from obri.generative.neural_mass import WilsonCowanNetwork  # noqa: E402
+from projectv.generative.neural_mass import WilsonCowanNetwork  # noqa: E402
 
 
 def _peak_time(bold, dt):

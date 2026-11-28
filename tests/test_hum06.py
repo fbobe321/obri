@@ -61,7 +61,7 @@ def test_morphology_is_measured_constraint():
     """SWC loads into NEURON with real geometry; implied C ~ measured C."""
     al = _load_mod("al", os.path.join(EXP, "allen_loader.py"))
     mm = _load_mod("mm", os.path.join(EXP, "morph_model.py"))
-    from obri.living import reconstruction as rec
+    from projectv.living import reconstruction as rec
     cell = al.load_allen_cell(os.path.join(RAW, f"{SPECIMEN}_ephys.nwb"), specimen=SPECIMEN)
     passive = rec.measure_passive(cell)
     model = mm.MorphologyConstrainedModel(os.path.join(RAW, f"{SPECIMEN}_recon.swc"),

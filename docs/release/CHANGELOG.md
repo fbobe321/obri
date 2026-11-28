@@ -66,4 +66,4 @@ for an initial open repository (single repo `obri`; see `docs/release/RELEASE_CA
 - The OBRI-RC benchmark is a **local evaluator only** — there is no hosted blind leaderboard.
 - The plasticity rule's valence **sign** is encoded via the receptor mechanism, not predicted.
 
-[0.1.0]: https://github.com/fbobe321/obri/releases/tag/v0.1.0
+[0.1.0]: https://github.com/OWNER/obri/releases/tag/v0.1.0

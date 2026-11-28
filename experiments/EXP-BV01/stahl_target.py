@@ -3,7 +3,7 @@ ACh-release plasticity target.
 
 The SAME scoring pipeline (run_bv01.py) runs on either of two sources, chosen at runtime:
 
-  1. REAL DATA (preferred, auto-ingested): ``obri/living/stahl_loader.py`` — owned by the
+  1. REAL DATA (preferred, auto-ingested): ``projectv/living/stahl_loader.py`` — owned by the
      parallel data agent. If that module is importable AND exposes a recognised entry point,
      we use it and inherit whatever fidelity it declares (expected ``"raw"``). We do NOT edit
      it; we only import it. Recognised entry points, tried in order:
@@ -56,9 +56,9 @@ def _coerce(obj: Any) -> dict | None:
 
 
 def _try_real_loader() -> dict | None:
-    """Import obri.living.stahl_loader (if present) and extract a target. Read-only."""
+    """Import projectv.living.stahl_loader (if present) and extract a target. Read-only."""
     try:
-        from obri.living import stahl_loader  # type: ignore  # noqa: F401
+        from projectv.living import stahl_loader  # type: ignore  # noqa: F401
     except Exception:
         return None
     for entry in ("load_stahl_target", "stahl_target"):
@@ -129,7 +129,7 @@ def load_stahl_target(prefer: str = "auto") -> dict:
     real = _try_real_loader()
     if prefer == "real":
         if real is None:
-            raise RuntimeError("obri.living.stahl_loader not available / no recognised entry "
+            raise RuntimeError("projectv.living.stahl_loader not available / no recognised entry "
                                "point; real Stahl data has not landed yet.")
         return _validate(real)
     return _validate(real if real is not None else _load_summary())

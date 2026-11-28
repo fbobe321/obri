@@ -1,7 +1,7 @@
 """Tests for the multiscale reconstruction engine (EXP-TC03)."""
 import numpy as np
 
-from obri.generative import reconstruct as rc
+from projectv.generative import reconstruct as rc
 
 
 def test_simulate_deterministic_and_bounded():

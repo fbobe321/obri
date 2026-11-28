@@ -21,7 +21,7 @@ cross-checks against them:
 - `docs/GN1_SPEC.md`, `docs/NEURON_ENGINE.md`, `docs/GN2_SPIKE_TIMING.md` — electrical engine spec, status, and the spike-timing ceiling.
 - `docs/SYNAPSE_ENGINE.md`, `docs/SYNAPSE_MEASUREMENTS.md`, `docs/CHEMICAL_SYNAPSE_DATASETS.md` — chemical-synapse engine, measured human short-term plasticity, and the dataset-gap inventory.
 - `docs/GN1_0_VALIDATION.md` + `data-manifests/track_b_cellular.yaml` — the acquired human morphology/ephys reference and first validation.
-- `obri/uncertainty/ledger.py`, `obri/experiments/scorecard.py` — the evidence vocabularies.
+- `projectv/uncertainty/ledger.py`, `projectv/experiments/scorecard.py` — the evidence vocabularies.
 
 ### The two vocabularies used in every row
 
@@ -269,7 +269,7 @@ Project V internal: `docs/NEURON_MECHANISM_INVENTORY.md`, `docs/GN1_SPEC.md`,
 `docs/NEURON_ENGINE.md`, `docs/GN2_SPIKE_TIMING.md`, `docs/SYNAPSE_ENGINE.md`,
 `docs/SYNAPSE_MEASUREMENTS.md`, `docs/CHEMICAL_SYNAPSE_DATASETS.md`,
 `docs/GN1_0_VALIDATION.md`, `data-manifests/track_b_cellular.yaml`,
-`obri/uncertainty/ledger.py`, `obri/experiments/scorecard.py`.
+`projectv/uncertainty/ledger.py`, `projectv/experiments/scorecard.py`.
 External datasets as cited in those docs: Allen Cell Types Database, Allen Synaptic
 Physiology (aisynphys, human MTG), DANDI 000023 (human Patch-seq), and the rodent/hiPSC sets
 inventoried in `CHEMICAL_SYNAPSE_DATASETS.md`.

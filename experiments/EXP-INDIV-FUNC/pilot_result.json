@@ -1,0 +1,190 @@
+{
+  "seed": 20261122,
+  "note": "PIPELINE-VALIDATION PILOT (mechanics only; fly data has no across-day/held-out-stimulus structure -- NOT the mission result)",
+  "arms": {
+    "PN": {
+      "arm": "PN",
+      "n_rec": 409,
+      "n_fly": 122,
+      "train_odors": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "heldout_odors": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11
+      ],
+      "positive_control_zscored_heldout": {
+        "n_within": 523,
+        "n_between": 81107,
+        "mean_within": 0.7367931099403277,
+        "mean_between": 0.586946609809173,
+        "auc_within_gt_between": 0.685929058941354
+      },
+      "positive_control_raw_heldout": {
+        "n_within": 523,
+        "n_between": 81107,
+        "mean_within": 0.7315801516131466,
+        "mean_between": 0.5090627017956387,
+        "auc_within_gt_between": 0.7410662180056696
+      },
+      "reident_global": {
+        "n_probe": 404,
+        "balanced_acc": 0.7738128272319962,
+        "top1_acc": 0.07178217821782178
+      },
+      "reident_sameday_null": {
+        "n_probe": 386,
+        "neural_balanced_acc": 0.5712867012089811,
+        "neural_top1_acc": 0.33678756476683935,
+        "raw_amplitude_balanced_acc": 0.7264248704663212,
+        "proxy_balanced_acc": 0.7252511415525115
+      },
+      "bootstrap": {
+        "neural_sameday": {
+          "point": 0.5699396135265701,
+          "ci": [
+            0.5184054951690821,
+            0.6211153381642514
+          ]
+        },
+        "proxy_sameday": {
+          "point": 0.7311034658511721,
+          "ci": [
+            0.6832686671763508,
+            0.7757810907237513
+          ]
+        },
+        "raw_amplitude_sameday": {
+          "point": 0.7282125603864734,
+          "ci": [
+            0.6818716787439614,
+            0.7721156400966183
+          ]
+        },
+        "neural_global": {
+          "point": 0.7672808077099695,
+          "ci": [
+            0.7315924546414413,
+            0.8006154832119212
+          ]
+        }
+      },
+      "delta_neural_minus_proxy_sameday": {
+        "point": -0.16648827726809381,
+        "ci": [
+          -0.23388411060142714,
+          -0.09718208460754334
+        ],
+        "n_fly": 109,
+        "ci_excludes_0": true
+      },
+      "amplitude_removal_check": {
+        "corr_rawSig_vs_proxy": 0.25134548228306525,
+        "corr_zscoredSig_vs_proxy": 0.03814512051651374,
+        "interpretation": "raw>|zscored| corr with proxy == z-scoring removed the expression-amplitude the proxy captures"
+      }
+    },
+    "ORN": {
+      "arm": "ORN",
+      "n_rec": 208,
+      "n_fly": 65,
+      "train_odors": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "heldout_odors": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11
+      ],
+      "positive_control_zscored_heldout": {
+        "n_within": 260,
+        "n_between": 21179,
+        "mean_within": 0.7476929989229135,
+        "mean_between": 0.6512095231033853,
+        "auc_within_gt_between": 0.6161533376675735
+      },
+      "positive_control_raw_heldout": {
+        "n_within": 260,
+        "n_between": 21179,
+        "mean_within": 0.7394378166885944,
+        "mean_between": 0.6077535077194222,
+        "auc_within_gt_between": 0.6416493841868033
+      },
+      "reident_global": {
+        "n_probe": 205,
+        "balanced_acc": 0.6582766367137355,
+        "top1_acc": 0.04878048780487805
+      },
+      "reident_sameday_null": {
+        "n_probe": 201,
+        "neural_balanced_acc": 0.6258706467661691,
+        "neural_top1_acc": 0.3582089552238806,
+        "raw_amplitude_balanced_acc": 0.6706467661691543,
+        "proxy_balanced_acc": 0.7118279569892474
+      },
+      "bootstrap": {
+        "neural_sameday": {
+          "point": 0.6042349726775955,
+          "ci": [
+            0.5379781420765027,
+            0.6686475409836065
+          ]
+        },
+        "proxy_sameday": {
+          "point": 0.7061363636363635,
+          "ci": [
+            0.6532575757575758,
+            0.7563636363636361
+          ]
+        },
+        "raw_amplitude_sameday": {
+          "point": 0.6467213114754098,
+          "ci": [
+            0.5795713797814208,
+            0.7113405054644808
+          ]
+        },
+        "neural_global": {
+          "point": 0.6324016105451802,
+          "ci": [
+            0.5759562464629316,
+            0.6869713980115779
+          ]
+        }
+      },
+      "delta_neural_minus_proxy_sameday": {
+        "point": -0.10037878787878787,
+        "ci": [
+          -0.18144128787878788,
+          -0.024015151515151524
+        ],
+        "n_fly": 55,
+        "ci_excludes_0": true
+      },
+      "amplitude_removal_check": {
+        "corr_rawSig_vs_proxy": 0.1690525269773006,
+        "corr_zscoredSig_vs_proxy": -0.013641365196740874,
+        "interpretation": "raw>|zscored| corr with proxy == z-scoring removed the expression-amplitude the proxy captures"
+      }
+    }
+  }
+}

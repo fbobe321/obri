@@ -9,7 +9,7 @@ import math
 
 import pytest
 
-from obri.cellular.single_cell import fit_passive
+from projectv.cellular.single_cell import fit_passive
 
 
 def test_fit_passive_recovers_targets_analytically():
@@ -29,7 +29,7 @@ neuron = pytest.importorskip("neuron", reason="NEURON optional (Track B dep)")
 
 
 def test_neuron_environment_smoke():
-    from obri.cellular import verify_electrical, verify_rxd
+    from projectv.cellular import verify_electrical, verify_rxd
     elec = verify_electrical()
     assert elec["passed"] and elec["spike_count"] > 0 and elec["reproducible"]
     chem = verify_rxd()
@@ -37,7 +37,7 @@ def test_neuron_environment_smoke():
 
 
 def test_passive_fit_simulates_close_to_targets():
-    from obri.cellular.single_cell import SomaModel, fit_passive
+    from projectv.cellular.single_cell import SomaModel, fit_passive
     pf = fit_passive(rin_Mohm=78.0, tau_ms=27.3, vrest_mV=-80.5)
     m = SomaModel(pf)
     assert abs(m.resting_potential() - (-80.5)) < 2.0        # within 2 mV

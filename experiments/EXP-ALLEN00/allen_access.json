@@ -1,0 +1,172 @@
+{
+  "experiment": "EXP-ALLEN00",
+  "title": "Allen Brain Observatory Neuropixels (DANDI 000021 / 000022): access verification, licensing, suitability & feasible-experiment design (PRD v2.3 Program B, Milestone M1)",
+  "date": "2026-11-17",
+  "agent": "OBRI Agent (recon) — Workstream B Neuropixels",
+  "evidence_class": "data_characterization (NOT a modeling result; no biological fit, no held-out prediction claimed here)",
+  "probe_type": "metadata + bounded stream only (remfile+h5py partial reads of NWB; NO bulk download). DANDI REST (anonymous). Proven by streaming 2 session NWB files (one per dandiset), reading only metadata + <=5-element slices.",
+  "scripts": [
+    "experiments/EXP-ALLEN00/dandi_meta_probe.py",
+    "experiments/EXP-ALLEN00/stream_units_probe.py",
+    "experiments/EXP-ALLEN00/stream_stim_probe.py",
+    "experiments/EXP-ALLEN00/stream_000022_probe.py"
+  ],
+  "clients_used": ["dandi 0.82.0 (pre-installed)", "pynwb 4.2.0 / h5py 3.16.0 (pre-installed)", "remfile 0.1.16 (installed into .venv for streaming; NOT committed)"],
+
+  "access_verification_results": {
+    "dandi_000021": {
+      "name": "Allen Institute - Visual Coding - Neuropixels (Brain Observatory 1.1 Stimulus Set)",
+      "rest_status": 200,
+      "license": "spdx:CC-BY-4.0 — VERIFIED in DANDI assetsSummary/metadata (NOT null, unlike MICrONS 000402)",
+      "doi_field": null,
+      "citation": "Siegle, Wakeman, Jia, Heller, Ramirez, Graddis, Mei, Durand (2025), DANDI Archive, dandiset 000021 (draft).",
+      "n_subjects": 32,
+      "n_files": 214,
+      "total_bytes": 477562344354,
+      "total_GB": 477.6,
+      "species": "Mus musculus (House mouse)",
+      "approach": "electrophysiological (extracellular Neuropixels)",
+      "variable_measured": ["Units", "LFP", "ProcessingModule"],
+      "stream_proof": {
+        "asset": "sub-699733573/sub-699733573_ses-715093703.nwb",
+        "asset_id": "58703c97-c0a9-4736-b684-73c85c1a444a",
+        "size_bytes": 2856232912,
+        "sha2_256": "8bf172c54eba23835c3780ff91463177d959badb87034a784f024bceb429406a",
+        "dandi_etag": "ce0058d591aa3806f100287f3c65174e-43",
+        "content_url_s3": "https://dandiarchive.s3.amazonaws.com/blobs/f5f/175/f5f1752f-5227-47d5-8f75-cd71937878aa",
+        "verified": "OPEN / anonymous S3 range reads. PROVEN by streaming (no credentials, no full download).",
+        "n_units_this_session": 2779,
+        "spike_times_total_this_session": 131242535,
+        "units_qc_columns": ["snr","quality","presence_ratio","isolation_distance","firing_rate","isi_violations","amplitude_cutoff","nn_hit_rate","d_prime","waveform_duration","peak_channel_id","spike_times","spike_amplitudes","waveform_mean"],
+        "n_electrodes": 2304,
+        "electrode_areas_sample": {"CA1":383,"grey":265,"VISrl":174,"DG":169,"LP":138,"LGd":122,"APN":112,"VISp":93,"VISl":83,"VISam":82,"CA3":67,"VISpm":65,"PO":57},
+        "stimulus_interval_tables": ["drifting_gratings_presentations","static_gratings_presentations","natural_scenes_presentations","natural_movie_one_presentations","natural_movie_three_presentations","gabors_presentations","flashes_presentations","spontaneous_presentations","invalid_times"],
+        "drifting_gratings": {"n_presentations": 628, "params": ["orientation (8 dirs)","temporal_frequency (1,2,4,8,15 Hz)","spatial_frequency","contrast","phase","size"]},
+        "natural_scenes": {"n_presentations": 5950, "note": "118 distinct natural images, ~50 repeats each — enables HELD-OUT-IMAGE splits"},
+        "natural_movie_three": {"n_presentations": 36000, "note": "frame-indexed natural movie"},
+        "behavioral_processing_modules": ["running (running_speed, running_wheel_rotation)","eye_tracking_rig_metadata","optotagging","stimulus"]
+      }
+    },
+    "dandi_000022": {
+      "name": "Allen Institute - Visual Coding - Neuropixels (Functional Connectivity Stimulus Set)",
+      "rest_status": 200,
+      "license": "spdx:CC-BY-4.0 — VERIFIED",
+      "doi_field": null,
+      "n_subjects": 26,
+      "n_files": 169,
+      "total_bytes": 374956840341,
+      "total_GB": 375.0,
+      "stream_proof": {
+        "asset": "sub-744912845/sub-744912845_ses-766640955.nwb",
+        "size_GB": 2.88,
+        "verified": "OPEN / anonymous S3 range reads. PROVEN by streaming.",
+        "n_units_this_session": 2890,
+        "stimulus_interval_tables": ["drifting_gratings_75_repeats_presentations","drifting_gratings_contrast_presentations","dot_motion_presentations","gabors_presentations","flashes_presentations","natural_movie_one_more_repeats_presentations","natural_movie_one_shuffled_presentations","spontaneous_presentations"],
+        "design_note": "DISTINCT from 000021: high-repeat (75x) drifting gratings + contrast + dot-motion + many-repeat natural movie; NO natural scenes, NO static gratings, NO natural_movie_three. Built for repeat-reliability and noise-correlation structure, not broad stimulus diversity."
+      }
+    }
+  },
+
+  "suitability_summary": {
+    "000021_brain_observatory_1.1": "BEST for HELD-OUT-STIMULUS generalization: 118 distinct natural scenes + drifting gratings over 40 orientation x temporal-frequency conditions + static gratings + 2 natural movies -> disjoint stimulus-set splits are possible. ~32 mice, 2000-2800 units/session across VIS cortex + thalamus + hippocampus. Single session per mouse (NOT longitudinal).",
+    "000022_functional_connectivity": "BEST for the INCOMPLETE-POPULATION question's ceiling: 75-repeat gratings + many-repeat movie give high trial counts to estimate each neuron's shared-vs-private variance and noise-correlation structure accurately. Fewer distinct stimuli -> weaker held-out-STIMULUS test. Use as the reliability/ceiling-estimation complement to 000021.",
+    "longitudinal": "DATA-BLOCKED for NL03 cross-session: each subject = ONE session. Do NOT fake sessions by splitting one recording (PRD §Program A/§11). Cross-session generalization is NOT claimable from these dandisets.",
+    "same_neuron_anatomy_to_function": "N/A — extracellular ephys only; no EM/structural coregistration (that is Program C / MICrONS). No synaptic-weight access."
+  },
+
+  "provenance_records": [
+    {
+      "id": "DANDI-000021-AllenNP-BrainObservatory1.1",
+      "source": "Allen Institute for Brain Science — Visual Coding Neuropixels, Brain Observatory 1.1 stimulus set",
+      "publication": "Siegle et al., 'Survey of spiking in the mouse visual system reveals functional hierarchy', Nature 592:86-92 (2021)",
+      "doi": "10.1038/s41586-020-03171-x (paper); DANDI:000021 (dataset, record doi field null)",
+      "version": "DANDI draft (streamed 2026-11-17)",
+      "license": "CC-BY-4.0 (spdx:CC-BY-4.0) — VERIFIED in DANDI metadata",
+      "n_participants": "32 mice (subjects); up to 6 Neuropixels probes/session",
+      "modality": "extracellular electrophysiology (Neuropixels 1.0)",
+      "channels_rate": "~384 recording sites/probe; AP band 30 kHz -> spike-sorted spike times + QC; LFP downsampled (~1.25-2.5 kHz) in per-probe _ecephys.nwb",
+      "sessions": "ONE session per subject (no longitudinal repeats)",
+      "conditions": "drifting gratings (8 dir x 5 TF x contrast), static gratings, 118 natural scenes, natural movies one & three, flashes, gabors (RF mapping), spontaneous",
+      "behavioral_labels": "running speed, eye/pupil tracking, optotagging (Cre-line opto ID of inhibitory types)",
+      "anatomical_metadata": "CCF-registered electrode locations: VISp, VISl, VISrl, VISam, VISpm; thalamus LGd, LP, PO; hippocampus CA1, CA3, DG; midbrain APN, MB",
+      "raw_vs_processed": "processed: spike times + spike amplitudes + mean waveforms + per-unit QC + LFP; raw AP continuous NOT in these NWB files",
+      "file_size": "214 files, 477.6 GB total; session NWB ~2.1-2.9 GB; per-probe LFP NWB ~1.3-2.5 GB",
+      "checksums": "per-asset dandi sha2-256 + etag available via DANDI API (example recorded above)",
+      "access_restrictions": "none — anonymous DANDI REST + S3 range reads; no token",
+      "known_limitations": "single session per mouse (no cross-session); spike-sorting/QC noise (use quality='good', isi_violations, presence_ratio filters); unit yield varies by probe/area; calcium NOT involved (spikes direct); a neuron's private variability is physically unrecoverable from co-recorded neurons"
+    },
+    {
+      "id": "DANDI-000022-AllenNP-FunctionalConnectivity",
+      "source": "Allen Institute for Brain Science — Visual Coding Neuropixels, Functional Connectivity stimulus set",
+      "publication": "Siegle et al., Nature 592:86-92 (2021) (same program)",
+      "doi": "10.1038/s41586-020-03171-x (paper); DANDI:000022",
+      "version": "DANDI draft (streamed 2026-11-17)",
+      "license": "CC-BY-4.0 (spdx:CC-BY-4.0) — VERIFIED",
+      "n_participants": "26 mice",
+      "modality": "extracellular Neuropixels (as 000021)",
+      "channels_rate": "as 000021",
+      "sessions": "one session per subject",
+      "conditions": "drifting gratings 75-repeat, drifting gratings contrast, dot motion, gabors, flashes, natural movie one (more repeats + shuffled), spontaneous",
+      "behavioral_labels": "running, eye tracking, optotagging",
+      "anatomical_metadata": "CCF-registered, same area set",
+      "raw_vs_processed": "processed spikes + LFP",
+      "file_size": "169 files, 375.0 GB total; session NWB ~2.9 GB",
+      "checksums": "per-asset sha2-256/etag via DANDI API",
+      "access_restrictions": "none — anonymous",
+      "known_limitations": "fewer distinct stimuli -> weaker held-out-STIMULUS test; strength is high repeat count for reliability/noise-correlation estimation"
+    }
+  ],
+
+  "published_baseline": {
+    "primary": "AllenSDK ecephys 'Quantifying stimulus selectivity' / population-decoding examples + Siegle et al. 2021 functional-metrics pipeline (orientation/direction/temporal-frequency tuning, natural-scene selectivity, running modulation).",
+    "response_prediction_baseline": "Per-neuron stimulus encoding model (tuning curve / PSTH-by-condition) = the 'stimulus-only' competent baseline. For the missing-neuron reconstruction specifically, the canonical published method is the population-coupling model (Okun et al., Nature 2015, 'Diverse coupling of neurons to populations in visual cortex') and GLM coupling filters (Pillow et al., Nature 2008). These define the 'predict a held-out neuron from the co-recorded population' baseline family.",
+    "reproduction_target": "Reproduce Siegle-2021-style per-unit tuning metrics on a bounded subject subset (the stimulus-only baseline) BEFORE any reconstruction model, to anchor a competent baseline."
+  },
+
+  "proposed_experiment": {
+    "id": "EXP-ALLEN-RECON (design only; NOT run here)",
+    "primary_question": "How much individual-neuron response information can be recovered from INCOMPLETE population measurements (a subset of simultaneously-recorded neurons), and how much of what remains is physically private to the neuron?",
+    "falsifiable_hypothesis": "H1: a held-out neuron's trial-resolved response to HELD-OUT stimuli can be predicted from the co-recorded population significantly better than from stimulus identity alone (population coupling carries extra, cross-validated information). Null H0: once the stimulus is known, co-recorded population activity adds no held-out-stimulus predictive power for the target neuron. Falsified if population-conditioned models do NOT beat the stimulus-only encoder on held-out stimuli at equal fitting budget.",
+    "target": "Predict the withheld neuron's spike count (per trial / per 10-ms-50ms bin) for stimulus conditions NEVER seen in training.",
+    "held_out_stimulus_scheme": {
+      "natural_scenes_000021": "Split the 118 images into disjoint TRAIN vs TEST image sets (e.g. 94 train / 24 test); the test images' responses are never used to fit. This is held-out STIMULI, not held-out trials.",
+      "drifting_gratings_000021": "Leave-out orientation x temporal-frequency conditions: train on a subset of the 40 condition grid, test on untrained orientations/TFs (tests tuning generalization/interpolation).",
+      "frozen_checkpoint_test": "Fit on train stimuli, FREEZE the model, then evaluate on test stimuli WITHOUT refit -> the 'new stimuli without refit' generalization test (PRD held_out ceiling).",
+      "trial_holdout_is_NOT_sufficient": "Report held-out-trial scores separately and explicitly label them weaker; the headline metric is held-out STIMULI."
+    },
+    "models_at_equal_budget": [
+      {"name":"stimulus-only encoder","desc":"predict target neuron from stimulus features only (tuning curve / per-image mean) — the information-free-of-population baseline"},
+      {"name":"population-mean / statistical","desc":"predict from global population PSTH / population coupling scalar (Okun 2015) — shared-gain baseline"},
+      {"name":"shared-latent","desc":"factor-analysis / GPFA latent fit on the RECORDED population, target neuron excluded, then linear readout — tests low-dim shared structure. NOTE: latent dims are NOT neurons (PRD guardrail)"},
+      {"name":"neural-state (population-conditioned)","desc":"regress target neuron on co-recorded neurons' binned counts (ridge / reduced-rank / GLM coupling) — the full incomplete-population model"},
+      {"name":"biologically-motivated","desc":"add area label + cortical-hierarchy position + cell-type (optotag/waveform) as structured priors on which neurons inform the target; test whether anatomy-structured coupling beats unstructured coupling"}
+    ],
+    "measurement_channels_the_design_can_test": [
+      "stimulus identity / stimulus features",
+      "co-recorded population spike counts (THE incomplete-population channel)",
+      "population size N (ablation: 2,4,8,...,all co-recorded neurons -> recovery-vs-N curve = 'how much each additional measurement neuron contributes')",
+      "running speed (behavioral state)",
+      "eye position / pupil (arousal)",
+      "held-out neuron's anatomical area (within-area vs cross-area predictors)",
+      "cell type (optotagging / waveform class)"
+    ],
+    "information_barrier": "A neuron's PRIVATE (non-shared, trial-to-trial) variability is not present in any other neuron and is provably unrecoverable from the population. Ceiling = the fraction of the target neuron's reliable (signal) variance that is shared with the recorded subset. Estimate this ceiling from repeat trials (use 000022's 75-repeat gratings / many-repeat movie for high-precision signal-vs-noise variance decomposition). Report recovery as a FRACTION of this ceiling, not of total variance.",
+    "uncertainty": "Report cross-validated R^2 / fraction-of-explainable-variance with per-neuron bootstrap CIs over neurons and over held-out stimuli; report the recovery-vs-population-size curve with CIs; separate explainable-variance ceiling (with its own CI) from achieved recovery.",
+    "evidence_ceiling": "held_out_biological_prediction (reconstruction of WITHHELD neural responses to WITHHELD stimuli from real recordings). EXPLICITLY NOT: cross_session_biological_generalization (single session/subject — data-blocked), causal_biological_validation (no perturbation), individual_specific_memory_state_preservation. This is MISSING-UNIT reconstruction, NOT memory; latent dims are NOT neurons; reconstructed unit != recovered synapse.",
+    "stopping_conditions": [
+      "STOP if population-conditioned models do not beat the stimulus-only encoder on held-out STIMULI at equal budget -> H1 falsified; record as negative (shared population info adds nothing beyond stimulus).",
+      "STOP scaling N once the recovery-vs-population-size curve plateaus (added neurons stop contributing) -> report the plateau fraction and effective population dimensionality.",
+      "STOP / mark DATA-BLOCKED any cross-session or memory claim (no longitudinal data here).",
+      "STOP if explainable-variance ceiling is near zero for a neuron class (unreliable neurons) -> exclude and report, do not inflate denominator.",
+      "Bound compute/disk: fit on a few subjects' bounded unit subsets streamed on demand; do NOT download full 477 GB / 375 GB."
+    ]
+  },
+
+  "blockers": [
+    "None for ACCESS: both dandisets are open, anonymous, CC-BY-4.0, streamable; proven by partial reads.",
+    "LONGITUDINAL data-blocked: one session per subject -> NL03 cross-session generalization not possible from 000021/000022 (do not fabricate sessions).",
+    "DOI field is null in both DANDI records; cite the Nature 2021 paper DOI (10.1038/s41586-020-03171-x) as the governing publication + the dandiset accession.",
+    "Full raw AP-band continuous is not in these NWB (spike-sorted + LFP only); fine for response reconstruction, not for re-sorting.",
+    "Disk discipline: stream bounded unit/stimulus slices per the approved design; no bulk download."
+  ]
+}

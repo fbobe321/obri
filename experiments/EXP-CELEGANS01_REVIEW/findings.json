@@ -1,0 +1,105 @@
+{
+  "review": "EXP-CELEGANS01_REVIEW",
+  "experiment_under_review": "EXP-CELEGANS01",
+  "reviewer": "OBRI Independent Reviewer (CAUSAL-TWIN Scientific-Gates + PRD v2.3 §9)",
+  "date": "2026-11-18",
+  "role": "adversarial independent review; did NOT implement; did NOT edit the experiment",
+  "bottom_line": {
+    "negative_stands": true,
+    "scope_correction_required": "MINOR — scope the negative as 'this LINEAR connectome-propagation model (I-alphaA)^-1-I fails to beat stimulus-only', NOT 'the connectome has no predictive value'. The connectome carries a small but robust amount of amplitude-rank info (beats a 60-shuffle degree-null ensemble decisively).",
+    "defect_found": "none that changes the verdict; see MINORs",
+    "blockers": 0,
+    "majors": 0,
+    "minors": 5
+  },
+  "checks": {
+    "1_intervention_leakage": {
+      "severity": "OK",
+      "verdict": "No leakage path found. Held-out identities are excluded from training pairs, the alpha/w_gj grid, the sign-threshold calibration, normalization (spectral-radius scaling is a property of the fixed connectome, not of held data), and every baseline's calibration (all computed on train_pairs only). Frozen twin serialized to pickle and reloaded with NO refit.",
+      "independent_verification": {
+        "split_reproduced": true,
+        "eligible": 174, "eligible_ge2_animals": 144, "train_identities": 145, "held_identities": 29,
+        "held_disjoint_from_train": true,
+        "held_set_matches_committed_json": true,
+        "frozen_reload_deterministic": true,
+        "frozen_twin_held_amp_reproduced": 0.0737
+      },
+      "note": "The connectome 'knows' the held neuron's anatomical wiring. This is BY DESIGN (the experimenter knows which neuron is stimulated) and is NOT held-out-response leakage. The held-out quantity is the biological RESPONSE, which touches nothing but final scoring."
+    },
+    "2_real_negative_vs_weak_model": {
+      "severity": "OK_with_scope_note",
+      "verdict": "The negative is REAL and robust, not an artifact of grid truncation or the model-selection objective. Correct scope: the LINEAR propagation instantiation fails to beat stimulus-only; the connectome is not valueless (it beats the degree-null ensemble).",
+      "evidence": {
+        "committed_frozen_twin_held_amp": 0.0737,
+        "committed_selection_hit_grid_boundary": {"alpha": 0.95, "w_gj": 2.0, "comment": "both at the max of their grids -> truncation + mixed objective were fairness concerns"},
+        "reviewer_wide_grid_amp_only_reselect": {"alpha": 0.99, "w_gj": 8.0, "held_amp": 0.0827, "comment": "fixing BOTH concerns (wider grid {0.1..0.99}x{0..8}, select on amplitude-rank alone) nudges held amp 0.074 -> 0.083 only"},
+        "stimulus_only_held_amp": 0.1291,
+        "gap_to_stim_only_after_fair_retune": 0.046,
+        "conclusion": "Even a fairly/strongly-tuned linear twin (0.083) loses to stimulus-only (0.129). The negative is NOT a weak-grid artifact. Scope it to the linear-propagation model class."
+      }
+    },
+    "3_stimulus_only_baseline_fair": {
+      "severity": "OK",
+      "verdict": "Fair, legitimate trivial baseline. stimulus_only[r] = mean DF/F of response neuron r over TRAINING pairs only, stim-identity-independent. No held-out info. The twin-loses-to-stimulus-only conclusion is sound.",
+      "evidence": "exp_celegans01.py:256-262 (tmp built from train_pairs); m_stimonly returns stimonly.get(r, grand). The held (s,r) response is never in the mean."
+    },
+    "4_degree_null_fair": {
+      "severity": "MINOR",
+      "verdict": "The degree-preserving double-edge-swap shuffle is correctly computed and the +0.048 win genuinely reflects connectome-specific structure beyond degree. BUT the committed result rests on a SINGLE shuffle realization; the bootstrap CI is over held identities, not over shuffle draws.",
+      "reviewer_null_ensemble": {
+        "n_shuffles": 60, "per_shuffle_best_amp_grid": true,
+        "null_mean": 0.0264, "null_p5": -0.0023, "null_p95": 0.0545, "null_max": 0.0664,
+        "frozen_twin": 0.0737, "frac_nulls_ge_frozen_twin": 0.0,
+        "wide_grid_twin": 0.0827, "frac_nulls_ge_wide_twin": 0.0,
+        "empirical_p": "<= 0.017 (0/60; twin exceeds the ENTIRE null ensemble incl. its max)",
+        "conclusion": "The 'connectome adds info over degree' claim STANDS and is in fact MORE robust than the single-shuffle test shows."
+      },
+      "correction_for_director": "Add an ensemble null (>=50 shuffles) to the writeup; report twin-vs-null-distribution, not a single draw."
+    },
+    "5_atlas_reproduction_gate4": {
+      "severity": "OK",
+      "verdict": "Atlas correctly reproduced from the segmentation NWBs and matches Randi/Leifer 2023 qualitatively.",
+      "evidence": {
+        "anatomy_function_spearman": 0.0387, "n_cook_pairs": 20542,
+        "p_response_connected": 0.2566, "p_response_unconnected": 0.2047,
+        "weak_positive_anatomy_predicts_function": true, "connected_pairs_respond_more": true
+      }
+    },
+    "6_metric_and_stats": {
+      "severity": "MINOR",
+      "verdict": "Amplitude Spearman + bootstrap over 29 held identities correct; sign-accuracy correctly flagged non-discriminative; CIs correct.",
+      "independent_verification": {
+        "pooled_pairs": 26419, "trial_rows": 98340, "stim_ids": 222, "resp_ids": 283, "animals": 104,
+        "median_abs_dff": 0.0433,
+        "frac_below_response_threshold_0p10": 0.794,
+        "sign_acc_non_discriminative_confirmed": "a constant 'no-response' predictor scores ~0.79, matching every model's 0.78-0.80 sign accuracy"
+      },
+      "minors": [
+        "model-selection objective = 0.5*sign_acc + 0.5*amp_rho mixes a NON-discriminative term (sign_acc); selecting on amp-rank alone is cleaner (reviewer confirmed it changes nothing material: 0.074 -> 0.083).",
+        "randomized_null n_scored=28 (one NaN rho) vs 29 for others; immaterial but asymmetric.",
+        "n=29 held identities is small; twin_vs_stimulus_only_amp CI [-0.116, +0.006] nearly excludes zero on the WORSE side (twin is close to significantly worse, not merely tied). Flag power explicitly."
+      ]
+    },
+    "7_evidence_ceiling_honesty": {
+      "severity": "MINOR",
+      "verdict": "Honest. No mind-upload / memory / synaptic-weight / wiring-recovery creep. calcium!=spikes, across-animal, Cook-generic caveats all present. Negative reported straight, not spun.",
+      "minor": "The highlighted 'twin BEATS empirical-library (+0.096)' is a near-vacuous win: the empirical-library baseline FAILED (held amp = -0.022, anti-correlated). The verdict correctly does NOT rest on it (falsification is driven by losing to stimulus-only; the positive sub-claim rests on the degree-null). Recommend de-emphasizing 'beats library' so it is not read as connectome support."
+    }
+  },
+  "what_i_verified_myself": [
+    "Ran pytest tests/test_celegans01.py -q -> 11 passed (incl. the strong computational leakage test, since the local gitignored cache is present).",
+    "Independently rebuilt the seeded held/train split from cache: eligible=174, train=145, held=29, held DISJOINT from train, held set identical to committed JSON.",
+    "Reproduced the frozen twin's held amplitude Spearman = 0.0737 by reloading the committed pickle (no refit).",
+    "Check 2: re-selected the twin on a WIDER grid (alpha 0.1..0.99, w_gj 0..8) with an amplitude-rank-only objective -> held amp 0.0827, still << stimulus-only 0.1291.",
+    "Check 4: ran a 60-shuffle degree-preserving NULL ENSEMBLE (best-amp grid per shuffle) -> null max 0.0664 < twin 0.0737; 0/60 nulls beat the twin.",
+    "Recomputed pooled stats from cache/trials.npz: 26419 pairs, median|dff|=0.0433, 79.4% below the 0.10 response threshold -> confirms sign-accuracy is non-discriminative.",
+    "Confirmed cache/ is gitignored and no large data is committed; confirmed no git drift to any experiment/test/results file."
+  ],
+  "corrections_for_director_do_not_block": [
+    "Scope the negative as 'linear connectome-propagation model fails to beat stimulus-only', not 'connectome has no value'.",
+    "Replace the single-shuffle null with a >=50-shuffle ensemble in the writeup (claim stands, evidence becomes stronger).",
+    "Select alpha/w_gj on amplitude-rank alone (drop the non-discriminative sign term from the objective).",
+    "De-emphasize 'beats empirical-library' (that baseline failed outright).",
+    "State the n=29 power limit explicitly; note twin is near-significantly WORSE than stimulus-only."
+  ]
+}

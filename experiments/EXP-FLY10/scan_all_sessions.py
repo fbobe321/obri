@@ -9,7 +9,7 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
-from obri.living import fly_nwb as fn  # noqa: E402
+from projectv.living import fly_nwb as fn  # noqa: E402
 
 DS = dict(dandiset="001869", version="draft")
 ROI_TYPES = {"RoiResponseSeries", "Fluorescence", "DfOverF", "ImageSegmentation",

@@ -28,8 +28,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from obri.living import nsd                                 # noqa: E402
-from obri.experiments import ExperimentRegistry, Scorecard  # noqa: E402
+from projectv.living import nsd                                 # noqa: E402
+from projectv.experiments import ExperimentRegistry, Scorecard  # noqa: E402
 
 NSD_DIR = os.path.join(ROOT, "data", "raw", "nsd")
 BETA_DIR = os.path.join(NSD_DIR, "subj01", "betas_func1pt8mm")

@@ -1,7 +1,7 @@
 """OBRI-RC fly-learning family (PRD v2.0 Workstream H, milestone M8, EXP-BM-FLY-LEARN).
 
 `OBRI-RC-FLY-LEARN` packages the validated fly mushroom-body associative-learning result
-(EXP-FLY16, `obri/circuits/mushroom_body.py`) as a scored OBRI-RC task: does a candidate's
+(EXP-FLY16, `projectv/circuits/mushroom_body.py`) as a scored OBRI-RC task: does a candidate's
 circuit LEARN the odor-reward association like the FLY16 reference — acquire a CS+/CS-
 discrimination, retain-and-forget it over rest, and keep it odor- and compartment-specific?
 
@@ -59,7 +59,7 @@ import numpy as np
 from obri_rc import scoring
 from obri_rc.interface import Reconstructor
 from obri_rc.task import Task
-from obri.circuits.mushroom_body import (
+from projectv.circuits.mushroom_body import (
     MBCircuit, MBModel, MBParams, extract_circuit, make_odor, similar_odor,
 )
 
@@ -178,7 +178,7 @@ class MBLearningReconstructor(Reconstructor):
 
 class ReferenceMBLearner(MBLearningReconstructor):
     """Baseline (a): the FLY16 REFERENCE model itself — the validated dopamine-gated KC->MBON
-    depression learner (`obri.circuits.mushroom_body.MBModel`). Genuinely learns, so it
+    depression learner (`projectv.circuits.mushroom_body.MBModel`). Genuinely learns, so it
     reproduces the reference acquisition, retention and specificity -> passes E1 and E2 and
     exposes a real E3 weight-change trace."""
     name = "fly16-reference-learner"

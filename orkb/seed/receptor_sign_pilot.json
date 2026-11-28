@@ -1,0 +1,128 @@
+{
+  "_about": "Curated provenance-rich pilot slice for ORKB Phase-2. Hand-extracted from the EXP-WORM receptor-sign workstream (the frozen .22/.21 run) + its design/review docs + B1 feasibility + Shiu 2024 prior art. These are EXTRACTED FACTS (metadata + claims), never bulk data. Every claim carries >=1 source_ref. Commit pin for EXP-WORM docs: 766e036.",
+  "_held_out_hygiene": "source_dataset tags record provenance of each record; no held-out biological data is ingested — only metadata + extracted claims.",
+
+  "experiments": [
+    {
+      "id": "EXP-WORM-RECEPTORSIGN",
+      "title": "C. elegans receptor-specific synaptic sign: held-out functional-prediction attribution (frozen candidate-(b) run)",
+      "question": "Does adding a measured receptor-expression-derived per-edge synaptic SIGN layer (postsynaptic-receptor set, candidate (b)) improve held-out functional prediction over the presynaptic-only E/I baseline, beyond attribution nulls?",
+      "hypothesis": "A per-edge receptor-sign override (Fenyves/CeNGEN postsynaptic rule) carries held-out predictive signal the presynaptic GABA-split baseline cannot represent.",
+      "method_summary": "Signed graded-sigmoid worm_infer twin; per-edge MeasuredConstraint sign override vs presynaptic-only baseline; 152 fits total; frozen on .22x2/.21x2 GPU workers; attribution nulls (plain/flip_matched/degree_matched); primary metric amp_spearman (sign-insensitive) with a sign-sensitive secondary readout.",
+      "program": "EXP-WORM / ADD-MEASURED-PROPERTY",
+      "status": "running",
+      "verdict": null,
+      "commit_hash": "766e036",
+      "key_limitation": "NO VERDICT drawn from the partial run (78/152 at prebuild). Primary metric amp_spearman is sign-blind (abs of pred+meas); connectome-only baseline B=0.0889 is itself below stim-only 0.1291; a null may be a metric-blindness artifact unless the sign-sensitive secondary is reported.",
+      "source_dataset": "DANDI:001075 (metadata only; held-out splits NOT ingested)",
+      "sources": [
+        {"path": "experiments/EXP-WORM/RECEPTOR_SIGN_VERDICT_PLAN.md", "locator": "Status / §0 hard constraints", "commit_hash": "766e036"},
+        {"path": "experiments/EXP-WORM/ADD_MEASURED_PROPERTY_DESIGN.md", "locator": "v2 pre-registration (commit 4d38d4f)", "commit_hash": "766e036"},
+        {"path": "experiments/EXP-WORM/gpu/worm_addprop_run.py", "locator": "frozen run driver / aggregate()", "commit_hash": "766e036"}
+      ]
+    }
+  ],
+
+  "reviews": [
+    {
+      "id": "REV-WORM-ADDPROP",
+      "experiment_id": "EXP-WORM-RECEPTORSIGN",
+      "verdict": "CHANGES-REQUIRED -> GO on candidate (b) only (after 8 fixes land)",
+      "review_status": "independently_reviewed",
+      "reviewer": "independent adversarial reviewer (OBRI review protocol)",
+      "artifact_path": "experiments/EXP-WORM/ADD_MEASURED_PROPERTY_REVIEW.md"
+    }
+  ],
+
+  "publications": [
+    {
+      "id": "shiu2024-drosophila-brain-model",
+      "type": "preprint",
+      "doi": "10.1101/2023.10.30.564738",
+      "title": "A Drosophila computational brain model reveals sensorimotor processing (Shiu et al.)",
+      "year": "2024",
+      "venue": "bioRxiv / Nature 2024",
+      "license": null,
+      "source_api": "manual",
+      "authors": ["Shiu, Philip K.", "Spiller, Nico", "Scheffer, Louis K."]
+    }
+  ],
+
+  "datasets_extra": [],
+
+  "claims": [
+    {
+      "id": "CLM-WORM-RECEPTORSIGN-INPROGRESS",
+      "statement": "Whether receptor-specific synaptic signs improve held-out C. elegans functional prediction is an OPEN, in-progress question: the candidate-(b) receptor-sign attribution test is a frozen run (152 fits) on .22/.21 and no verdict has been drawn from the partial run.",
+      "experiment_id": "EXP-WORM-RECEPTORSIGN",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "held_out_biological_prediction",
+      "review_status": "in_review",
+      "maturity": "preliminary",
+      "polarity": "unknown",
+      "sources": [
+        {"path": "experiments/EXP-WORM/RECEPTOR_SIGN_VERDICT_PLAN.md", "locator": "Status: PRE-BUILD ONLY; no verdict from the live partial run", "commit_hash": "766e036"}
+      ]
+    },
+    {
+      "id": "CLM-WORM-METRIC-SIGNBLIND",
+      "statement": "The receptor-sign GO metric amp_spearman is sign-insensitive (np.abs of predicted and measured), so a null receptor-sign result is partly a metric statement, not purely a biological one; a sign-sensitive secondary readout must be reported in the same pass.",
+      "experiment_id": "EXP-WORM-RECEPTORSIGN",
+      "provenance_type": "MEASURED",
+      "evidence_class": "qualification",
+      "review_status": "independently_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "experiments/EXP-WORM/ADD_MEASURED_PROPERTY_REVIEW.md", "locator": "metric/hypothesis mismatch; snsr01_twin.py:276-277 np.abs", "commit_hash": "766e036"}
+      ]
+    },
+    {
+      "id": "CLM-WORM-BASELINE-BELOW-STIMONLY",
+      "statement": "The connectome-only baseline (B=0.0889 amp_spearman) is itself below the trivial stim-only predictor (0.1291), so 'beats connectome-only' is not a functional win unless the receptor-sign model M also clears stim-only.",
+      "experiment_id": "EXP-WORM-RECEPTORSIGN",
+      "provenance_type": "MEASURED",
+      "evidence_class": "held_out_biological_prediction",
+      "review_status": "independently_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "sources": [
+        {"path": "experiments/EXP-WORM/ADD_MEASURED_PROPERTY_REVIEW.md", "locator": "MAJOR-3: B=0.0889 below stim-only 0.1291", "commit_hash": "766e036"}
+      ]
+    },
+    {
+      "id": "CLM-B1-FEASIBILITY",
+      "statement": "The cheapest feasible C. elegans measured-property experiment is the receptor-sign held-out attribution test; the achievable ceiling is the measured functional reliability, and the open scientific decision is model-limit vs observation-limit.",
+      "experiment_id": "EXP-WORM-RECEPTORSIGN",
+      "provenance_type": "INFERRED",
+      "evidence_class": "qualification",
+      "review_status": "in_review",
+      "maturity": "awaiting_review",
+      "polarity": "positive",
+      "sources": [
+        {"path": "experiments/EXP-WORM/B1_FEASIBILITY_STUDY.md", "locator": "feasibility verdict; CONSEQUENTIAL FEASIBILITY CONCLUSION", "commit_hash": "766e036"}
+      ]
+    },
+    {
+      "id": "CLM-SHIU-PRIORART",
+      "statement": "Shiu et al. 2024 (Drosophila computational brain model) is mandatory prior art for connectome-constrained functional prediction: a sign/weight-assigned connectome model that produces sensorimotor behavior, establishing the method class the worm receptor-sign test extends.",
+      "publication_id": "shiu2024-drosophila-brain-model",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "preliminary",
+      "polarity": "unknown",
+      "sources": [
+        {"path": "experiments/EXP-WORM/SHIU2024_PRIOR_ART_AND_L1_BENCHMARK.md", "locator": "§0 bottom line + §8 primary sources", "commit_hash": "766e036"}
+      ]
+    }
+  ],
+
+  "relationships": [
+    {"from_type": "claim", "from_id": "CLM-SHIU-PRIORART", "to_type": "claim", "to_id": "CLM-WORM-RECEPTORSIGN-INPROGRESS", "relation": "supports", "evidence_ref": "experiments/EXP-WORM/SHIU2024_PRIOR_ART_AND_L1_BENCHMARK.md"},
+    {"from_type": "claim", "from_id": "CLM-WORM-METRIC-SIGNBLIND", "to_type": "claim", "to_id": "CLM-WORM-RECEPTORSIGN-INPROGRESS", "relation": "contradicts", "evidence_ref": "a null may be a metric-blindness artifact, not biology (ADD_MEASURED_PROPERTY_REVIEW.md)"},
+    {"from_type": "claim", "from_id": "CLM-WORM-BASELINE-BELOW-STIMONLY", "to_type": "claim", "to_id": "CLM-WORM-RECEPTORSIGN-INPROGRESS", "relation": "contradicts", "evidence_ref": "connectome-only below trivial stim-only (ADD_MEASURED_PROPERTY_REVIEW.md MAJOR-3)"},
+    {"from_type": "claim", "from_id": "CLM-B1-FEASIBILITY", "to_type": "experiment", "to_id": "EXP-WORM-RECEPTORSIGN", "relation": "depends_on", "evidence_ref": "B1_FEASIBILITY_STUDY.md -> receptor-sign chosen as cheapest feasible test"},
+    {"from_type": "claim", "from_id": "CLM-WORM-RECEPTORSIGN-INPROGRESS", "to_type": "experiment", "to_id": "EXP-CELEGANS01", "relation": "depends_on", "evidence_ref": "shares the EXP-CELEGANS01 held-out split + worm_infer engine"}
+  ]
+}

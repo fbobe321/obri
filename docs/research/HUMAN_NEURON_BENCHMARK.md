@@ -49,7 +49,7 @@ spike-coincidence**, and **spike-count MAE**. E1 also reports a **resting-potent
 
 ## 4. Candidates
 
-Both reuse the validated trace simulators in `obri/cellular/traces.py`. The passive core
+Both reuse the validated trace simulators in `projectv/cellular/traces.py`. The passive core
 (gL, C, EL) is **measured** from the cell's subthreshold training sweeps; only the spiking
 parameters are fit, to the **spike counts** of the suprathreshold training sweeps (the same
 objective as EXP-N01/N02).

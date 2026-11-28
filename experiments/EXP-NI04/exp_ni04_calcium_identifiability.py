@@ -50,7 +50,7 @@ for pth in (HERE, os.path.join(ROOT, "experiments", "EXP-NI03"), ROOT):
 
 import ca_sk_neuron as ck            # noqa: E402
 import conductance_neuron as cn      # noqa: E402
-from obri.experiments import ExperimentRegistry, Scorecard   # noqa: E402
+from projectv.experiments import ExperimentRegistry, Scorecard   # noqa: E402
 
 BIO_COUNT_CV = 0.014                 # measured long-square count noise (EXP-NF03)
 VC_NOISE_pA = 5.0                    # whole-cell VC current noise (headline)

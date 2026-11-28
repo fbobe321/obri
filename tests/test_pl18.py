@@ -19,10 +19,10 @@ for p in (ROOT, HERE, os.path.join(ROOT, "experiments", "EXP-PL02"),
     if p not in sys.path:
         sys.path.insert(0, p)
 
-from obri.circuits.mushroom_body import (  # noqa: E402
+from projectv.circuits.mushroom_body import (  # noqa: E402
     MBModel, MBParams, extract_circuit, make_odor,
 )
-from obri.circuits.plastic_synapse import baseline_gain_weights  # noqa: E402
+from projectv.circuits.plastic_synapse import baseline_gain_weights  # noqa: E402
 import generic_mb as gm  # noqa: E402
 import run_pl18 as pl18  # noqa: E402
 

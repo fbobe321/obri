@@ -1,0 +1,101 @@
+{
+  "review": "EXP-NLRAW_REVIEW",
+  "title": "Independent review (Phase E critique + Phase D prior-art/novelty) of EXP-NLRAW01 and EXP-NLRAW02",
+  "date": "2026-11-19",
+  "reviewer_role": "independent reviewer (did NOT run the experiments); adversarial-but-fair",
+  "scope": "OBRI NL-DATA01: two PROVISIONAL Neuralink Compression-Challenge raw-data experiments",
+  "data_note": "PROVISIONALLY-authenticated Neuralink Compression-Challenge recordings; 743 single-channel 19531 Hz int16 WAV; local+gitignored; SHA-256 a2288c85... re-verified at review time (match).",
+
+  "reproduction": {
+    "pytest": {
+      "command": ".venv/bin/python -m pytest tests/test_nlraw01.py tests/test_nlraw02.py -q",
+      "result": "22 passed (11 + 11) in ~0.7 s",
+      "caveat": "Tests assert the committed result JSONs for internal consistency + labels and run SYNTHETIC numeric safeguards. They do NOT read the zip or recompute pipeline numbers on real data (run completes in 0.69 s). 'passed' = consistency/label check, not a numeric reproduction."
+    },
+    "independent_native_10bit": {
+      "claim": "corpus uses exactly 1023 distinct int16 levels (=2^10-1) => natively 10-bit in 16-bit container",
+      "reviewer_measured": "EXACTLY 1023 distinct int16 levels corpus-wide (all 743 files); min -32768, max 32767; adjacent step ~64 (956 diffs=64, 64 diffs=65) = full-scale range 65535 / 1022 gaps ~= 64.06 => uniform 10-bit grid; mean per-file entropy 6.27 bits/sample",
+      "verdict": "CONFIRMED (independently, not via their code)"
+    },
+    "r2_ladder": {
+      "raw_to_lossless": "0 (bit-exact) - CONFIRMED",
+      "raw_to_events_full_waveform_r2": 0.068,
+      "raw_to_events_best_spike_shape_r2": 0.655,
+      "events_to_counts_waveform_r2": "negative at all bin widths (-0.03 to -0.10)",
+      "events_to_counts_spike_shape_r2": "0.0 (asserted structural/definitional, not measured)",
+      "verdict": "CONFIRMED (deterministic re-run of exp_nlraw02.py reproduces every value bit-for-bit)"
+    },
+    "equal_bit_hybrid": {
+      "matched_payload_bits_per_event": 16,
+      "delta_R7_minus_R4": 0.1132,
+      "bootstrap_ci_95": [0.0558, 0.1656],
+      "ci_excludes_zero": true,
+      "P4_near_tie_delta": -0.0097,
+      "verdict": "CONFIRMED (re-run reproduces delta and CI exactly; split_hash 9b9a42be6516bf36 stable; 120/80 disjoint)"
+    }
+  },
+
+  "leakage_audit": {
+    "train_test_disjoint": "CONFIRMED (perm[:120] train / perm[120:200] test; asserted disjoint; 543/743 files unused - bounded-compute choice)",
+    "detection_sigma": "CONFIRMED fit on first time-half, detection + metrics on second half (both TRAIN fit loop and TEST eval)",
+    "template_pca_quantizer_ranges": "CONFIRMED fit on TRAIN files only (mean_win, PCA comps, coeff_lo/hi, amp_lo/hi); applied to TEST",
+    "equal_budget_fairness": "Bit-accounting fair: same events, same shared ISI-timing cost, matched per-event PAYLOAD (16 bits both); R7 shape sweep uses ONLY per-event PCA coeffs (envelope bits excluded from the shape delta). BUT R4 is a saturating comparator (a single amplitude scalar cannot consume >~10 bits), so R4 is flat at ~0.655 for P>=8 while R7 keeps gaining. The delta is really 'per-event SHAPE coding is more bit-efficient than amplitude-only' - a fair question, mildly flattered by calling P=16 'equal budget'.",
+    "verdict": "No leakage found. Comparison is honest in bit-accounting; R4 saturation should be stated explicitly."
+  },
+
+  "honesty_boundary": {
+    "entropy_not_biological_information": "STATED (both docs + result JSON, explicit)",
+    "provisional_not_verified": "STATED (manifest: two byte-identical mirrors = internal consistency, official source 404, no official checksum)",
+    "single_channel_adu_not_uv": "STATED (no geometry/labels/array; int16 ADU, unknown uV)",
+    "candidate_not_sorted_neurons": "STATED (threshold crossings, not sorted units)",
+    "verdict": "All honesty constraints present and NOT violated. Strong."
+  },
+
+  "prior_art": {
+    "neuralink_challenge_spec": {
+      "fact": "Neuralink's public N1 Compression-Challenge spec explicitly states 1024 electrodes @ ~20 kHz @ 10-BIT resolution, lossless, >200x target.",
+      "implication": "The 'data is natively 10-bit' headline CONFIRMS a publicly DOCUMENTED spec. The empirical 1023-level count is a verification, not a discovery. Labeling it 'NEW' overstates novelty.",
+      "verified_via": "Neuralink challenge materials / public mirrors (n1-codec README quotes '10-bit resolution'); corroborated by press (CBC)"
+    },
+    "verified_references": [
+      {"authors": "Nason et al.", "year": 2020, "title": "A low-power band of neuronal spiking activity dominated by local single units improves the performance of brain-machine interfaces", "venue": "Nature Biomedical Engineering", "doi": "10.1038/s41551-020-0591-0", "verified_via": "Crossref", "relevance": "spiking-band power vs threshold crossings; information retained/lost across reduced representations"},
+      {"authors": "Trautmann et al.", "year": 2019, "title": "Accurate Estimation of Neural Population Dynamics without Spike Sorting", "venue": "Neuron", "doi": "10.1016/j.neuron.2019.05.003", "verified_via": "Crossref", "relevance": "threshold-crossing representations retain population information without sorting; waveform-shape vs rate"},
+      {"authors": "(PLOS ONE)", "year": 2014, "title": "Strategies for High-Performance Resource-Efficient Compression of Neural Spike Recordings", "venue": "PLOS ONE", "doi": "10.1371/journal.pone.0093779", "verified_via": "Crossref", "relevance": "PCA spike-waveform feature compression at fixed bits/spike (e.g. 4 coeffs x N bits) for implants - the R7 idea is standard here"}
+    ],
+    "established_findings": [
+      "Native 10-bit depth: DOCUMENTED by Neuralink's own challenge spec (not new).",
+      "raw -> spike-band/threshold-events -> binned counts loses successively more (background/sub-threshold, then timing+shape, keeping rate): established iBCI/spike-sorting literature (Nason 2020 SBP; Trautmann 2019; iBCI decoding reviews).",
+      "Per-event PCA spike-SHAPE coding vs amplitude-only at matched bits/spike: mature implant spike-compression field (PLOS ONE 2014; PCA-compression recording ASICs quantizing ~4 PCA coeffs).",
+      "Lossless ~2x on these recordings and that the nominal 16-bit container is mostly empty: directly implied by the 10-bit spec and the challenge's lossless framing."
+    ],
+    "genuinely_new_or_differentiated": [
+      "A clean, leakage-controlled, predeclared, reproducible head-to-head quantification (bootstrap CI over held-out files) of the information ladder + equal-bit shape-vs-amplitude tradeoff ON THIS SPECIFIC provisional corpus. This is good verification/engineering hygiene, NOT a novel method or a new scientific result."
+    ],
+    "novelty_verdict": "LOW / NOT DIFFERENTIATED. All three headline findings re-derive Neuralink's own published spec or textbook iBCI/implant-compression results. Nothing here is a differentiated research contribution."
+  },
+
+  "issues": {
+    "BLOCKER": [],
+    "MAJOR": [
+      {"id": "M1", "experiment": "NLRAW02", "type": "novelty-overstatement/honesty-of-framing", "finding": "Headline finding 1 labels native-10-bit as 'NEW'. Neuralink's public challenge spec already states 10-bit ADC resolution. Empirical 1023-level count confirms a documented fact; 'NEW' is misleading, especially for a partnership-contribution claim.", "fix": "Reframe as empirical CONFIRMATION of Neuralink's documented 10-bit spec; drop 'NEW'."},
+      {"id": "M2", "experiment": "NLRAW02 (and NLRAW01)", "type": "novelty", "finding": "All headline findings (info lost events->counts; equal-bit PCA shape vs amplitude) are established in public literature (Nason 2020, Trautmann 2019, PLOS ONE 2014 + implant-compression ASICs). As a research contribution it is not differentiated.", "fix": "Cite the prior art explicitly and re-scope as a verification/baseline, not a discovery."}
+    ],
+    "MINOR": [
+      {"id": "m1", "experiment": "NLRAW02", "finding": "Equal-bit R4 baseline saturates (one amplitude scalar cannot use >~10 bits), so at P=16 R4 is a weak/saturating comparator; the delta is really 'shape coding is more bit-efficient than amplitude coding'. Doc is honest (shows saturation table + P=4 near-tie) but headline slightly flatters R7.", "fix": "State R4 saturation explicitly at the headline."},
+      {"id": "m2", "experiment": "both", "finding": "Test suites do not touch the zip (run in 0.69 s); they assert committed JSON + synthetic safeguards. '11 passed' is a consistency/label check, not a numeric reproduction.", "fix": "Clarify in docs that numbers are reproduced by running the experiment script; tests are consistency guards."},
+      {"id": "m3", "experiment": "NLRAW02", "finding": "events->counts spike-shape R^2 = 0.0 is asserted structural/definitional, not measured.", "fix": "Label as definitional."},
+      {"id": "m4", "experiment": "NLRAW02", "finding": "budget_within_tolerance is trivially true (both sides = ev_rate x 16 by construction); the tolerance check cannot fail.", "fix": "Note it is a construction, not an empirical check."},
+      {"id": "m5", "experiment": "NLRAW02", "finding": "Only 200/743 files used (120 train/80 test; 59 test files with events, 2252 pooled events). Bounded-compute, fine, but modest.", "fix": "State coverage."}
+    ]
+  },
+
+  "per_experiment_verdict": {
+    "EXP-NLRAW01": "RESULTS STAND. Descriptive signal characterization; honestly labeled; refs verified (Quian Quiroga 2004, Buzsaki 2012). Findings are textbook extracellular characterization - not novel, and not claimed to be. SOUND, LOW NOVELTY.",
+    "EXP-NLRAW02": "RESULTS STAND and reproduce bit-for-bit; leakage-controlled; honesty constraints strong. BUT headline NOVELTY is OVERSTATED (native-10-bit is Neuralink's documented spec; info-ladder and PCA shape coding are established). TECHNICALLY SOUND, NOVELTY-OVERSTATED."
+  },
+
+  "novelty_verdict": "LOW / NOT DIFFERENTIATED - results are correct and honestly bounded, but the findings are largely already known (Neuralink spec + established iBCI/implant-compression literature).",
+
+  "recommendation": "MODIFY (bordering NO-GO for a partnership 'contribution' framed as novel).",
+  "recommendation_reasoning": "Both experiments are methodologically sound: numbers reproduce exactly, no leakage, honesty boundaries intact, data handled per ToU. That is the strong part. However the owner's bar is a DIFFERENTIATED contribution, and on that bar the work fails: the native-10-bit finding re-derives Neuralink's own published 10-bit ADC spec, and the information-ladder + equal-bit PCA-shape-vs-amplitude results re-derive established iBCI and implant spike-compression literature. There is no BLOCKER (nothing is wrong), but there is no differentiated science either. NO-GO on presenting this as a novel Neuralink partnership contribution; MODIFY path = (a) drop 'NEW'/novelty framing and cite the prior art (Neuralink spec; Nason 2020; Trautmann 2019; PLOS ONE 2014), (b) re-scope as an honest, reproducible, leakage-controlled VERIFICATION/BASELINE on provisional data, and (c) if a differentiated contribution is wanted, move to the multi-channel array / behavior-linked / sorted-unit regime where the open questions actually live."
+}

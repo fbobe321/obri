@@ -12,7 +12,7 @@ import os
 import numpy as np
 import pytest
 
-from obri.circuits.mushroom_body import (
+from projectv.circuits.mushroom_body import (
     ANNOT_TSV, CON_PARQUET, MBCircuit, MBModel, MBParams, extract_circuit,
     make_odor, similar_odor,
 )

@@ -14,7 +14,7 @@ traces not public, audit 12b151c). **No human→fly transfer.**
 ## Method
 
 The v2.1 candidate rule (`magnitude_dependent` / receptor-aware three-factor in
-`obri/circuits/plastic_synapse.py`) is reused **READ-ONLY**. Ablations are applied via a
+`projectv/circuits/plastic_synapse.py`) is reused **READ-ONLY**. Ablations are applied via a
 read-only **subclass** in `experiments/EXP-PL05/run_pl05.py` (the source module is never
 edited); a test asserts the un-ablated subclass is **bit-identical** to the intact rule, so
 any measured change is attributable to the ablation alone.
@@ -155,4 +155,4 @@ corrected candidate (both now soft-floor identically). Evidence level `synthetic
 ```
 Runner: `experiments/EXP-PL05/run_pl05.py` · results: `experiments/EXP-PL05/results_pl05.json`
 · tests: `tests/test_pl05.py`. Candidate rule reused **read-only** from
-`obri/circuits/plastic_synapse.py`; release model from `experiments/EXP-PL03/synapse_ppr.py`.
+`projectv/circuits/plastic_synapse.py`; release model from `experiments/EXP-PL03/synapse_ppr.py`.

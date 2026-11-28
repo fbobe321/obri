@@ -3,7 +3,7 @@
 The Allen IVSCC ephys files are the *old* NWB-1.0 layout (HDF5 groups under
 ``acquisition/timeseries`` and ``stimulus/presentation``), which pynwb does not
 read. This tiny adapter reads them directly with h5py and returns the SAME
-:class:`obri.living.nwb_loader.Cell` / ``Sweep`` objects the rest of OBRI's
+:class:`projectv.living.nwb_loader.Cell` / ``Sweep`` objects the rest of OBRI's
 cellular stack already consumes (``measure_passive``, ``traces``, the f-I logic
 in EXP-N01/N02). Only the ``Long Square`` 1-second current-step protocol is
 exposed (the f-I protocol EXP-N01/N02 and EXP-HUM02 use).
@@ -22,7 +22,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from obri.living.nwb_loader import Cell, Sweep  # noqa: E402
+from projectv.living.nwb_loader import Cell, Sweep  # noqa: E402
 
 
 def _decode(x):
@@ -37,7 +37,7 @@ def load_allen_cell(path: str, specimen: str = "",
 
     Step onset/duration/amplitude are detected from the injected-current
     waveform (the Allen 'Long Square' is a ~1 s step inside a longer recording),
-    mirroring :func:`obri.living.nwb_loader.load_cell`.
+    mirroring :func:`projectv.living.nwb_loader.load_cell`.
     """
     f = h5py.File(path, "r")
     try:

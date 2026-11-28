@@ -146,6 +146,6 @@ and the encoded (sign/direction) vs predicted (shape/PPR-direction) split is sta
 
 Unified rule: `experiments/EXP-PL09/unified_rule.py` · runner: `experiments/EXP-PL09/run_pl09.py`
 · results: `experiments/EXP-PL09/results_pl09.json` · tests: `tests/test_pl09.py`. Reuses
-**read-only**: `obri/circuits/plastic_synapse.py` (PL02 candidate + observation model),
+**read-only**: `projectv/circuits/plastic_synapse.py` (PL02 candidate + observation model),
 `experiments/EXP-PL03/synapse_ppr.py` (release/PPR harness), `experiments/EXP-PL08/run_pl08.py`
 (Handler delay sweep).

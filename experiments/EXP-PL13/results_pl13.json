@@ -7,7 +7,7 @@
   "reuses_readonly": [
     "experiments/EXP-PL11/run_pl11.py (FullMBPlastic, scale circuit)",
     "experiments/EXP-PL09/unified_rule.py",
-    "obri/circuits/plastic_synapse.py (baseline_gain_weights)",
+    "projectv/circuits/plastic_synapse.py (baseline_gain_weights)",
     "experiments/EXP-PL01/baseline.py (via PL04/PL11)"
   ],
   "seeds": [

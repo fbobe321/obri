@@ -4,7 +4,7 @@ PREDICT Stahl et al. 2022's compartment-graded ACh-release plasticity, ZERO-SHOT
 OBRI PRD v2.1 (P0) §2+§3+§8. Evidence level: ``synthetic_validation``; any biological claim is
 ``held_out_biological_prediction (SUMMARY-LEVEL)`` AT BEST (Stahl Dryad deposit NON-PUBLIC —
 doi:10.5061/dryad.dfn2z353h, 0 versions/401/404; data-manifests/stahl2022_dryad.yaml). The target
-is auto-ingested from ``obri/living/stahl_loader.py`` IF the data agent has produced one, else
+is auto-ingested from ``projectv/living/stahl_loader.py`` IF the data agent has produced one, else
 an explicitly-labelled encoded SUMMARY (``stahl_summary_target.json``). SAME scoring on either.
 e3_biological = not_evaluable. No human->fly transfer. ``torch.set_num_threads(1)``.
 
@@ -29,7 +29,7 @@ presented as validation; summary-qualifier on every biological claim; negatives 
 
 FILE OWNERSHIP: this runner + results JSON + stahl_summary_target.json + stahl_target.py only.
 Reused READ-ONLY: experiments/EXP-PL07/run_pl07.py (compartment extraction), experiments/
-EXP-PL09/unified_rule.py (the FROZEN unified rule), obri/circuits/{mushroom_body,
+EXP-PL09/unified_rule.py (the FROZEN unified rule), projectv/circuits/{mushroom_body,
 plastic_synapse}.py. None of those is edited.
 
 Run: .venv/bin/python experiments/EXP-BV01/run_bv01.py
@@ -55,10 +55,10 @@ for p in (ROOT, os.path.join(ROOT, "experiments", "EXP-PL07"),
 
 import run_pl07 as P  # noqa: E402  (READ-ONLY reuse: COMPARTMENTS, build_subcompartment, _annotations)
 from unified_rule import TimingParams, make_unified  # noqa: E402  (the FROZEN unified rule)
-from obri.circuits.mushroom_body import (  # noqa: E402  (READ-ONLY)
+from projectv.circuits.mushroom_body import (  # noqa: E402  (READ-ONLY)
     MBModel, MBParams, extract_circuit, make_odor,
 )
-from obri.circuits.plastic_synapse import (  # noqa: E402  (READ-ONLY)
+from projectv.circuits.plastic_synapse import (  # noqa: E402  (READ-ONLY)
     PlasticityParams, baseline_gain_weights, make_rule,
 )
 from stahl_target import load_stahl_target, target_banner  # noqa: E402
@@ -490,7 +490,7 @@ def main():
         frozen_rule=frozen,
         target=dict(source=target.get("source"), fidelity=target.get("fidelity"),
                     banner=target_banner(target),
-                    auto_ingests_real_data=("YES — load_stahl_target() uses obri/living/"
+                    auto_ingests_real_data=("YES — load_stahl_target() uses projectv/living/"
                                             "stahl_loader.py if present; else the encoded summary"),
                     provenance=target.get("provenance")),
         encoded_vs_predicted=dict(

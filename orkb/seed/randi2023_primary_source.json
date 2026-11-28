@@ -1,0 +1,381 @@
+{
+  "_about": "ORKB PRIMARY-SOURCE extraction for the #2 P0 paper (Wave 2): Randi, Sharma, Dvali & Leifer 2023, 'Neural signal propagation atlas of Caenorhabditis elegans' (Nature 623:406-414). This is the paper behind DANDI:001075 — OBRI's PRIMARY held-out dataset (receptor-sign eval, EXP-SNSR, EXP-CAUSAL2HOP all built on it). Produced by the reusable 10-step primary-source pipeline (orkb/ingest_randi2023.py -> orkb/ingest_shiu2024.py; see docs/ORKB_PRIMARY_SOURCE_RANDI2023.md). EXTRACTED FACTS ONLY (metadata + claims + methods + exact source locations). No bulk data; the 4.07 TB DANDI:001075 raw is OBRI's HELD-OUT TRUTH and is NEVER ingested (dataset METADATA only). Lawful open-access source: PMC10632145 (CC-BY-4.0).",
+  "_provenance": {
+    "fulltext_source": "PMC10632145 open-access full text (CC-BY-4.0); Europe PMC isOpenAccess=Y, license 'cc by'",
+    "fulltext_content_hash": null,
+    "fulltext_content_hash_note": "Not snapshot-hashed this wave (fetched via the PMC HTML render + Crossref/Europe-PMC/DANDI REST metadata, not a pinned BioC-JSON snapshot). The open-access full text is re-fetchable from PMC10632145; the BioC refetch path is recorded below for a future pinned hash.",
+    "fulltext_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632145/",
+    "fulltext_bioc_api": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC10632145/unicode",
+    "pmid": "37914938",
+    "pmcid": "PMC10632145",
+    "canonical_doi": "10.1038/s41586-023-06683-4",
+    "crossref_venue": "Nature 623(7986):406-414 (2023), Springer Nature, CC-BY-4.0, zero-day embargo",
+    "dataset_dandi": "DANDI:001075 (version 0.240930.1859; 223 assets; 113 subjects; ~4.07 TB; spdx:CC-BY-4.0; dandi:OpenAccess; contact Leifer, Andrew M.) — HELD-OUT, metadata-only, never bulk-ingested",
+    "processed_companion_code": "https://github.com/leiferlab/pumpprobe (Funatlas / Fconn / ExponentialConvolution kernels)",
+    "retrieved_at": "2026-11-25",
+    "paywall_bypass": "NONE. The paper is open access (CC-BY-4.0); no access-control was bypassed. All external metadata from Crossref/Europe-PMC/DANDI public REST APIs.",
+    "extraction_locator_convention": "'PMC10632145 <SECTION>' anchors a fact into the open-access full text by section; repo locators pin an OBRI doc path + section/line @ its committed state; DOI/DANDI ids pin external artifacts. Consequential interpretations (opsin, pair/animal/neuron counts, anatomy-vs-function, lower-bound, no-silencing) were independently verified against the PMC primary source in addition to OBRI's committed derived docs."
+  },
+
+  "publications": [
+    {
+      "id": "10.1038/s41586-023-06683-4",
+      "type": "paper",
+      "doi": "10.1038/s41586-023-06683-4",
+      "title": "Neural signal propagation atlas of Caenorhabditis elegans (Randi, Sharma, Dvali & Leifer)",
+      "year": "2023",
+      "venue": "Nature 623(7986):406-414 (open access PMC10632145; PMID 37914938)",
+      "license": "CC-BY-4.0",
+      "source_api": "crossref+europepmc+pmc",
+      "retrieved_at": "2026-11-25",
+      "authors": ["Randi, Francesco", "Sharma, Anuj K.", "Dvali, Sophie", "Leifer, Andrew M."],
+      "citing_files": [
+        "experiments/EXP-SNSR/SNSR_PRIOR_ART.md",
+        "experiments/EXP-SNSR/CELEGANS_ASSESSMENT.md",
+        "experiments/EXP-WORM/OPEN_DATA_EXPERIMENT_SEARCH.md",
+        "experiments/EXP-CAUSAL2HOP/PROPOSAL.md"
+      ],
+      "_dedup_note": "UPSERT-by-canonical-DOI. This Nature-DOI record is the CANONICAL publication; it pre-existed (crossref ingest) and is ENRICHED here (full author list, venue/volume/pages, license, citing_files). The sibling pre-existing record 'DANDI:001075' (type=dandiset) is the DATASET deposition of the same work and is LEFT UNTOUCHED (non-destructive); all Randi claims attach to this canonical paper id, not to the dandiset id."
+    },
+    {
+      "id": "10.1101/2024.09.22.614271",
+      "type": "preprint",
+      "doi": "10.1101/2024.09.22.614271",
+      "title": "Bridging the gap between the connectome and whole-brain activity in C. elegans (Creamer, Leifer & Pillow) — connectome-constrained latent linear dynamical system",
+      "year": "2024",
+      "venue": "bioRxiv (NOT peer-reviewed; PMC12485687)",
+      "license": "preprint (bioRxiv)",
+      "source_api": "crossref",
+      "authors": ["Creamer, Matthew S.", "Leifer, Andrew M.", "Pillow, Jonathan W."],
+      "citing_files": ["experiments/EXP-SNSR/SNSR_PRIOR_ART.md", "experiments/EXP-SNSR/CREAMER_LDS_REPRO.md"]
+    },
+    {
+      "id": "10.1016/j.cell.2020.12.012",
+      "type": "paper",
+      "doi": "10.1016/j.cell.2020.12.012",
+      "title": "NeuroPAL: A Multicolor Atlas for Whole-Brain Neuronal Identification in C. elegans (Yemini et al.)",
+      "year": "2021",
+      "venue": "Cell 184:272-288",
+      "source_api": "crossref",
+      "authors": ["Yemini, Eviatar", "Hobert, Oliver"],
+      "citing_files": ["orkb/seed/randi2023_primary_source.json"]
+    },
+    {
+      "id": "10.1038/s41467-018-06511-8",
+      "type": "paper",
+      "doi": "10.1038/s41467-018-06511-8",
+      "title": "High-efficiency optogenetic silencing with soma-targeted anion-conducting channelrhodopsins (Mahn et al.) — stGtACR",
+      "year": "2018",
+      "venue": "Nature Communications 9:4125",
+      "source_api": "crossref",
+      "authors": ["Mahn, Mathias", "Yizhar, Ofer"],
+      "citing_files": ["experiments/EXP-CAUSAL2HOP/PROPOSAL.md", "orkb/seed/randi2023_primary_source.json"]
+    },
+    {
+      "id": "10.1371/journal.pcbi.1007974",
+      "type": "paper",
+      "doi": "10.1371/journal.pcbi.1007974",
+      "title": "Synaptic polarity and sign-balance prediction using gene expression data in the C. elegans chemical synapse connectome (Fenyves et al.)",
+      "year": "2020",
+      "venue": "PLoS Computational Biology 16:e1007974",
+      "source_api": "crossref",
+      "authors": ["Fenyves, Bánk G.", "Csermely, Peter"],
+      "citing_files": ["experiments/EXP-WORM/RECEPTOR_SIGN_TABLE_BUILD.md", "orkb/seed/randi2023_primary_source.json"]
+    }
+  ],
+
+  "datasets": [
+    {
+      "id": "DANDI:001075",
+      "name": "Neural signal propagation atlas of C. elegans (Randi/Leifer 2023) — whole-brain GCaMP responses to single-neuron 2P optogenetic stimulation",
+      "repo_url": "https://dandiarchive.org/dandiset/001075",
+      "species_strain": "Caenorhabditis elegans (immobilized-but-awake; NeuroPAL-identified head neurons; WT background)",
+      "modality": "single-neuron two-photon optogenetic stimulation (GUR-3/PRDX-2) + simultaneous whole-brain nuclear GCaMP6s calcium imaging; pairwise functional-connectivity atlas (stim identified neuron A -> calcium response of identified neuron B); 23,433 surveyed pairs over 113 WT animals; 186 of 188 head neurons",
+      "availability": "locally_verified",
+      "access_conditions": "spdx:CC-BY-4.0, dandi:OpenAccess. HELD-OUT TRUTH for OBRI (receptor-sign eval, EXP-SNSR, EXP-CAUSAL2HOP). METADATA ONLY in ORKB; the ~4.07 TB raw (223 assets, version 0.240930.1859) is NEVER bulk-ingested and is streamed per-file (remfile/h5py), not copied. DO NOT re-ingest raw; held-out identities must not be unlocked.",
+      "license": "CC-BY-4.0",
+      "primary_pub_doi": "10.1038/s41586-023-06683-4"
+    }
+  ],
+
+  "models": [
+    {
+      "id": "model:randi2023-kernel-atlas",
+      "description": "Randi 2023 signal-propagation atlas = a MEASURED pairwise functional-connectivity map (stim identified neuron A -> calcium response of identified neuron B) PLUS a model-derived temporal-response KERNEL layer fit on top of the measured dF/F. The measured atlas is interventional (single-neuron activation); the kernel 'signal propagation' model and any downstream dynamical model (e.g. the Creamer connectome-constrained LDS) are INFERENCE layers, not additional measurements. The atlas is a LOWER BOUND on the number of functional connections.",
+      "core_equations": "Temporal response kernels parametrized as convolutions of decaying exponentials (pumpprobe ExponentialConvolution): k(t) = sum_m c_m * [ (theta(t) e^{-gamma_{m,0} t}) * (theta(t) e^{-gamma_{m,1} t}) * ... ], fit per stimulated-neuron -> responding-neuron pair from the measured calcium transients (Methods 'Fitting kernels', PMC10632145). The measured observable is dF/F of nuclear GCaMP6s; identity on both ends is NeuroPAL.",
+      "param_provenance": "Kernel parameters are FIT to the measured per-pair calcium responses (113 WT animals, 23,433 pairs, 186/188 head neurons; immobilized-but-awake; single-neuron 2P optogenetic stimulation via GUR-3/PRDX-2). Randi reports that kernel-based simulations predict spontaneous activity better than the anatomical connectome does, and that there is 'fairly poor agreement between anatomy-based model predictions and our measurements' (R^2<0). Extrasynaptic (dense-core-vesicle / neuropeptide, unc-31) signalling contributes (53 candidate purely-extrasynaptic pairs). KEY METHODOLOGICAL LIMIT: single-neuron ACTIVATION only, one-at-a-time, NO SILENCING of intermediate nodes -> a measured A->C response cannot be decomposed into direct vs through-the-wired-2-hop path (the 'W3 wall')."
+    }
+  ],
+
+  "experiments": [
+    {
+      "id": "EXP-SNSR-01",
+      "title": "OBRI EXP-SNSR-01: first C. elegans twin to beat stimulus-only on WITHHELD stimulated identities (first-hop structure->function correction on DANDI:001075)",
+      "question": "On the Randi 2023 atlas, does a connectome-informed twin predict held-out stimulated-identity calcium responses better than a stimulus-only baseline?",
+      "hypothesis": "A shallow structure->function correction over the measured atlas improves held-identity amplitude ranking vs stimulus-only.",
+      "method_summary": "Held-out STIMULATED-IDENTITY cross-validation on DANDI:001075 (streamed, metadata-only; raw never bulk-ingested). Amplitude Spearman vs a stimulus-only baseline; n=29 held identities; paired CI.",
+      "program": "EXP-SNSR",
+      "status": "done",
+      "verdict": "positive",
+      "commit_hash": "358de19",
+      "key_limitation": "Bounded POSITIVE but FIRST-HOP ONLY: driven by a shallow first-hop structure->function correction (alpha=0.3), NOT deep multi-hop propagation; wiring-specific contribution only ~0.01; 2 of 4 GO clauses are weak bars. Prediction != reconstruction; NOT recovered biological wiring / single-synapse weights / memory / identity.",
+      "source_dataset": "DANDI:001075 (held-out stimulated identities; metadata+streamed only)",
+      "sources": [
+        {"path": "experiments/EXP-SNSR/EXP-SNSR-01_RESULT.md", "locator": "headline + lines 8-30 (amp-Spearman 0.1515 vs 0.1291, delta=+0.0225, CI [0.0050,0.0405], n=29)", "commit_hash": "358de19"}
+      ]
+    },
+    {
+      "id": "EXP-SNSR-02",
+      "title": "OBRI EXP-SNSR-02: does the SNSR-01 effect extend BEYOND the first hop? (hop-stratified deep test on DANDI:001075)",
+      "question": "Is there a wiring-specific twin advantage on the >=2-hop (DEEP) stratum, beyond the first-hop correction?",
+      "hypothesis": "If connectome propagation matters, the twin should beat stimulus-only on DEEP (>=2-hop) held-identity targets.",
+      "method_summary": "Hop-stratified held-identity evaluation on DANDI:001075; explicit-2-hop term fit; deep-scramble null; cluster bootstrap.",
+      "program": "EXP-SNSR",
+      "status": "done",
+      "verdict": "negative",
+      "commit_hash": "1bb77ab",
+      "key_limitation": "BOUNDED NEGATIVE: PRIMARY_GO_beyond_first_hop=False. DEEP stratum twin 0.1381 vs stim-only 0.1285, delta_DEEP=+0.0095, CI [-0.0074,+0.0279] INCLUDES 0; explicit-2-hop beta selected 0.0; D3+ flips slightly negative. SNSR-01's aggregate significance came from pooling high-ranked ~9% first-hop targets. Does NOT establish connectome propagation beyond the first hop.",
+      "source_dataset": "DANDI:001075 (held-out stimulated identities; metadata+streamed only)",
+      "sources": [
+        {"path": "experiments/EXP-SNSR/EXP-SNSR-02_RESULT.md", "locator": "headline + lines 10-18 (delta_DEEP CI includes 0; beta=0)", "commit_hash": "1bb77ab"}
+      ]
+    }
+  ],
+
+  "reviews": [],
+
+  "claims": [
+    {
+      "id": "CLM-RANDI-CORE-ATLAS",
+      "statement": "Randi et al. MEASURED a systematic whole-brain signal-propagation atlas of C. elegans by activating each single neuron one-at-a-time via two-photon optogenetic stimulation (GUR-3/PRDX-2) while simultaneously recording nuclear GCaMP6s calcium activity across the head, in immobilized-but-awake animals with NeuroPAL identity on both ends. They surveyed 23,433 pairs of neurons (the majority of head pairs) across 113 wild-type animals, covering 186 of 188 head neurons (99%). Each atlas entry is a measured interventional pair: stimulate identified neuron A -> calcium response of identified neuron B.",
+      "publication_id": "10.1038/s41586-023-06683-4",
+      "provenance_type": "MEASURED",
+      "evidence_class": "causal",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC10632145", "locator": "Results 'Signal propagation map' (23,433 pairs; 113 WT animals; 186 of 188 head neurons); Methods 'Transgenics' (GUR-3/PRDX-2 actuator; nuclear GCaMP6s); Results 'Population imaging and single-cell activation' (immobilized-but-awake; 2P targeting; NeuroPAL)"},
+        {"path": "experiments/EXP-SNSR/SNSR_PRIOR_ART.md", "locator": "Sec 1B lines 104-105 ('We activated each single neuron, one at a time, through two-photon stimulation... recording the calcium activity of the population')"}
+      ]
+    },
+    {
+      "id": "CLM-RANDI-ANATOMY-FUNCTION-POOR",
+      "statement": "A central MEASURED finding: there is 'fairly poor agreement between anatomy-based model predictions and our measurements' (R^2<0) - neurons predicted by the wiring diagram to show minimal response often showed large calcium responses. The functional signal lives in FUNCTIONAL, not anatomical, connectivity. This is the empirical prior behind OBRI's convergent C. elegans negatives (the anatomical connectome alone predicts measured function poorly).",
+      "publication_id": "10.1038/s41586-023-06683-4",
+      "provenance_type": "MEASURED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "sources": [
+        {"path": "PMC10632145", "locator": "Results 'Functional measurements differ from anatomy' (poor anatomy-vs-function agreement, R^2<0)"},
+        {"path": "experiments/EXP-SNSR/SNSR_PRIOR_ART.md", "locator": "Sec 1B lines 110-113 ('fairly poor agreement between anatomy-based model predictions and our measurements')"}
+      ]
+    },
+    {
+      "id": "CLM-RANDI-EXTRASYNAPTIC",
+      "statement": "Extrasynaptic signalling (dense-core-vesicle / neuropeptide release; probed via the unc-31 mutant) also drives measured neural dynamics, with 53 candidate purely-extrasynaptic functional pairs. The authors explicitly state the signal-propagation map 'provides a lower bound on the number of functional connections' - i.e. measured function exceeds what the chemical/electrical wiring diagram contains.",
+      "publication_id": "10.1038/s41586-023-06683-4",
+      "provenance_type": "MEASURED",
+      "evidence_class": "causal",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC10632145", "locator": "Results 'Extrasynaptic signalling also drives neural dynamics' (unc-31; 53 candidate extrasynaptic pairs; 'lower bound on the number of functional connections')"},
+        {"path": "experiments/EXP-SNSR/SNSR_PRIOR_ART.md", "locator": "Sec 1B line 111 (extrasynaptic explains discrepancies; map is a lower bound)"}
+      ]
+    },
+    {
+      "id": "CLM-RANDI-KERNELS",
+      "statement": "The 'signal propagation' model layer is a set of TEMPORAL RESPONSE KERNELS (parametrized as convolutions of decaying exponentials; pumpprobe ExponentialConvolution) FIT to the measured per-pair calcium transients. Randi reports kernel-based simulations predict spontaneous activity better than the anatomical connectome does. This kernel model is a MODEL-DERIVED inference layer on top of the measured dF/F responses, NOT an additional measurement.",
+      "publication_id": "10.1038/s41586-023-06683-4",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC10632145", "locator": "Methods 'Fitting kernels' (k(t) = convolutions of decaying exponentials)"},
+        {"path": "experiments/EXP-SNSR/SNSR_PRIOR_ART.md", "locator": "Sec 1B line 111 (kernel simulations better predict spontaneous activity than anatomy); pumpprobe Funatlas/Fconn/ExponentialConvolution"}
+      ]
+    },
+    {
+      "id": "CLM-RANDI-STIM-ONLY-NO-SILENCING",
+      "statement": "METHODOLOGICAL LIMIT (the 'W3 wall'): the only causal perturbation in the atlas is EXCITATORY single-neuron activation, delivered one-at-a-time, with NO silencing/inhibition of intermediate nodes. Consequently a measured A->C response CANNOT be decomposed into a direct/extrasynaptic path vs a through-the-wired 2-hop path A->B->C. This is exactly the gap OBRI's EXP-CAUSAL2HOP proposal targets (by proposing to add a soma-targeted inhibitory opsin to silence the intermediate node), and it bounds every atlas-derived positive to a first-hop prediction.",
+      "publication_id": "10.1038/s41586-023-06683-4",
+      "provenance_type": "MEASURED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "sources": [
+        {"path": "PMC10632145", "locator": "Discussion (optogenetic ACTIVATION only; no inhibitory manipulation)"},
+        {"path": "experiments/EXP-WORM/OPEN_DATA_EXPERIMENT_SEARCH.md", "locator": "lines 36-38 (W3 - stimulation-only, no silencing; no systematic whole-brain inhibitory perturbation)"},
+        {"path": "experiments/EXP-CAUSAL2HOP/PROPOSAL.md", "locator": "Sec 1 lines 22-26 ('single-neuron stimulation one-at-a-time with no silencing... cannot be decomposed')"}
+      ]
+    },
+    {
+      "id": "CLM-RANDI-MEASURED-VS-INFERRED",
+      "statement": "DEPENDENCY-TRACE (measured vs inferred): in the Randi atlas the MEASURED facts are (i) the stimulated-neuron identity, (ii) the NeuroPAL neuron identity on both ends, and (iii) the dF/F calcium response (amplitude + temporal kernel). The INFERRED / model-derived layer is the functional edge weights/kernels, and the monosynaptic-vs-polysynaptic attribution, the sign, and the causal ROUTE of any A->C response - none of which are measured (they are W3-walled). OBRI tags this distinction uniformly as [MEASURED] identity/responses vs [INFERRED] functional weights/kernels.",
+      "publication_id": "10.1038/s41586-023-06683-4",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "in_review",
+      "maturity": "awaiting_review",
+      "polarity": "unknown",
+      "sources": [
+        {"path": "experiments/EXP-SNSR/EXP-SNSR-01_RESULT.md", "locator": "line 5 ([MEASURED]: connectome topology, NeuroPAL identity, dF/F responses, stim identity; [INFERRED]: functional edge weights/kernels)"},
+        {"path": "experiments/EXP-SNSR/CELEGANS_ASSESSMENT.md", "locator": "Sec (a) lines 36-45 (every trial is an interventional pair: stimulated identified neuron -> calcium response of every other identified neuron)"}
+      ]
+    },
+    {
+      "id": "CLM-RANDI-IMMOBILIZED-CALCIUM",
+      "statement": "SCOPE/limitations OBRI inherits (the W1/W2 walls): the readout is CALCIUM (nuclear GCaMP6s, ~1-1.7 s effective resolution) not spikes, so sub-second kinetics are filtered; animals are immobilized-but-awake; and the atlas is pooled ACROSS animals by neuron identity, so an atlas entry is not a reconstruction of any single individual. Absolute single-trial dynamics are bounded accordingly.",
+      "publication_id": "10.1038/s41586-023-06683-4",
+      "provenance_type": "MEASURED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "sources": [
+        {"path": "PMC10632145", "locator": "Results 'Population imaging and single-cell activation' (immobilized-but-awake; nuclear GCaMP6s); Methods"},
+        {"path": "experiments/EXP-WORM/OPEN_DATA_EXPERIMENT_SEARCH.md", "locator": "lines 31-35 (W1 calcium ~1-1.7 s filters sub-second kinetics; W2 across-animal pooling != reconstructed individual)"}
+      ]
+    },
+    {
+      "id": "CLM-RANDI-CREAMER-LDS",
+      "statement": "A connectome-constrained latent LINEAR DYNAMICAL SYSTEM (Creamer, Leifer & Pillow; bioRxiv PREPRINT, NOT peer-reviewed) is fit on the same Randi atlas data: x_i^t = w_i^T x^(t-1) + h_i u_i^t + eps, with weights forced to zero for pairs lacking an electrical/chemical synapse (only ~9.4% of possible pairwise connections are non-zero), EM-constrained + Kalman smoother. OBRI reproduced it (STAM relative-corr 0.81 vs paper 0.92 - a ceiling-normalization mismatch; masked held-neuron AVER reconstruction 0.9203 EXACT; shuffled 0.23; a fully-connected variant 'no better'). This is a MODEL-DERIVED inference layer on the measured atlas, and its multi-hop evidence is an in-model decomposition, NOT a held-out hop-stratified test.",
+      "publication_id": "10.1101/2024.09.22.614271",
+      "provenance_type": "MODEL-PREDICTED",
+      "evidence_class": "synthetic_validation",
+      "review_status": "not_reviewed",
+      "maturity": "preliminary",
+      "polarity": "positive",
+      "sources": [
+        {"path": "experiments/EXP-SNSR/SNSR_PRIOR_ART.md", "locator": "Sec 1A lines 63-96 (connectome-constrained latent LDS; weights zero without synapse; ~9.4% of pairs)"},
+        {"path": "experiments/EXP-SNSR/CREAMER_LDS_REPRO.md", "locator": "Sec 3 (STAM 0.81 vs 0.92; AVER held-neuron 0.9203 exact; shuffled 0.23; fully-connected no better)"}
+      ]
+    },
+    {
+      "id": "CLM-RANDI-OBRI-SNSR01",
+      "statement": "OBRI EXP-SNSR-01 (built on DANDI:001075) is the first C. elegans twin in the series to beat a stimulus-only baseline on WITHHELD stimulated identities: amplitude Spearman 0.1515 vs 0.1291 (delta=+0.0225, CI [0.0050, 0.0405], n=29). The gain is driven by a SHALLOW FIRST-HOP structure->function correction (alpha=0.3), NOT deep propagation; the wiring-specific contribution is only ~0.01. Bounded positive; prediction != reconstruction (no biological wiring / single-synapse weights / memory / identity recovered).",
+      "experiment_id": "EXP-SNSR-01",
+      "publication_id": "10.1038/s41586-023-06683-4",
+      "provenance_type": "MEASURED",
+      "evidence_class": "held_out_biological_prediction",
+      "review_status": "in_review",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "experiments/EXP-SNSR/EXP-SNSR-01_RESULT.md", "locator": "headline + lines 8-30 (0.1515 vs 0.1291; CI [0.0050,0.0405]; first-hop correction)", "commit_hash": "358de19"}
+      ]
+    },
+    {
+      "id": "CLM-RANDI-OBRI-SNSR02",
+      "statement": "OBRI EXP-SNSR-02 bounds SNSR-01 to the first hop: on the >=2-hop (DEEP) stratum the twin is 0.1381 vs stimulus-only 0.1285 (delta_DEEP=+0.0095, CI [-0.0074, +0.0279] - INCLUDES 0); the explicit-2-hop term beta is selected at 0.0 and D3+ flips slightly negative. PRIMARY_GO_beyond_first_hop=False. SNSR-01's aggregate significance came from pooling high-ranked ~9% first-hop targets. OBRI did NOT establish connectome signal-propagation beyond the first hop in this atlas.",
+      "experiment_id": "EXP-SNSR-02",
+      "publication_id": "10.1038/s41586-023-06683-4",
+      "provenance_type": "MEASURED",
+      "evidence_class": "held_out_biological_prediction",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "sources": [
+        {"path": "experiments/EXP-SNSR/EXP-SNSR-02_RESULT.md", "locator": "headline + lines 10-18 (delta_DEEP CI includes 0; beta=0; PRIMARY_GO_beyond_first_hop False)", "commit_hash": "1bb77ab"}
+      ]
+    },
+    {
+      "id": "CLM-RANDI-OBRI-CELEGANS01",
+      "statement": "OBRI EXP-CELEGANS01 falsified a linear anatomy twin P=(I-alpha A)^-1 - I on DANDI:001075: held-identity amplitude 0.074 was BELOW the stimulus-only baseline 0.129 (n=29; CI grazes 0; it beats a 60-draw degree-null 0/60, p~0.016). It also reproduces Randi's measured anatomy<->function Spearman ~0.039. A bounded NEGATIVE that converges with Randi's own 'anatomy predicts function poorly' finding.",
+      "experiment_id": "EXP-CELEGANS01",
+      "publication_id": "10.1038/s41586-023-06683-4",
+      "provenance_type": "MEASURED",
+      "evidence_class": "held_out_biological_prediction",
+      "review_status": "in_review",
+      "maturity": "awaiting_review",
+      "polarity": "negative",
+      "sources": [
+        {"path": "experiments/EXP-SNSR/CELEGANS_ASSESSMENT.md", "locator": "linear anatomy twin falsified; held-identity 0.074 < stimulus-only 0.129; Randi anatomy<->function Spearman ~0.039"},
+        {"path": "ledger/data/experiments.json", "locator": "EXP-CELEGANS01 entry (verdict negative; code_revision)"}
+      ]
+    },
+    {
+      "id": "CLM-DISCREP-SILENCING-VS-OBRI",
+      "statement": "DISCREPANCY/EXTENSION vs OBRI: Randi's atlas is stimulation-only (no silencing; the W3 wall). OBRI's EXP-CAUSAL2HOP PROPOSES to break W3 by reusing the Leifer 2P-opto + whole-brain GCaMP + NeuroPAL rig and ADDING a soma-targeted inhibitory opsin (stGtACR2, Mahn et al. 2018) to silence an intermediate neuron B, enabling a same-animal causal 2-hop dissection. This silencing arm is a NOT-YET-DEMONSTRATED capability behind a HARD efficacy+sign pilot gate (GtACR Cl- reversal is unresolved in small graded neurons and could invert sign/efficacy). No new data, no outreach, no verdict.",
+      "publication_id": "10.1038/s41586-023-06683-4",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "in_review",
+      "maturity": "awaiting_review",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "experiments/EXP-CAUSAL2HOP/PROPOSAL.md", "locator": "Sec 2 lines 29-31 (add soma-targeted inhibitory opsin stGtACR2 to silence intermediate node B)"},
+        {"path": "experiments/EXP-CAUSAL2HOP/REVIEW_v3.md", "locator": "line 46 (silencing arm behind hard efficacy+sign pilot gate; GtACR Cl- reversal unresolved)"}
+      ]
+    },
+    {
+      "id": "CLM-DISCREP-SIGN-VS-OBRI-RANDI",
+      "statement": "DISCREPANCY vs OBRI: the Randi atlas does NOT assign per-edge excitatory/inhibitory SIGN (it measures dF/F response magnitude/kernel; sign and mono-vs-poly are not measured, W3-walled). OBRI adds a receptor-grounded POSTSYNAPTIC sign table (Fenyves 2020 x CeNGEN expression) which flips 429 of 3709 edges (11.57%), dominated by glutamate->GluCl inhibition that a crude presynaptic 'GABA=-1 else +1' hack cannot represent. The receptor-grounded sign is INFERRED (expression + rule), not MEASURED - and is the controlled quantity in the running (gated) EXP-WORM-RECEPTORSIGN held-out test.",
+      "publication_id": "10.1038/s41586-023-06683-4",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "in_review",
+      "maturity": "awaiting_review",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "experiments/EXP-WORM/RECEPTOR_SIGN_TABLE_BUILD.md", "locator": "Sec 3 lines 54-63 (Fenyves x CeNGEN; 429/3709 edges flip = 11.57%; glutamate->GluCl inhibition)"},
+        {"path": "experiments/EXP-WORM/FUNCTIONAL_MEASUREMENT_INVENTORY.md", "locator": "Sec 2 line 51 (crude presyn GABA=-1 else +1 sign hack it replaces)"}
+      ]
+    },
+    {
+      "id": "CLM-DISCREP-HELDOUT-HYGIENE",
+      "statement": "DISCREPANCY-guard vs OBRI: the three works generalize along DIFFERENT held-out axes and must not be conflated. Randi holds nothing out (it is a measured atlas). Creamer's LDS holds out whole ANIMALS (80 train / 30 test). OBRI's SNSR twins hold out stimulated neuron IDENTITIES and stratify accuracy by HOP distance (strictly harder, a different generalization axis). A score under one axis is not comparable head-to-head with a score under another.",
+      "publication_id": "10.1038/s41586-023-06683-4",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "experiments/EXP-SNSR/SNSR_PRIOR_ART.md", "locator": "Sec 2 lines 142-168 (held-out axis table: Creamer holds animals; OBRI holds stimulated identities + hop-stratified; Randi holds nothing)"}
+      ]
+    },
+    {
+      "id": "CLM-DISCREP-DECODE-NOT-MEMORY",
+      "statement": "PERMANENT OBRI DISTINCTION (binding): predicting held-out calcium responses from the atlas/twin is DECODING/prediction - it is NOT reconstruction of biological wiring or single-synapse weights, and NOT memory or identity. Calcium != spikes; across-animal pooling by identity != the same individual. Any atlas-derived positive (incl. SNSR-01) must be rendered as a bounded held-out prediction under stated assumptions, never as 'synaptic weights recovered/reconstructed'.",
+      "publication_id": "10.1038/s41586-023-06683-4",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "unknown",
+      "sources": [
+        {"path": "experiments/EXP-SNSR/EXP-SNSR-01_RESULT.md", "locator": "lines 26-27 (NOT recovered biological wiring, single-synapse weights, memory, or identity)"},
+        {"path": "experiments/EXP-CAUSAL2HOP/PROPOSAL_v3.md", "locator": "Sec 6 (prediction != reconstruction; necessity != correlation)"}
+      ]
+    }
+  ],
+
+  "relationships": [
+    {"from_type": "claim", "from_id": "CLM-RANDI-CORE-ATLAS", "to_type": "claim", "to_id": "CLM-RANDI-STIM-ONLY-NO-SILENCING", "relation": "depends_on", "evidence_ref": "The atlas IS single-neuron activation one-at-a-time; its causal-route content is bounded by the no-silencing design (W3). Measured foundation of the whole record."},
+    {"from_type": "claim", "from_id": "CLM-RANDI-KERNELS", "to_type": "claim", "to_id": "CLM-RANDI-CORE-ATLAS", "relation": "depends_on", "evidence_ref": "The kernel 'signal propagation' model (MODEL-PREDICTED) is FIT on top of the measured dF/F responses (MEASURED) - an inference layer, not a measurement. Separates measured-fact from model-derived layer."},
+    {"from_type": "claim", "from_id": "CLM-RANDI-CREAMER-LDS", "to_type": "claim", "to_id": "CLM-RANDI-CORE-ATLAS", "relation": "depends_on", "evidence_ref": "The connectome-constrained LDS (MODEL-PREDICTED, a downstream preprint - not Randi's and not peer-reviewed) is trained on the measured atlas; another inference layer above the measurement."},
+    {"from_type": "claim", "from_id": "CLM-RANDI-CREAMER-LDS", "to_type": "publication", "to_id": "10.1101/2024.09.22.614271", "relation": "depends_on", "evidence_ref": "Source of the LDS claim: Creamer/Leifer/Pillow bioRxiv preprint (NOT peer-reviewed) - marked preliminary accordingly."},
+    {"from_type": "claim", "from_id": "CLM-RANDI-CORE-ATLAS", "to_type": "publication", "to_id": "10.1016/j.cell.2020.12.012", "relation": "depends_on", "evidence_ref": "MEASURED neuron identity on both ends of every atlas pair rests on the NeuroPAL multicolor identification atlas (Yemini et al. 2021)."},
+    {"from_type": "claim", "from_id": "CLM-RANDI-ANATOMY-FUNCTION-POOR", "to_type": "experiment", "to_id": "EXP-CELEGANS01", "relation": "supports", "evidence_ref": "OBRI EXP-CELEGANS01 reproduces Randi's measured poor anatomy<->function agreement (Spearman ~0.039); convergent negative."},
+    {"from_type": "claim", "from_id": "CLM-RANDI-ANATOMY-FUNCTION-POOR", "to_type": "experiment", "to_id": "EXP-SNSR-02", "relation": "supports", "evidence_ref": "SNSR-02's beyond-first-hop negative converges with Randi's own anatomy-predicts-function-poorly finding (prior for the honest negative)."},
+    {"from_type": "claim", "from_id": "CLM-RANDI-OBRI-SNSR01", "to_type": "experiment", "to_id": "EXP-SNSR-01", "relation": "depends_on", "evidence_ref": "OBRI-side grounding of the atlas: first twin to beat stimulus-only on withheld identities (first-hop only)."},
+    {"from_type": "claim", "from_id": "CLM-RANDI-OBRI-SNSR01", "to_type": "claim", "to_id": "CLM-RANDI-CORE-ATLAS", "relation": "depends_on", "evidence_ref": "SNSR-01 is scored on the measured Randi atlas (held-out stimulated identities)."},
+    {"from_type": "claim", "from_id": "CLM-RANDI-OBRI-SNSR02", "to_type": "experiment", "to_id": "EXP-SNSR-02", "relation": "depends_on", "evidence_ref": "OBRI-side bound: no wiring-specific advantage beyond the first hop (delta_DEEP CI includes 0)."},
+    {"from_type": "claim", "from_id": "CLM-RANDI-OBRI-SNSR02", "to_type": "claim", "to_id": "CLM-RANDI-OBRI-SNSR01", "relation": "depends_on", "evidence_ref": "SNSR-02 is the beyond-first-hop follow-up that BOUNDS SNSR-01 to a first-hop correction (its aggregate gain came from pooling first-hop targets)."},
+    {"from_type": "claim", "from_id": "CLM-RANDI-OBRI-CELEGANS01", "to_type": "experiment", "to_id": "EXP-CELEGANS01", "relation": "depends_on", "evidence_ref": "OBRI-side falsification of the linear anatomy twin on DANDI:001075 (held-identity 0.074 < stimulus-only 0.129)."},
+    {"from_type": "claim", "from_id": "CLM-DISCREP-SILENCING-VS-OBRI", "to_type": "claim", "to_id": "CLM-RANDI-STIM-ONLY-NO-SILENCING", "relation": "depends_on", "evidence_ref": "The CAUSAL2HOP silencing proposal exists precisely to address Randi's no-silencing W3 wall (the decomposition gap)."},
+    {"from_type": "claim", "from_id": "CLM-DISCREP-SILENCING-VS-OBRI", "to_type": "experiment", "to_id": "EXP-CAUSAL2HOP", "relation": "depends_on", "evidence_ref": "EXP-CAUSAL2HOP is the OBRI proposal (no verdict, no new data) that would break W3 via a gated silencing arm."},
+    {"from_type": "claim", "from_id": "CLM-DISCREP-SILENCING-VS-OBRI", "to_type": "publication", "to_id": "10.1038/s41467-018-06511-8", "relation": "depends_on", "evidence_ref": "The not-yet-demonstrated silencing capability is the stGtACR2 soma-targeted inhibitory opsin (Mahn et al. 2018); efficacy+sign unproven on the worm rig."},
+    {"from_type": "claim", "from_id": "CLM-RANDI-STIM-ONLY-NO-SILENCING", "to_type": "experiment", "to_id": "EXP-CAUSAL2HOP", "relation": "supports", "evidence_ref": "Randi's no-silencing design is the measured motivation for the EXP-CAUSAL2HOP same-animal causal 2-hop dissection."},
+    {"from_type": "claim", "from_id": "CLM-DISCREP-SIGN-VS-OBRI-RANDI", "to_type": "publication", "to_id": "10.1371/journal.pcbi.1007974", "relation": "depends_on", "evidence_ref": "OBRI's receptor-grounded postsynaptic sign (INFERRED from expression+rule) rests on Fenyves 2020 x CeNGEN - the source at the bottom of the sign trace, distinct from Randi's magnitude-only measurements."},
+    {"from_type": "claim", "from_id": "CLM-DISCREP-SIGN-VS-OBRI-RANDI", "to_type": "experiment", "to_id": "EXP-WORM-RECEPTORSIGN", "relation": "depends_on", "evidence_ref": "The receptor-grounded sign is the controlled quantity in the running (gated, no-verdict) EXP-WORM-RECEPTORSIGN held-out test; held-out data must not be unlocked."}
+  ]
+}

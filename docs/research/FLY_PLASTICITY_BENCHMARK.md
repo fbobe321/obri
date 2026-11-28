@@ -11,7 +11,7 @@
 
 All landed experiment code is reused **READ-ONLY**: `experiments/EXP-PL01/baseline.py`,
 `experiments/EXP-PL02/run_pl02.py`, `experiments/EXP-PL03/{synapse_ppr.py,run_pl03.py}`,
-`experiments/EXP-PL05/run_pl05.py`, `obri/circuits/plastic_synapse.py`. None is edited.
+`experiments/EXP-PL05/run_pl05.py`, `projectv/circuits/plastic_synapse.py`. None is edited.
 Family module: `obri_rc/tasks_fly_plasticity.py`. Runner: this directory's
 `run_fly_plasticity_benchmark.py` → `fly_plasticity_scorecard.json` + `manifest.json`.
 

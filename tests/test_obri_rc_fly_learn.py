@@ -16,7 +16,7 @@ from obri_rc.leakage import check_no_param_leakage
 from obri_rc.tasks_fly_learn import (FLY16_REFERENCE, FlyLearningTask,
                                      MBLearningReconstructor, NonPlasticOutputPredictor,
                                      ReferenceMBLearner, make_synthetic_mb_circuit)
-from obri.circuits.mushroom_body import CACHE
+from projectv.circuits.mushroom_body import CACHE
 
 
 def _syn_task(seed=0):

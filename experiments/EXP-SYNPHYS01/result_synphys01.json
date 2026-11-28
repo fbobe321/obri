@@ -1,0 +1,228 @@
+{
+  "experiment": "EXP-SYNPHYS01",
+  "title": "Measured functional synaptic physiology vs anatomical+molecular proxies for explaining synaptic FUNCTION (Allen Synaptic Physiology)",
+  "seed": 0,
+  "runtime_sec": 48.4,
+  "data": {
+    "source": "Allen Institute Synaptic Physiology, synphys_r2.1_small.sqlite",
+    "license": "CC-BY; Allen Institute Terms of Use (citation required)",
+    "citations": [
+      "Campagnola et al. 2022, Science, 10.1126/science.abj5861",
+      "Seeman et al. 2018, eLife, 10.7554/eLife.37349"
+    ],
+    "local_path_gitignored": ".research_data/synphys/synphys_r2.1_small.sqlite",
+    "committed_to_git": false
+  },
+  "suitability_counts": {
+    "pair_total": 123506,
+    "synapse_total": 3297,
+    "synapse_psp_nonnull": 2099,
+    "dynamics_total": 3287,
+    "cre_type_subclasses": 23,
+    "clean_analysis_set": 2081,
+    "clean_experiments": 1047,
+    "experiments_all_synapses": 1410
+  },
+  "design": {
+    "question": "Does MEASURED functional synaptic physiology explain synaptic FUNCTION better than ANATOMICAL + MOLECULAR (cell-type) proxies alone?",
+    "target_FUNCTION": "log10(|psp_amplitude|); AGGREGATE paired-connection strength (possibly multi-contact) - NOT an individual synapse weight.",
+    "leakage_control": "5-fold CV grouped by experiment_id; vocab/scaler/pair-means on TRAIN only.",
+    "models": {
+      "B0": "grand mean (train)",
+      "B1": "cell-type-pair mean (pre_cre x post_cre), train-computed [published-style proxy]",
+      "B2": "ridge on anatomy+type proxies (cre one-hot, synapse_type, distances, target_layer, depth)",
+      "M1": "B2 + MEASURED physiology (paired_pulse_ratio_50hz, stp_induction_50hz, latency)",
+      "M1_psc_ref": "B2 + log10|psc_amplitude| : UPPER-REFERENCE (psc ~ redundant measure of psp)"
+    },
+    "primary_metric": "held-out R2 (+ Spearman) on pooled OOF preds; experiment-level bootstrap 95% CI",
+    "falsification": {
+      "a_proxies_suffice": "B1/B2 explain most variance AND M1 adds nothing CI-separated",
+      "b_measured_adds": "large residual remains AND/OR M1 beats B2 CI-separated"
+    }
+  },
+  "FUNCTION": {
+    "n_modeled": 2078,
+    "n_dropped_zero_amp": 3,
+    "n_experiments": 1047,
+    "target": "log10(abs(psp_amplitude))",
+    "var_logpsp": 0.5637065148928329,
+    "models": {
+      "B0": {
+        "r2": -0.001073332817262962,
+        "spearman": -0.05511498760505324,
+        "r2_ci95": [
+          -0.0042813995997548985,
+          -0.00022998809680726008
+        ],
+        "spearman_ci95": [
+          -0.102591009262704,
+          -0.004811271038495153
+        ]
+      },
+      "B1": {
+        "r2": 0.0750001891407861,
+        "spearman": 0.30517814498964585,
+        "r2_ci95": [
+          0.030296518505132347,
+          0.11074059891896083
+        ],
+        "spearman_ci95": [
+          0.26300415135329197,
+          0.34917244156566374
+        ]
+      },
+      "B2": {
+        "r2": -0.08735411963003914,
+        "spearman": 0.32401404436458475,
+        "r2_ci95": [
+          -0.4970935629202221,
+          0.08863516890106185
+        ],
+        "spearman_ci95": [
+          0.2848616140180515,
+          0.3638729042291456
+        ]
+      },
+      "M1": {
+        "r2": -0.017240161285363875,
+        "spearman": 0.5715891716490419,
+        "r2_ci95": [
+          -0.3853419508958714,
+          0.18321817524835252
+        ],
+        "spearman_ci95": [
+          0.5392689649600585,
+          0.6026576604884257
+        ]
+      },
+      "M1_psc_ref": {
+        "r2": -0.04746752069667903,
+        "spearman": 0.4713327636499042,
+        "r2_ci95": [
+          -0.4337747375738644,
+          0.13295753968957913
+        ],
+        "spearman_ci95": [
+          0.43558031016601034,
+          0.5068701881997529
+        ]
+      }
+    },
+    "measured_vs_proxy": {
+      "M1_minus_B2": {
+        "mean": 0.0673159839502356,
+        "ci95": [
+          -0.2952706108035566,
+          0.4263736468856963
+        ],
+        "ci_excludes_zero": false
+      },
+      "M1_minus_B1": {
+        "mean": -0.09153748928141062,
+        "ci95": [
+          -0.43753153206310513,
+          0.1175722037352364
+        ],
+        "ci_excludes_zero": false
+      },
+      "M1_psc_minus_B2": {
+        "mean": 0.04093972365734121,
+        "ci95": [
+          0.019354483859267357,
+          0.07110292553245044
+        ],
+        "ci_excludes_zero": true
+      }
+    },
+    "measured_vs_proxy_spearman": {
+      "M1_minus_B2": {
+        "mean": 0.24738361710115714,
+        "ci95": [
+          0.21551816824266018,
+          0.28205792021160164
+        ],
+        "ci_excludes_zero": true
+      },
+      "M1_minus_B1": {
+        "mean": 0.26612093155891975,
+        "ci95": [
+          0.2253902257396489,
+          0.3052203158429823
+        ],
+        "ci_excludes_zero": true
+      }
+    },
+    "residual_variance_beyond_proxies": {
+      "note": "held-out residual var of log10|psp| not explained by the proxy baseline = the (upper bound on the) irreducible measured-function component at this grouping.",
+      "B2_residual_var": 0.6129486012310138,
+      "B2_residual_frac": 1.0873541196300391,
+      "B1_residual_var": 0.5214284196559771,
+      "B1_residual_frac": 0.9249998108592139,
+      "M1_additional_frac_explained_over_B2": 0.07011395834467526
+    },
+    "chosen_alpha_per_fold": {
+      "B2": [
+        100.0,
+        100.0,
+        100.0,
+        30.0,
+        100.0
+      ],
+      "M1": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "M1_psc_ref": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ]
+    }
+  },
+  "STRUCTURE": {
+    "n_pairs": 93378,
+    "n_connected": 3273,
+    "base_connection_rate": 0.035051082696138276,
+    "n_experiments": 3266,
+    "model": "logistic(has_synapse ~ cell_type_pair_connprob + distance), experiment-grouped 5-fold",
+    "auc": 0.7089263310331856,
+    "auc_ci95": [
+      0.6939463317125367,
+      0.723308107487468
+    ],
+    "auc_distance_only": 0.6510954129575515,
+    "auc_celltypepair_only": 0.7083904352143194
+  },
+  "NOT_ADDRESSABLE": [
+    "Persistent individual state across time: this is a cortical-slice, connected-pair snapshot under standardized conditions; it cannot speak to whether an individual's synaptic state persists or is recoverable across time.",
+    "Whole-individual reconstruction / memory / identity: out of scope - a mechanism result only.",
+    "Single-synapse weight: psp_amplitude is the aggregate paired-connection strength."
+  ],
+  "verdict": {
+    "summary": "A LARGE residual remains: the strongest cell-type/anatomy proxy explains only ~7.5% of held-out log|psp| variance, so ~92% of connection-strength variation is NOT captured by proxies (falsification prong b). Measured STP/latency improves held-out RANK (Spearman) prediction over proxies, CI-separated, though the R^2 (magnitude) gain is not CI-separated.",
+    "best_proxy_explains_frac_of_function": 0.075,
+    "cell_type_pair_mean_B1_frac": 0.075,
+    "proxy_ridge_B2_frac": -0.0874,
+    "residual_function_frac_beyond_best_proxy": 0.925,
+    "measured_beats_proxies_R2_CI_separated": false,
+    "measured_beats_proxies_Spearman_CI_separated": true,
+    "structure_connection_prob_auc": 0.7089,
+    "interpretation": "STRUCTURE (who connects): cell-type-pair + distance predict connection probability at AUC=0.709 - proxies capture structure moderately well. FUNCTION (how strong): the strongest cell-type/anatomy proxy explains only ~7.5% of held-out log|psp| variance; a residual of ~92% remains. Measured connection property != synaptic weight; slice mechanism result, not whole-individual reconstruction; persistent individual state across time NOT addressable.",
+    "residual_includes_noise_note": "The ~92% residual is an UPPER BOUND on variance 'not captured by proxies'; it also contains measurement + biological trial-to-trial noise, so the recoverable connection-specific signal is strictly <92%. The CI-separated Spearman improvement from measured STP/latency is the evidence that SOME of the residual is real, recoverable structured signal (not all noise).",
+    "negative_R2_caveat": "Ridge negative held-out R2 with positive Spearman: the B1-interaction-vs-B2-additive half of the explanation is supported; the 'cross-experiment magnitude batch-effect offset' half is PLAUSIBLE but NOT demonstrated (within-experiment demeaning did not recover positive R2). The magnitude-null conclusion survives regardless of cause.",
+    "dissociation_caveat": "The Structure/Function dissociation is QUALITATIVE: Structure is scored by AUC (binary connectivity) and Function by R2 (continuous strength) -- not a like-for-like metric comparison."
+  },
+  "review": {
+    "independent_review": {
+      "doc": "docs/research/SYNPHYS01_REVIEW.md",
+      "findings": "experiments/EXP-SYNPHYS01_REVIEW/findings.json",
+      "commit": "f57ccb1",
+      "verdict": "MIXED RESULT STANDS; dissociation real; rank-improvement robust + leakage-free (reviewer reproduced all headline numbers to full precision from the DB; confirmed M1 features lift rank not magnitude = real biology not circular; psc correctly excluded). 0 BLOCKER/0 MAJOR; 4 MINOR integrated."
+    }
+  }
+}

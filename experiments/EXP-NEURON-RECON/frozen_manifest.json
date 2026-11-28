@@ -1,0 +1,201 @@
+{
+  "generated": "2026-11-27",
+  "cells": {
+    "488386504": {
+      "passive_fit_LS_neg": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "splitA": {
+        "fit_LS_le150": [
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          44,
+          45,
+          46,
+          47
+        ],
+        "predict_LS_ge190": [
+          38,
+          39,
+          40,
+          41,
+          42
+        ],
+        "gap_excluded": [
+          37,
+          43
+        ],
+        "mde_repeats_150pA": [
+          36,
+          44,
+          45,
+          46,
+          47
+        ]
+      },
+      "splitB": {
+        "fit_LS_all": [
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          44,
+          45,
+          46,
+          47
+        ],
+        "predict_Ramp": [
+          4,
+          5,
+          6
+        ],
+        "mde_repeats_Ramp": [
+          4,
+          5,
+          6
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          50,
+          52,
+          54
+        ],
+        "predict_Noise2": [
+          49,
+          51,
+          53,
+          55
+        ],
+        "mde_repeats_Noise2": [
+          49,
+          51,
+          53,
+          55
+        ]
+      }
+    },
+    "531526539": {
+      "passive_fit_LS_neg": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "splitA": {
+        "fit_LS_le150": [
+          37,
+          38,
+          40,
+          41,
+          42,
+          43,
+          44
+        ],
+        "predict_LS_ge190": [
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52
+        ],
+        "gap_excluded": [
+          45,
+          53,
+          54,
+          55,
+          56
+        ],
+        "mde_repeats_170pA": [
+          45,
+          53,
+          54,
+          55,
+          56
+        ],
+        "note": "fit set <=150 pA is entirely SUBTHRESHOLD (rheobase~170 pA); Split-A spiking is underdetermined by construction for this cell. 170 pA repeats show run-down (3,1,1,1,0) -> degraded ceiling."
+      },
+      "splitB": {
+        "fit_LS_all": [
+          37,
+          38,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52
+        ],
+        "predict_Ramp": [
+          4,
+          5,
+          6
+        ],
+        "mde_repeats_Ramp": [
+          4,
+          5,
+          6
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          57,
+          61
+        ],
+        "predict_Noise2": [
+          58,
+          60,
+          62
+        ],
+        "mde_repeats_Noise2": [
+          58,
+          60,
+          62
+        ]
+      }
+    }
+  },
+  "frozen_constants": {
+    "spike_detection_threshold_mV": -20.0,
+    "spike_refractory_ms": 2.0,
+    "model_reset_threshold_VPEAK_mV": 0.0,
+    "gamma_delta_ms": 3.0,
+    "fit_decimation_dt_ms": 0.2,
+    "score_decimation_dt_ms": 0.1,
+    "normalization_note": "All passive constants (C,gL,EL,Rin,tau) are fit from the fit-split HYPERPOLARIZING subthreshold Long-Square steps ONLY; no held-out sweep enters fit/selection/normalization. Spike threshold and \u0393 window are fixed a priori (not tuned on held data).",
+    "population_template": "Identical pipeline/fit-budget/observation model; only donor-cell AdEx params differ (531->488 and 488->531).",
+    "suprathreshold_Vm": "NOT a pass/fail channel (M2 ceiling). Primary=spike-timing \u0393; Vm RMSE only on subthreshold/between-spike segments."
+  }
+}

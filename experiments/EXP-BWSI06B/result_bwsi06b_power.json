@@ -1,0 +1,437 @@
+{
+  "experiment": "EXP-BWSI06B",
+  "title": "Release-signature recoverability: in-silico power pre-test of the preserved-signature -> living-Pr recovery statistic on LABELED synthetic data",
+  "evidence_level": "synthetic_validation (method validation)",
+  "e3_biological": "not_evaluable",
+  "question_A_status": "data_blocked",
+  "claim_guard": "Frames the OPEN question. Proves NEITHER that real release probability IS recoverable NOR that it is NOT. ALL effect sizes (a, rho_pq, b_cross, sigma, f) are ASSUMED and flagged -- no biological effect size is asserted as known. The statistic is under test, NOT re-tuned. Both truths fed (honest FPR). No external data; no mind-upload claim.",
+  "recovery_statistic": {
+    "design": "Multivariate OLS of withheld living Pr on preserved candidate signatures + postsynaptic factor q, fit on a TRAIN split, scored on a DISJOINT TEST split by held-out partial Spearman rho(pred, Pr | q). Must beat a population-average baseline (rho=0) and an anatomy-only baseline (AZ area + q only). Mirrors PL17/PL16/HUM10 method-validation discipline.",
+    "decision_rule": "reject the null (signatures carry no recoverable Pr info) iff the held-out statistic exceeds tau = 0.95 quantile of the statistic under the NULL (m=0). Nominal one-sided FPR = 0.05 by construction.",
+    "leakage_guards": "disjoint train/test synapses; postsynaptic factor controlled in both regression and scoring; tau calibrated on independent null draws; decoy signatures (track size, not Pr) included."
+  },
+  "assumptions_FLAGGED": {
+    "a_partial_effect": "ASSUMED signature<->Pr partial correlation (beyond postsynaptic factor), BEFORE preservation. The real value is UNKNOWN -- it is exactly what BWSI-06 would measure.",
+    "f_preservation_survival": "ASSUMED fraction of signature variance surviving fixation/cryo. Anchored to BWSI-05's finding that identity/count survive (high f) but transient release state does not (low f); the true f per signature is UNKNOWN.",
+    "sigma_measurement_noise": "ASSUMED per-signature measurement noise (SDS-FRL / array tomography / cryo-EM imprecision).",
+    "rho_pq_and_b_cross": "ASSUMED anatomical covariation of Pr with the postsynaptic factor and signature size-loading; the confound the partial correlation removes.",
+    "m_planted / K": "3 of 6 candidate signatures carry Pr info; the rest are size-tracking decoys. ASSUMED structure."
+  },
+  "reference_operating_point": {
+    "a": 0.3,
+    "sigma": 0.3,
+    "f": 0.6
+  },
+  "power_surface_assumed_effect_x_N": {
+    "a=0.1,N=50": {
+      "power": 0.0733,
+      "fpr": 0.0667,
+      "tau": 0.387,
+      "planted_stat_median": 0.0331,
+      "null_stat_median": 0.0134,
+      "full_beats_anatomy_frac": 0.4567,
+      "assumed_partial_effect_a": 0.1,
+      "effective_partial_corr_after_preservation": 0.0742
+    },
+    "a=0.1,N=100": {
+      "power": 0.0967,
+      "fpr": 0.0533,
+      "tau": 0.2806,
+      "planted_stat_median": 0.0477,
+      "null_stat_median": 0.0093,
+      "full_beats_anatomy_frac": 0.5,
+      "assumed_partial_effect_a": 0.1,
+      "effective_partial_corr_after_preservation": 0.0742
+    },
+    "a=0.1,N=200": {
+      "power": 0.1,
+      "fpr": 0.06,
+      "tau": 0.1892,
+      "planted_stat_median": 0.0541,
+      "null_stat_median": 0.0115,
+      "full_beats_anatomy_frac": 0.5167,
+      "assumed_partial_effect_a": 0.1,
+      "effective_partial_corr_after_preservation": 0.0742
+    },
+    "a=0.1,N=400": {
+      "power": 0.2733,
+      "fpr": 0.0433,
+      "tau": 0.1377,
+      "planted_stat_median": 0.0909,
+      "null_stat_median": -0.0024,
+      "full_beats_anatomy_frac": 0.59,
+      "assumed_partial_effect_a": 0.1,
+      "effective_partial_corr_after_preservation": 0.0742
+    },
+    "a=0.1,N=800": {
+      "power": 0.4967,
+      "fpr": 0.0567,
+      "tau": 0.0954,
+      "planted_stat_median": 0.095,
+      "null_stat_median": -0.0036,
+      "full_beats_anatomy_frac": 0.6633,
+      "assumed_partial_effect_a": 0.1,
+      "effective_partial_corr_after_preservation": 0.0742
+    },
+    "a=0.2,N=50": {
+      "power": 0.0967,
+      "fpr": 0.0233,
+      "tau": 0.4196,
+      "planted_stat_median": 0.119,
+      "null_stat_median": 0.0116,
+      "full_beats_anatomy_frac": 0.5,
+      "assumed_partial_effect_a": 0.2,
+      "effective_partial_corr_after_preservation": 0.1484
+    },
+    "a=0.2,N=100": {
+      "power": 0.19,
+      "fpr": 0.0433,
+      "tau": 0.285,
+      "planted_stat_median": 0.1454,
+      "null_stat_median": 0.0119,
+      "full_beats_anatomy_frac": 0.5467,
+      "assumed_partial_effect_a": 0.2,
+      "effective_partial_corr_after_preservation": 0.1484
+    },
+    "a=0.2,N=200": {
+      "power": 0.5033,
+      "fpr": 0.0433,
+      "tau": 0.1805,
+      "planted_stat_median": 0.1814,
+      "null_stat_median": 0.0178,
+      "full_beats_anatomy_frac": 0.6267,
+      "assumed_partial_effect_a": 0.2,
+      "effective_partial_corr_after_preservation": 0.1484
+    },
+    "a=0.2,N=400": {
+      "power": 0.81,
+      "fpr": 0.0433,
+      "tau": 0.138,
+      "planted_stat_median": 0.2226,
+      "null_stat_median": 0.0201,
+      "full_beats_anatomy_frac": 0.7667,
+      "assumed_partial_effect_a": 0.2,
+      "effective_partial_corr_after_preservation": 0.1484
+    },
+    "a=0.2,N=800": {
+      "power": 0.9867,
+      "fpr": 0.0567,
+      "tau": 0.1002,
+      "planted_stat_median": 0.224,
+      "null_stat_median": 0.0036,
+      "full_beats_anatomy_frac": 0.8933,
+      "assumed_partial_effect_a": 0.2,
+      "effective_partial_corr_after_preservation": 0.1484
+    },
+    "a=0.3,N=50": {
+      "power": 0.31,
+      "fpr": 0.0767,
+      "tau": 0.3575,
+      "planted_stat_median": 0.2279,
+      "null_stat_median": -0.0285,
+      "full_beats_anatomy_frac": 0.5333,
+      "assumed_partial_effect_a": 0.3,
+      "effective_partial_corr_after_preservation": 0.2226
+    },
+    "a=0.3,N=100": {
+      "power": 0.49,
+      "fpr": 0.1033,
+      "tau": 0.2731,
+      "planted_stat_median": 0.2617,
+      "null_stat_median": 0.0062,
+      "full_beats_anatomy_frac": 0.6333,
+      "assumed_partial_effect_a": 0.3,
+      "effective_partial_corr_after_preservation": 0.2226
+    },
+    "a=0.3,N=200": {
+      "power": 0.8933,
+      "fpr": 0.07,
+      "tau": 0.1786,
+      "planted_stat_median": 0.3081,
+      "null_stat_median": -0.0006,
+      "full_beats_anatomy_frac": 0.7933,
+      "assumed_partial_effect_a": 0.3,
+      "effective_partial_corr_after_preservation": 0.2226
+    },
+    "a=0.3,N=400": {
+      "power": 0.9833,
+      "fpr": 0.0467,
+      "tau": 0.146,
+      "planted_stat_median": 0.3392,
+      "null_stat_median": 0.0046,
+      "full_beats_anatomy_frac": 0.8867,
+      "assumed_partial_effect_a": 0.3,
+      "effective_partial_corr_after_preservation": 0.2226
+    },
+    "a=0.3,N=800": {
+      "power": 1.0,
+      "fpr": 0.07,
+      "tau": 0.0985,
+      "planted_stat_median": 0.3481,
+      "null_stat_median": 0.0092,
+      "full_beats_anatomy_frac": 0.9567,
+      "assumed_partial_effect_a": 0.3,
+      "effective_partial_corr_after_preservation": 0.2226
+    },
+    "a=0.5,N=50": {
+      "power": 0.5467,
+      "fpr": 0.03,
+      "tau": 0.4307,
+      "planted_stat_median": 0.4609,
+      "null_stat_median": 0.0017,
+      "full_beats_anatomy_frac": 0.68,
+      "assumed_partial_effect_a": 0.5,
+      "effective_partial_corr_after_preservation": 0.371
+    },
+    "a=0.5,N=100": {
+      "power": 0.9267,
+      "fpr": 0.0533,
+      "tau": 0.2834,
+      "planted_stat_median": 0.5168,
+      "null_stat_median": -0.0019,
+      "full_beats_anatomy_frac": 0.7933,
+      "assumed_partial_effect_a": 0.5,
+      "effective_partial_corr_after_preservation": 0.371
+    },
+    "a=0.5,N=200": {
+      "power": 1.0,
+      "fpr": 0.09,
+      "tau": 0.1708,
+      "planted_stat_median": 0.5553,
+      "null_stat_median": 0.0079,
+      "full_beats_anatomy_frac": 0.9367,
+      "assumed_partial_effect_a": 0.5,
+      "effective_partial_corr_after_preservation": 0.371
+    },
+    "a=0.5,N=400": {
+      "power": 1.0,
+      "fpr": 0.0467,
+      "tau": 0.1427,
+      "planted_stat_median": 0.5575,
+      "null_stat_median": 0.0096,
+      "full_beats_anatomy_frac": 0.9967,
+      "assumed_partial_effect_a": 0.5,
+      "effective_partial_corr_after_preservation": 0.371
+    },
+    "a=0.5,N=800": {
+      "power": 1.0,
+      "fpr": 0.0333,
+      "tau": 0.1035,
+      "planted_stat_median": 0.5673,
+      "null_stat_median": 0.0044,
+      "full_beats_anatomy_frac": 1.0,
+      "assumed_partial_effect_a": 0.5,
+      "effective_partial_corr_after_preservation": 0.371
+    },
+    "a=0.7,N=50": {
+      "power": 0.94,
+      "fpr": 0.05,
+      "tau": 0.3949,
+      "planted_stat_median": 0.6848,
+      "null_stat_median": 0.0343,
+      "full_beats_anatomy_frac": 0.83,
+      "assumed_partial_effect_a": 0.7,
+      "effective_partial_corr_after_preservation": 0.5194
+    },
+    "a=0.7,N=100": {
+      "power": 1.0,
+      "fpr": 0.0733,
+      "tau": 0.2591,
+      "planted_stat_median": 0.7066,
+      "null_stat_median": 0.0139,
+      "full_beats_anatomy_frac": 0.9067,
+      "assumed_partial_effect_a": 0.7,
+      "effective_partial_corr_after_preservation": 0.5194
+    },
+    "a=0.7,N=200": {
+      "power": 1.0,
+      "fpr": 0.0733,
+      "tau": 0.1795,
+      "planted_stat_median": 0.7202,
+      "null_stat_median": 0.01,
+      "full_beats_anatomy_frac": 0.96,
+      "assumed_partial_effect_a": 0.7,
+      "effective_partial_corr_after_preservation": 0.5194
+    },
+    "a=0.7,N=400": {
+      "power": 1.0,
+      "fpr": 0.03,
+      "tau": 0.142,
+      "planted_stat_median": 0.7337,
+      "null_stat_median": 0.0063,
+      "full_beats_anatomy_frac": 1.0,
+      "assumed_partial_effect_a": 0.7,
+      "effective_partial_corr_after_preservation": 0.5194
+    },
+    "a=0.7,N=800": {
+      "power": 1.0,
+      "fpr": 0.05,
+      "tau": 0.0955,
+      "planted_stat_median": 0.7393,
+      "null_stat_median": 0.0043,
+      "full_beats_anatomy_frac": 1.0,
+      "assumed_partial_effect_a": 0.7,
+      "effective_partial_corr_after_preservation": 0.5194
+    }
+  },
+  "power_vs_preservation_survival_f": {
+    "f=0.1": {
+      "power": 0.1833,
+      "fpr": 0.03,
+      "tau": 0.2062,
+      "planted_stat_median": 0.0896,
+      "null_stat_median": 0.006,
+      "full_beats_anatomy_frac": 0.57,
+      "assumed_partial_effect_a": 0.3,
+      "effective_partial_corr_after_preservation": 0.0909
+    },
+    "f=0.25": {
+      "power": 0.4333,
+      "fpr": 0.05,
+      "tau": 0.1906,
+      "planted_stat_median": 0.1758,
+      "null_stat_median": 0.0014,
+      "full_beats_anatomy_frac": 0.6433,
+      "assumed_partial_effect_a": 0.3,
+      "effective_partial_corr_after_preservation": 0.1437
+    },
+    "f=0.5": {
+      "power": 0.8333,
+      "fpr": 0.0333,
+      "tau": 0.1807,
+      "planted_stat_median": 0.3016,
+      "null_stat_median": 0.0265,
+      "full_beats_anatomy_frac": 0.76,
+      "assumed_partial_effect_a": 0.3,
+      "effective_partial_corr_after_preservation": 0.2032
+    },
+    "f=0.75": {
+      "power": 0.94,
+      "fpr": 0.03,
+      "tau": 0.2113,
+      "planted_stat_median": 0.3818,
+      "null_stat_median": 0.0049,
+      "full_beats_anatomy_frac": 0.8733,
+      "assumed_partial_effect_a": 0.3,
+      "effective_partial_corr_after_preservation": 0.2489
+    },
+    "f=1.0": {
+      "power": 0.9867,
+      "fpr": 0.03,
+      "tau": 0.2062,
+      "planted_stat_median": 0.4373,
+      "null_stat_median": 0.0063,
+      "full_beats_anatomy_frac": 0.8533,
+      "assumed_partial_effect_a": 0.3,
+      "effective_partial_corr_after_preservation": 0.2873
+    }
+  },
+  "power_vs_measurement_noise_sigma": {
+    "sigma=0.1": {
+      "power": 0.8467,
+      "fpr": 0.03,
+      "tau": 0.2097,
+      "planted_stat_median": 0.3322,
+      "null_stat_median": 0.0104,
+      "full_beats_anatomy_frac": 0.7733,
+      "assumed_partial_effect_a": 0.3,
+      "effective_partial_corr_after_preservation": 0.2312
+    },
+    "sigma=0.3": {
+      "power": 0.8633,
+      "fpr": 0.0667,
+      "tau": 0.1904,
+      "planted_stat_median": 0.3236,
+      "null_stat_median": 0.0205,
+      "full_beats_anatomy_frac": 0.7533,
+      "assumed_partial_effect_a": 0.3,
+      "effective_partial_corr_after_preservation": 0.2226
+    },
+    "sigma=0.6": {
+      "power": 0.8167,
+      "fpr": 0.05,
+      "tau": 0.1788,
+      "planted_stat_median": 0.278,
+      "null_stat_median": 0.002,
+      "full_beats_anatomy_frac": 0.7167,
+      "assumed_partial_effect_a": 0.3,
+      "effective_partial_corr_after_preservation": 0.1993
+    },
+    "sigma=1.0": {
+      "power": 0.63,
+      "fpr": 0.05,
+      "tau": 0.1855,
+      "planted_stat_median": 0.224,
+      "null_stat_median": 0.0103,
+      "full_beats_anatomy_frac": 0.7267,
+      "assumed_partial_effect_a": 0.3,
+      "effective_partial_corr_after_preservation": 0.1643
+    },
+    "sigma=1.5": {
+      "power": 0.33,
+      "fpr": 0.0433,
+      "tau": 0.1858,
+      "planted_stat_median": 0.1303,
+      "null_stat_median": -0.0099,
+      "full_beats_anatomy_frac": 0.53,
+      "assumed_partial_effect_a": 0.3,
+      "effective_partial_corr_after_preservation": 0.1289
+    }
+  },
+  "min_N_for_80pct_power_at_reference": {
+    "a=0.1": {
+      "min_N": null,
+      "note": "not reached by N=1200 (hopeless at ref sigma,f)",
+      "power_at_max_N": 0.68
+    },
+    "a=0.2": {
+      "min_N": 600,
+      "power_at_min_N": 0.95,
+      "fpr": 0.0567
+    },
+    "a=0.3": {
+      "min_N": 200,
+      "power_at_min_N": 0.8833,
+      "fpr": 0.05
+    },
+    "a=0.5": {
+      "min_N": 100,
+      "power_at_min_N": 0.9533,
+      "fpr": 0.0633
+    },
+    "a=0.7": {
+      "min_N": 50,
+      "power_at_min_N": 0.9333,
+      "fpr": 0.02
+    }
+  },
+  "feasibility_verdict": {
+    "feasible_cells_power_ge_0.8": [
+      "a=0.2,N=400",
+      "a=0.2,N=800",
+      "a=0.3,N=200",
+      "a=0.3,N=400",
+      "a=0.3,N=800",
+      "a=0.5,N=100",
+      "a=0.5,N=200",
+      "a=0.5,N=400",
+      "a=0.5,N=800",
+      "a=0.7,N=50",
+      "a=0.7,N=100",
+      "a=0.7,N=200",
+      "a=0.7,N=400",
+      "a=0.7,N=800"
+    ],
+    "hopeless_cells_power_lt_0.2": [
+      "a=0.1,N=50",
+      "a=0.1,N=100",
+      "a=0.1,N=200",
+      "a=0.2,N=50",
+      "a=0.2,N=100"
+    ],
+    "reading": "Detection is feasible when the ASSUMED pre-preservation signature partial effect a and the preservation-survival fraction f are large enough that the attenuated effective partial correlation a*sqrt(f)/sqrt(1+sigma^2) stays well above the null at the achievable synapse count N. It is hopeless (power ~ FPR) when a is weak AND/OR f is small (the release signal is scrubbed by preservation) -- which is precisely the biological unknown BWSI-06 must resolve. Whether REAL Pr sits in the feasible or hopeless regime is DATA-BLOCKED."
+  },
+  "B_draws_per_cell": 300,
+  "seed": 20261117,
+  "runtime_s": 38.25
+}

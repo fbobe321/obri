@@ -1,0 +1,10 @@
+{
+ "_comment": "DANDI:000294 (Buccino et al. multimodal single-neuron model fitting; patch-clamp + HD-MEA same-cell; OPEN, CC-BY). 2 assets totaling 18.17GB. Acquire the SMALLER representative asset (sub-3436, 8.05GB) to verify the raw multimodal protocols with h5py; companion FITTED models live in alejoe91/multimodalfitting (Apache-2.0). Raw -> ${OBRI_DATA_DIR}/dandi/000294 (gitignored).",
+ "assets": [
+  {
+   "dandiset": "000294",
+   "path": "sub-3436/sub-3436_ses-20211011T115848_ecephys+icephys.nwb",
+   "size": 8048000000
+  }
+ ]
+}

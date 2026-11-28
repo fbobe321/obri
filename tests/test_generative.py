@@ -1,11 +1,11 @@
 """Tests for the generative neural-dynamics + hemodynamics modules (PRD v1.7)."""
 import numpy as np
 
-from obri.generative.hemodynamics import (
+from projectv.generative.hemodynamics import (
     BalloonParams, balloon_windkessel, canonical_hrf, convolve_bold,
     hrf_gain, integrated_response)
-from obri.generative.neural_mass import WilsonCowanNetwork, WilsonCowanParams
-from obri.generative.spiking import (
+from projectv.generative.neural_mass import WilsonCowanNetwork, WilsonCowanParams
+from projectv.generative.spiking import (
     SpikingPopulationNetwork, build_ei_network)
 
 

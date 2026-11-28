@@ -7,7 +7,7 @@
     "scoring": "score-0.1.0",
     "dataset": {
       "connectome_structure": "FlyWire/Shiu 630 release (2023_03_23 connectivity+completeness)",
-      "plasticity_dynamics": "modeled (obri/circuits/plastic_synapse.py); NOT fit to biology",
+      "plasticity_dynamics": "modeled (projectv/circuits/plastic_synapse.py); NOT fit to biology",
       "pl03_biological_targets": "Yamada 2024 J Physiol JP285745 published SUMMARY scalars (mean +/- SEM, N=5-7); raw traces NOT public (audit 12b151c)"
     },
     "tasks": {

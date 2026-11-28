@@ -1,0 +1,658 @@
+{
+  "experiment": "EXP-SYNSNN01",
+  "title": "Measured-physiology spiking synapse/network reconstruction grounded in Allen Synaptic Physiology: more faithful functional reconstruction, and what's missing?",
+  "seed": 0,
+  "runtime_sec": 18.5,
+  "data": {
+    "source": "Allen Institute Synaptic Physiology, synphys_r2.1_small.sqlite",
+    "license": "CC-BY; Allen Institute Terms of Use (citation required)",
+    "citations": [
+      "Campagnola et al. 2022, Science, 10.1126/science.abj5861",
+      "Seeman et al. 2018, eLife, 10.7554/eLife.37349"
+    ],
+    "local_path_gitignored": ".research_data/synphys/synphys_r2.1_small.sqlite",
+    "committed_to_git": false
+  },
+  "honesty": [
+    "MEASURED aggregate paired-connection physiology != a single synapse's AUTHENTIC weight.",
+    "ml_* release params are MAX-LIKELIHOOD FITS WITH UNCERTAINTY, not ground-truth weights.",
+    "Mouse + human cortical SLICE, standardized conditions; NOT in-vivo.",
+    "NO long-term plasticity, neuromodulation, NMDA/voltage nonlinearity, or network/behavioral context.",
+    "NO claim of individual-brain, memory, or identity reconstruction.",
+    "STEP 4 SNN is a MECHANISM-COMPOSITION DEMO - NOT a validated network reconstruction."
+  ],
+  "STEP0_suitability_gate": {
+    "counts": {
+      "synapse_model_rows": 2126,
+      "dynamics_rows": 3287,
+      "synapse_rows": 3297,
+      "pair_rows": 123506,
+      "cre_type_subclasses": 23
+    },
+    "ml_param_population": {
+      "ml_n_release_sites": 2126,
+      "ml_base_release_probability": 2126,
+      "ml_mini_amplitude": 2126,
+      "ml_depression_amount": 2126,
+      "ml_depression_tau": 2126,
+      "ml_facilitation_amount": 2126,
+      "ml_facilitation_tau": 2126,
+      "ml_strength": 2126,
+      "ml_quanta_per_spike": 2126,
+      "ml_sites_pr_ratio": 2126,
+      "ml_paired_pulse_ratio_50hz": 2126,
+      "ml_stp_induction_50hz": 2126,
+      "ml_stp_recovery_250ms": 2126
+    },
+    "measured_stp_population": {
+      "paired_pulse_ratio_50hz": 2041,
+      "stp_induction_50hz": 2006,
+      "stp_recovery_250ms": 1758,
+      "stp_all_stimuli": 3287
+    },
+    "ci_marginal_real_values": {
+      "confidence_intervals": 0,
+      "marginal_distributions": 0,
+      "ml_sites_pr_ratio_ci": 0,
+      "ml_strength_ci": 0,
+      "ml_quanta_per_spike_ci": 0
+    },
+    "verdict": {
+      "pass": true,
+      "ml_release_stp_params_fully_populated": true,
+      "per_connection_CIs_available_in_small_tier": false,
+      "measured_stp_all_stimuli_trajectory_available": true,
+      "clean_analysis_set_recovery": 1758,
+      "clean_experiments_recovery": 915,
+      "scope_reduction": "PER-CONNECTION Bayesian CIs (confidence_intervals / marginal_distributions / ml_sites_pr_ratio_ci / ml_strength_ci / ml_quanta_per_spike_ci) are ALL the literal string 'null' in the SMALL-tier DB (not shipped). STEP 3 identifiability therefore uses the populated ml_sites_pr_ratio scalar (= n/Pr exactly), the population marginal spread, and a measured-observable-vs-param structural-identifiability analysis INSTEAD of per-connection posterior CIs. The measured per-stimulus dynamics.stp_all_stimuli trajectory is also empty ('[]') in small-tier, so STEP 1 uses the measured SCALAR STP observations (paired_pulse_ratio_50hz, stp_induction_50hz, stp_recovery_250ms), which ARE populated."
+    }
+  },
+  "STEP1_measured_vs_proxy_heldout_STP": {
+    "primary_recovery": {
+      "target": "meas_rec",
+      "target_desc": "MEASURED dynamics.stp_recovery_250ms (held-out STP observation)",
+      "n_modeled": 1758,
+      "n_experiments": 915,
+      "var_target": 0.043092265617862814,
+      "models": {
+        "B0_grandmean": {
+          "r2": -0.002977157836542066,
+          "spearman": -0.08159602502183032,
+          "r2_ci95": [
+            -0.007093074027226798,
+            -0.0012680454545143012
+          ],
+          "spearman_ci95": [
+            -0.13721807124183485,
+            -0.023788404260740144
+          ]
+        },
+        "B1_celltypepair": {
+          "r2": 0.12486593386338207,
+          "spearman": 0.3617726056951733,
+          "r2_ci95": [
+            0.0860872593061139,
+            0.16055891635872965
+          ],
+          "spearman_ci95": [
+            0.32000245897153295,
+            0.4036984763377869
+          ]
+        },
+        "B2_static": {
+          "r2": -0.0029479296264816046,
+          "spearman": 0.03377330390193292,
+          "r2_ci95": [
+            -0.009495642964587792,
+            0.0020532228781239233
+          ],
+          "spearman_ci95": [
+            -0.01767888313349328,
+            0.08776494133960897
+          ]
+        },
+        "M_obs_measured": {
+          "r2": 0.193300317717498,
+          "spearman": 0.47077665081040254,
+          "r2_ci95": [
+            0.14632638276075552,
+            0.23450320474992906
+          ],
+          "spearman_ci95": [
+            0.4294578486958942,
+            0.5093863099343219
+          ]
+        },
+        "M_release_params": {
+          "r2": 0.15331802188764054,
+          "spearman": 0.4171344167840129,
+          "r2_ci95": [
+            0.11448489672532837,
+            0.18868398775895381
+          ],
+          "spearman_ci95": [
+            0.37225333311515707,
+            0.4610822153316197
+          ]
+        },
+        "M_mlpred_ref": {
+          "r2": 0.31220363813978924,
+          "spearman": 0.5528146021973221,
+          "r2_ci95": [
+            0.2662495236092115,
+            0.3565231263970417
+          ],
+          "spearman_ci95": [
+            0.5136718990114263,
+            0.5904085302276896
+          ]
+        }
+      },
+      "measured_vs_proxy_r2": {
+        "M_obs_minus_B1": {
+          "mean": 0.06846662475528725,
+          "ci95": [
+            0.021807521243063697,
+            0.11500932490968509
+          ],
+          "ci_excludes_zero": true
+        },
+        "M_release_minus_B1": {
+          "mean": 0.028196731945367082,
+          "ci95": [
+            -0.013986796059986132,
+            0.06990951237880755
+          ],
+          "ci_excludes_zero": false
+        },
+        "M_obs_minus_B2static": {
+          "mean": 0.19607490899887514,
+          "ci95": [
+            0.1496173188182917,
+            0.23774043575274778
+          ],
+          "ci_excludes_zero": true
+        },
+        "M_release_minus_B2static": {
+          "mean": 0.15580501618895498,
+          "ci95": [
+            0.11922394578036308,
+            0.19182938701581573
+          ],
+          "ci_excludes_zero": true
+        },
+        "M_mlpred_minus_B1": {
+          "mean": 0.18728258861718308,
+          "ci95": [
+            0.14144837902738833,
+            0.23297015584676065
+          ],
+          "ci_excludes_zero": true
+        }
+      },
+      "measured_vs_proxy_spearman": {
+        "M_obs_minus_B1": {
+          "mean": 0.10905435808868015,
+          "ci95": [
+            0.060225772719738876,
+            0.1546353775881613
+          ],
+          "ci_excludes_zero": true
+        },
+        "M_release_minus_B1": {
+          "mean": 0.054928649535315455,
+          "ci95": [
+            0.004668962458176679,
+            0.10176079669115733
+          ],
+          "ci_excludes_zero": true
+        }
+      },
+      "chosen_alpha": {
+        "B2_static": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "M_obs_measured": [
+          0.1,
+          30.0,
+          10.0,
+          30.0,
+          0.1
+        ],
+        "M_release_params": [
+          30.0,
+          100.0,
+          30.0,
+          30.0,
+          100.0
+        ],
+        "M_mlpred_ref": [
+          3.0,
+          10.0,
+          3.0,
+          3.0,
+          1.0
+        ]
+      },
+      "feature_sets": {
+        "M_obs_measured": [
+          "meas_ppr",
+          "meas_ind"
+        ],
+        "M_release_params": [
+          "n_sites",
+          "Pr",
+          "mini_amp",
+          "depr_amt",
+          "depr_tau",
+          "facil_amt",
+          "facil_tau",
+          "sites_pr_ratio"
+        ],
+        "B2_static": [
+          "ml_strength"
+        ],
+        "M_mlpred_ref": [
+          "ml_rec"
+        ]
+      }
+    },
+    "secondary_induction": {
+      "target": "meas_ind",
+      "target_desc": "MEASURED dynamics.stp_induction_50hz",
+      "n_modeled": 2006,
+      "n_experiments": 1021,
+      "var_target": 0.15420796053026345,
+      "models": {
+        "B0_grandmean": {
+          "r2": -0.0019333967596981694,
+          "spearman": -0.05784906062754384,
+          "r2_ci95": [
+            -0.006012950185116545,
+            -0.0007574347549372869
+          ],
+          "spearman_ci95": [
+            -0.10855751641658722,
+            -0.003802754094491832
+          ]
+        },
+        "B1_celltypepair": {
+          "r2": 0.2293325756836131,
+          "spearman": 0.48304949955691256,
+          "r2_ci95": [
+            0.17590181571298577,
+            0.2805203974909893
+          ],
+          "spearman_ci95": [
+            0.44136132997359534,
+            0.5239555874346359
+          ]
+        },
+        "B2_static": {
+          "r2": 0.0002823808419973872,
+          "spearman": 0.13094414585063519,
+          "r2_ci95": [
+            -0.006816001002564065,
+            0.0054534330186249485
+          ],
+          "spearman_ci95": [
+            0.07139988617832602,
+            0.18971431796452032
+          ]
+        },
+        "M_obs_measured": {
+          "r2": 0.18626275397046643,
+          "spearman": 0.455319293499845,
+          "r2_ci95": [
+            0.14974553007872066,
+            0.21987258249080857
+          ],
+          "spearman_ci95": [
+            0.417969612771034,
+            0.49091818322007036
+          ]
+        },
+        "M_release_params": {
+          "r2": 0.2806533225529616,
+          "spearman": 0.5748557584425154,
+          "r2_ci95": [
+            0.23649733040956178,
+            0.3208948047512637
+          ],
+          "spearman_ci95": [
+            0.5427692065251231,
+            0.604648050456687
+          ]
+        },
+        "M_mlpred_ref": {
+          "r2": 0.664405635676117,
+          "spearman": 0.8469534069684626,
+          "r2_ci95": [
+            0.6191343001363676,
+            0.7071321664094805
+          ],
+          "spearman_ci95": [
+            0.8305271703493649,
+            0.8626824117317646
+          ]
+        }
+      },
+      "measured_vs_proxy_r2": {
+        "M_obs_minus_B1": {
+          "mean": -0.043700550512778796,
+          "ci95": [
+            -0.10279672045980856,
+            0.016058322489654553
+          ],
+          "ci_excludes_zero": false
+        },
+        "M_release_minus_B1": {
+          "mean": 0.051157908209413065,
+          "ci95": [
+            0.005077704929377533,
+            0.09720449324510215
+          ],
+          "ci_excludes_zero": true
+        },
+        "M_obs_minus_B2static": {
+          "mean": 0.1857903953143134,
+          "ci95": [
+            0.1494520745557318,
+            0.2202587809249126
+          ],
+          "ci_excludes_zero": true
+        },
+        "M_release_minus_B2static": {
+          "mean": 0.2806488540365052,
+          "ci95": [
+            0.23790321290159297,
+            0.32039299522548076
+          ],
+          "ci_excludes_zero": true
+        },
+        "M_mlpred_minus_B1": {
+          "mean": 0.4356947176704112,
+          "ci95": [
+            0.396404632594107,
+            0.4754053609458253
+          ],
+          "ci_excludes_zero": true
+        }
+      },
+      "measured_vs_proxy_spearman": {
+        "M_obs_minus_B1": {
+          "mean": -0.027424918171023382,
+          "ci95": [
+            -0.07170167895540984,
+            0.016545080641205315
+          ],
+          "ci_excludes_zero": false
+        },
+        "M_release_minus_B1": {
+          "mean": 0.09190494060244155,
+          "ci95": [
+            0.04892084885299177,
+            0.135956723864227
+          ],
+          "ci_excludes_zero": true
+        }
+      },
+      "chosen_alpha": {
+        "B2_static": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          30.0
+        ],
+        "M_obs_measured": [
+          0.1,
+          30.0,
+          30.0,
+          30.0,
+          30.0
+        ],
+        "M_release_params": [
+          30.0,
+          30.0,
+          30.0,
+          30.0,
+          30.0
+        ],
+        "M_mlpred_ref": [
+          3.0,
+          3.0,
+          1.0,
+          10.0,
+          1.0
+        ]
+      },
+      "feature_sets": {
+        "M_obs_measured": [
+          "meas_ppr",
+          "meas_rec"
+        ],
+        "M_release_params": [
+          "n_sites",
+          "Pr",
+          "mini_amp",
+          "depr_amt",
+          "depr_tau",
+          "facil_amt",
+          "facil_tau",
+          "sites_pr_ratio"
+        ],
+        "B2_static": [
+          "ml_strength"
+        ],
+        "M_mlpred_ref": [
+          "ml_ind"
+        ]
+      }
+    }
+  },
+  "STEP2_biological_checkpoint": {
+    "n_connections": 200,
+    "protocol": "8 pulses @ 50Hz (20ms ISI) + recovery pulse @ 250ms; checkpoint after pulse 4",
+    "held_out_continuation": "pulses 5-8 + 250ms recovery (TEMPORARY state matters)",
+    "normalized_rmse_vs_groundtruth_continuation": {
+      "a_RESTORED_state": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0
+      },
+      "b_RESET_state": {
+        "mean": 1.485563556832342,
+        "median": 0.816226004790507,
+        "p90": 3.9007508818002696
+      },
+      "c_STATIC_no_stp": {
+        "mean": 9.274869910643918,
+        "median": 6.834386883606152,
+        "p90": 18.105840149404663
+      },
+      "d_resting_release_baseline": {
+        "mean": 2.226229235906561,
+        "median": 0.8296080899709991,
+        "p90": 6.026198051540965
+      }
+    },
+    "restored_vs_reset_gap_mean_nrmse": 1.485563556832342,
+    "temporary_state_matters": true,
+    "persistent_params_bit_exact_roundtrip": {
+      "n_ok": 200,
+      "n_total": 200,
+      "all_bit_exact": true
+    },
+    "fresh_process_example": {
+      "pair_id": 26597,
+      "persistent_params": {
+        "U": 0.25808615404180746,
+        "tau_d": 0.04876054616817901,
+        "tau_f": 0.23775908626191167,
+        "A": 6.453537738168549e-05,
+        "n_sites": 1.0,
+        "Pr": 0.25808615404180746,
+        "mini_amp": 0.00025005362113006413,
+        "depr_amt": 1.0,
+        "facil_amt": 1.0
+      },
+      "checkpoint_temporary_state": {
+        "u": 0.696822668667311,
+        "x": 0.14069894449235004,
+        "t": 0.06
+      },
+      "ground_truth_continuation": [
+        2.0342374046189085e-05,
+        2.0186414598084108e-05,
+        2.0144368866346693e-05,
+        2.0134500577349005e-05,
+        2.9658068560919328e-05
+      ],
+      "fresh_process_restored": [
+        2.0342374046189085e-05,
+        2.0186414598084108e-05,
+        2.0144368866346693e-05,
+        2.0134500577349005e-05,
+        2.9658068560919328e-05
+      ],
+      "fresh_process_reset": [
+        2.8015828350524507e-05,
+        2.546215253523055e-05,
+        2.245657836319447e-05,
+        2.0923198203895895e-05,
+        2.8088229020487334e-05
+      ],
+      "fresh_restored_matches_inprocess_bitexact": true,
+      "fresh_restored_equals_groundtruth_bitexact": true,
+      "persistent_param_bytes_sha256": "0e9b806eec338f841d177e404c1b4c6a7de9cd757877d2ce494e300fa6bcf5d9"
+    },
+    "interpretation": "PERSISTENT learned parameters (release sites, Pr, mini-amp, depression/facilitation taus, strength) = the durable synaptic IDENTITY; survive serialization bit-for-bit and reload in a fresh OS process. TEMPORARY neural activity (dynamic u,x resources) must ALSO be checkpointed to reproduce the held-out continuation: RESET (persistent params only, dynamic vars at rest) has substantially higher continuation error than RESTORED. This is a MECHANISM/ENGINEERING checkpoint of a measured-param-driven TM model - NOT a claim that the real biological synapse's future is captured."
+  },
+  "STEP3_identifiability_and_missing": {
+    "n_connections": 2126,
+    "n_release_sites_x_release_probability_degeneracy": {
+      "sites_pr_ratio_equals_n_over_Pr_corr": 1.0,
+      "sites_pr_ratio_min": 1.0000000000000002,
+      "sites_pr_ratio_median": 58.170913293743574,
+      "sites_pr_ratio_max": 3200.0,
+      "sites_pr_ratio_log10_span_orders": 3.505149978319906,
+      "note": "n_release_sites and base_release_probability are INDIVIDUALLY under-identified: the same aggregate strength is consistent with a ~3+ order-of-magnitude range of (n,Pr) combinations (sites_pr_ratio spans min..max). This is the classic quantal n x Pr degeneracy - a MODEL identifiability limit, not a measured biological fact."
+    },
+    "quantal_product_structure": {
+      "q_per_spike_vs_n_times_Pr_corr": 0.9999999999999999,
+      "abs_strength_vs_abs_qpersike_times_mini_corr": 1.0,
+      "note": "The PRODUCT quanta_per_spike = n*Pr is TIGHTLY identified (what mean amplitude constrains); strength = q_per_spike * mini_amp. The FACTORS n and Pr are not separately identified by mean amplitude - only variance/CV weakly separates them."
+    },
+    "structural_identifiability_from_measured_STP": {
+      "note": "R^2 of the MEASURED STP observables (PPR, induction, recovery) predicting each ml param = how much the measurements PIN that param. HIGH => identified by data; LOW => DEGENERATE / set by the model's grid & priors, not the measurement.",
+      "param_pinned_by_measured_STP": {
+        "Pr": {
+          "r2_from_measured_STP_observables": 0.1091,
+          "n": 1728
+        },
+        "depr_amt": {
+          "r2_from_measured_STP_observables": 0.0457,
+          "n": 1728
+        },
+        "depr_tau": {
+          "r2_from_measured_STP_observables": 0.0479,
+          "n": 1728
+        },
+        "facil_amt": {
+          "r2_from_measured_STP_observables": 0.0106,
+          "n": 1728
+        },
+        "facil_tau": {
+          "r2_from_measured_STP_observables": 0.0643,
+          "n": 1728
+        },
+        "n_sites": {
+          "r2_from_measured_STP_observables": 0.072,
+          "n": 1728
+        },
+        "sites_pr_ratio": {
+          "r2_from_measured_STP_observables": 0.0105,
+          "n": 1728
+        },
+        "mini_amp": {
+          "r2_from_measured_STP_observables": 0.0085,
+          "n": 1728
+        },
+        "strength": {
+          "r2_from_measured_STP_observables": 0.0108,
+          "n": 1728
+        },
+        "q_per_spike": {
+          "r2_from_measured_STP_observables": 0.3189,
+          "n": 1728
+        }
+      }
+    },
+    "per_connection_CIs_available": false,
+    "what_is_STILL_MISSING_for_faithful_individual_reconstruction": [
+      "Per-connection Bayesian CIs / marginal_distributions are NOT in the small-tier DB ('null'): the posterior WIDTH per connection is unavailable here; identifiability is shown via population spread + structural regression instead.",
+      "AGGREGATE paired-connection physiology, NOT single-synapse in-vivo quantal parameters: the ml release params are a connection-level stochastic-release FIT (possibly multi-contact), not an individual bouton's authentic weight.",
+      "The ml_* params are MAX-LIKELIHOOD FITS WITH UNCERTAINTY on a discrete grid - estimates, not measured ground-truth weights; n_release_sites is grid-quantized.",
+      "Cortical SLICE under standardized conditions - NOT in-vivo; severed long-range inputs, artificial [Ca2+]/temperature set release probability away from the native operating point.",
+      "NO long-term plasticity (LTP/LTD) - only short-term (facilitation/depression) dynamics.",
+      "NO neuromodulatory / extrasynaptic state (ACh/DA/5HT) - release Pr is strongly neuromodulated in vivo; none of that state is in this snapshot.",
+      "NO voltage-dependent / NMDA / dendritic nonlinearity - the TM model is a linear-gain mean-field release model; postsynaptic nonlinear integration is absent.",
+      "NO network or behavioral context and NO in-vivo functional ground truth - there is nothing to validate an assembled network against (slice has no behavior).",
+      "NO individual-identity / memory content - a mechanism snapshot of sampled pairs, not a person's or animal's stored memory."
+    ]
+  },
+  "STEP4_snn_composition_demo": {
+    "LABEL": "MECHANISM-COMPOSITION DEMONSTRATION - NOT a validated network reconstruction. Allen SynPhys has NO in-vivo network/behavioral ground truth; no functional claim is made beyond that the measured mechanisms compose and the state is checkpointable.",
+    "n_neurons": 24,
+    "n_synapses": 60,
+    "model": "adaptive-LIF neurons; measured delays (latency), measured strengths (psp), measured-param Tsodyks-Markram STP",
+    "spikes_first_half": 63,
+    "spikes_continuation_full_reference": 63,
+    "spikes_continuation_restored_checkpoint": 63,
+    "spikes_continuation_reset_state": 63,
+    "restored_checkpoint_reproduces_continuation_exactly": true,
+    "network_state_json_roundtrip_ok": true,
+    "note": "Restored network state reproduces the continuation spike train exactly; a reset (rest) state does not - the whole-network TEMPORARY state is required and is checkpointable alongside the PERSISTENT measured params."
+  },
+  "verdict": {
+    "owner_question": "If we reproduce the MEASURED physiological properties of real synapses, does that give a more FAITHFUL FUNCTIONAL reconstruction, and what is STILL MISSING?",
+    "answer_more_faithful_functional_reconstruction": true,
+    "answer_summary": "RE-FRAMED per independent review (99ee2f8). The MECHANISTIC measured-physiology reconstruction (M_release, the fitted release/STP params) beats the cell-type-pair proxy only MODESTLY and RANK-ONLY (dR2=+0.028 NOT CI-separated; Spearman +0.055 CI-separated) and is target-dependent -- this is THE functional-reconstruction result. The larger-looking M_obs gain (R2 0.193 vs proxy 0.125, CI-separated) is WITHIN-CONNECTION STP SELF-CONSISTENCY, not a mechanism->function reconstruction: it is driven almost entirely by the induction<->recovery autocorrelation (r=0.471) with PPR contributing ~0 (reviewer-quantified). So: reproducing measured synaptic physiology gives a REAL but MODEST, rank-only improvement over structural/type proxies. Checkpointing is sound ENGINEERING (persistent params bit-exact across a fresh process; restored-vs-reset gap 1.486 shows the temporary u,x state is required; restored=0.000 is expected-by-construction for a deterministic simulator). STILL MISSING / hard wall: the n x Pr quantal DEGENERACY (only the product is identified; factors span 3.5 orders), per-connection posterior CIs (absent small-tier), NO LTP / neuromodulation / NMDA-nonlinearity / in-vivo network-behavioral ground truth. Measured aggregate physiology != a single synapse's authentic weight; cortical SLICE; NO memory/identity.",
+    "step1_measured_vs_proxy": {
+      "B1_proxy_r2": 0.1249,
+      "M_obs_r2": 0.1933,
+      "M_release_r2": 0.1533,
+      "M_obs_minus_B1_ci_separated": true,
+      "M_release_minus_B1_ci_separated": false
+    },
+    "step2_restored_vs_reset_gap": 1.485563556832342,
+    "step2_persistent_bit_exact": true,
+    "nPr_degeneracy_orders_of_magnitude": 3.505149978319906,
+    "m_obs_reclassification": "WITHIN-CONNECTION STP self-consistency (induction<->recovery r=0.471; PPR~0), NOT a mechanism->function reconstruction; demoted from headline, kept reported.",
+    "mechanistic_reconstruction_result": {
+      "model": "M_release (fitted release/STP params)",
+      "delta_r2_vs_proxy": 0.028,
+      "r2_ci_separated": false,
+      "spearman_delta": 0.055,
+      "spearman_ci_separated": true,
+      "target_dependent": true,
+      "framing": "modest, rank-only -- the honest functional-reconstruction headline"
+    },
+    "checkpoint_note": "restored nRMSE=0.000 is expected-by-construction (deterministic noiseless simulator resumed from exact state); the meaningful results are restored-vs-reset gap (1.486) + genuine fresh-process bit-exact reload.",
+    "identifiability_note": "The corr=1.000 lines (sites_pr_ratio = n/Pr; quanta = n*Pr) are DEFINITIONAL identities; the real degeneracy evidence is the 3.505-order span of sites_pr_ratio + the structural regression R2 (q_per_spike 0.319 pinned vs n_sites 0.072 / sites_pr_ratio 0.011 free).",
+    "answer_qualifier": "QUALIFIED YES -- MODEST and RANK-ONLY for the mechanistic reconstruction (M_release beats the cell-type proxy on Spearman CI-separated but NOT on magnitude R2). The larger-looking M_obs magnitude gain is WITHIN-CONNECTION STP self-consistency (induction<->recovery r=0.471), not a mechanism->function reconstruction. Not a clean/strong yes; do not headline M_obs."
+  },
+  "review": {
+    "independent_review": {
+      "doc": "docs/research/SYNSNN01_REVIEW.md",
+      "findings": "experiments/EXP-SYNSNN01_REVIEW/findings.json",
+      "commit": "99ee2f8",
+      "verdict": "RESULTS STAND, RE-FRAME HEADLINE. 0 BLOCKER, 1 MAJOR (M_obs overstated -> foreground M_release modest/rank-only), 3 MINOR. 14/14 tests reviewer-reproduced; all numbers bit-for-bit; leakage-free confirmed."
+    }
+  }
+}

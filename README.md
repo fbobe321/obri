@@ -19,6 +19,28 @@ separating what is genuinely recovered from what only *looks* recovered?
 > collaboration; nothing is published yet. See [`ROADMAP.md`](ROADMAP.md),
 > [`CONTRIBUTING.md`](CONTRIBUTING.md), and the source-of-truth [`docs/SCOREBOARD.md`](docs/SCOREBOARD.md).
 
+> **What this release is, in one line.** A **reproducible, agent-native neuroscience research
+> platform**: an agent (or a person) can clone the repo, read one entry-point doc, discover the
+> tooling, retrieve an evidence-backed claim, and reproduce a small experiment end-to-end. The
+> reviewed scientific findings in this repo — the scoped positive results, the **preserved
+> negatives**, the SynPhys and reconstruction-gap work — are included as **evidence of the
+> platform's rigor**, not as headline discoveries. In particular the R2 individual-specificity
+> result is a *scoped, independently-reviewed within-dataset* finding; its attempted cross-dataset
+> generalization **failed independent review and that failure is shown openly** (see
+> [`experiments/EXP-LONGITUDINAL-INDIV/R2_CROSSDATASET_INDREVIEW.md`](experiments/EXP-LONGITUDINAL-INDIV/R2_CROSSDATASET_INDREVIEW.md))
+> — transparency, not a breakthrough claim.
+
+> **Start here (v0.1).** New readers and agents: begin with **[`AGENTS.md`](AGENTS.md)** — the
+> agent-native entry point (discover the tooling, retrieve an evidence-backed claim and trace it to
+> a public source, reproduce an experiment). Then:
+> **[`RELEASE_NOTES_v0.1.md`](RELEASE_NOTES_v0.1.md)** (what v0.1 is, platform-central) ·
+> **[`docs/SCIENTIFIC_FINDINGS_v0.1.md`](docs/SCIENTIFIC_FINDINGS_v0.1.md)** (the five
+> independently-reviewed, scoped claims — negatives included) ·
+> **[`experiments/EXP-REPRO-DEMO/`](experiments/EXP-REPRO-DEMO)** (reproduce a result in < 1 minute,
+> CPU-only). The R2 individual-specificity finding is **confirmed within one dataset** (DANDI:001676);
+> its **cross-dataset generalization was tested and downgraded** (DANDI:001431 = PARTIAL /
+> rate-carried, **not** confirmed general) and that downgrade is shown openly.
+
 > **Earlier exploratory context (retired framing).** Prior iterations of this project were
 > organized around three speculative "tracks" (bottom-up biophysics, top-down human fMRI,
 > multiscale convergence) oriented toward the whole-brain-emulation question. Some of that
@@ -162,26 +184,3 @@ Start with [`CONTRIBUTING.md`](CONTRIBUTING.md), [`GOVERNANCE.md`](GOVERNANCE.md
 
 [Apache-2.0](LICENSE). Please cite via [`CITATION.cff`](CITATION.cff). OBRI is independent
 research and claims **no** institutional affiliation.
-
-## Independently-reviewed research record (updated 2026-11-19)
-OBRI tracks two independent dimensions per experiment: **maturity** (independently reviewed / completed-awaiting-review / preliminary), separate from **outcome** (positive / negative / mixed). A negative is a valid scientific outcome, not a lower maturity.
-
-**Independently-reviewed experiments — 1 positive · 5 negative · 2 mixed:**
-
-| Experiment | Outcome | Question |
-|---|---|---|
-| EXP-ALLEN01 | positive | Can an individual neuron's activity be predicted from an INCOMPLETE recording of the surrounding population? |
-| EXP-IBL01 | mixed | Which neural representations are reproducible across individuals/sessions/regions, and how much is SHARED vs INDIVIDUAL-specific? |
-| EXP-CELEGANS01 | negative | Does a connectome-constrained reconstruction predict responses to WITHHELD stimulated-neuron identities, beating strong non-connectomic baselines? |
-| EXP-AJILE12 | negative | Does a FROZEN human-ECoG movement-state decoder checkpoint generalize ZERO-SHOT across days? |
-| EXP-LEARN01 | negative | Can a persistent per-subject learned-state checkpoint inferred ONLY from task-OFF resting-state activity predict withheld-later behavior? |
-| EXP-LEARN02 | negative | Does DANDI 001425 permit a BETTER learning-state target than LEARN01's weak day-success-rate (hard gate before compute)? |
-| EXP-BV01 | negative | Does the frozen unified plasticity rule predict the Stahl gamma1->gamma5 gradient zero-shot? |
-| EXP-BWSI06B | mixed | What candidate molecular/structural signatures of release probability exist, and could a living->preserved experiment detect one IF it exists? |
-
-### Recent findings
-- **Causal digital twins (C. elegans).** OBRI's first causally-tested connectome twin is *falsified*: a connectome-constrained reconstruction does **not** predict responses to unseen neuron stimulations better than a trivial baseline, and adding an expression-predicted extrasynaptic connectome does not help (fitted weight collapses to zero). Honest negatives that point away from "a wiring diagram is enough."
-- **Measured synaptic physiology (Allen Synaptic Physiology).** Cell-type/anatomy proxies predict *who connects* (AUC ~= 0.71) far better than *how strongly* (only ~7.5% of connection-strength variance); measured functional physiology carries real information about connection strength beyond those proxies. Consistent with the hypothesis that faithful reconstruction needs **measured functional** properties, not structure alone. (A cortical-slice mechanism result; a measured paired-connection strength is **not** a single-synapse weight.)
-
-Every result is scoped to exactly what it measured; negatives are preserved, not hidden. Full details in `docs/` and `experiments/`.
-

@@ -1,0 +1,315 @@
+{
+  "experiment": "EXP-NL02",
+  "title": "Missing-channel reconstruction with channel-wise AND time-wise held-out evaluation",
+  "prd": "v2.3 Program A",
+  "evidence_class": "held_out_biological_prediction",
+  "dataset": {
+    "name": "O'Doherty-Makin NHP reach",
+    "doi": "10.5281/zenodo.583331",
+    "zenodo_record": "583331",
+    "license": "CC-BY-4.0",
+    "attribution": "O'Doherty, Cardoso, Makin, Sabes. Nonhuman Primate Reaching with Multichannel Sensorimotor Cortex Electrophysiology. Zenodo.",
+    "species": "macaque (Indy)",
+    "modality": "intracortical sorted spikes + 2D cursor kinematics (250 Hz)",
+    "electrodes": 96
+  },
+  "session": "indy_20161005_06",
+  "config": {
+    "bin_ms": 50.0,
+    "min_rate_hz": 1.0,
+    "n_folds": 5,
+    "rrr_rank": 8,
+    "ridge_lambda": 2.0,
+    "seed": 0,
+    "n_bins": 7480,
+    "n_units": 105,
+    "train_frac": 0.7,
+    "time_gap_bins": 3,
+    "smooth_widths_bins": [
+      1,
+      5
+    ],
+    "smooth_note": "w=1 -> fine 50ms Poisson counts; w=5 -> ~250ms firing-rate signal"
+  },
+  "A_channel_wise_heldout": {
+    "design": "K-fold over sorted units; predictors=other units; held-out units reconstructed on FUTURE test time (both channel and time held out). Reported at two timescales (within-block smoothing w=1 and w=5).",
+    "by_smooth_width": {
+      "1": {
+        "channel_mean": {
+          "seen_train_time": {
+            "r2_mean": -8.104628079763643e-15,
+            "r2_ci95": [
+              -1.9955624454480258e-14,
+              4.231588624477228e-15
+            ]
+          },
+          "genuinely_unseen_future_time": {
+            "r2_mean": -0.0024087663224168286,
+            "r2_ci95": [
+              -0.0034579786164256124,
+              -0.0015835971114733264
+            ],
+            "corr_mean": -2.1376051138050158e-17,
+            "n_channels": 105
+          }
+        },
+        "linear_ridge": {
+          "seen_train_time": {
+            "r2_mean": 0.09222616102584573,
+            "r2_ci95": [
+              0.07994313004372643,
+              0.10527411614373172
+            ]
+          },
+          "genuinely_unseen_future_time": {
+            "r2_mean": 0.054628668750537894,
+            "r2_ci95": [
+              0.04176888292222944,
+              0.06815113587817795
+            ],
+            "corr_mean": 0.2222519208359689,
+            "n_channels": 105
+          }
+        },
+        "reduced_rank_regression": {
+          "seen_train_time": {
+            "r2_mean": 0.07283629772291064,
+            "r2_ci95": [
+              0.059158068799981756,
+              0.08751090744639772
+            ]
+          },
+          "genuinely_unseen_future_time": {
+            "r2_mean": 0.05324903983741254,
+            "r2_ci95": [
+              0.040287286376223426,
+              0.0666279478694693
+            ],
+            "corr_mean": 0.2208281217325107,
+            "n_channels": 105
+          }
+        },
+        "factor_analysis": {
+          "seen_train_time": {
+            "r2_mean": 0.06213409385056139,
+            "r2_ci95": [
+              0.052543598759525266,
+              0.0727691961748279
+            ]
+          },
+          "genuinely_unseen_future_time": {
+            "r2_mean": 0.05583506163892036,
+            "r2_ci95": [
+              0.04550117634398857,
+              0.06693454213386202
+            ],
+            "corr_mean": 0.220536415594082,
+            "n_channels": 105
+          }
+        }
+      },
+      "5": {
+        "channel_mean": {
+          "seen_train_time": {
+            "r2_mean": 5.999433754022036e-15,
+            "r2_ci95": [
+              -2.60675079405679e-15,
+              1.500109560380126e-14
+            ]
+          },
+          "genuinely_unseen_future_time": {
+            "r2_mean": -0.008483708965520535,
+            "r2_ci95": [
+              -0.012498165094434875,
+              -0.005518355345039818
+            ],
+            "corr_mean": -8.194498245959184e-17,
+            "n_channels": 105
+          }
+        },
+        "linear_ridge": {
+          "seen_train_time": {
+            "r2_mean": 0.279009558612344,
+            "r2_ci95": [
+              0.2546324990125089,
+              0.3044328064070464
+            ]
+          },
+          "genuinely_unseen_future_time": {
+            "r2_mean": 0.1570071199188854,
+            "r2_ci95": [
+              0.12769018657294376,
+              0.18733283530377692
+            ],
+            "corr_mean": 0.40095380457355073,
+            "n_channels": 105
+          }
+        },
+        "reduced_rank_regression": {
+          "seen_train_time": {
+            "r2_mean": 0.14677388376534997,
+            "r2_ci95": [
+              0.09712453917034379,
+              0.19235217076671962
+            ]
+          },
+          "genuinely_unseen_future_time": {
+            "r2_mean": 0.08888310704049111,
+            "r2_ci95": [
+              0.042211327132155044,
+              0.1318951228016747
+            ],
+            "corr_mean": 0.3779351924214282,
+            "n_channels": 105
+          }
+        },
+        "factor_analysis": {
+          "seen_train_time": {
+            "r2_mean": 0.208781383336283,
+            "r2_ci95": [
+              0.18554386913171073,
+              0.23420096586520572
+            ]
+          },
+          "genuinely_unseen_future_time": {
+            "r2_mean": 0.18389601555613413,
+            "r2_ci95": [
+              0.15817860154924965,
+              0.21044956123021044
+            ],
+            "corr_mean": 0.41691002298464247,
+            "n_channels": 105
+          }
+        }
+      }
+    },
+    "headline_timescale_w": 5,
+    "seen_vs_unseen_note": "seen=in-sample train-time reconstruction (optimistic); genuinely_unseen=future test time for spatially held-out channels."
+  },
+  "B1_time_wise_heldout_future_block": {
+    "design": "Reconstruct every channel on the FUTURE 30% time block from the other channels (fit on first 70%). channel_mean + temporal hold-last extrapolation baselines. Reported at two timescales.",
+    "by_smooth_width": {
+      "1": {
+        "channel_mean": {
+          "mean": -0.0024087663224168286,
+          "ci95": [
+            -0.003503955267971941,
+            -0.001552388708169779
+          ]
+        },
+        "temporal_interp_holdlast": {
+          "mean": -1.8084014886268958,
+          "ci95": [
+            -2.749699148755054,
+            -1.0050634538108538
+          ]
+        },
+        "linear_ridge": {
+          "mean": 0.04808993184692888,
+          "ci95": [
+            0.03753639904072688,
+            0.06031932956790869
+          ]
+        },
+        "reduced_rank_regression": {
+          "mean": 0.04791893754475138,
+          "ci95": [
+            0.03775675785992478,
+            0.059786588733826855
+          ]
+        },
+        "factor_analysis": {
+          "mean": 0.047830180918548126,
+          "ci95": [
+            0.03888242368169276,
+            0.05760223900709971
+          ]
+        }
+      },
+      "5": {
+        "channel_mean": {
+          "mean": -0.008483708965520535,
+          "ci95": [
+            -0.012512013142574203,
+            -0.005396530782873957
+          ]
+        },
+        "temporal_interp_holdlast": {
+          "mean": -0.7942702494577332,
+          "ci95": [
+            -1.0833472568331322,
+            -0.562684487486875
+          ]
+        },
+        "linear_ridge": {
+          "mean": 0.15474806969337657,
+          "ci95": [
+            0.128832909738179,
+            0.18255662402731265
+          ]
+        },
+        "reduced_rank_regression": {
+          "mean": 0.120558341401433,
+          "ci95": [
+            0.0920087032368232,
+            0.15011976058959606
+          ]
+        },
+        "factor_analysis": {
+          "mean": 0.16898521076854586,
+          "ci95": [
+            0.14453909510423585,
+            0.19441128187041337
+          ]
+        }
+      }
+    }
+  },
+  "B2_time_wise_heldout_interior_gaps": {
+    "design": "Interior ~1s gaps; temporal linear interpolation (two-edged, fair) vs cross-channel linear reconstruction, on the masked bins.",
+    "r2_mean_ci95": {
+      "temporal_interpolation_two_edge": {
+        "mean": -0.7036904466287914,
+        "ci95": [
+          -0.8043705594536121,
+          -0.611360619371204
+        ]
+      },
+      "cross_channel_linear": {
+        "mean": -0.04381591449690838,
+        "ci95": [
+          -0.05676961782353222,
+          -0.03029796261418256
+        ]
+      }
+    },
+    "n_gaps": 20,
+    "gap_len_bins": 20
+  },
+  "headline": {
+    "best_cross_channel_model": "factor_analysis",
+    "best_unseen_channel_r2": 0.18389601555613413,
+    "channel_mean_unseen_r2": -0.008483708965520535,
+    "linear_unseen_r2": 0.1570071199188854,
+    "beats_channel_mean": true,
+    "beats_linear_floor": true
+  },
+  "honesty": {
+    "scientific_restriction": "Reproducing a held-out ELECTRODE/sorted-unit signal from correlated channels does NOT establish reconstruction of a specific missing NEURON. This is population-level signal reconstruction, not neuron recovery.",
+    "evidence_ceiling": "held_out_biological_prediction of channel activity."
+  },
+  "leakage_safeguards": {
+    "channel_and_time_held_out_separately": true,
+    "future_time_test_block_no_overlap": true,
+    "temporal_gap_between_train_and_test": 2,
+    "held_out_channels_never_used_as_predictors_in_their_fold": true,
+    "competent_baselines_included": [
+      "channel_mean",
+      "temporal_interpolation",
+      "linear_ridge",
+      "factor_analysis",
+      "reduced_rank_regression"
+    ]
+  },
+  "runtime_s": 2.95
+}

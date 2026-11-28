@@ -29,7 +29,7 @@ import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
-from obri.generative.hemodynamics import canonical_hrf  # noqa: E402
+from projectv.generative.hemodynamics import canonical_hrf  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location(
     "gn07", os.path.join(ROOT, "experiments", "EXP-GN07", "exp_gn07_temporal_validation.py"))

@@ -1,0 +1,344 @@
+{
+  "meta": {
+    "experiment": "EXP-PARAM-IDENT pilot (population covariation / effective dim)",
+    "date": "2026-11-28",
+    "seed": 20261128,
+    "n_cells": 60,
+    "n_params_nonconstant": 42,
+    "data": "shipped Allen all-active genomes only; NO NEURON, NO recordings",
+    "honesty": "distinct cells (varied Cre-type), not repeated fits; population covariation is an UPPER BOUND on per-cell degeneracy. Per-cell degeneracy requires the surrogate forward map (deferred, NEURON-gated)."
+  },
+  "gpu": {
+    "torch_version": "2.5.1+cu121",
+    "cuda_available": true,
+    "device_count": 1,
+    "device_used": "cuda",
+    "device_names": [
+      "NVIDIA GeForce RTX 4060 Ti"
+    ]
+  },
+  "effective_dimensionality": {
+    "participation_ratio_observed": 23.127,
+    "n_components_90pct_var": 25,
+    "n_components_95pct_var": 29,
+    "full_dimension": 42,
+    "variance_explained_top10": [
+      0.0896,
+      0.07,
+      0.0647,
+      0.0599,
+      0.0536,
+      0.0498,
+      0.0467,
+      0.0454,
+      0.0435,
+      0.0379
+    ],
+    "null_PR_mean": 24.782,
+    "null_PR_sd": 0.494,
+    "nperm": 2000,
+    "p_observed_le_null": 0.0,
+    "z_vs_null": -3.35,
+    "interpretation": "Effective dimensionality 23.1 vs column-shuffle null 24.8+/-0.5 (z=-3.3, p<5e-4): the 42-param all-active fit space is only MILDLY compressed (~7%, 1.67 dims) across 60 distinct varied-Cre cells - most params carry largely INDEPENDENT information; this is a DESCRIPTIVE UPPER BOUND on fit-space covariation (pooling heterogeneous cell types inflates apparent covariation, so true per-cell degeneracy <= observed). NOT a low-dim manifold claim; NOT a biological reconstruction claim. Candidate compensatory pairs are HYPOTHESES to be tested per-cell, not biology."
+  },
+  "top_covarying_pairs": [
+    {
+      "abs_r": 0.5325,
+      "r": -0.5325,
+      "a": "apic.e_pas",
+      "b": "soma.g_pas"
+    },
+    {
+      "abs_r": 0.4306,
+      "r": 0.4306,
+      "a": "apic.g_pas",
+      "b": "soma.gbar_NaV"
+    },
+    {
+      "abs_r": 0.4106,
+      "r": 0.4106,
+      "a": "apic.g_pas",
+      "b": "apic.gbar_Ih"
+    },
+    {
+      "abs_r": 0.4097,
+      "r": -0.4097,
+      "a": "dend.cm",
+      "b": "soma.g_pas"
+    },
+    {
+      "abs_r": 0.404,
+      "r": -0.404,
+      "a": "apic.gbar_Im_v2",
+      "b": "soma.cm"
+    },
+    {
+      "abs_r": 0.3981,
+      "r": -0.3981,
+      "a": "soma.gamma_CaDynamics",
+      "b": "soma.gbar_Ca_LVA"
+    },
+    {
+      "abs_r": 0.3943,
+      "r": -0.3943,
+      "a": "apic.cm",
+      "b": "soma.gbar_SK"
+    },
+    {
+      "abs_r": 0.3942,
+      "r": 0.3942,
+      "a": "apic.gbar_Kv3_1",
+      "b": "dend.e_pas"
+    },
+    {
+      "abs_r": 0.3801,
+      "r": 0.3801,
+      "a": "axon.cm",
+      "b": "axon.gbar_Kd"
+    },
+    {
+      "abs_r": 0.3777,
+      "r": 0.3777,
+      "a": "dend.gbar_Ih",
+      "b": "soma.gbar_Ca_LVA"
+    },
+    {
+      "abs_r": 0.3508,
+      "r": -0.3508,
+      "a": "apic.cm",
+      "b": "apic.gbar_Im_v2"
+    },
+    {
+      "abs_r": 0.3491,
+      "r": 0.3491,
+      "a": "dend.gbar_Kv3_1",
+      "b": "soma.e_pas"
+    },
+    {
+      "abs_r": 0.3429,
+      "r": 0.3429,
+      "a": "soma.decay_CaDynamics",
+      "b": "soma.gbar_SK"
+    },
+    {
+      "abs_r": 0.3428,
+      "r": -0.3428,
+      "a": "apic.e_pas",
+      "b": "axon.Ra"
+    },
+    {
+      "abs_r": 0.3368,
+      "r": -0.3368,
+      "a": "apic.gbar_Im_v2",
+      "b": "soma.Ra"
+    },
+    {
+      "abs_r": 0.3363,
+      "r": -0.3363,
+      "a": "soma.gamma_CaDynamics",
+      "b": "soma.gbar_SK"
+    },
+    {
+      "abs_r": 0.3344,
+      "r": 0.3344,
+      "a": "axon.gbar_SK",
+      "b": "dend.gbar_NaV"
+    },
+    {
+      "abs_r": 0.3334,
+      "r": -0.3334,
+      "a": "apic.e_pas",
+      "b": "apic.g_pas"
+    },
+    {
+      "abs_r": 0.3321,
+      "r": -0.3321,
+      "a": "apic.g_pas",
+      "b": "apic.gbar_NaV"
+    },
+    {
+      "abs_r": 0.332,
+      "r": 0.332,
+      "a": "apic.cm",
+      "b": "soma.e_pas"
+    }
+  ],
+  "param_spread_rank_tightest_first": [
+    {
+      "param": "soma.gbar_NaV",
+      "transformed_std": 0.1259
+    },
+    {
+      "param": "soma.decay_CaDynamics",
+      "transformed_std": 0.3578
+    },
+    {
+      "param": "axon.decay_CaDynamics",
+      "transformed_std": 0.4792
+    },
+    {
+      "param": "axon.gbar_K_T",
+      "transformed_std": 0.4861
+    },
+    {
+      "param": "soma.gbar_Ih",
+      "transformed_std": 0.4981
+    },
+    {
+      "param": "axon.gbar_NaV",
+      "transformed_std": 0.5372
+    },
+    {
+      "param": "dend.gbar_Ih",
+      "transformed_std": 0.5443
+    },
+    {
+      "param": "axon.gbar_Ca_LVA",
+      "transformed_std": 0.5595
+    },
+    {
+      "param": "soma.gamma_CaDynamics",
+      "transformed_std": 0.5648
+    },
+    {
+      "param": "axon.gamma_CaDynamics",
+      "transformed_std": 0.5659
+    },
+    {
+      "param": "apic.gbar_Ih",
+      "transformed_std": 0.5783
+    },
+    {
+      "param": "dend.gbar_NaV",
+      "transformed_std": 0.5869
+    },
+    {
+      "param": "soma.gbar_Ca_HVA",
+      "transformed_std": 0.5919
+    },
+    {
+      "param": "apic.gbar_NaV",
+      "transformed_std": 0.6248
+    },
+    {
+      "param": "axon.gbar_Kd",
+      "transformed_std": 0.6626
+    },
+    {
+      "param": "dend.gbar_Kv3_1",
+      "transformed_std": 0.6824
+    },
+    {
+      "param": "axon.g_pas",
+      "transformed_std": 0.687
+    },
+    {
+      "param": "axon.gbar_Kv2like",
+      "transformed_std": 0.6919
+    },
+    {
+      "param": "apic.gbar_Im_v2",
+      "transformed_std": 0.6953
+    },
+    {
+      "param": "axon.gbar_Ca_HVA",
+      "transformed_std": 0.7221
+    },
+    {
+      "param": "axon.gbar_Kv3_1",
+      "transformed_std": 0.7286
+    },
+    {
+      "param": "soma.gbar_Kv3_1",
+      "transformed_std": 0.7349
+    },
+    {
+      "param": "apic.gbar_Kv3_1",
+      "transformed_std": 0.7594
+    },
+    {
+      "param": "soma.gbar_Ca_LVA",
+      "transformed_std": 0.9509
+    },
+    {
+      "param": "axon.gbar_SK",
+      "transformed_std": 0.9777
+    },
+    {
+      "param": "soma.gbar_SK",
+      "transformed_std": 0.9831
+    },
+    {
+      "param": "dend.g_pas",
+      "transformed_std": 0.9967
+    },
+    {
+      "param": "soma.g_pas",
+      "transformed_std": 1.0328
+    },
+    {
+      "param": "dend.gbar_Im_v2",
+      "transformed_std": 1.0531
+    },
+    {
+      "param": "apic.g_pas",
+      "transformed_std": 1.2516
+    },
+    {
+      "param": "soma.cm",
+      "transformed_std": 2.1173
+    },
+    {
+      "param": "dend.cm",
+      "transformed_std": 2.8409
+    },
+    {
+      "param": "apic.cm",
+      "transformed_std": 3.1936
+    },
+    {
+      "param": "axon.cm",
+      "transformed_std": 3.4385
+    },
+    {
+      "param": "soma.e_pas",
+      "transformed_std": 13.1378
+    },
+    {
+      "param": "dend.e_pas",
+      "transformed_std": 14.1873
+    },
+    {
+      "param": "axon.e_pas",
+      "transformed_std": 14.8613
+    },
+    {
+      "param": "apic.e_pas",
+      "transformed_std": 16.7835
+    },
+    {
+      "param": "dend.Ra",
+      "transformed_std": 28.7026
+    },
+    {
+      "param": "axon.Ra",
+      "transformed_std": 30.4671
+    },
+    {
+      "param": "soma.Ra",
+      "transformed_std": 32.7351
+    },
+    {
+      "param": "apic.Ra",
+      "transformed_std": 33.2834
+    }
+  ],
+  "gpu_throughput_bench": {
+    "mlp_42_256_256_8_batch": 4096,
+    "iters": 200,
+    "sec": 1.4075,
+    "samples_per_sec": 582023.8,
+    "note": "fp64 Adam train step throughput, single GPU; fp32 would be ~2-4x faster"
+  },
+  "_review_06dfd6d": "Honesty reword per independent pilot review (06dfd6d): effect is small/upper-bound, mostly independent params, compensatory pairs stay hypotheses, per-cell leg DEFERRED."
+}

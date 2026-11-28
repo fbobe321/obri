@@ -1,0 +1,61 @@
+{
+  "review": "EXP-DURST01_REVIEW",
+  "target_experiment": "EXP-DURST01",
+  "target_commit": "ed1d20f",
+  "reviewer": "independent adversarial reviewer (did not run the experiment)",
+  "date": "2026-11-19",
+  "verdict": "RE-ANALYSIS STANDS - HONESTLY SCOPED",
+  "blockers": [],
+  "majors": [],
+  "minors": [
+    {
+      "id": "MINOR-1",
+      "type": "wording",
+      "summary": "STEP2 interpretation string calls the Ca sweep 'the lever that separates n from Pr'; in isolation slightly strong since STEP3 shows it only weakly constrains n (physical 7/27). Immediately scoped by STEP3/headline/comparison, so the document is not misleading overall.",
+      "blocking": false
+    },
+    {
+      "id": "MINOR-2",
+      "type": "method_transparency",
+      "summary": "Saturation check is a distribution-shape proxy (amp_max, p95/mean at 4 mM), not a direct saturation model; doc correctly says saturation is 'not characterized away here' rather than ruled out. Honest; no change required.",
+      "blocking": false
+    }
+  ],
+  "pytest": {
+    "command": ".venv/bin/python -m pytest tests/test_durst01.py -q",
+    "result": "9 passed",
+    "tests_are_substantive": true,
+    "notes": "tests re-derive the binomial identity V/M^2=(1-p)/(Np) for each family member, enforce measured-vs-inferred bucketing, verify data not committed, and assert reduce-not-eliminate both-sidedly."
+  },
+  "independent_reproduction": {
+    "method": "reloaded raw xlsx with reviewer's own code, not the experiment loader; verified column layout from headers first",
+    "column_layout_verified": "5-col blocks {low, noise low, high, noise high, gap}; 134 cols = 27 boutons; trials 243-273",
+    "reproduced_exactly": {
+      "mean_rises_1to4mM": "26/27",
+      "var_rises_1to4mM": "26/27",
+      "median_mean_ratio_4_over_1": 4.554,
+      "median_snr_1mM": 1.077,
+      "min_snr_1mM": 0.045,
+      "n_boutons_snr_below_2_at_1mM": 23,
+      "median_snr_4mM": 7.311,
+      "electrical_example_bouton": 19,
+      "electrical_VM2": 4.083,
+      "electrical_family_every_N_fits": "N1->(p0.197,q3.56), N3->(p0.075,q3.09), N12->(p0.020,q2.92)",
+      "optical_2pt_mpfa_physical": "7/27",
+      "corr_N_with_published": 0.52,
+      "q_median_mine_vs_published": "0.874 vs 0.84",
+      "published_N_range": "1-9",
+      "published_median_q": 0.84,
+      "ml_deconvolution_underestimates_N": "5/5 (B1 1v3, B9 1v8, B14 2v3, B21 1v6, B26 3v9)"
+    },
+    "discrepancies": "none"
+  },
+  "honesty_assessments": {
+    "measured_vs_inferred_split": "HONEST - only mean/var/SNR/matched-noise/histograms/failure-counts/Ca-direction called MEASURED; n/pves/q (OBRI's AND authors') labeled MODEL-INFERRED; authors' fit used as cross-reference only, never ground truth; no biological parameter recovery claimed.",
+    "degeneracy_scoping": "CORRECT - 'reduces but does not eliminate' is both-sided and matches data: Ca sweep pins q at population scale but gives physical N for only 7/27 (1 mM point near origin, 23/27 SNR<2), ML collapses to small-N/large-q; n leans on spatial super-resolution not available at figure level (stated).",
+    "optical_not_immune": "CONFIRMED - detection-threshold sensitivity swept and shown (not hidden), SNR<2 problem explicit, saturation flagged as not ruled out, model dependence acknowledged.",
+    "provenance": "CONFIRMED - git ls-files .research_data/ empty; .gitignore line 73 = .research_data/; no xlsx/pdf blob in experiment dir; re-analysis != reconstruction, in-silico != biological stated."
+  },
+  "corrections_required": "none",
+  "data_committed": false
+}

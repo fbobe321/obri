@@ -23,10 +23,10 @@ sys.path.insert(0, os.path.join(ROOT, "experiments", "EXP-PL13"))
 
 import probe_pl13 as P  # noqa: E402
 from run_pl11 import FullMBPlastic, kc_code_full, N_ACTIVE_PN  # noqa: E402
-from obri.circuits.mushroom_body import (  # noqa: E402
+from projectv.circuits.mushroom_body import (  # noqa: E402
     MBModel, MBParams, extract_circuit, make_odor, similar_odor,
 )
-from obri.circuits.plastic_synapse import PlasticityParams  # noqa: E402
+from projectv.circuits.plastic_synapse import PlasticityParams  # noqa: E402
 from unified_rule import TimingParams  # noqa: E402
 
 

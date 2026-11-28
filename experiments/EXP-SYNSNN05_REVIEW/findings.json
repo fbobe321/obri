@@ -1,0 +1,141 @@
+{
+  "review": "EXP-SYNSNN05_REVIEW",
+  "experiment_under_review": "EXP-SYNSNN05",
+  "under_review_commit": "8383a7c",
+  "reviewer": "OBRI Adversarial Independent Reviewer",
+  "date": "2026-11-19",
+  "role": "adversarial independent review; did NOT run the experiment; did NOT edit experiment/result/tests/scoreboard",
+  "top_line_verdict": {
+    "result": "STANDS (PASS)",
+    "statement": "The SYNSNN04 variance-driven adaptive divergence survives prolonged learning and config-blind multiplicative firing-rate homeostasis and remains hidden-parameter-driven, on the held-out LTD E=20 read plus seed-stable channel evidence. The training-floor-growth diagnosis is SOUND (growing matched-state floor, not a vanishing divergence). The decisive held-out separation survives a 4x larger noise-floor sample (K_NULL=5->20: off z 7.4->14.0, fast-rate z 4.3->10.2, both still strictly exceed), directly refuting the main robustness threat. One MAJOR correction remains (framing, not verdict-changing): the headline over-generalizes 'homeostasis does not restore equivalence', which for the tested multiplicative class is partly true-by-construction; it must be scoped to config-blind multiplicative firing-rate homeostasis.",
+    "blockers": 0,
+    "majors": 1,
+    "minors": 4,
+    "verdict_changing_defects": 0
+  },
+  "tests": {
+    "command": ".venv/bin/python -m pytest tests/test_synsnn05.py tests/test_synsnn04.py -q",
+    "actual_result": "29 passed (15 SYNSNN05 + 14 SYNSNN04)",
+    "synsnn04_regression_confirmed": "14 passed",
+    "assessment": "real numeric safeguards + committed-JSON contrasts; SYNSNN04 change is additive/default-preserving (hp.get('w0'/'rho0', DEFAULT)); not tautological"
+  },
+  "reproduction": {
+    "method": "imported exp_synsnn05 module, recomputed decisive blocks with committed seed scheme; committed result file left untouched",
+    "deterministic_SEED0": true,
+    "numbers_reproduced_exactly": {
+      "heldout_LTD_E20_calcium_z_off": 7.42,
+      "heldout_LTD_E20_calcium_z_slow": 9.05,
+      "heldout_LTD_E20_calcium_z_fast": 4.26,
+      "heldout_LTD_exceeds_floor_all_modes": true,
+      "variance_scaling_r_off": 0.883,
+      "variance_scaling_r_slow": 0.980,
+      "variance_scaling_r_fast": 0.971,
+      "deterministic_content_collapse_off": "cross 0.00817 -> 0.0 (collapse_ratio 0.0)",
+      "deterministic_content_collapse_slow": "cross 0.00572 -> 0.0 (collapse_ratio 0.0)",
+      "train_z_trajectory_off": {"E1": 3.58, "E5": 2.23, "E20": 0.13, "E50": 0.00},
+      "train_cross_flat": [0.0060, 0.0071, 0.0055, 0.0047],
+      "train_floor_grows": [0.0015, 0.0028, 0.0043, 0.0034],
+      "degenerate_configs_nPr_all": 1.5,
+      "release_variance_ratio_maxmin": 3.96,
+      "nPr_ratio_range": [2.67, 15000.0]
+    },
+    "from_scratch_rerun_matches_committed_json": "byte-for-byte on held-out LTD z (7.42/9.05/4.26)",
+    "all_decisive_reproduced": true
+  },
+  "adversarial_focus_assessments": {
+    "homeostasis_fairness": {
+      "verdict": "PARTLY PRE-ORDAINED for the tested class; honestly scoped in caveats but over-generalized in the headline (M1).",
+      "detail": "Config-blind multiplicative scaling applies a common factor to all configs (rate seen is config-independent in expectation), so it preserves the RELATIVE spread and can shrink the ABSOLUTE spread only by shrinking the whole signal (confirmed: strong beta collapses divergence only via efficacy->0). Authors disclose 'multiplicative homeostasis cannot wash out a RELATIVE divergence'. Config-blind is the honest biological default (firing-rate homeostasis regulates the mean, not the second moment). A variance/second-moment-sensitive controller is UNTESTED and could restore equivalence (by regulating on the hidden channel). The genuinely empirical, non-tautological contribution is the hidden-parameter CHANNEL evidence (variance-scaling r; deterministic collapse), which stands."
+    },
+    "training_floor_growth_diagnosis": {
+      "verdict": "SOUND, not explaining-away a negative.",
+      "detail": "Across E the cross magnitude stays flat ~0.005-0.007 while the matched-state floor grows ~2.9x (0.0015->0.0043). A vanishing divergence would drive cross toward 0; it does not. Three independent seed-stable reads (flat cross, deterministic-content collapse to 0, high variance-scaling r across modes) corroborate persistence. Caveat ties to M2: the 'decisive' held-out LTD read leans on an LTD floor (0.0015) that is a single K_NULL=5 draw 2-3x below the train floor at identical E=20."
+    },
+    "saturation_and_strong_homeostasis_collapse": {
+      "verdict": "Reported straight as first-class limitations, not buried.",
+      "detail": "Additive timing/release rules saturate (pair/triplet meanEff 1.000, release 0.000, saturated_to_bound=True, release_rule_prolonged_status='saturated_to_bound'); strength sweep reports strong-gain collapse (beta=6 cross 0.0009 efficacy 0.078; beta=12 destabilizes) and that no gain cleanly restores equivalence while preserving learning."
+    },
+    "honesty_and_citations": {
+      "verdict": "Boundaries respected; all three homeostasis citations real and correctly attributed.",
+      "citations_verified_real": [
+        "Turrigiano, Leslie, Desai, Rutherford & Nelson 1998 Nature 10.1038/36103",
+        "Turrigiano 2008 Cell (Self-Tuning Neuron) 10.1016/j.cell.2008.10.008",
+        "Zenke, Hennequin & Gerstner 2013 PLoS Comput Biol 10.1371/journal.pcbi.1003330"
+      ],
+      "note": "verified against domain knowledge; these are canonical papers with correct titles/DOIs. in-silico!=biological, conditional, negatives-preserved, Neuralink=secondary-hypothesis all stated."
+    }
+  },
+  "findings": [
+    {
+      "id": "M1",
+      "severity": "MAJOR",
+      "title": "'Homeostasis does NOT restore equivalence' over-generalizes a result that is partly structural for config-blind multiplicative homeostasis",
+      "evidence": {
+        "authors_disclosure": "RESULT 1 states multiplicative homeostasis 'cannot wash out a RELATIVE divergence'",
+        "structural_mechanism": "common multiplicative factor preserves relative spread; absolute spread shrinks only by shrinking the whole signal (strong beta=6 -> efficacy 0.078, cross 0.0009)",
+        "non_tautological_part": "hidden-parameter CHANNEL evidence (variance-scaling r=0.88-0.98; deterministic collapse to 0)",
+        "untested_alternative": "second-moment / variance-sensitive homeostasis could restore equivalence by accessing the hidden channel"
+      },
+      "impact": "Does not change the verdict (channel evidence stands; scoping exists in caveats). The most-quoted sentence reads as a claim about homeostasis in general.",
+      "recommendation": "Scope every bolded 'homeostasis does not restore equivalence' to 'config-blind multiplicative firing-rate homeostasis'; note survival of the relative divergence is partly structural for that class and that variance-sensitive homeostasis is untested; foreground the channel-level result as the empirical contribution.",
+      "blocking": false
+    },
+    {
+      "id": "M2",
+      "severity": "MINOR (methodological; robustness threat directly tested and refuted)",
+      "title": "Decisive floor uses K_NULL=5 and the bootstrap does not propagate null-config sampling variance (but the separation survives a 4x larger null sample)",
+      "evidence": {
+        "floor_construction": "K_NULL=5 identical-parameter pseudo-configs",
+        "bootstrap_scope": "boot_spread resamples SEEDS within the fixed 5 null configs; does NOT resample null-config draws",
+        "unpropagated_variance_symptom": "train floor 0.0043 vs LTD floor 0.0015 at identical E=20 (authors flag 'K_NULL=5 is itself noisy')",
+        "k_null_20_reproduction_probe": "I recomputed the held-out LTD calcium blocks at K_NULL=20 (4x the null sample): off cross=0.0105 floor=0.0022 z=13.97 exceeds=True (crossCIlo 0.0086 > floorCIhi 0.0044); fastrate cross=0.0088 floor=0.0022 z=10.24 exceeds=True (crossCIlo 0.0071 > floorCIhi 0.0044). The fast-rate separation does NOT flip; z INCREASES (its K_NULL=5 floor 0.0031 was on the high side). So the under-propagated K_NULL=5 floor does NOT threaten the conclusion.",
+        "k_null5_to_20_z_shift": {"off": [7.42, 13.97], "fastrate": [4.26, 10.24]}
+      },
+      "impact": "The methodological point stands (floor CI understates uncertainty because it resamples seeds, not null configs), but the robustness THREAT is directly tested and refuted: the decisive held-out separation holds under a 4x larger, more-stable floor. Downgraded from MAJOR to MINOR.",
+      "recommendation": "For publication-grade rigor, build the decisive held-out floor from K_NULL>=20 and/or bootstrap over null-config draws; report the (stronger) z. Not blocking.",
+      "blocking": false
+    },
+    {
+      "id": "m1",
+      "severity": "MINOR",
+      "title": "Strength sweep is train-protocol-only and cannot bear on the decisive held-out separation",
+      "evidence": {
+        "sweep_protocol": "train_LTP_dt+10_5Hz only; fast-rate form only",
+        "train_beta0_at_floor": "cross 0.0055 = floor 0.0055, exceeds=False at E=20",
+        "measures": "divergence_cross MAGNITUDE shrinkage, not loss of a strict separation",
+        "misleading_flag": "collapse_regime_also_preserves_learning=True is True only because no train row exceeds the floor (even beta=0); doc prose interprets magnitude correctly"
+      },
+      "recommendation": "Label the sweep as a magnitude map on the train protocol; run on held-out LTD if a collapse claim about the decisive separation is wanted.",
+      "blocking": false
+    },
+    {
+      "id": "m2",
+      "severity": "MINOR",
+      "title": "'survives ... out to 50x' under-supported; only E=50 evidence (train) does not strictly exceed the floor",
+      "evidence": {
+        "decisive_heldout_only_at_E20": true,
+        "E50_train_only": {"off_z": 1.57, "slow_z": 1.56, "fast_z": 1.75, "exceeds_floor": false},
+        "no_heldout_LTD_at_E50": true
+      },
+      "recommendation": "Qualify 'out to 50x' to the horizon swept; state E=50 was train-protocol only (does not strictly exceed the floor, consistent with floor-growth), or add a held-out E=50 block.",
+      "blocking": false
+    },
+    {
+      "id": "m3",
+      "severity": "MINOR",
+      "title": "Config-independent operating-point set-point is the most survival-favorable anchoring (disclosed)",
+      "evidence": "Set-point anchored to the equivalent synapse's own operating point hands homeostasis the correct target; authors argue any other anchor is 'a measurement artifact'. Robustness partly a consequence of this modeling choice.",
+      "assessment": "Defensible and disclosed; supportive note, not refuting.",
+      "blocking": false
+    }
+  ],
+  "judgment_homeostasis_fairness": "The config-blind multiplicative choice is the honest biological default, but the result (relative divergence survives it) is substantially true-by-construction for that class and the authors disclose as much. The claim is honestly SCOPED in the caveats/does-NOT-establish sections but OVER-GENERALIZED in the bolded headline. Fix = scope wording + foreground the non-tautological channel evidence (M1). Not rigged in a hidden way; the empirical channel result is real.",
+  "judgment_training_floor_growth": "SOUND and honest, NOT explaining-away. Cross magnitude is flat while the floor triples; three seed-stable reads corroborate persistence. The only nuance (M2) is that the decisiveness of the held-out read inherits the K_NULL=5 floor's under-propagated uncertainty.",
+  "corrections_required_blocking": "none",
+  "corrections_recommended_nonblocking": [
+    "M1: scope 'homeostasis does not restore equivalence' to config-blind multiplicative firing-rate homeostasis; note variance-sensitive homeostasis untested; foreground channel evidence",
+    "M2 (downgraded to MINOR; threat refuted by direct K_NULL=20 test): optionally harden the decisive floor with K_NULL>=20 and/or bootstrap over null-config draws",
+    "m1: label the strength sweep as a train-protocol magnitude map",
+    "m2: qualify 'out to 50x' (E=50 is train-only and does not strictly exceed the floor)"
+  ]
+}

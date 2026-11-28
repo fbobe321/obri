@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from obri.connectome import generators, transforms
-from obri.connectome.graph import Connectome, Neuron, Synapse
+from projectv.connectome import generators, transforms
+from projectv.connectome.graph import Connectome, Neuron, Synapse
 
 
 def test_build_and_statistics():

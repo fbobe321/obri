@@ -1,0 +1,647 @@
+{
+  "data_sha256": "e3915578c506aa87e144b0573f1354baed8b09e804aeeda4d22ef2a0912e1e14",
+  "cohort": "set3",
+  "n_rows": 150,
+  "n_preps": 25,
+  "n_conditions": 6,
+  "seed": 20231127,
+  "n_shuffles": 200,
+  "B_bootstrap": 5000,
+  "inconclusive_band": 0.02,
+  "prep_out": [
+    {
+      "target": "phaseOn_PY",
+      "label": "PRIMARY",
+      "N": 140,
+      "split": "leave-one-PREP-out",
+      "connectome_predictors": [
+        "phaseOff_PD_extra",
+        "phaseOff_LP_extra"
+      ],
+      "rmse": {
+        "connectome": 0.09484008129042547,
+        "grand": 0.16369498042581168,
+        "cond": 0.14905027018801362,
+        "ceiling": 0.09457603258622593
+      },
+      "shuffle_null": {
+        "mean": 0.12483549648692165,
+        "pct2.5": 0.09406987207919017,
+        "pct50": 0.13627895612327892,
+        "best(min)": 0.09406987207919017,
+        "frac_shuffles_beating_connectome": 0.47
+      },
+      "pearson_r_connectome": 0.7375969242059601,
+      "boot": {
+        "grand": {
+          "delta_mean": -0.06918960749322627,
+          "delta_ci": [
+            -0.08731427382423125,
+            -0.04952646379995239
+          ],
+          "model_rmse_ci": [
+            0.07267013669701836,
+            0.11605577725117004
+          ],
+          "base_rmse_ci": [
+            0.14125082404551711,
+            0.18593682084792063
+          ]
+        },
+        "cond": {
+          "delta_mean": -0.05417762859578904,
+          "delta_ci": [
+            -0.07095498771985835,
+            -0.03503313194768372
+          ],
+          "model_rmse_ci": [
+            0.07261647054837282,
+            0.11643181107658729
+          ],
+          "base_rmse_ci": [
+            0.12268750347835607,
+            0.17530631649205716
+          ]
+        },
+        "shuffle_median": {
+          "delta_mean": -0.04164146209157689,
+          "delta_ci": [
+            -0.05370544656240264,
+            -0.028927374429401773
+          ],
+          "model_rmse_ci": [
+            0.0726450469546618,
+            0.11595385039916299
+          ],
+          "base_rmse_ci": [
+            0.11650826392366109,
+            0.15570173066153076
+          ]
+        }
+      },
+      "column_shuffle_null": {
+        "subsets": [
+          {
+            "cols": [
+              "phaseOn_LP",
+              "phaseOff_LP"
+            ],
+            "best_rmse": 0.09374782261528734,
+            "is_connectome_set": false
+          },
+          {
+            "cols": [
+              "phaseOff_PD",
+              "phaseOff_LP"
+            ],
+            "best_rmse": 0.09419050636982716,
+            "is_connectome_set": true
+          },
+          {
+            "cols": [
+              "phaseOff_PD",
+              "phaseOn_LP"
+            ],
+            "best_rmse": 0.12471866556439767,
+            "is_connectome_set": false
+          }
+        ],
+        "connectome_set_rmse": 0.09419050636982716,
+        "connectome_rank_of": 3,
+        "connectome_rank": 2
+      }
+    },
+    {
+      "target": "phaseOn_LP",
+      "label": "secondary",
+      "N": 140,
+      "split": "leave-one-PREP-out",
+      "connectome_predictors": [
+        "phaseOff_PD_extra",
+        "phaseOff_PY_extra"
+      ],
+      "rmse": {
+        "connectome": 0.07846767644907471,
+        "grand": 0.12147561318754332,
+        "cond": 0.10782262163043872,
+        "ceiling": 0.0741435870821781
+      },
+      "shuffle_null": {
+        "mean": 0.09914656136554376,
+        "pct2.5": 0.0784676764490747,
+        "pct50": 0.10268112217489715,
+        "best(min)": 0.0784676764490747,
+        "frac_shuffles_beating_connectome": 0.18
+      },
+      "pearson_r_connectome": 0.7524684561317432,
+      "boot": {
+        "grand": {
+          "delta_mean": -0.04301210221826101,
+          "delta_ci": [
+            -0.06099511726797211,
+            -0.021088243808003327
+          ],
+          "model_rmse_ci": [
+            0.06420358172109765,
+            0.09313006919252939
+          ],
+          "base_rmse_ci": [
+            0.10678184270917414,
+            0.13456418274491408
+          ]
+        },
+        "cond": {
+          "delta_mean": -0.029660076283411798,
+          "delta_ci": [
+            -0.04764677676712128,
+            -0.009015067926533974
+          ],
+          "model_rmse_ci": [
+            0.06466982566674707,
+            0.09246895854223965
+          ],
+          "base_rmse_ci": [
+            0.09321203809463216,
+            0.12154856757311794
+          ]
+        },
+        "shuffle_median": {
+          "delta_mean": -0.024497953399221204,
+          "delta_ci": [
+            -0.04267728207866137,
+            -0.004353208388570463
+          ],
+          "model_rmse_ci": [
+            0.06435854574794392,
+            0.09309949645323266
+          ],
+          "base_rmse_ci": [
+            0.0851235604453759,
+            0.11833668444878472
+          ]
+        }
+      },
+      "column_shuffle_null": {
+        "subsets": [
+          {
+            "cols": [
+              "phaseOff_PD",
+              "phaseOn_PY"
+            ],
+            "best_rmse": 0.07394395725106066,
+            "is_connectome_set": false
+          },
+          {
+            "cols": [
+              "phaseOff_PD",
+              "phaseOff_PY"
+            ],
+            "best_rmse": 0.07846767644907471,
+            "is_connectome_set": true
+          },
+          {
+            "cols": [
+              "phaseOn_PY",
+              "phaseOff_PY"
+            ],
+            "best_rmse": 0.087512213975734,
+            "is_connectome_set": false
+          }
+        ],
+        "connectome_set_rmse": 0.07846767644907471,
+        "connectome_rank_of": 3,
+        "connectome_rank": 2
+      }
+    },
+    {
+      "target": "phaseOff_LP",
+      "label": "secondary",
+      "N": 140,
+      "split": "leave-one-PREP-out",
+      "connectome_predictors": [
+        "phaseOff_PD_extra",
+        "phaseOff_PY_extra"
+      ],
+      "rmse": {
+        "connectome": 0.11574054075338157,
+        "grand": 0.16526620470715736,
+        "cond": 0.13185093409838727,
+        "ceiling": 0.09460005606527698
+      },
+      "shuffle_null": {
+        "mean": 0.14202798909949432,
+        "pct2.5": 0.11574054071419254,
+        "pct50": 0.1515710874080796,
+        "best(min)": 0.11574054071419254,
+        "frac_shuffles_beating_connectome": 0.21
+      },
+      "pearson_r_connectome": 0.7054370443319354,
+      "boot": {
+        "grand": {
+          "delta_mean": -0.049796547973966335,
+          "delta_ci": [
+            -0.07065504649042038,
+            -0.026069195633625888
+          ],
+          "model_rmse_ci": [
+            0.10020608723868092,
+            0.13019793401582203
+          ],
+          "base_rmse_ci": [
+            0.14503798588504688,
+            0.18491431539703462
+          ]
+        },
+        "cond": {
+          "delta_mean": -0.01589346006631531,
+          "delta_ci": [
+            -0.03993143535398837,
+            0.011024783756295044
+          ],
+          "model_rmse_ci": [
+            0.10063196951470789,
+            0.130965851385775
+          ],
+          "base_rmse_ci": [
+            0.11250601262151387,
+            0.14960387175841428
+          ]
+        },
+        "shuffle_median": {
+          "delta_mean": -0.03534887971985612,
+          "delta_ci": [
+            -0.057107945668566876,
+            -0.012292553494764281
+          ],
+          "model_rmse_ci": [
+            0.10038343439045207,
+            0.13051689979162326
+          ],
+          "base_rmse_ci": [
+            0.12775779329025416,
+            0.17344211763873513
+          ]
+        }
+      },
+      "column_shuffle_null": {
+        "subsets": [
+          {
+            "cols": [
+              "phaseOn_PY",
+              "phaseOff_PY"
+            ],
+            "best_rmse": 0.08986715719386398,
+            "is_connectome_set": false
+          },
+          {
+            "cols": [
+              "phaseOff_PD",
+              "phaseOn_PY"
+            ],
+            "best_rmse": 0.09189488390673393,
+            "is_connectome_set": false
+          },
+          {
+            "cols": [
+              "phaseOff_PD",
+              "phaseOff_PY"
+            ],
+            "best_rmse": 0.11574054075338157,
+            "is_connectome_set": true
+          }
+        ],
+        "connectome_set_rmse": 0.11574054075338157,
+        "connectome_rank_of": 3,
+        "connectome_rank": 3
+      }
+    },
+    {
+      "target": "phaseOff_PY",
+      "label": "UNDERPOWERED",
+      "N": 140,
+      "split": "leave-one-PREP-out",
+      "connectome_predictors": [
+        "phaseOff_PD_extra",
+        "phaseOff_LP_extra"
+      ],
+      "rmse": {
+        "connectome": 0.08228110594701259,
+        "grand": 0.10026851267839607,
+        "cond": 0.09150340043409914,
+        "ceiling": 0.08230202221533567
+      },
+      "shuffle_null": {
+        "mean": 0.09085717053164158,
+        "pct2.5": 0.08228110591439056,
+        "pct50": 0.09267540143451278,
+        "best(min)": 0.08228110591439056,
+        "frac_shuffles_beating_connectome": 0.21
+      },
+      "pearson_r_connectome": 0.553719402492077,
+      "boot": {
+        "grand": {
+          "delta_mean": -0.018012426481336455,
+          "delta_ci": [
+            -0.027343340306261132,
+            -0.007297333184550287
+          ],
+          "model_rmse_ci": [
+            0.07040229031670053,
+            0.09419919924917154
+          ],
+          "base_rmse_ci": [
+            0.08650947297337491,
+            0.11344299663186391
+          ]
+        },
+        "cond": {
+          "delta_mean": -0.009277621169668866,
+          "delta_ci": [
+            -0.019128938823878824,
+            0.0008946518838986617
+          ],
+          "model_rmse_ci": [
+            0.07051627200229814,
+            0.09395423418478496
+          ],
+          "base_rmse_ci": [
+            0.07952483370396955,
+            0.10267584759181653
+          ]
+        },
+        "shuffle_median": {
+          "delta_mean": -0.010447434253889607,
+          "delta_ci": [
+            -0.017164781740726234,
+            -0.00396903152289629
+          ],
+          "model_rmse_ci": [
+            0.0705015206549794,
+            0.09434812829090632
+          ],
+          "base_rmse_ci": [
+            0.08011068189095479,
+            0.10520938451149292
+          ]
+        }
+      },
+      "column_shuffle_null": {
+        "subsets": [
+          {
+            "cols": [
+              "phaseOff_PD",
+              "phaseOn_LP"
+            ],
+            "best_rmse": 0.08203745708048028,
+            "is_connectome_set": false
+          },
+          {
+            "cols": [
+              "phaseOff_PD",
+              "phaseOff_LP"
+            ],
+            "best_rmse": 0.08228110594701259,
+            "is_connectome_set": true
+          },
+          {
+            "cols": [
+              "phaseOn_LP",
+              "phaseOff_LP"
+            ],
+            "best_rmse": 0.08576332497409872,
+            "is_connectome_set": false
+          }
+        ],
+        "connectome_set_rmse": 0.08228110594701259,
+        "connectome_rank_of": 3,
+        "connectome_rank": 2
+      }
+    }
+  ],
+  "condition_out": [
+    {
+      "target": "phaseOn_PY",
+      "label": "PRIMARY",
+      "N": 140,
+      "split": "leave-one-CONDITION-out",
+      "connectome_predictors": [
+        "phaseOff_PD_extra",
+        "phaseOff_LP_extra"
+      ],
+      "rmse": {
+        "connectome": 0.09371184856622591,
+        "grand": 0.16953237136665636,
+        "cond": 0.16953237136665636,
+        "ceiling": 0.09435557490737248
+      },
+      "shuffle_null": {
+        "mean": 0.12610553147297016,
+        "pct2.5": 0.09334642426331828,
+        "pct50": 0.13794764164764037,
+        "best(min)": 0.09334642426331828,
+        "frac_shuffles_beating_connectome": 0.48
+      },
+      "pearson_r_connectome": 0.7406049534599523,
+      "boot": {
+        "grand": {
+          "delta_mean": -0.07650582268077255,
+          "delta_ci": [
+            -0.09748708680110578,
+            -0.05584141617971301
+          ],
+          "model_rmse_ci": [
+            0.07383094441276604,
+            0.11624128570821224
+          ],
+          "base_rmse_ci": [
+            0.1495993863756091,
+            0.18947982684076847
+          ]
+        },
+        "shuffle_median": {
+          "delta_mean": -0.04501091382578435,
+          "delta_ci": [
+            -0.06344492981391647,
+            -0.021742225907381008
+          ],
+          "model_rmse_ci": [
+            0.07332012334860827,
+            0.11734847633928186
+          ],
+          "base_rmse_ci": [
+            0.12980904504892876,
+            0.1508037851065986
+          ]
+        }
+      }
+    },
+    {
+      "target": "phaseOn_LP",
+      "label": "secondary",
+      "N": 140,
+      "split": "leave-one-CONDITION-out",
+      "connectome_predictors": [
+        "phaseOff_PD_extra",
+        "phaseOff_PY_extra"
+      ],
+      "rmse": {
+        "connectome": 0.07684137283919057,
+        "grand": 0.12592126584661886,
+        "cond": 0.12592126584661886,
+        "ceiling": 0.07430357303867759
+      },
+      "shuffle_null": {
+        "mean": 0.10022660763488542,
+        "pct2.5": 0.07684137283919051,
+        "pct50": 0.1037234502428226,
+        "best(min)": 0.07684137283919051,
+        "frac_shuffles_beating_connectome": 0.23
+      },
+      "pearson_r_connectome": 0.7632712094404436,
+      "boot": {
+        "grand": {
+          "delta_mean": -0.04877723960893007,
+          "delta_ci": [
+            -0.06741745578091854,
+            -0.03597043136291812
+          ],
+          "model_rmse_ci": [
+            0.06380632103146108,
+            0.09216356516556336
+          ],
+          "base_rmse_ci": [
+            0.10676542720308968,
+            0.14479154871110972
+          ]
+        },
+        "shuffle_median": {
+          "delta_mean": -0.026766276313279172,
+          "delta_ci": [
+            -0.033662795346218286,
+            -0.019271453090327295
+          ],
+          "model_rmse_ci": [
+            0.06382884202332813,
+            0.09215576731013014
+          ],
+          "base_rmse_ci": [
+            0.08843967087150761,
+            0.11842505334789603
+          ]
+        }
+      }
+    },
+    {
+      "target": "phaseOff_LP",
+      "label": "secondary",
+      "N": 140,
+      "split": "leave-one-CONDITION-out",
+      "connectome_predictors": [
+        "phaseOff_PD_extra",
+        "phaseOff_PY_extra"
+      ],
+      "rmse": {
+        "connectome": 0.12134603233912651,
+        "grand": 0.17680176254794772,
+        "cond": 0.17680176254794772,
+        "ceiling": 0.09753707255616484
+      },
+      "shuffle_null": {
+        "mean": 0.15073187509813724,
+        "pct2.5": 0.12134603233912647,
+        "pct50": 0.16318013365494877,
+        "best(min)": 0.12126738018815893,
+        "frac_shuffles_beating_connectome": 0.245
+      },
+      "pearson_r_connectome": 0.6694465795218818,
+      "boot": {
+        "grand": {
+          "delta_mean": -0.05583578181587743,
+          "delta_ci": [
+            -0.08929228389068476,
+            -0.021259697486021578
+          ],
+          "model_rmse_ci": [
+            0.10804302621833814,
+            0.13375273862079706
+          ],
+          "base_rmse_ci": [
+            0.15013660774179827,
+            0.20206202692033934
+          ]
+        },
+        "shuffle_median": {
+          "delta_mean": -0.04209962438721699,
+          "delta_ci": [
+            -0.0638187989146082,
+            -0.017739064586686643
+          ],
+          "model_rmse_ci": [
+            0.10832353442285521,
+            0.13346361642065363
+          ],
+          "base_rmse_ci": [
+            0.14326159348892498,
+            0.18239883141872582
+          ]
+        }
+      }
+    },
+    {
+      "target": "phaseOff_PY",
+      "label": "UNDERPOWERED",
+      "N": 140,
+      "split": "leave-one-CONDITION-out",
+      "connectome_predictors": [
+        "phaseOff_PD_extra",
+        "phaseOff_LP_extra"
+      ],
+      "rmse": {
+        "connectome": 0.08275035080063911,
+        "grand": 0.10362155871692678,
+        "cond": 0.10362155871692678,
+        "ceiling": 0.08143125708443859
+      },
+      "shuffle_null": {
+        "mean": 0.09232587051189288,
+        "pct2.5": 0.08275035080063911,
+        "pct50": 0.09658067238665632,
+        "best(min)": 0.08268533336654312,
+        "frac_shuffles_beating_connectome": 0.105
+      },
+      "pearson_r_connectome": 0.5455426184709596,
+      "boot": {
+        "grand": {
+          "delta_mean": -0.02043992438011869,
+          "delta_ci": [
+            -0.031924300685177064,
+            -0.010431164331912685
+          ],
+          "model_rmse_ci": [
+            0.07470836570480441,
+            0.09147127936481432
+          ],
+          "base_rmse_ci": [
+            0.087095035527484,
+            0.12303117852392968
+          ]
+        },
+        "shuffle_median": {
+          "delta_mean": -0.013563485221734516,
+          "delta_ci": [
+            -0.019695320386727153,
+            -0.006819249494554591
+          ],
+          "model_rmse_ci": [
+            0.07490692163031505,
+            0.09186887833991891
+          ],
+          "base_rmse_ci": [
+            0.08283036589526756,
+            0.1097768902985317
+          ]
+        }
+      }
+    }
+  ]
+}

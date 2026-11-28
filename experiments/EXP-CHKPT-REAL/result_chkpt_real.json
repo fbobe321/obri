@@ -1,0 +1,323 @@
+{
+  "experiment": "EXP-CHKPT-REAL",
+  "title": "OBRI checkpoint framework on a REAL-DATA model: serialize/reload, identifiability, required calibration, incomplete-observation degradation, schema mapping",
+  "date": "2026-11-17",
+  "prd": "OBRI Biological Checkpoint Project (capstone on validated real-data ALLEN01/IBL01)",
+  "evidence_class": "checkpoint_sufficiency_for_a_model / held_out_biological_prediction (SAME-SESSION)",
+  "seed": 0,
+  "runtime_sec": 8.6,
+  "built_on": {
+    "model": "EXP-ALLEN01 ridge population decoder (FROZEN, read-only reuse)",
+    "data": "DANDI 000021 Allen Neuropixels, session sub-699733573_ses-715093703, CC-BY-4.0",
+    "bulk_download": false,
+    "serialized_blob_committed": false
+  },
+  "honesty": {
+    "model_params_are_not_synaptic": "A fitted model's parameters are ALGORITHM-learned decoding/reconstruction weights, NOT biological synaptic parameters. No synaptic-weight inference. A decoder/reconstruction checkpoint is NOT a reconstructed biological brain.",
+    "evidence_ceiling": "held_out_biological_prediction / checkpoint-SUFFICIENCY for a MODEL; NOT causal, NOT individual-memory-state, NOT mind-upload.",
+    "latent_dims_are_not_neurons": true,
+    "decoder_is_not_individual_state": true,
+    "cross_session": "DATA-BLOCKED (one session/subject in ALLEN01); NOT claimed"
+  },
+  "population": {
+    "n_units": 55,
+    "n_targets": 12,
+    "total_spikes_read": 2653335,
+    "areas": {
+      "VISpm": 26,
+      "VISrl": 29
+    }
+  },
+  "serialize_reload": {
+    "live_r2": 0.24497202265059326,
+    "frozen_r2": 0.24497202265059326,
+    "reload_bitexact": true,
+    "matches_committed_allen01": true,
+    "committed_allen01_r2": 0.24497202265059326,
+    "blob_bytes": 3036,
+    "serialized_blob_committed": false,
+    "note": "compact ridge checkpoint serialized to an in-memory blob, reloaded in a fresh namespace, predicted the held-out-STIMULUS test with NO refit; target excluded from predictors asserted on reload. Reconfirms the ALLEN01 frozen checkpoint."
+  },
+  "identifiability": {
+    "method": "bootstrap refits of the TRAINING presentations (common held-out test); ridge weight vs prediction stability (mean pairwise Pearson); PCA latent subspace overlap vs individual-axis best-|corr| match. Collinearity via effective rank of the standardized-predictor covariance.",
+    "n_bootstrap": 24,
+    "ridge_weight_stability_median": 0.926994320486326,
+    "prediction_stability_median": 0.9655976747697127,
+    "predictor_effective_rank_median": 35.781578256547604,
+    "n_predictors_median": 54.0,
+    "pca_latent_k": 10,
+    "pca_subspace_overlap_median": 0.9196149110794067,
+    "pca_axis_match_stability_median": 0.8566666841506958,
+    "per_target": [
+      {
+        "unit": 1771,
+        "weight_stability": 0.9500988172380943,
+        "prediction_stability": 0.9738793883787639,
+        "effective_rank": 35.92147404924837,
+        "n_predictors": 54,
+        "condition_number": 14.17009616006129
+      },
+      {
+        "unit": 1893,
+        "weight_stability": 0.9045320040042133,
+        "prediction_stability": 0.9498019948436107,
+        "effective_rank": 35.44562508898664,
+        "n_predictors": 54,
+        "condition_number": 14.41837932168782
+      },
+      {
+        "unit": 1929,
+        "weight_stability": 0.9608363564552587,
+        "prediction_stability": 0.9883154998400074,
+        "effective_rank": 36.78421713622674,
+        "n_predictors": 54,
+        "condition_number": 12.156165787265193
+      },
+      {
+        "unit": 1949,
+        "weight_stability": 0.9175658275136658,
+        "prediction_stability": 0.9378891035895949,
+        "effective_rank": 35.31815874224483,
+        "n_predictors": 54,
+        "condition_number": 14.496476922253878
+      },
+      {
+        "unit": 2031,
+        "weight_stability": 0.8848718770350563,
+        "prediction_stability": 0.9336561625474851,
+        "effective_rank": 35.36679550302724,
+        "n_predictors": 54,
+        "condition_number": 14.47279227701818
+      },
+      {
+        "unit": 2033,
+        "weight_stability": 0.9594034672716364,
+        "prediction_stability": 0.9870965002520834,
+        "effective_rank": 36.427398597826574,
+        "n_predictors": 54,
+        "condition_number": 13.717259731106903
+      },
+      {
+        "unit": 2058,
+        "weight_stability": 0.8872019512159097,
+        "prediction_stability": 0.9108651874210064,
+        "effective_rank": 35.28544758741337,
+        "n_predictors": 54,
+        "condition_number": 14.540292782878797
+      },
+      {
+        "unit": 2096,
+        "weight_stability": 0.9364228134589863,
+        "prediction_stability": 0.9676742673805934,
+        "effective_rank": 35.719807492061605,
+        "n_predictors": 54,
+        "condition_number": 14.172188260563697
+      },
+      {
+        "unit": 2143,
+        "weight_stability": 0.9509631429070482,
+        "prediction_stability": 0.9825258856852233,
+        "effective_rank": 36.715176881057545,
+        "n_predictors": 54,
+        "condition_number": 13.174993802164323
+      },
+      {
+        "unit": 2145,
+        "weight_stability": 0.8376643601862503,
+        "prediction_stability": 0.8687614773630148,
+        "effective_rank": 35.22369358886023,
+        "n_predictors": 54,
+        "condition_number": 14.51436336100874
+      },
+      {
+        "unit": 2167,
+        "weight_stability": 0.9368759801322101,
+        "prediction_stability": 0.9712109714996489,
+        "effective_rank": 35.98972727974155,
+        "n_predictors": 54,
+        "condition_number": 13.986421520835826
+      },
+      {
+        "unit": 2169,
+        "weight_stability": 0.8995322774950324,
+        "prediction_stability": 0.963521082158832,
+        "effective_rank": 35.8433490210336,
+        "n_predictors": 54,
+        "condition_number": 14.107500566968493
+      }
+    ],
+    "verdicts": {
+      "predictions_identifiable": true,
+      "weights_fully_identifiable": true,
+      "weights_less_identifiable_than_predictions": true,
+      "latent_subspace_identifiable": true,
+      "latent_axes_identifiable_only_up_to_rotation": true
+    },
+    "interpretation": "The checkpoint's held-out DECODE FUNCTION and its PCA latent SUBSPACE are IDENTIFIABLE (stable across refits). The INDIVIDUAL ridge weights are identifiable only up to a collinearity trade-off, and the individual PCA axes only up to rotation within the identifiable subspace. Per BWSI NI04/HUM10 identifiability discipline: checkpoint the identifiable function + subspace + calibration; the non-identifiable individual weights/axes are a non-canonical realization, NOT a measured biological quantity."
+  },
+  "required_calibration": {
+    "axis": "n training presentations (calibration-data amount); the data axis COMPLEMENTARY to ALLEN01's observed-unit axis",
+    "n_train_total": 4700,
+    "draws": 4,
+    "curve": [
+      {
+        "n_calibration_presentations": 50,
+        "median_test_r2": 0.011110497038333514,
+        "median_recovery": 0.05366170264540519,
+        "n_targets": 12,
+        "fraction_of_full_fidelity": 0.05840376513324703
+      },
+      {
+        "n_calibration_presentations": 100,
+        "median_test_r2": 0.025139275934936367,
+        "median_recovery": 0.12141818185873776,
+        "n_targets": 12,
+        "fraction_of_full_fidelity": 0.13214785641526397
+      },
+      {
+        "n_calibration_presentations": 200,
+        "median_test_r2": 0.08669216403706798,
+        "median_recovery": 0.4187075620643522,
+        "n_targets": 12,
+        "fraction_of_full_fidelity": 0.45570857629905587
+      },
+      {
+        "n_calibration_presentations": 400,
+        "median_test_r2": 0.13788944651656754,
+        "median_recovery": 0.6659812294069428,
+        "n_targets": 12,
+        "fraction_of_full_fidelity": 0.7248337154423978
+      },
+      {
+        "n_calibration_presentations": 800,
+        "median_test_r2": 0.15834352888872005,
+        "median_recovery": 0.7647707689164824,
+        "n_targets": 12,
+        "fraction_of_full_fidelity": 0.8323532457350284
+      },
+      {
+        "n_calibration_presentations": 1600,
+        "median_test_r2": 0.1788024084949642,
+        "median_recovery": 0.863583478203977,
+        "n_targets": 12,
+        "fraction_of_full_fidelity": 0.9398979933093172
+      },
+      {
+        "n_calibration_presentations": 4700,
+        "median_test_r2": 0.19023597216695082,
+        "median_recovery": 0.9188055345914272,
+        "n_targets": 12,
+        "fraction_of_full_fidelity": 1.0
+      }
+    ],
+    "n_presentations_for_90pct_full_fidelity": 1600,
+    "note": "prediction fidelity rises with calibration data and saturates; the checkpoint needs a known REQUIRED-CALIBRATION (this many measured presentations) to pin it to target fidelity \u2014 measured, not free."
+  },
+  "incomplete_observation_degradation": {
+    "axis": "observed fraction of the co-recorded population (the missing-neuron axis)",
+    "draws": 4,
+    "curve": [
+      {
+        "observed_fraction": 0.25,
+        "missing_fraction": 0.75,
+        "n_obs_units": 14,
+        "mean_recovery": 0.48046235234157675,
+        "n": 48
+      },
+      {
+        "observed_fraction": 0.5,
+        "missing_fraction": 0.5,
+        "n_obs_units": 27,
+        "mean_recovery": 0.6963905578736673,
+        "n": 48
+      },
+      {
+        "observed_fraction": 0.75,
+        "missing_fraction": 0.25,
+        "n_obs_units": 40,
+        "mean_recovery": 0.8159771660788083,
+        "n": 48
+      },
+      {
+        "observed_fraction": 1.0,
+        "missing_fraction": 0.0,
+        "n_obs_units": 54,
+        "mean_recovery": 0.9187921119483186,
+        "n": 48
+      }
+    ],
+    "monotone_degradation": true,
+    "crosscheck_vs_committed_allen01": {
+      "allen01_full": 0.9187921119483186,
+      "chkpt_real_full": 0.9187921119483186,
+      "abs_diff": 0.0
+    },
+    "note": "fidelity degrades monotonically as more of the population is unobserved; reconfirms and cross-checks the committed ALLEN01 recovery-vs-fraction curve."
+  },
+  "schema_mapping": {
+    "note": "How a REAL-DATA DECODER/RECONSTRUCTION checkpoint (ALLEN01 ridge) maps onto the BWSI-08 biological-checkpoint schema. CRITICAL: these are ALGORITHM-learned decoding weights, NOT biological synaptic parameters. A populated field here is a MODEL checkpoint fact, NOT a measured biological-synapse fact.",
+    "reusable_processing_library": {
+      "status": "N/A for this checkpoint \u2014 the ALLEN01 model has no NPU/SPU biophysics (it is a linear decoder); the library fields (neuron_model_NPU, synapse_model_SPU, plasticity_rule, neuromodulation) are UNPOPULATED by a decoder and remain data_blocked for the biological circuit."
+    },
+    "individual_specific_checkpoint": {
+      "connectivity": {
+        "real_data_analogue": "the predictor-unit ID set + the target-unit ID (which recorded units feed the decode) \u2014 a RECORDING/measurement channel map, NOT biological synaptic wiring.",
+        "status": "MEASURED (recording identity), but it is NOT the neuron's synaptic connectivity",
+        "evidence": "measured (recording channel map); biological connectivity data_blocked"
+      },
+      "functional_synaptic_parameters": {
+        "real_data_analogue": "the ridge weights w (one per predictor unit).",
+        "status": "INFERRED-BY-ALGORITHM and only PARTIALLY IDENTIFIABLE: individual weights are stable only up to a collinearity trade-off (weight_stability < prediction_stability); the decode FUNCTION is identifiable, the individual weights are not canonically. These are decoding coefficients, NOT release x postsynaptic-gain.",
+        "required_biological_measurement": "live per-synapse functional weight incl. the RELEASE factor (BWSI critical_measurement_gap) \u2014 NOT provided by a decoder; data_blocked",
+        "evidence": "in_silico/decoder-identifiability (this experiment); biological synaptic weight data_blocked"
+      },
+      "learned_modifications": {
+        "real_data_analogue": "NONE \u2014 ALLEN01 is a static same-session decode with no learning / no before-after plastic change.",
+        "status": "UNPOPULATED (no plasticity measured); the memory-trace field is data_blocked",
+        "evidence": "data_blocked"
+      },
+      "cell_operating_points": {
+        "real_data_analogue": "the per-unit z-score calibration (mu, sd) = the observed firing operating point used to standardize predictors.",
+        "status": "MEASURED from calibration data; this is the REQUIRED-CALIBRATION the checkpoint carries (gates expression scale, mirrors BWSI operating-point role).",
+        "evidence": "measured (calibration-dependent; see required_calibration curve)"
+      },
+      "persistent_molecular_cellular_states": {
+        "real_data_analogue": "NONE",
+        "status": "UNPOPULATED / data_blocked",
+        "evidence": "data_blocked"
+      },
+      "relevant_dynamic_state": {
+        "real_data_analogue": "discarded \u2014 the checkpoint stores no momentary electrical/synaptic state (consistent with BWSI: dynamic state is discardable).",
+        "status": "DISCARDED (not needed for the held-out decode)",
+        "evidence": "in_silico/decoder"
+      },
+      "latent_state": {
+        "real_data_analogue": "the PCA shared-latent subspace (k dims) of the observed population.",
+        "status": "the SUBSPACE is IDENTIFIABLE (high subspace overlap across refits); the individual latent AXES are identifiable ONLY UP TO ROTATION. latent dims are NOT neurons. Per BWSI NI04/HUM10: checkpoint the identifiable subspace + the identifiable calibration + the identifiable decode FUNCTION; do NOT reify the non-identifiable individual axes/weights as biological quantities.",
+        "evidence": "decoder-identifiability (this experiment)"
+      }
+    },
+    "what_a_real_data_checkpoint_CONTAINS": [
+      "predictor/target recording-channel identity (measured)",
+      "per-unit z-score calibration mu/sd (measured; calibration-data-dependent)",
+      "ridge decode weights w,b (algorithm-learned; function identifiable, individual weights only up to collinearity trade-off)",
+      "PCA latent SUBSPACE (identifiable span; individual axes rotation-ambiguous)",
+      "regularization alpha (a modelling hyperparameter, not biological)"
+    ],
+    "what_stays_UNIDENTIFIABLE_or_DATA_BLOCKED": [
+      "individual ridge weights as CANONICAL values (collinearity trade-off)",
+      "individual PCA axes (rotation within the identifiable subspace)",
+      "any biological synaptic weight / release factor (never provided by a decoder)",
+      "learned_modifications / plasticity state (no learning measured)",
+      "persistent molecular states; cross-session identity (DATA-BLOCKED, one session)"
+    ]
+  },
+  "preserved_negatives": [
+    "Individual ridge weights are NOT canonically identifiable (collinearity trade-off) \u2014 they must not be read as biological synaptic weights.",
+    "Individual PCA latent axes are identifiable only up to rotation (the subspace is the identifiable object, not the axes).",
+    "The memory-trace / plasticity-state fields are UNPOPULATED (ALLEN01 is a static decode; no learning measured) \u2014 data_blocked.",
+    "Cross-session identity is DATA-BLOCKED (one session); the checkpoint is same-session only.",
+    "The biological synaptic weight / RELEASE factor is never provided by a decoder checkpoint (BWSI critical_measurement_gap remains open)."
+  ],
+  "verdict": "A REAL-DATA model checkpoint (ALLEN01 ridge population decoder, Allen Neuropixels, CC-BY) serializes and reloads BIT-EXACT with NO refit (live R2=0.244972 == frozen; matches the committed ALLEN01 frozen reload). Its held-out decode FUNCTION is IDENTIFIABLE (prediction stability 0.97) and its PCA latent SUBSPACE is IDENTIFIABLE (overlap 0.92), but the INDIVIDUAL ridge weights are identifiable only up to a collinearity trade-off (weight stability 0.93 < prediction stability; effective predictor rank 36/54) and the individual latent AXES only up to rotation (axis-match 0.86 < subspace overlap). The checkpoint carries a known REQUIRED-CALIBRATION: ~1600 measured presentations pin it to 90% of full fidelity, and fidelity degrades monotonically under incomplete observation. A real-data checkpoint CONTAINS the recording-channel identity, the measured z-score calibration, the identifiable decode function + latent subspace; what stays UNIDENTIFIABLE/DATA-BLOCKED is the individual weights as canonical values, the individual axes (rotation), and ANY biological synaptic weight / release factor / plasticity state / cross-session identity. HONESTY: these are ALGORITHM-learned decoding weights, NOT biological synaptic parameters; this is checkpoint-SUFFICIENCY for a MODEL (held_out_biological_prediction, SAME-SESSION), NOT a reconstructed brain, NOT memory/identity, NOT mind-upload; latent dims are NOT neurons."
+}

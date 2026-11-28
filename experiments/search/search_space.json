@@ -1,0 +1,326 @@
+{
+  "schema": "obri.fleet.search-space/1",
+  "title": "OBRI Adaptive Biological Mechanism Search Space — M1-M6 families + 3-level (L1/L2/L3) parameter hierarchy (C. elegans)",
+  "work_package": "WP-D (Fleet PRD; biological search-space definition)",
+  "prd": "docs/OBRI_FLEET_PRD_2026-11-25.md (WP-D row; §Work packages)",
+  "companion_doc": "docs/OBRI_SEARCH_SPACE_2026-11-25.md",
+  "built_utc": "2026-11-25",
+  "status": "DEFINITION/SCHEMA ONLY — no search was run; no GPU; no data committed; this file is the candidate-space contract WP-E (search engine) consumes.",
+  "builds_on": {
+    "modular_layer": "experiments/EXP-WORM/modular/ (ModularNS over the validated ConnectomeNS; toggleable SignalingModules; ModuleConfig control surface; sign_policy; param_provenance; bio_state).",
+    "biofidelity_matrix": "docs/ri/biofidelity_registry.json (F1-F8) + docs/OBRI_BIOFIDELITY_GAP_REPORT_V2.md (mechanism->gap mapping, ICR-vs-MMB dichotomy, ranked falsifiable hypotheses H1-H6).",
+    "orkb_prior_art": "orkb.mechanism (F1-F8, identical to the registry) + orkb.claim/measurement on .20:5432 (orkb_ro); canonical receptor-sign/CeNGEN, neuropeptide/Ripoll-Sanchez, OpenWorm/c302/Izquierdo, BAAIWorm, measured-weight exemplars."
+  },
+  "honesty": [
+    "M1-M6 are WORKING CATEGORIES, not a claim that exactly six families are sufficient for faithful reconstruction.",
+    "Synthetic recovery (recovering planted parameters in-silico) != biological reconstruction. Optimization success != predictive gain != identifiability != mechanistic validation != causal prediction != faithful reconstruction.",
+    "No parameter range is invented. Ranges are MEASURED (fitted posteriors / measured structure), INFERRED (derived via a rule), ASSUMED (documented nominal prior), or PLACEHOLDER (illustrative magic number, not fit). Un-grounded dimensions are marked 'range_provenance: PLACEHOLDER' or 'ABSENT (no implementation)'.",
+    "No family currently has MEASURED per-edge FUNCTIONAL values; the measured content is structural (connectome counts / gap matrix / NMJ map). The named binding gap (efficacy != count, F4/M4) is unresolved and worm-data-blocked.",
+    "All five held-out negatives sit at a MEASURED across-animal reproducibility ceiling (rho~0.11-0.18; intra-animal 0.61; animal idiosyncrasy ~4.55x reproducible signal) that is an unexcluded common cause. The ICR controls (regime/observation/baseline) are LOGICALLY PRIOR to any MMB mechanism claim."
+  ],
+  "measured_priors_harmonization": {
+    "date": "2026-11-26",
+    "deliverable": "Phase 2/F priors-harmonization (OBRI Data Expansion); companion doc docs/OBRI_MEASURED_PRIORS_2026-11-26.md",
+    "inputs": ["docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md @ 0ef3451", "docs/OBRI_EVIDENCE_COVERAGE_D6_2026-11-26.md @ 0ef3451"],
+    "orkb_claims": ["CLM-WORM-M3-MEMBRANE-PARAMS", "CLM-WORM-M3-VREST-PERNEURON", "CLM-WORM-M3-IV-RECTIFICATION", "CLM-WORM-M1-RECEPTOR-REVERSAL", "CLM-WORM-M6-GAP-CONDUCTANCE", "CLM-WORM-M4-NMJ-PSC", "CLM-WORM-M5-ADAPT-TIMESCALE"],
+    "what_changed": "L2 range_provenance ASSUMED/PLACEHOLDER -> MEASURED for M3 {Gl, Vth, C, kw(structure), cell_class_split}, M1 {Eexc, Einh, sign_policy rule-arm}, M6 {ggap scale, rectification flag}; each dim carries a `measured_bound` {physical range or finding, source, modality_caveat, provenance}.",
+    "units_discipline": "Engine-facing `range` + `default` are kept in the model's NORMALIZED units wherever no committed physical<->normalized map exists (M3 Gl/C/kw, M6 ggap) so the baseline-reduces-bit-identical invariant and the WP-E search contract are preserved; the MEASURED physical range is recorded authoritatively in `measured_bound` rather than overwriting the normalized contract (this AVOIDS a measured-vs-normalized units conflation). Where the model unit already is the physical/convention unit (M1 Einh/Eexc in the +-30 mV convention; M6 rectification categorical) the numeric `range`/provenance was tightened directly to the measured range, with defaults kept in-range.",
+    "scope_honesty": "MEASURED ranges bound L2 mechanism params and shrink the plausible space at CLASS/SCALE/TIMESCALE grain; they do NOT resolve reconstruction. Still INFERRED/BLOCKED (untouched): M4 per-edge efficacy (L3, worm-data-blocked), M2 extrasynaptic in-vivo concentration/diffusion (ABSENT), M5 synaptic plasticity RULE (ABSENT; only the tau_w timescale is measured). L3 stays GATED-LOCKED; the staging_rule is unchanged.",
+    "review_gate": "CONSEQUENTIAL harmonization (assumed->measured priors). FLAGGED for INDEPENDENT REVIEW (validation workstream H: verify no over-constraining, provenance correct, uncertainty preserved, no measured-vs-proxy conflation) BEFORE the next large adaptive search. No search was launched by this harmonization."
+  },
+  "evidence_vocab": {
+    "MEASURED": "an experimental value (e.g. Cook 2019 synapse counts, CeNGEN expression calls, a fitted ABC posterior over existing data).",
+    "INFERRED": "derived from measurements through a model/rule (expression->sign, counts->weights, expression->neuropeptide edges).",
+    "ASSUMED": "a defensible nominal prior, documented, not fit (BlindGuess-style normalized membrane constants).",
+    "PLACEHOLDER": "an illustrative magic number in a default-OFF module; makes no biological claim.",
+    "MODEL-PREDICTED": "produced by one of our simulators or analyst judgement."
+  },
+  "modular_layer_binding": {
+    "entry_point": "experiments/EXP-WORM/modular/modular_ns.py::ModularNS(core=ConnectomeNS, config=ModuleConfig)",
+    "control_surface": "experiments/EXP-WORM/modular/contracts.py::ModuleConfig (enable/disable flags + sign_policy binding + with_() for factorial sweeps).",
+    "baseline_gate": "ModuleConfig.baseline() == {leak,chemical,gap_junction ON; receptor_kinetics,extrasynaptic,adaptive_state OFF; sign_policy=None} reproduces ConnectomeNS.step('exp') BIT-IDENTICALLY (tests/test_baseline_repro.py). The search MUST preserve this gate: any candidate reduces to baseline when all NEW modules are OFF.",
+    "additive_rule": "every mechanism is an additive (g,I) Contribution into one exponential-Euler membrane step; a disabled module is never queried, so toggling one family cannot silently change another (contracts.py).",
+    "sign_binding": "sign_policy.py is fail-closed: a worm model config MUST bind an explicit species-correct SignPolicy (ReceptorGroundedSign); partial coverage RAISES unless an EXPLICIT, logged fallback (FlyStyleNTFallback, tagged cross-species) is chosen. There is no silent presynaptic-NT default.",
+    "provenance_guard": "param_provenance.py::require_all_provenanced(modules) is an opt-in fail-closed guard: an enabled module carrying an un-acknowledged PLACEHOLDER/convention-coupled default refuses to run. WP-E search configs that enable M2/M5 MUST pass through this guard.",
+    "serialization": "bio_state.py captures/restores a ModularNS bit-identically (config + core V/params + per-module state) — the checkpoint contract for search lineage.",
+    "reuse_rule": "WP-E reuses ModularNS/ModuleConfig/SignPolicy/BioState as-is. It must NOT rewrite closedloop/ (the validated foundation) and must NOT duplicate the FROZEN GPU receptor-sign experiment (gpu/worm_infer.py, measured_constraint.py, worm_addprop_run.py are read-only)."
+  },
+  "levels": {
+    "L1": {
+      "name": "model STRUCTURE",
+      "searchable": "which mechanism families are active: discrete on/off per family + combinations. Encoded as ModuleConfig enabled flags + sign-policy selection.",
+      "encoding": "boolean vector over {chemical(required), gap_junction, receptor_kinetics, extrasynaptic, adaptive_state} + categorical sign_policy; leak always ON.",
+      "cardinality": "~2^4 = 16 structural combinations over the 4 optional families (chemical required for a non-trivial model) x sign-policy variants (~3). Baseline is one point in this space.",
+      "cost": "cheap; this is the outer, discrete loop of the search (model selection).",
+      "gate": "NONE above baseline-equivalence; every structural candidate must still reduce to ModuleConfig.baseline() with NEW modules OFF."
+    },
+    "L2": {
+      "name": "mechanism-level parameters",
+      "searchable": "global, mechanism-wide parameters shared across all neurons/edges: global conductances, release/kinetics models, receptor-sign POLICY (not per-edge sign), neuromodulatory gains, timescales, plasticity-rule hyperparameters.",
+      "encoding": "continuous + categorical hyperparameters per ACTIVE family; typically O(1-10) per family.",
+      "cost": "moderate; the primary continuous optimization target (Bayesian-opt / successive-halving over existing data).",
+      "gate": "requires its L1 family active. Fitted L2 is the current frontier (worm_infer posterior is an L2 fit: 5/6 CONSTRAINED in-sample, held-out NEGATIVE)."
+    },
+    "L3": {
+      "name": "circuit-specific parameters",
+      "searchable": "individual neurons / synapses / motifs / per-receptor-type distributions: per-edge sign (3709 chem edges), per-edge efficacy (3709), per-edge neuropeptide strength (31417 inferred), per-cell ion-channel conductances (302 x ~10 genes), per-junction/innexin conductances, per-neuron adaptation/plasticity.",
+      "encoding": "high-dimensional per-element vectors; O(10^3-10^4) per family.",
+      "cost": "HIGH; full-fidelity, GPU-scale, severe unidentifiability risk.",
+      "gate": "GATED. Per-synapse (L3) optimization is DISABLED until identifiability AND predictive value are established at L1/L2 for the host family (see staging_rule). Unrestricted L3 (e.g. free per-edge efficacy, 31417 free neuropeptide edges) is explicitly forbidden initially."
+    }
+  },
+  "staging_rule": {
+    "binding_rule": "Do NOT enable unrestricted per-synapse (L3) optimization before identifiability + predictive value are established at L1/L2.",
+    "why": "L3 adds O(10^3-10^4) DOF. With the across-animal reproducibility ceiling (rho~0.18) and the held-out NEGATIVE for the L2 fit, free L3 would overfit in-sample and absorb variance without generalizing — the exact failure the gap report (Part G, H4 caveat) warns about. The convergent H5 result (a richer MLP with multi-hop+gap+nonlinearity lost to stimulus-only) shows added capacity without new MEASURED biology does not rescue.",
+    "promotion_gates": {
+      "L1->search_L2": "a structural family may be searched at L2 once it is active and reduces to baseline when OFF (always satisfied by construction).",
+      "L2->unlock_L3": "a family's L3 is unlocked ONLY when: (a) its L2 parameters are IDENTIFIABLE on held-out data (posterior width / recovery test passes a pre-registered threshold, per WP-F gate F2), AND (b) the family at L1/L2 shows PREDICTIVE VALUE over the matched control baseline on a held-out endpoint (WP-F gate F3), AND (c) the relevant per-element MEASURED or INFERRED constraint exists (e.g. a receptor table for per-edge sign; a measured-efficacy dataset for per-edge weight — the latter is worm-BLOCKED, so M4-L3 stays locked on worm data).",
+      "L3_discipline": "even when unlocked, L3 is entered as a STRUCTURED, constrained refinement (class-level -> motif-level -> per-element), carrying the solution ensemble, never a single free per-synapse fit; identifiability is re-checked at each sub-level."
+    },
+    "icr_before_mmb": "ICR controls (within-animal regime H1, calcium forward model H3, baseline/metric, coarse cell-class split H4) are evaluated BEFORE any Measurable-Missing-Biology (L3/measured-efficacy) claim is licensed. An MMB conclusion is not licensed while the across-animal ceiling stands."
+  },
+  "families": [
+    {
+      "id": "M1",
+      "name": "Receptor-specific signaling + synaptic polarity",
+      "biofidelity_map": "F1",
+      "scope": "initial",
+      "status_representation": "partial (sign adapter functional; receptor kinetics absent)",
+      "modular_toggle": {
+        "L1_flags": ["chemical (sign-split carried here)", "receptor_kinetics (RESERVED; raises if enabled — belongs to the frozen GPU experiment, not duplicated)"],
+        "sign_policy": "contracts.ModuleConfig.sign_policy via sign_policy.py (FlyStyleNTFallback | ReceptorGroundedSign | threshold variants); fail-closed."
+      },
+      "L2_params": [
+        {"name": "sign_policy", "type": "categorical", "choices": ["ReceptorGroundedSign(CeNGENxFenyves)", "ReceptorGroundedSign+FlyStyleNTFallback(explicit)", "presynaptic-NT(baseline control)"], "default": "presynaptic-NT(baseline control)", "range_provenance": "INFERRED (CeNGEN Taylor 2021 x Fenyves 2020 ionotropic-polarity rule) — per-edge SIGN stays INFERRED. HARMONIZED 2026-11-26: the rule's channel-biophysics arm is now MEASURED-grounded (measured receptor reversals/EC50 set the sign for identified-receptor families: UNC-49 GABA-A Cl- inhibitory, GluCl inhibitory, nAChR excitatory — ORKB CLM-WORM-M1-RECEPTOR-REVERSAL), upgrading (CeNGEN expression x rule) from literature-inferred to measured-channel-biophysics for the covered subset. Default + choices unchanged (baseline bit-identical).", "searchable_now": true,
+         "measured_bound": {"grounds": "the rule arm only (reversal/EC50 per receptor family)", "source": "ORKB CLM-WORM-M1-RECEPTOR-REVERSAL; D2 M1", "modality_caveat": "measured channel biophysics (heterologous/in-situ) grounds the SIGN RULE, not per-edge receptor identity; 2510 presynaptic-default-fallback edges remain unconstrained by measurement.", "provenance": "INFERRED-sign / MEASURED-rule-arm"}},
+        {"name": "cengen_threshold", "type": "ordinal", "range": [1, 4], "default": 4, "range_provenance": "MEASURED methodology (CeNGEN 4 detection thresholds; threshold-4 = stringent; the sensitivity knob)", "searchable_now": true},
+        {"name": "Eexc", "type": "continuous", "range": [0.0, 30.0], "default": 30.0, "range_provenance": "MEASURED (cation reversal E_exc ~0 mV for nAChR/GLR cation channels, measured; model depolarizing-drive convention +30 mV = BAAIWorm MEASURED-literature). HARMONIZED 2026-11-26: range lower bound moved 1.0->0.0 to include the measured cation reversal (~0 mV); default +30 kept (baseline bit-identical). Uncertainty preserved (0..+30 convention span), NOT collapsed.", "searchable_now": true,
+         "measured_bound": {"physical_range_mV": "E_exc ~0 mV (cation nAChR/GLR)", "source": "D2 M1 (measured elsewhere; cation reversal) + BAAIWorm +30 mV MEASURED-literature convention; ORKB CLM-WORM-M1-RECEPTOR-REVERSAL", "modality_caveat": "heterologous/measured channel reversal; model uses a +30 mV depolarizing-DRIVE convention (not an absolute reversal) — the measured 0 mV is the physiological cation reversal; do NOT conflate the two conventions. Class/scale, not per-edge.", "provenance": "MEASURED"}},
+        {"name": "Einh", "type": "continuous", "range": [-70.0, -10.0], "default": -30.0, "range_provenance": "MEASURED (Cl- reversal: UNC-49 GABA-A homomer -30 mV, Bamber 2003 oocyte TEVC; GluCl glutamate-gated Cl- inhibitory, bioRxiv 2020.12.17.423223; BAAIWorm chem inh reversal -70 mV MEASURED-literature; native body-wall GABA -10..+17 mV Cl-dependent, Richmond 1999). HARMONIZED 2026-11-26 + REVIEW-FIX dc42589: upper bound set to -10.0 (NOT -30.0) to span the full measured Cl- reversal incl. native shunting/depolarizing GABA (Richmond -10 mV) -- the -30 cap wrongly foreclosed measured Einh>-30 solutions. default -30 = UNC-49 measured (baseline bit-identical). Muscle +17 mV (Richmond body-wall) is a different-compartment Cl- gradient => weak cross-prep proxy, NOT imposed as the neuronal bound. Uncertainty preserved as measured range -70..-10, NOT foreclosed at -30.", "searchable_now": true,
+         "measured_bound": {"physical_range_mV": [-70.0, -30.0], "source": "Bamber 2003 (10.1038/sj.bjp.0705119); bioRxiv 2020.12.17.423223 (GluCl); Richmond & Jorgensen 1999; BAAIWorm; ORKB CLM-WORM-M1-RECEPTOR-REVERSAL", "modality_caveat": "measured in heterologous oocytes / in-situ muscle (proxy), NOT per connectome-edge; per-edge postsynaptic receptor-subunit identity stays INFERRED (CeNGEN cell-level).", "provenance": "MEASURED"}},
+        {"name": "receptor_kinetics_tau_rise", "type": "continuous", "range": null, "default": null, "range_provenance": "ABSENT (no implementation; receptor time-course is the FROZEN GPU experiment's domain). Not searchable until a dedicated module exists.", "searchable_now": false},
+        {"name": "receptor_kinetics_tau_decay", "type": "continuous", "range": null, "default": null, "range_provenance": "ABSENT (no implementation).", "searchable_now": false}
+      ],
+      "L3_gated": [
+        {"name": "per_edge_sign", "dim": 3709, "range_provenance": "INFERRED (CeNGEN coverage 1199/3709 = 32.3%; 429 edges = 11.6% flip away from presynaptic default; 2510 fall back).", "gate": "unlock only after sign POLICY (L2) shows held-out predictive value AND a fuller receptor table exists; current coverage 32.3%; one encoding already NO-GO (receptor-sign L2)."},
+        {"name": "per_receptor_type_conductance", "dim": "n_receptor_types", "range_provenance": "ABSENT.", "gate": "locked (no kinetics module)."}
+      ],
+      "evidence": {
+        "measured": ["CeNGEN per-neuron receptor expression (CLM-CENGEN-RECEPTOR-EXPRESSION, MEASURED)"],
+        "inferred": ["receptor-sign = CeNGEN expression x Fenyves rule (CLM-CENGEN-RECEPTORSIGN-INFERRED, INFERRED); coverage 32.3%, 11.6% flip"],
+        "negatives": ["receptor-sign L2 held-out: NO-GO / non-significant vs flip-matched null (p=0.33 interim); EXP-WORM-L1 first-hop AP 0.412 < baseline 0.545 (p vs sign-shuffle 0.886)"]
+      },
+      "species_constraints": "C. elegans sign is POSTsynaptic/receptor-determined (not presynaptic-NT as in fly B0-SHIU). mRNA != surface protein current (CeNGEN limitation). Monoaminergic/unassigned-NT edges left uncovered.",
+      "existing_implementations": ["OBRI: measured_constraint.SignedForward + build_receptor_sign_table.py (frozen GPU); modular sign_policy.ReceptorGroundedSign (CPU interface)", "c302: GABA-vs-not presynaptic split only", "BAAIWorm/eworm: graded chem synapses, exc/inh reversals +30/-70 mV, sigmoidal presyn-V kinetics"],
+      "compute_cost": "L1/L2 CPU-cheap (sign re-split is one matrix op). Per-edge L3 attribution test is GPU (frozen).",
+      "uncertainties": ["mRNA != functional receptor current", "32.3% edge coverage; the other 67.7% fall back to presynaptic default", "sign enters first-hop scores only via multi-hop interference -> weak first-hop signal"],
+      "interactions": ["M1 x M4 (sign x weight): sign only matters where a nonzero efficacy exists", "M1 x M6/M3 (sign realized through multi-hop propagation via gap + graded dynamics)"],
+      "validation_endpoints": ["DANDI:001075 amplitude-Spearman; signed-response Spearman; per-edge d=1 sign-agreement; flip-matched / degree-matched attribution nulls"]
+    },
+    {
+      "id": "M2",
+      "name": "Extrasynaptic + neuropeptide / neuromodulatory signaling",
+      "biofidelity_map": "F2",
+      "scope": "initial (interface present, default OFF)",
+      "status_representation": "absent in baseline; minimal illustrative module exists (default OFF, PLACEHOLDER)",
+      "modular_toggle": {"L1_flags": ["extrasynaptic (ExtrasynapticModule, default OFF)"], "guard": "param_provenance.require_all_provenanced must be satisfied (g_extra/E_extra are PLACEHOLDER)."},
+      "L2_params": [
+        {"name": "g_extra", "type": "continuous", "range": [0.0, 0.1], "default": 0.02, "range_provenance": "PLACEHOLDER (modules.py ExtrasynapticModule; illustrative, not fit)", "searchable_now": true, "note": "enabling logs a loud un-fit-default WARNING (ON-9)."},
+        {"name": "E_extra", "type": "continuous", "range": [-30.0, 30.0], "default": 0.0, "range_provenance": "PLACEHOLDER (modulatory reversal set to rest; not fit)", "searchable_now": true},
+        {"name": "diffusion_model", "type": "categorical", "choices": ["short-range", "mid-range", "long-range"], "default": "mid-range", "range_provenance": "INFERRED (Ripoll-Sanchez 2023 built 3 spatial-diffusion models — a parameter, not a measurement)", "searchable_now": true},
+        {"name": "n_modulator_channels", "type": "ordinal", "range": [1, 4], "default": 1, "range_provenance": "INFERRED (monoamine families: dopamine/serotonin/octopamine/tyramine; structure only)", "searchable_now": true}
+      ],
+      "L3_gated": [
+        {"name": "per_edge_neuropeptide_strength", "dim": 31417, "range_provenance": "INFERRED structure only (Ripoll-Sanchez 2023, 31417 expression-predicted 'wireless' edges); per-edge SIGNALING STRENGTH is MMB (unmeasured, not co-registered to a stim/response atlas).", "gate": "LOCKED (down-weighted in gap report: 31417 unconstrained inferred edges = massive unidentifiability; evidence-gated for behavioural-state fidelity only). Do NOT search as free per-edge."}
+      ],
+      "evidence": {
+        "measured": ["Beets 2023 in-vitro neuropeptide-GPCR activation pairs (ligand-receptor biochemistry) (CLM-NPCONN-DEORPHAN-MEASURED, MEASURED)", "Randi: 53 candidate purely-extrasynaptic functional edges via unc-31 (CLM-RANDI-EXTRASYNAPTIC, MEASURED)"],
+        "inferred": ["Ripoll-Sanchez 31417-edge draft neuropeptide connectome (CLM-NPCONN-CORE/EDGES-INFERRED, INFERRED)"],
+        "negatives": ["EXP-CELEGANS02: adding Bentley-2016 expression-predicted extrasynaptic connectome fit to w=0 (REVIEWED NEGATIVE, scoped) (CLM-SB-CELEGANS02, MEASURED/negative)"]
+      },
+      "species_constraints": "C. elegans has a dense decentralized 'wireless' neuropeptide network connecting ~all neurons; biochemical activation is heterologous (in-vitro), not in-vivo signaling; no open dataset co-registers a neuromodulator biosensor with the single-neuron-stim atlas.",
+      "existing_implementations": ["OBRI: modular ExtrasynapticModule (minimal tonic volume-transmission, PLACEHOLDER)", "cect exposes 31417 neuropeptide edges (not loaded by the baseline loop)", "none of c302/BAAIWorm model neuropeptides"],
+      "compute_cost": "L2 CPU-cheap. Per-edge L3 would be GPU + severely unidentifiable.",
+      "uncertainties": ["inferred edges are PREDICTED pathways not measured signaling", "may BE part of the ~4.55x animal-idiosyncrasy variance (state-dependent gain) — testable only with a co-registered biosensor (worm-blocked)"],
+      "interactions": ["M2 x M5 (neuromodulatory gain feeds internal state/idiosyncrasy)", "M2 x M1 (monoaminergic edges excluded from the sign table)"],
+      "validation_endpoints": ["(worm-blocked for per-edge) — currently only a behavioural-state fidelity endpoint; H6 (idiosyncrasy reduction) requires unavailable concurrent biosensor + stim atlas"]
+    },
+    {
+      "id": "M3",
+      "name": "Realistic neuron electrophysiology / dynamics",
+      "biofidelity_map": "F3",
+      "scope": "initial",
+      "status_representation": "partial (correct graded-potential FAMILY; uniform 9 scalars; no ion channels / compartments / cell-specific dynamics)",
+      "modular_toggle": {"L1_flags": ["leak (always ON)", "chemical (graded-release nonlinearity lives here)"], "note": "graded point model is the baseline; cell-class split is an L2 expansion; ion-channel/compartment is a FUTURE module (B3), not yet in the modular layer."},
+      "L2_params": [
+        {"name": "Gl", "type": "continuous", "range": [0.05, 0.50], "default": 0.10, "range_provenance": "MEASURED (biophysics + ABC). HARMONIZED 2026-11-26: leak conductance is now MEASURED — Gl ~0.14-10 nS from measured input resistance Rin 0.1-7.1 GOhm (J Neurophysiol 2006; Goodman 1998). Engine `range` kept in NORMALIZED units (0.05-0.50; ABC-CONSTRAINED std_ratio 0.20-0.36) with default 0.10 for baseline bit-identical; the measured PHYSICAL range is the authoritative bound in `measured_bound` (physical nS not collapsed into the normalized contract to avoid a units conflation).", "searchable_now": true,
+         "measured_bound": {"physical_range_nS": [0.14, 10.0], "physical_source_Rin_GOhm": [0.1, 7.1], "source": "J Neurophysiol 2006 (10.1152/jn.00052.2006); Goodman 1998 (PMID 9581767); ORKB CLM-WORM-M3-MEMBRANE-PARAMS", "modality_caveat": "measured at soma/whole-cell in identified neurons (class/scale), NOT per connectome-edge; model Gl is in normalized units with no committed physical<->normalized map, so the physical range bounds the biology while the normalized `range` remains the engine contract.", "provenance": "MEASURED"}},
+        {"name": "Vth", "type": "continuous", "range": [-0.30, 0.30], "default": 0.0, "range_provenance": "MEASURED (biophysics + ABC). HARMONIZED 2026-11-26: measured per-neuron resting/operating potentials (AVAL -25.4, VA5 -75.2, VB6 -53.19, VD5 -44.61 mV; Nicoletti 2024) bound the operating point to a measured CLASS-DEPENDENT range ~-25..-75 mV. Engine `range` kept normalized (ABC-CONSTRAINED, default 0.0) for baseline bit-identical; measured physical range in `measured_bound`.", "searchable_now": true,
+         "measured_bound": {"physical_Vrest_mV_per_neuron": {"AVAL": -25.4, "VA5": -75.2, "VB6": -53.19, "VD5": -44.61}, "physical_range_mV": [-75.0, -25.0], "source": "Nicoletti 2024 (10.1371/journal.pone.0298105); ORKB CLM-WORM-M3-VREST-PERNEURON", "modality_caveat": "measured at the soma of identified neurons; class-dependent, NOT per-edge. The spread (-25..-75 mV) argues for a cell-class split over a single operating point; realized via cell_class_split.", "provenance": "MEASURED"}},
+        {"name": "kw", "type": "continuous", "range": [0.05, 0.50], "default": 0.25, "range_provenance": "MEASURED-INFORMED (ABC) + measured I-V class structure. HARMONIZED 2026-11-26: measured per-class current-voltage SIGNATURES (AVA passive/linear; AIY outward+inward rectifier; RIM transient outward; VA/VB/VD outward rectifiers slow activation; Nicoletti 2019/2024) constrain the activation-slope STRUCTURE by class. NO measured numeric kw exists — the numeric normalized range (0.05-0.50, default 0.25) is RETAINED (not collapsed); only the class-structure is measured-grounded.", "searchable_now": true,
+         "measured_bound": {"measured_content": "qualitative per-class I-V slope signatures (rectification class), NOT a numeric kw", "source": "Nicoletti 2019/2024 (0218738, 0298105); ORKB CLM-WORM-M3-IV-RECTIFICATION", "modality_caveat": "class-level I-V signatures only; numeric activation slope per class is NOT directly measured — not promoted to a measured numeric range.", "provenance": "MEASURED(structure)/INFERRED(numeric)"}},
+        {"name": "C", "type": "continuous", "range": [0.5, 2.0], "default": 1.0, "range_provenance": "MEASURED. HARMONIZED 2026-11-26: whole-cell capacitance is MEASURED C = 0.5-4 pF (isolated soma ~0.5-0.8 pF, up to ~2 pF with a ~50 um process; J Neurophysiol 2006) — replaces the prior ASSUMED (normalized, fixed) tag. Engine `range` kept normalized [0.5,2.0] default 1.0 (baseline bit-identical; C was FIXED in the ABC fit); measured physical range in `measured_bound`.", "searchable_now": true,
+         "measured_bound": {"physical_range_pF": [0.5, 4.0], "physical_soma_pF": [0.5, 0.8], "source": "J Neurophysiol 2006 (10.1152/jn.00052.2006); ORKB CLM-WORM-M3-MEMBRANE-PARAMS", "modality_caveat": "measured whole-cell/soma (class/scale), NOT per-edge; normalized engine `range` retained (no committed physical<->normalized map).", "provenance": "MEASURED"}},
+        {"name": "cell_class_split", "type": "categorical", "choices": ["uniform(1 set)", "coarse(B-type/D-type/command/regenerative-minority)"], "default": "uniform(1 set)", "range_provenance": "MEASURED class structure. HARMONIZED 2026-11-26: measured per-class electrophysiology confirms the class split is real and identifiable — Nicoletti 2019/2024 ephys-constrained I-V for ~8 neuron classes; measured per-neuron V_rest spread -25..-75 mV; graded non-spiking family MEASURED-correct with a regenerative/AP minority (AWA, RMD, AVL, DVB). Coarse split is P-class identifiable from existing data (gap report H4). Default 'uniform' kept (baseline bit-identical).", "searchable_now": true, "note": "choosing 'coarse' multiplies {Gl,Vth,kw} by ~4 classes -> ~12 extra L2 dims.",
+         "measured_bound": {"measured_classes": "~8 ephys classes (Nicoletti); graded non-spiking norm + regenerative minority (AWA/RMD/AVL/DVB)", "source": "Nicoletti 2019/2024 (0218738, 0298105); ORKB CLM-WORM-M3-IV-RECTIFICATION, CLM-WORM-M3-VREST-PERNEURON", "modality_caveat": "measured at class level; do NOT convert the whole model to spiking (graded is measured-correct); per-cell ion-channel densities (L3) stay LOCKED/blocked.", "provenance": "MEASURED"}}
+      ],
+      "L3_gated": [
+        {"name": "per_cell_ion_channel_conductances", "dim": "302 x ~10", "range_provenance": "MEASURED gene set exists (BAAIWorm: egl19,unc2,cca1,shl1,shk1,kqt3,slo1/2,kcnl,irk,cainternm per-cell gbar JSONs) but NOT integrated into OBRI; full per-cell ephys is D-class (needs per-neuron voltage-clamp, worm-blocked).", "gate": "LOCKED (D-class, unidentifiable from kinematics/function; do not attempt per gap report H-downweight)."},
+        {"name": "multi_compartment_morphology", "dim": "per-cell", "range_provenance": "MEASURED morphology exists (c302 level-D, BAAIWorm .hoc) but not integrated; point-neuron in OBRI.", "gate": "LOCKED (future module)."}
+      ],
+      "evidence": {
+        "measured": ["graded (non-spiking) is the measured C. elegans norm (Wicks 1996; Kato 2015; Goodman/Lockery) — OBRI's family choice is correct (gap report Part E)", "N01/N02: synthetic neuron predicts real human ephys AdEx held-out RMSE ~6.3mV (methodology exemplar, not worm)"],
+        "inferred": ["membrane constants are BlindGuess-style nominal priors (c302: 302/303 params source=BlindGuess, certainty 0.1)"],
+        "negatives": ["in-sample CONSTRAINED but held-out NEGATIVE (shares F4); graded->spiking 'upgrade' REJECTED as a non-cause (gap report Part E)"]
+      },
+      "species_constraints": "Predominantly graded/non-spiking; a MINORITY are regenerative/action-potential (AWA, RMD, AVL, DVB per targeted ephys). Do NOT convert the whole model to spiking.",
+      "existing_implementations": ["OBRI: connectome_ns graded point model (field-standard)", "c302 levels A-D", "BAAIWorm/eworm: multi-compartment + named ion channels + per-cell gbar", "Nicoletti 2019/2024 HH for ~8 classes"],
+      "compute_cost": "L2 CPU-cheap (N=302 dense GEMMs). L3 ion-channel/compartment is GPU + unidentifiable.",
+      "uncertainties": ["cross-module reversal-convention nonuniformity (±30 vs ±1)", "uniform params do not generalize out-of-sample", "regenerative minority untreated"],
+      "interactions": ["M3 x M4 (cell-class dynamics x conductance scales — H4 coarse split)", "M3 x M6 (graded propagation realized jointly with gap coupling)"],
+      "validation_endpoints": ["held-out amp-Spearman (as F4); cell-class-split improvement vs uniform on held-out (H4 falsifier)"]
+    },
+    {
+      "id": "M4",
+      "name": "Functional synaptic strengths (efficacy != count; STP/STD; release prob)",
+      "biofidelity_map": "F4",
+      "scope": "initial (L1/L2); L3 per-edge efficacy is the GATED binding gap",
+      "status_representation": "partial (count-derived weights x fitted class-level conductances; no per-edge efficacy, no STP/STD/release-prob)",
+      "modular_toggle": {"L1_flags": ["chemical (weights = count x class scale)"], "note": "STP/STD is a FUTURE stateful module (interface analogous to AdaptiveStateModule); not yet implemented."},
+      "L2_params": [
+        {"name": "gsyn_exc", "type": "continuous", "range": [0.00, 1.50], "default": 0.60, "range_provenance": "MEASURED (fitted ABC posterior; CONSTRAINED, worm_infer)", "searchable_now": true},
+        {"name": "gsyn_inh", "type": "continuous", "range": [0.00, 1.50], "default": 0.60, "range_provenance": "MEASURED (fitted ABC posterior; PARTIAL identifiability std_ratio 0.60)", "searchable_now": true},
+        {"name": "weight_transform", "type": "categorical", "choices": ["linear-count(baseline)", "tanh-scaled(BAAIWorm-style)", "log-count"], "default": "linear-count(baseline)", "range_provenance": "INFERRED (BAAIWorm tanh-scales then tunes count-derived weights; OBRI baseline uses linear normalized count)", "searchable_now": true},
+        {"name": "stp_U", "type": "continuous", "range": [0.0, 1.0], "default": null, "range_provenance": "INFERRED exemplar only (Tsodyks-Markram; CKPT-MIN01 synthetic ground-truth U=0.5,tau_rec=200,tau_fac=50,Pr=0.3,n=5). NOT in the worm sim; needs an STP module.", "searchable_now": false},
+        {"name": "stp_tau_rec", "type": "continuous", "range": null, "default": null, "range_provenance": "ABSENT (no STP module).", "searchable_now": false},
+        {"name": "stp_tau_fac", "type": "continuous", "range": null, "default": null, "range_provenance": "ABSENT (no STP module).", "searchable_now": false}
+      ],
+      "L3_gated": [
+        {"name": "per_edge_efficacy", "dim": 3709, "range_provenance": "MMB — the NAMED BINDING GAP. Counts MEASURED (Cook 2019); per-edge FUNCTIONAL efficacy is NOT measured in any open worm dataset (EM contact != functional weight; Allen SynPhys: >92% of log|PSP| variance residual to anatomy). Proxy: Allen SynPhys (cortical slice; SYNPHYS01 Spearman 0.32->0.57).", "gate": "LOCKED on worm data (worm-data-blocked). This is EXACTLY the unrestricted per-synapse L3 the staging rule forbids before identifiability+predictive value; it is also logically downstream of the ICR tests (H1/H3)."}
+      ],
+      "evidence": {
+        "measured": ["Cook 2019 synapse counts (structure MEASURED)", "Allen SynPhys measured PSP (proxy; CLM-MAMM-MEASURED-WEIGHT-EXEMPLAR)"],
+        "inferred": ["per-edge efficacy ASSUMED proportional to count; class conductance scales FITTED by ABC"],
+        "negatives": ["held-out NEGATIVE: twin amp_spearman 0.0737 [0.032,0.113] vs stimulus-only 0.1291; randomized null 0.0206 (EXP-CELEGANS01). SNSR-01 learned first-hop map 0.1515 (first-hop only). Beyond-first-hop DEEP delta -0.0586 CI [-0.106,-0.009] (WORSE). H5: richer MLP+multihop+gap delta vs stimulus-only -0.106 — models-too-simple REFUTED."]
+      },
+      "species_constraints": "No open worm dataset pairs MEASURED per-edge efficacy with whole-circuit function; the binding gap is a MEASUREMENT gap, not a model-capacity gap.",
+      "existing_implementations": ["OBRI: worm_infer ABC-SMC class-level fit (frozen)", "c302: count x one global gbase", "BAAIWorm: count-derived, tanh-scaled, tuned to calcium/correlation targets"],
+      "compute_cost": "L2 GPU for full ABC (40k+4x20k), CPU at reduced budget. L3 per-edge = GPU-scale + unidentifiable.",
+      "uncertainties": ["efficacy != count is the leading (NOT proven-sole) reconstruction limiter", "across-animal ceiling may bind even with perfect weights (MMB not yet licensed)"],
+      "interactions": ["M4 x M1 (measured efficacy x receptor sign — H2)", "M4 x M3 (weight scale x cell-class dynamics — H4)", "M4 x M5 (static weight x STP/adaptation — effective weight)", "M4 x eval-regime (within-animal vs across-animal — H1, the decisive fork)"],
+      "validation_endpoints": ["held-out amp-Spearman vs stimulus-only (0.1291) and degree/randomized nulls; within-animal leave-one-stimulated-identity-out (H1); Allen SynPhys measured-vs-proxy (H2 proxy)"]
+    },
+    {
+      "id": "M5",
+      "name": "Internal state / adaptation / plasticity",
+      "biofidelity_map": "F5",
+      "scope": "initial (interface present, default OFF)",
+      "status_representation": "absent in baseline; minimal stateful AdaptiveStateModule exists (default OFF, PLACEHOLDER); no plasticity/learning rule",
+      "modular_toggle": {"L1_flags": ["adaptive_state (AdaptiveStateModule, default OFF, stateful w)"], "guard": "param_provenance.require_all_provenanced must be satisfied; E_adapt=-30 is PLACEHOLDER AND convention-coupled (±30) — a future config must set it explicitly."},
+      "L2_params": [
+        {"name": "g_adapt", "type": "continuous", "range": [0.0, 0.2], "default": 0.05, "range_provenance": "PLACEHOLDER (SFA conductance scale; not fit)", "searchable_now": true},
+        {"name": "E_adapt", "type": "continuous", "range": [-30.0, 0.0], "default": -30.0, "range_provenance": "PLACEHOLDER + convention-coupled (±30 reversal scale; silently equals core Einh=-30; frozen arm uses ±1)", "searchable_now": true},
+        {"name": "tau_w", "type": "continuous", "range": [1.0, 50.0], "default": 5.0, "range_provenance": "PLACEHOLDER (adaptation time constant; not fit)", "searchable_now": true},
+        {"name": "plasticity_rule", "type": "categorical", "choices": ["none"], "default": "none", "range_provenance": "ABSENT (no activity-dependent weight-change rule implemented; worm data-blocked for before->after longitudinal fits).", "searchable_now": false}
+      ],
+      "L3_gated": [
+        {"name": "per_neuron_adaptation", "dim": 302, "range_provenance": "PLACEHOLDER interface only.", "gate": "LOCKED."},
+        {"name": "per_synapse_plasticity", "dim": 3709, "range_provenance": "MMB (needs before->after longitudinal functional recording; worm data-blocked).", "gate": "LOCKED."}
+      ],
+      "evidence": {
+        "measured": ["(none in worm sim)"],
+        "inferred": ["(interface only)"],
+        "negatives": ["not represented in the baseline; flagged as a longer-horizon mechanism (D2)"]
+      },
+      "species_constraints": "Habituation / associative learning / state-dependent responses exist biologically, but no open worm dataset gives paired before->after longitudinal function at single-neuron resolution.",
+      "existing_implementations": ["OBRI: modular AdaptiveStateModule (SFA-style, PLACEHOLDER)", "eworm 'learning' = parameter FITTING, not activity-dependent plasticity", "none model true worm plasticity"],
+      "compute_cost": "L2 CPU-cheap. L3 locked.",
+      "uncertainties": ["all parameters PLACEHOLDER (no recording)", "could overlap with M2 as a source of the idiosyncrasy term"],
+      "interactions": ["M5 x M4 (adaptation modulates effective weight)", "M5 x M2 (neuromodulatory state)"],
+      "validation_endpoints": ["(none available for worm — longitudinal recordings absent; evaluation level L5 per registry)"]
+    },
+    {
+      "id": "M6",
+      "name": "Electrical gap junctions",
+      "biofidelity_map": "F6",
+      "scope": "initial",
+      "status_representation": "functional (first-class structure + global conductance; not innexin-type/rectifying resolved)",
+      "modular_toggle": {"L1_flags": ["gap_junction (GapJunctionModule, baseline ON)"]},
+      "L2_params": [
+        {"name": "ggap", "type": "continuous", "range": [0.00, 1.00], "default": 0.20, "range_provenance": "MEASURED (biophysics + ABC). HARMONIZED 2026-11-26: measured absolute junctional conductance anchor now exists — body-wall muscle gap coupling <= 350 pS per coupling (sub-nS -> nS scale), with bell-shaped Vj-dependence independent of absolute Vm (Liu 2006 JBC, dual whole-cell; Six-Innexins 2013). This is DISTINCT from and tighter than the structural Cook 2019 gap COUNT matrix (counts != conductance). Engine `range` kept normalized [0,1] default 0.20 (baseline bit-identical; ABC-CONSTRAINED std_ratio 0.28); measured physical scale in `measured_bound`.", "searchable_now": true,
+         "measured_bound": {"physical_scale_pS": "<=350 pS (muscle coupling); sub-nS -> nS", "Vj_dependence": "bell-shaped, independent of absolute membrane potential", "source": "Liu 2006 (PMID 16434400); Six-Innexins 2013 (PMC3793928); ORKB CLM-WORM-M6-GAP-CONDUCTANCE", "modality_caveat": "measured for MUSCLE gap junctions + heterologous innexins, NOT the connectome's specific neuron-neuron junctions (which remain count-scaled/INFERRED per junction). Cook gap COUNTS != measured conductance.", "provenance": "MEASURED"}},
+        {"name": "innexin_type_split", "type": "categorical", "choices": ["single-global(baseline)", "innexin-grouped"], "default": "single-global(baseline)", "range_provenance": "INFERRED (innexin-type-specific conductances would need CeNGEN innexin expression; not integrated)", "searchable_now": true},
+        {"name": "rectification", "type": "categorical", "choices": ["ohmic(baseline)", "rectifying"], "default": "ohmic(baseline)", "range_provenance": "MEASURED (muscle). HARMONIZED 2026-11-26: measured muscle gap junctions are NON-RECTIFYING (bell-shaped Vj-dependence but independent of absolute membrane potential; Liu 2006; Six-Innexins 2013) — upgrades the prior ABSENT tag. Default 'ohmic(baseline)' = non-rectifying, CONSISTENT with the measurement, so the baseline is measured-confirmed. searchable_now stays false: no rectifying-junction model is implemented and native neuron-neuron rectification is unmeasured.", "searchable_now": false,
+         "measured_bound": {"measured_finding": "muscle junctions NON-RECTIFYING (ohmic baseline confirmed)", "source": "Liu 2006 (PMID 16434400); Six-Innexins 2013 (PMC3793928); ORKB CLM-WORM-M6-GAP-CONDUCTANCE", "modality_caveat": "non-rectifying measured in MUSCLE pairs; native neuron-neuron junction rectification is NOT measured — do not generalize ohmic to all neuron junctions as a measured fact.", "provenance": "MEASURED(muscle)/ABSENT(neuron-neuron)"}}
+      ],
+      "L3_gated": [
+        {"name": "per_junction_conductance", "dim": "n_gap_edges", "range_provenance": "MEASURED structure (Cook 2019); per-junction conductance MMB-soft (needs inferred innexin expression + junction ephys).", "gate": "LOCKED (second-order refinement; unlock only after L1/L2 predictive value)."}
+      ],
+      "evidence": {
+        "measured": ["Cook 2019 gap-junction anatomy (structure MEASURED)"],
+        "inferred": ["ggap single global scale; innexin typing would be INFERRED"],
+        "negatives": ["in-sample CONSTRAINED; inherits F4 held-out NEGATIVE; H5 showed gap junctions in a richer model did not rescue"]
+      },
+      "species_constraints": "Gap junctions are first-class in C. elegans motor circuits (AVA/AVB); structurally measured; innexin-type/rectifying detail not resolved.",
+      "existing_implementations": ["OBRI: GapJunctionModule (linear symmetric, every variant)", "Kunert 2014 (linear gap in worm sims)", "BAAIWorm (explicit ohmic gaps)"],
+      "compute_cost": "CPU-cheap at all levels except per-junction L3.",
+      "uncertainties": ["single global conductance, no per-junction/innexin detail", "best-represented mechanism; type-resolution is a second-order refinement, not a leading cause"],
+      "interactions": ["M6 x M3 (electrical spread jointly with graded dynamics)", "M6 x M4 (coupling interacts with chemical weights at multi-hop)"],
+      "validation_endpoints": ["held-out amp-Spearman; motor-circuit synchronization signatures (AVA/AVB)"]
+    },
+    {
+      "id": "M7",
+      "name": "Sensory / muscular / environmental coupling (embodiment)",
+      "biofidelity_map": "F7",
+      "scope": "OUT-OF-INITIAL-SCOPE (recorded)",
+      "status_representation": "functional loop / partial biological realism / NEGATIVE behavioural outcome (0 crawlers, ~292k evals)",
+      "modular_toggle": {"ports": "contracts.MotorReadoutPort (NMJBridge) + SensoryInputPort (ProprioceptiveBridge); the loop composes ModularNS with closedloop/body.py.", "note": "search over embodiment is deferred; the neural drive is the bottleneck (consistent with M4)."},
+      "L2_params_recorded": ["feedback_gain, body stiffness/drag (ks,kb,kappa_gain,C_perp,C_par~40), tau_muscle — NOMINAL/INFERRED; NMJ map MEASURED (cect); proprioceptive assignment INFERRED (AP tiling)"],
+      "evidence": {"negatives": ["0 crawlers / crawl_fraction 0.0 across B-INFER + musclefit searches"]},
+      "reason_out_of_scope": "Behavioural-fidelity endpoint; the neural-drive bottleneck is M4 (the binding gap), so embodiment search is deferred until the neural reconstruction improves.",
+      "validation_endpoints": ["coordinated forward crawling (L4) — currently NEGATIVE"]
+    },
+    {
+      "id": "M8",
+      "name": "Development / slow processes / aging (longer-horizon)",
+      "biofidelity_map": "F8",
+      "scope": "OUT-OF-INITIAL-SCOPE (recorded)",
+      "status_representation": "absent (intentional scope exclusion)",
+      "modular_toggle": {"note": "no module; fixed-connectome, fixed-parameter, short-horizon sims."},
+      "evidence": {"inferred": ["Witvliet 2021 8 isogenic developmental connectomes exist but are NOT paired with per-individual function (cannot currently be tested as a cause of idiosyncrasy)."]},
+      "reason_out_of_scope": "Not a prerequisite for the short-timescale optogenetic prediction target; longest-horizon.",
+      "validation_endpoints": ["(none in current scope)"]
+    }
+  ],
+  "top_interactions_to_search": [
+    {"rank": 1, "interaction": "M4 x eval-REGIME (within-animal vs across-animal pooling)", "source": "gap report H1 (score 25, highest)", "type": "ICR (eval design, not a mechanism toggle)", "why": "decides the ICR-vs-MMB fork: separates 'structure insufficient' from 'across-animal channel exhausted' (ceiling rho~0.18). LOGICALLY PRIOR to any L3/measured-efficacy claim.", "measurement": "none new (within-animal re-split of DANDI:001075; verify per-animal stim coverage first)"},
+    {"rank": 2, "interaction": "observation-model (calcium forward model) x ALL families", "source": "gap report H3 (score 15)", "type": "ICR (shared across all five negatives)", "why": "models output membrane-V but are scored against nonlinearly-transformed, rectified, temporally-blurred dF/F with no calcium forward model in any variant; a positive here partially overturns the whole convergent set.", "measurement": "none new (published GCaMP indicator params; re-score frozen outputs)"},
+    {"rank": 3, "interaction": "M3 x M4 (coarse cell-class electrophysiology x conductance scales)", "source": "gap report H4 (score 12)", "type": "L2 structural x L2 continuous", "why": "replacing the uniform 9-scalar set with a few class-level sets (B-type/D-type/command/regenerative) may improve generalization; P-class identifiable from existing data.", "measurement": "none for coarse split (fit from existing); full per-cell is D-class/blocked"},
+    {"rank": 4, "interaction": "M1 x M4 (receptor sign x measured/fitted efficacy)", "source": "gap report H2 + registry F1/F4", "type": "L2/L3 structural layering", "why": "sign only matters where a nonzero efficacy exists; the two inferred/measured structural layers interact. Gated behind H1/H3 (MMB not yet licensed).", "measurement": "worm-blocked for per-edge efficacy; Allen SynPhys proxy for the weight half"},
+    {"rank": 5, "interaction": "M1 x M3 x M6 (sign realized through multi-hop graded + gap propagation)", "source": "registry F1 (sign enters first-hop only via multi-hop interference) + H5", "type": "propagation interaction", "why": "sign specificity is carried at multi-hop; but H5 showed added multi-hop+gap+nonlinear capacity did not rescue -> this interaction is informative to MAP, down-weighted as a rescue path.", "measurement": "existing held-out attribution nulls"},
+    {"rank": 6, "interaction": "M2 x M5 (neuromodulatory/extrasynaptic state x internal adaptation = the idiosyncrasy term)", "source": "gap report H6 + Task 7", "type": "MMB (state-dependent)", "why": "the ~4.55x animal-idiosyncrasy variance may be neuromodulatory/behavioural-state; could explain the ceiling.", "measurement": "worm-BLOCKED (no co-registered biosensor + stim atlas) -> low current priority"}
+  ],
+  "controls_and_regime_axes": {
+    "note": "NOT mechanism families; these are evaluation/regime axes the search must expose as controls (ICR, logically prior to MMB). WP-F gates on them.",
+    "axes": [
+      {"name": "pooling_regime", "choices": ["across-animal(committed 145/29 split)", "within-animal(leave-one-stimulated-identity-out)"], "provenance": "MEASURED ceiling: intra rho=0.61 vs across rho=0.11; idiosyncrasy 4.55x signal"},
+      {"name": "observation_model", "choices": ["raw-dF/F(baseline)", "calibrated-GCaMP-forward-model"], "provenance": "INFERRED from published indicator kinetics/nonlinearity"},
+      {"name": "baseline/metric", "choices": ["stimulus-only(0.1291)", "target-marginal(0.545)", "degree-null", "randomized-null(0.0206)", "flip-matched"], "provenance": "MEASURED marginals / matched nulls"},
+      {"name": "leakage_guard", "value": "train objective bit-identical under held-row corruption (required)", "provenance": "method control"}
+    ]
+  },
+  "dimension_summary": {
+    "L1_structure": "4 optional family toggles (gap_junction, receptor_kinetics[reserved], extrasynaptic, adaptive_state) + chemical(required) + leak(always) + sign_policy categorical(~3) => ~16 structural combinations.",
+    "L2_initial_searchable_dims": "~27 base continuous+categorical dims across M1-M6 (M1~5, M2~4, M3~5 [+~12 if cell-class split], M4~3 [+STP when a module exists], M5~3, M6~2); ~37 with the M3 coarse-class expansion.",
+    "L2_blocked_until_module_exists": "receptor kinetics (M1), STP/STD (M4), plasticity rule (M5), rectification (M6) — no numeric range invented; marked ABSENT.",
+    "L3_gated_total": "~O(4.4x10^4) per-element params if ever unlocked (per-edge sign 3709 + per-edge efficacy 3709 + neuropeptide 31417 + per-cell ion channels ~3020 + per-junction + per-neuron adaptation) — DISABLED initially by the staging rule.",
+    "measured_vs_inferred_provenance": {
+      "MEASURED_L2_scale_params (HARMONIZED 2026-11-26; biophysics now bounds the L2 param at class/scale)": ["M3 {Gl 0.14-10 nS, C 0.5-4 pF, Vrest -25..-75 mV, per-class I-V}", "M1 reversals {Einh Cl- -70..-30 mV, Eexc cation ~0 mV / +30 mV convention}", "M6 {ggap <=350 pS muscle scale, non-rectifying}"],
+      "MEASURED_structure (functional params still ASSUMED/FITTED)": ["M3 (connectome + graded family)", "M4 (Cook 2019 counts; NMJ/optogenetic PSC class-scale magnitude anchor)", "M6 (Cook 2019 gap matrix)"],
+      "MEASURED_timescale_only": ["M5 tau_w ~seconds..tens-of-minutes (adaptation timescale; the plasticity RULE stays ABSENT)"],
+      "INFERRED_only (per-element identity; no MEASURED biological parameter at that grain)": ["M1 per-edge sign (CeNGEN x Fenyves; rule-arm now measured-grounded but per-edge still inferred)", "M2 (Ripoll-Sanchez inferred edges + Beets in-vitro biochem)"],
+      "PLACEHOLDER/ABSENT (untouched by harmonization)": ["M5 plasticity RULE + g_adapt/E_adapt (interface)", "M2 extrasynaptic in-vivo concentration/diffusion (ABSENT)", "M4 per-edge efficacy (L3, worm-data-BLOCKED)"],
+      "note": "HARMONIZED: M3/M1/M6 L2 params are now MEASURED-BOUNDED at class/scale (see families[].L2_params[].measured_bound + measured_priors_harmonization). This shrinks the L2 plausible space but does NOT resolve reconstruction. NO family has MEASURED per-edge FUNCTIONAL values; that remains the binding gap (M4-L3), worm-data-blocked. L3 stays GATED-LOCKED."
+    }
+  }
+}

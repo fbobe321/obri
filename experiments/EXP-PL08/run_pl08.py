@@ -1,7 +1,7 @@
 """EXP-PL08 (M8) — Does the plasticity rule reproduce Handler 2019's TIMING-dependent SIGN?
 
 OBRI PRD v2.1 §6/§9/§13. THE HONEST QUESTION (anti-circularity central): does the EXISTING
-plasticity machinery in ``obri/circuits/plastic_synapse.py`` (reused READ-ONLY, never
+plasticity machinery in ``projectv/circuits/plastic_synapse.py`` (reused READ-ONLY, never
 edited) produce a TIMING-dependent SIGN flip matching Handler et al. 2019's qualitative
 curve, WITHOUT encoding Handler's result?
 
@@ -62,7 +62,7 @@ except Exception:  # pragma: no cover - torch optional for this tiny experiment
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
 
-from obri.circuits.plastic_synapse import (  # noqa: E402  (read-only reuse)
+from projectv.circuits.plastic_synapse import (  # noqa: E402  (read-only reuse)
     PlasticityParams, make_rule,
 )
 

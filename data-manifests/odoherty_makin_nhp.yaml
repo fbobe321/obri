@@ -1,0 +1,53 @@
+description: >-
+  O'Doherty-Makin "Nonhuman Primate Reaching with Multichannel Sensorimotor Cortex
+  Electrophysiology" (Zenodo record 583331, DOI 10.5281/zenodo.583331, CC-BY-4.0).
+  Macaque (Indy) intracortical sorted spikes + 2D cursor kinematics (250 Hz), 96
+  electrode Utah array. Used for OBRI PRD v2.3 Program A experiments NL01/NL02/NL03.
+  Bounded acquisition: 4 small GENUINELY MULTI-DAY same-monkey sessions only (418 MB
+  of a 24 GB release). Raw .mat gitignored (data/raw/); provenance recorded here.
+  Attribution (CC-BY): O'Doherty, Cardoso, Makin, Sabes. Zenodo. 10.5281/zenodo.583331.
+license: CC-BY-4.0
+source: https://zenodo.org/record/583331
+doi: 10.5281/zenodo.583331
+species: macaque (Indy)
+modality: intracortical extracellular - sorted spike times (5x96 unit x electrode) + 2D cursor kinematics @250 Hz
+evidence_ceiling: held_out -> cross_session motor-state decoding (cursor velocity). NOT memory, NOT identity.
+artifacts:
+- name: indy_20161005_06
+  kind: dataset
+  source: https://zenodo.org/api/records/583331/files/indy_20161005_06.mat/content
+  size_bytes: 83957398
+  sha256: 4b023e668d641960c7e3f4d277c781e606013125013a4cead1f4731951ff8eac
+  local_path: data/raw/odoherty_makin_nhp/indy_20161005_06.mat
+  disposition: downloaded (bounded sample)
+  notes: calendar day 2016-10-05; primary session for NL01/NL02
+- name: indy_20161006_02
+  kind: dataset
+  source: https://zenodo.org/api/records/583331/files/indy_20161006_02.mat/content
+  size_bytes: 107724602
+  sha256: 8ef3f771f9856e94fd1fea9ba9395427235105ba85c3fb3ccc10492c9cde07e0
+  local_path: data/raw/odoherty_makin_nhp/indy_20161006_02.mat
+  disposition: downloaded (bounded sample)
+  notes: calendar day 2016-10-06; NL03 multi-day
+- name: indy_20161007_02
+  kind: dataset
+  source: https://zenodo.org/api/records/583331/files/indy_20161007_02.mat/content
+  size_bytes: 138726375
+  sha256: e4f9ccb192b05a4a5d03191979c2a9e45d81e52512665bc4dc8c1001707f4b42
+  local_path: data/raw/odoherty_makin_nhp/indy_20161007_02.mat
+  disposition: downloaded (bounded sample)
+  notes: calendar day 2016-10-07; NL03 multi-day
+- name: indy_20161013_03
+  kind: dataset
+  source: https://zenodo.org/api/records/583331/files/indy_20161013_03.mat/content
+  size_bytes: 107002013
+  sha256: 61f7b3b365d4876b641107ba8c7a9bda21098397102452c4729088f51aba506e
+  local_path: data/raw/odoherty_makin_nhp/indy_20161013_03.mat
+  disposition: downloaded (bounded sample)
+  notes: calendar day 2016-10-13 (~week later); NL03 multi-day (drift probe)
+known_limitations: >-
+  Single subject (monkey Indy) - do not inflate N. Closed/open-loop mix varies.
+  Sorted-unit identity is NOT matched across days (NL03 uses per-electrode multiunit,
+  the only cross-day-comparable feature). Reconstructing a held-out electrode/unit
+  signal != reconstructing a specific neuron. Animal, not human (Program B is human-first;
+  this is the scriptable method-dev substrate per HBCI00).

@@ -6,7 +6,7 @@
   "reused_read_only": [
     "experiments/EXP-PL10/run_pl10.py",
     "experiments/EXP-PL16/run_pl16.py",
-    "obri/circuits/plastic_synapse.py (PlasticityParams)"
+    "projectv/circuits/plastic_synapse.py (PlasticityParams)"
   ],
   "timing_axis_PL10_E1": {
     "statistic": "PL10 E1 -- receptor-KO lobe abolition (does a single KO abolish exactly one lobe?)",

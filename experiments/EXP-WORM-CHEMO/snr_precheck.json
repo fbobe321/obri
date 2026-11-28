@@ -1,0 +1,74 @@
+{
+  "n_animals": 8,
+  "within_stimulus_reliability_median": 0.362,
+  "crossdiff_specificity_null_median": 0.171,
+  "ctx_sham_null_median": 0.161,
+  "first_hop_sensory_fraction_top3": 0.417,
+  "per_animal": [
+    {
+      "sub": "sub-20220327-h2",
+      "n_neurons": 189,
+      "n_stim": 9,
+      "within_reliab": NaN,
+      "crossdiff_null": NaN,
+      "ctx_sham_null": null
+    },
+    {
+      "sub": "sub-20220327-h4",
+      "n_neurons": 186,
+      "n_stim": 9,
+      "within_reliab": 0.309,
+      "crossdiff_null": 0.169,
+      "ctx_sham_null": 0.161
+    },
+    {
+      "sub": "sub-20220403-h2",
+      "n_neurons": 189,
+      "n_stim": 9,
+      "within_reliab": 0.325,
+      "crossdiff_null": 0.174,
+      "ctx_sham_null": 0.161
+    },
+    {
+      "sub": "sub-20220403-h3",
+      "n_neurons": 382,
+      "n_stim": 9,
+      "within_reliab": NaN,
+      "crossdiff_null": NaN,
+      "ctx_sham_null": null
+    },
+    {
+      "sub": "sub-20220329-m10",
+      "n_neurons": 163,
+      "n_stim": 9,
+      "within_reliab": 0.433,
+      "crossdiff_null": 0.172,
+      "ctx_sham_null": 0.189
+    },
+    {
+      "sub": "sub-20220329-m6",
+      "n_neurons": 188,
+      "n_stim": 9,
+      "within_reliab": NaN,
+      "crossdiff_null": NaN,
+      "ctx_sham_null": null
+    },
+    {
+      "sub": "sub-20220329-m7",
+      "n_neurons": 193,
+      "n_stim": 9,
+      "within_reliab": NaN,
+      "crossdiff_null": NaN,
+      "ctx_sham_null": null
+    },
+    {
+      "sub": "sub-20220329-m8",
+      "n_neurons": 194,
+      "n_stim": 9,
+      "within_reliab": 0.4,
+      "crossdiff_null": 0.163,
+      "ctx_sham_null": 0.133
+    }
+  ],
+  "verdict": "GO (evoked responses reliable + stimulus-specific above nulls)"
+}

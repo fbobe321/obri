@@ -18,10 +18,10 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "experiments", "EXP-PL07"))
 
 import run_pl07 as P  # noqa: E402
-from obri.circuits.mushroom_body import (  # noqa: E402
+from projectv.circuits.mushroom_body import (  # noqa: E402
     MBModel, MBParams, extract_circuit, make_odor,
 )
-from obri.circuits.plastic_synapse import PlasticityParams, baseline_gain_weights  # noqa: E402
+from projectv.circuits.plastic_synapse import PlasticityParams, baseline_gain_weights  # noqa: E402
 
 
 def _setup():

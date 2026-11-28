@@ -1,0 +1,176 @@
+{
+  "experiment": "EXP-BWSI06B",
+  "title": "Candidate release-signature catalogue -- molecular/structural features that MIGHT predict presynaptic release probability (Pr) and MIGHT survive preservation",
+  "program": "OBRI / BWSI Phase II (P0)",
+  "compiled": "2026-11-17",
+  "honesty_boundary": "Literature synthesis of the EXTERNAL literature (Part A). Establishes what cited studies demonstrate about Pr correlates in LIVING tissue and their preservability, NOT an OBRI biological result. This catalogue FRAMES AN OPEN QUESTION: it shows the release null (no recoverable Pr signature) is UNTESTED at the same-synapse alive->preserved level, NOT that release IS recoverable. e3_biological = not_evaluable; Question A = data_blocked. No mind-upload claim. Correlation of a feature with Pr IN LIVING TISSUE does NOT establish that the feature's value is recoverable from the SAME synapse after preservation -- that is exactly the gap (BWSI-05 U2/U7).",
+  "verification_legend": {
+    "VERIFIED": "Citation + DOI fetched/confirmed via Crossref on 2026-11-17 (title, journal, volume, pages, authors, year). The DIRECTION of the Pr-correlation is from the title/abstract scope. Any specific QUANTITATIVE effect size is tagged PENDING-fulltext and must be confirmed against the full text before use -- no number is asserted as known.",
+    "PENDING": "Could not be independently fetched; stated from model knowledge only; must be externally confirmed before use."
+  },
+  "classification_legend": {
+    "PLAUSIBLY-RECOVERABLE": "correlates with Pr in living tissue AND a count/identity/geometry the literature shows survives preservation and is measurable post-preservation at single-synapse scale -- the best candidates to MEASURE in BWSI-06.",
+    "MEASURABLE-BUT-UNVALIDATED": "measurable post-preservation, but either its Pr-correlation is weaker/indirect, or its preservation fidelity for the Pr-relevant aspect is unproven.",
+    "LIKELY-LOST": "the Pr-relevant aspect is transient / dynamic / conformational and is not demonstrably retained by any static preservation method."
+  },
+  "reused_bwsi05_sources": "S02 Korogod 2015 (cryo vs aldehyde, docked-vesicle counts), S05-S09 (array tomography / ExM / MAP molecular identity+count), S11 Masugi-Tokita 2007 (SDS-FRL single-synapse immunogold COUNTING -- the modality that counts AMPARs also counts Ca_v/AZ proteins), S12 Matsuzaki 2001 (living size<->current calibration), S14 Zuber 2005 (near-native cleft, cryo only), S15 Watanabe 2013 / S17 Kusick 2020 (docked-vesicle state is TRANSIENT), S18 Jung 2023 (cryo-ET PSD). Full records in experiments/EXP-BWSI05/preservation_sources.json.",
+  "candidates": [
+    {
+      "id": "R-AZ-AREA",
+      "feature": "Active-zone AREA (presynaptic AZ membrane area / PSD apposition area)",
+      "pr_correlation_living": "POSITIVE and comparatively strong: Pr of hippocampal glutamatergic terminals scales with the size of the active zone; AZ area co-scales with Ca_v2.1 number (Holderith 2012). AZ area also sets docked-vesicle number / RRP (Schikorski & Stevens 1997). [direction VERIFIED; quantitative slope PENDING-fulltext]",
+      "measurable_post_preservation": true,
+      "modality": "EM / FIB-SEM (morphometry); SDS-FRL replica area; array tomography / ExM for apposition. Ties to BWSI-05 matrix Rows B & C.",
+      "preservation_evidence": "Synapse morphology/area is robustly reconstructable from fixed + cryo tissue (BWSI-05 Row B: S22,S23,S24 human), BUT the VALUE is prep-dependent -- chemical fixation collapses ECS ~6x and distorts spine/AZ geometry vs cryo (S02 Korogod; S03 Tamada). Cryo/HPF gives near-native area.",
+      "unknown_risk": "Area value shifts with fixation method (S02/S03); the AZ-area<->Pr mapping is a LIVING correlation (Holderith) never shown to survive fixation and read back on the SAME synapse (BWSI-05 U1/U7). Agonal/fixation-delay artifacts bias apposed structures (S04).",
+      "classification": "PLAUSIBLY-RECOVERABLE",
+      "citations": [
+        {"ref": "Holderith N, Lorincz A, Katona G, Rozsa B, Kulik A, Watanabe M, Nusser Z. Release probability of hippocampal glutamatergic terminals scales with the size of the active zone. Nat Neurosci 15(7):988-997 (2012).", "doi": "10.1038/nn.3137", "verification": "VERIFIED"},
+        {"ref": "Schikorski T, Stevens CF. Quantitative ultrastructural analysis of hippocampal excitatory synapses. J Neurosci 17(15):5858-5867 (1997).", "doi": "10.1523/JNEUROSCI.17-15-05858.1997", "verification": "VERIFIED"}
+      ]
+    },
+    {
+      "id": "R-CAV-NUMBER",
+      "feature": "Ca_v2.1 (P/Q-type) voltage-gated calcium channel NUMBER / density per active zone",
+      "pr_correlation_living": "POSITIVE: Ca_v2.1 number scales with AZ size and with release probability across terminals (Holderith 2012); between-site variability in Ca_v2.1 number is a physiological source of Pr heterogeneity (Karlocai 2021; Rebola 2019). [direction VERIFIED; quantitative PENDING-fulltext]",
+      "measurable_post_preservation": true,
+      "modality": "SDS-digested freeze-fracture replica labeling (SDS-FRL) immunogold -- the SAME single-synapse counting modality validated for AMPAR number at ~1 gold/receptor (BWSI-05 S11); array tomography / ExM for lower-resolution count.",
+      "preservation_evidence": "SDS-FRL is a cryo-replica method with ~90-100% labeling efficiency for membrane receptors at single-synapse resolution (S11 Masugi-Tokita). Channel protein identity/location is in BWSI-05 Row G as measurable-identity. Count (not gating state) is the recoverable quantity.",
+      "unknown_risk": "COUNT != conductance/open-probability/modulatory state (BWSI-05 Row G, U3): channel gating and Ca2+-buffering context are dynamic and lost. Antibody/epitope retention is marker-specific. Whether channel NUMBER alone (absent coupling geometry) predicts Pr post-preservation is untested on the same synapse.",
+      "classification": "PLAUSIBLY-RECOVERABLE",
+      "citations": [
+        {"ref": "Holderith et al. Nat Neurosci 15(7):988-997 (2012).", "doi": "10.1038/nn.3137", "verification": "VERIFIED"},
+        {"ref": "Karlocai MR, Heredi J, Benedek T, Holderith N, ... Nusser Z. Variability in the Munc13-1 content of excitatory release sites. eLife 10:e67468 (2021).", "doi": "10.7554/eLife.67468", "verification": "VERIFIED"},
+        {"ref": "Rebola N, Reva M, Kirizs T, ... DiGregorio DA. Distinct nanoscale calcium channel and synaptic vesicle topographies contribute to the diversity of synaptic function. Neuron 104(4):693-710.e9 (2019).", "doi": "10.1016/j.neuron.2019.08.014", "verification": "VERIFIED"}
+      ]
+    },
+    {
+      "id": "R-CAV-COUPLING",
+      "feature": "Ca_v2-to-sensor nanodomain COUPLING DISTANCE / channel-vesicle topography (tight vs loose coupling)",
+      "pr_correlation_living": "POSITIVE and mechanistically strong: tighter channel-to-sensor coupling raises release efficiency/Pr; nanoscale Ca_v2.1 distribution and channel-vesicle topography are primary determinants of release and of its diversity across synapses (Nakamura 2015; Rebola 2019; review Liu & Kaeser 2019). [direction VERIFIED; quantitative PENDING-fulltext]",
+      "measurable_post_preservation": true,
+      "modality": "SDS-FRL double-labeling (channel + sensor/docking marker) with nm localization; cryo-ET for native topography; super-resolution (STORM) on preserved tissue.",
+      "preservation_evidence": "Channel and scaffold POSITIONS are measurable by SDS-FRL/cryo-ET (S11, S14, S18), but coupling is a FEW-NANOMETER geometric relationship, at the edge of what replica/ET resolve, and chemical fixation distorts membrane geometry (S02).",
+      "unknown_risk": "Coupling distance is a nm-scale geometry whose functional impact also depends on dynamic Ca2+ buffering (not preserved). Measuring the channel<->sensor distance reliably post-preservation at single-synapse scale is unestablished (frontier). High risk the Pr-relevant geometry is below reliable post-fixation resolution.",
+      "classification": "MEASURABLE-BUT-UNVALIDATED",
+      "citations": [
+        {"ref": "Nakamura Y, Harada H, Kamasawa N, ... Takahashi T. Nanoscale distribution of presynaptic Ca2+ channels and its impact on vesicular release during development. Neuron 85(1):145-158 (2015).", "doi": "10.1016/j.neuron.2014.11.019", "verification": "VERIFIED"},
+        {"ref": "Liu C, Kaeser PS. Nanoscale location matters: emerging principles of Ca2+ channel organization at the presynaptic active zone. Neuron 104(4):627-629 (2019).", "doi": "10.1016/j.neuron.2019.10.015", "verification": "VERIFIED"},
+        {"ref": "Rebola et al. Neuron 104(4):693-710.e9 (2019).", "doi": "10.1016/j.neuron.2019.08.014", "verification": "VERIFIED"}
+      ]
+    },
+    {
+      "id": "R-MUNC13",
+      "feature": "Munc13-1 content / supramolecular release-site assemblies (number of release sites)",
+      "pr_correlation_living": "POSITIVE and recent/strong: synaptic weight is set by the number of Munc13-1 supramolecular assemblies (release sites) (Sakamoto 2018); between-site variability in Munc13-1 content is a physiological source of release-strength heterogeneity (Karlocai 2021); Munc13/Munc18-dependent priming defines docked/releasable vesicles (Imig 2014). [direction VERIFIED; quantitative PENDING-fulltext]",
+      "measurable_post_preservation": true,
+      "modality": "SDS-FRL / STED / ExM / array tomography for Munc13-1 cluster number and content (protein identity + count).",
+      "preservation_evidence": "Protein IDENTITY and LOCATION of AZ proteins are retained by array tomography / proExM / MAP (BWSI-05 Row F: S05,S07,S09) and countable by freeze-fracture (S11 modality). Cluster count is the recoverable quantity.",
+      "unknown_risk": "Amount/identity != activity/priming STATE (BWSI-05 U3): Munc13 is a priming catalyst whose functional engagement is dynamic. Epitope retention is label-dependent. Same-synapse alive->preserved validation absent (U7).",
+      "classification": "PLAUSIBLY-RECOVERABLE",
+      "citations": [
+        {"ref": "Sakamoto H, Ariyoshi T, Kimpara N, ... Hirose K. Synaptic weight set by Munc13-1 supramolecular assemblies. Nat Neurosci 21(1):41-49 (2018).", "doi": "10.1038/s41593-017-0041-9", "verification": "VERIFIED"},
+        {"ref": "Karlocai et al. eLife 10:e67468 (2021).", "doi": "10.7554/eLife.67468", "verification": "VERIFIED"},
+        {"ref": "Imig C, Min SW, Krinner S, ... Cooper BH. The morphological and molecular nature of synaptic vesicle priming at presynaptic active zones. Neuron 84(2):416-431 (2014).", "doi": "10.1016/j.neuron.2014.11.003", "verification": "VERIFIED"}
+      ]
+    },
+    {
+      "id": "R-RIM",
+      "feature": "RIM (Rab3-interacting molecule) content / nanoclusters at the active zone",
+      "pr_correlation_living": "POSITIVE/mechanistic: RIM proteins tether Ca_v channels to the AZ and determine Ca_v density and vesicle docking, setting Pr (Kaeser 2011; Han 2011); RIM1 forms nanoclusters that align release to postsynaptic receptors (trans-synaptic nanocolumn, Tang 2016). [direction VERIFIED; quantitative PENDING-fulltext]",
+      "measurable_post_preservation": true,
+      "modality": "SDS-FRL / ExM / array tomography (RIM cluster number + content); STORM for nanocluster geometry.",
+      "preservation_evidence": "AZ scaffold protein identity/location is retained by molecular-multiplexing preservation (S05,S07,S09) and countable (S11 modality).",
+      "unknown_risk": "RIM is a scaffold whose Pr impact is MEDIATED via Ca_v tethering + docking (partly redundant with R-CAV-NUMBER and R-DOCKED); count != tethering functional state. Nanocluster geometry is fixation-sensitive. Same-synapse validation absent.",
+      "classification": "PLAUSIBLY-RECOVERABLE",
+      "citations": [
+        {"ref": "Kaeser PS, Deng L, Wang Y, ... Sudhof TC. RIM proteins tether Ca2+ channels to presynaptic active zones via a direct PDZ-domain interaction. Cell 144(2):282-295 (2011).", "doi": "10.1016/j.cell.2010.12.029", "verification": "VERIFIED"},
+        {"ref": "Han Y, Kaeser PS, Sudhof TC, Schneggenburger R. RIM determines Ca2+ channel density and vesicle docking at the presynaptic active zone. Neuron 69(2):304-316 (2011).", "doi": "10.1016/j.neuron.2010.12.014", "verification": "VERIFIED"},
+        {"ref": "Tang AH, Chen H, Li TP, ... Blanpied TA. A trans-synaptic nanocolumn aligns neurotransmitter release to receptors. Nature 536(7615):210-214 (2016).", "doi": "10.1038/nature19058", "verification": "VERIFIED"}
+      ]
+    },
+    {
+      "id": "R-DOCKED-VESICLES",
+      "feature": "Docked / readily-releasable vesicle COUNT at the active zone",
+      "pr_correlation_living": "POSITIVE in principle (docked = primed/releasable; RRP size co-determines release): docked-vesicle number scales with AZ area (Schikorski & Stevens 1997) and marks primed vesicles (Imig 2014). BUT this is the designed-HARD candidate.",
+      "measurable_post_preservation": "transient-state-limited",
+      "modality": "EM / FIB-SEM docked-vesicle counting; near-native requires HPF/cryo.",
+      "preservation_evidence": "Vesicles are visible in all EM preps, but the FUNCTIONALLY-RELEVANT docked state is TRANSIENT: vesicles transiently dock to refill release sites on ms timescales (S17 Kusick 2020; S15 Watanabe 2013), so a static docked count reflects the INSTANT OF FREEZING, not a stored Pr. Chemical fixation further alters docked-vesicle counts vs cryo (S02 Korogod).",
+      "unknown_risk": "Core BWSI-05 U2 risk: the docked-pool state is dynamic, not a stored scalar. A resting preserved brain exposes a single snapshot; the count is confounded by the exact pre-fixation activity state and by fixation method. This is the strongest a-priori case for LIKELY-LOST -- but note it is the DOCKED-state that is transient; the structural CAPACITY (AZ area, release-site number) is not, which is why R-AZ-AREA / R-MUNC13 are separated out.",
+      "classification": "LIKELY-LOST",
+      "citations": [
+        {"ref": "Kusick GF, Chin M, Raychaudhuri S, ... Watanabe S. Synaptic vesicles transiently dock to refill release sites. Nat Neurosci 23(11):1329-1338 (2020).", "doi": "10.1038/s41593-020-00716-1", "verification": "VERIFIED"},
+        {"ref": "Watanabe S, Rost BR, Camacho-Perez M, ... Jorgensen EM. Ultrafast endocytosis at mouse hippocampal synapses. Nature 504(7479):242-247 (2013).", "doi": "10.1038/nature12809", "verification": "VERIFIED"},
+        {"ref": "Schikorski & Stevens. J Neurosci 17(15):5858-5867 (1997).", "doi": "10.1523/JNEUROSCI.17-15-05858.1997", "verification": "VERIFIED"}
+      ]
+    },
+    {
+      "id": "R-SCAFFOLD-BASSOON-ELKS-RIMBP",
+      "feature": "AZ cytomatrix scaffold proteins: Bassoon, ELKS/CAST, RIM-BP (content/organization)",
+      "pr_correlation_living": "INDIRECT/supportive: these scaffolds organize the AZ, cluster Ca_v, and support vesicle replenishment; they are core AZ cytomatrix components (Sudhof 2012 review). RIM-BP links RIM to Ca_v. Direct quantitative Pr-correlation is weaker/indirect than for Ca_v/Munc13/RIM. [scope VERIFIED; quantitative PENDING-fulltext]",
+      "measurable_post_preservation": true,
+      "modality": "Array tomography / ExM / MAP multiplexed protein identity+location; immunogold.",
+      "preservation_evidence": "Protein identity/location retained by molecular-multiplexing methods (S05,S07,S09).",
+      "unknown_risk": "Correlation with Pr is indirect (scaffold, not release-determining count); redundant with RIM/Ca_v signatures; amount != function. Weaker standalone predictor.",
+      "classification": "MEASURABLE-BUT-UNVALIDATED",
+      "citations": [
+        {"ref": "Sudhof TC. The presynaptic active zone. Neuron 75(1):11-25 (2012).", "doi": "10.1016/j.neuron.2012.06.012", "verification": "VERIFIED"}
+      ]
+    },
+    {
+      "id": "R-SNARE-SYT",
+      "feature": "SNARE / Synaptotagmin / Syntaxin / Munc18 LEVELS (release-machinery protein amounts)",
+      "pr_correlation_living": "WEAK/INDIRECT as a static LEVEL: these are the core fusion machinery (Jahn & Fasshauer 2012 review), but Pr depends on their ASSEMBLY/CONFORMATIONAL state and Ca2+-sensing, not simply total level. [scope VERIFIED; quantitative PENDING-fulltext]",
+      "measurable_post_preservation": "identity-only",
+      "modality": "Array tomography / ExM / MAP (identity + level).",
+      "preservation_evidence": "Protein identity/level retained by molecular-multiplexing (S05,S07,S09); but the functionally decisive SNARE ASSEMBLY/conformational state is not demonstrably retained (BWSI-05 Row F, U3; aldehyde crosslinking plausibly destroys native conformation).",
+      "unknown_risk": "The Pr-relevant variable (SNARE complex assembly, Syt Ca2+-sensor state) is conformational/dynamic -> LIKELY-LOST as a FUNCTIONAL state; only total protein identity/level is recoverable, and that is a poor standalone Pr predictor.",
+      "classification": "LIKELY-LOST",
+      "citations": [
+        {"ref": "Jahn R, Fasshauer D. Molecular machines governing exocytosis of synaptic vesicles. Nature 490(7419):201-207 (2012).", "doi": "10.1038/nature11320", "verification": "VERIFIED"}
+      ]
+    },
+    {
+      "id": "R-CLEFT-NANOCOLUMN",
+      "feature": "Synaptic cleft geometry & trans-synaptic nanocolumn alignment (pre-release-site to post-receptor registration)",
+      "pr_correlation_living": "POSITIVE for EFFICACY (not Pr per se): nanocolumn alignment of release sites to postsynaptic receptor nanoclusters tunes the efficacy of each release event (Tang 2016). Cleft complexes are periodically organized (Zuber 2005). [direction VERIFIED; quantitative PENDING-fulltext]",
+      "measurable_post_preservation": true,
+      "modality": "Cryo-ET (near-native cleft; S14), STORM/ExM nanocolumn mapping, EM cleft morphometry.",
+      "preservation_evidence": "Near-native cleft architecture is resolved ONLY by cryo/vitreous methods (S14 Zuber, S18 Jung); chemical fixation collapses ECS ~6x and biases cleft/apposition geometry (S02). So fidelity is strongly prep-dependent.",
+      "unknown_risk": "Alignment is a nm-scale geometry highly sensitive to fixation (needs cryo); it governs quantal EFFICACY more than presynaptic Pr; nanocolumn is partly dynamic. Measurable but Pr-link indirect and fixation-fragile.",
+      "classification": "MEASURABLE-BUT-UNVALIDATED",
+      "citations": [
+        {"ref": "Tang et al. Nature 536(7615):210-214 (2016).", "doi": "10.1038/nature19058", "verification": "VERIFIED"},
+        {"ref": "Zuber B, Nikonenko I, Klauser P, Muller D, Dubochet J. The mammalian central nervous synaptic cleft contains a high density of periodically organized complexes. PNAS 102(52):19192-19197 (2005).", "doi": "10.1073/pnas.0509527102", "verification": "VERIFIED"}
+      ]
+    },
+    {
+      "id": "R-POST-AMPAR-CONTROL",
+      "feature": "Postsynaptic AMPA-receptor NUMBER (the POSTSYNAPTIC factor -- control/covariate, NOT a release signature)",
+      "pr_correlation_living": "N/A for Pr -- this is the POSTSYNAPTIC weight component (quantal size q), structurally the most recoverable, included so the release-signature statistic controls for it (anatomy/size confound). Receptor count ~ postsynaptic strength (Masugi-Tokita 2007); spine volume <-> AMPA current in living tissue (Matsuzaki 2001).",
+      "measurable_post_preservation": true,
+      "modality": "SDS-FRL immunogold (~1 gold/receptor, ~90-100% efficiency; S11); SEP-GluA1 live reporter.",
+      "preservation_evidence": "Receptor NUMBER per synapse is the single strongest structural->weight bridge that survives preservation at single-synapse resolution (BWSI-05 Row D, S11).",
+      "unknown_risk": "Count != efficacy (phospho/TARP/open-prob not read); and it is the POSTSYNAPTIC side -- controlling for it is what isolates the genuine PRESYNAPTIC release signal in the recovery statistic (Part B).",
+      "classification": "PLAUSIBLY-RECOVERABLE",
+      "role": "control_covariate_postsynaptic_factor",
+      "citations": [
+        {"ref": "Masugi-Tokita M, Tarusawa E, Watanabe M, ... Shigemoto R. Number and density of AMPA receptors in individual synapses in the rat cerebellum as revealed by SDS-digested freeze-fracture replica labeling. J Neurosci 27(8):2135-2144 (2007).", "doi": "10.1523/JNEUROSCI.2861-06.2007", "verification": "VERIFIED"},
+        {"ref": "Matsuzaki M, Ellis-Davies GCR, Nemoto T, Miyashita Y, Iino M, Kasai H. Dendritic spine geometry is critical for AMPA receptor expression in hippocampal CA1 pyramidal neurons. Nat Neurosci 4(11):1086-1092 (2001).", "doi": "10.1038/nn736", "verification": "VERIFIED"}
+      ]
+    }
+  ],
+  "summary": {
+    "plausibly_recoverable_release_signatures": ["R-AZ-AREA", "R-CAV-NUMBER", "R-MUNC13", "R-RIM"],
+    "measurable_but_unvalidated": ["R-CAV-COUPLING", "R-SCAFFOLD-BASSOON-ELKS-RIMBP", "R-CLEFT-NANOCOLUMN"],
+    "likely_lost": ["R-DOCKED-VESICLES", "R-SNARE-SYT"],
+    "postsynaptic_control": ["R-POST-AMPAR-CONTROL"],
+    "headline": "The release null is UNTESTED, not proven. Multiple molecular/structural release-site signatures (AZ area, Ca_v2.1 number, Munc13-1 release-site count, RIM content) correlate with Pr IN LIVING TISSUE and are COUNT/IDENTITY quantities that preservation is shown to retain and single-synapse methods (SDS-FRL, array tomography, ExM, FIB-SEM) can measure. What is NOT established -- for ANY of them -- is that the Pr-information survives fixation/cryo AND reads back on the SAME synapse (BWSI-05 U1/U2/U7). The transient docked-state (U2) is the strongest a-priori LIKELY-LOST case, but it does not generalize to the static release-site CAPACITY signatures. BWSI-06 should MEASURE the PLAUSIBLY-RECOVERABLE set against withheld living Pr as its PRIMARY recoverability test, with the null as the fallback outcome.",
+    "source_accounting": {
+      "new_release_signature_dois_verified_crossref_2026-11-17": 12,
+      "new_dois": ["10.1038/nn.3137", "10.1016/j.neuron.2014.11.019", "10.7554/eLife.67468", "10.1016/j.cell.2010.12.029", "10.1016/j.neuron.2010.12.014", "10.1016/j.neuron.2019.08.014", "10.1038/nature19058", "10.1523/JNEUROSCI.17-15-05858.1997", "10.1038/s41593-017-0041-9", "10.1016/j.neuron.2014.11.003", "10.1016/j.neuron.2012.06.012", "10.1016/j.neuron.2019.10.015"],
+      "reused_from_bwsi05_verified": ["S02", "S05", "S07", "S09", "S11", "S12", "S14", "S15", "S17", "S18"],
+      "note": "All 12 new DOIs confirmed via Crossref on 2026-11-17 (title/journal/volume/pages/authors/year). Pr-correlation DIRECTIONS taken from title/abstract scope; specific quantitative effect sizes are tagged PENDING-fulltext and are NOT asserted as known. No DOI or number invented. The effect sizes used in the Part B power pre-test are ASSUMED/synthetic and separate from these literature citations."
+    }
+  }
+}

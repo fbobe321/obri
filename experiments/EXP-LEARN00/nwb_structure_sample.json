@@ -1,0 +1,580 @@
+{
+ "url": "https://dandiarchive.s3.amazonaws.com/blobs/967/218/967218dc-5f06-4cf2-9356-d82189ccf06c",
+ "root_keys": [
+  "acquisition",
+  "analysis",
+  "file_create_date",
+  "general",
+  "identifier",
+  "intervals",
+  "processing",
+  "session_description",
+  "session_start_time",
+  "specifications",
+  "stimulus",
+  "timestamps_reference_time"
+ ],
+ "n_datasets_total": 627,
+ "general": {
+  "session_description": "Lever-pull task: if the animal sufficiently pull the lever with their right forelimb after the tone presentation, a drop of water is given.",
+  "session_start_time": "2024-01-24T14:27:35+09:00",
+  "identifier": "6cd8f3f3-29c0-400e-b89f-3cbf50f6de90",
+  "session_id": "VG1-GC#105_2024-01-24_task",
+  "institution": "The University of Tokyo",
+  "lab": "Matsuzaki lab.",
+  "subject/age": "P125D",
+  "subject/date_of_birth": "2023-09-21T00:00:00+09:00",
+  "subject/description": "",
+  "subject/genotype": "VGluT1-Cre::Ai162",
+  "subject/sex": "M",
+  "subject/species": "Mus musculus",
+  "subject/strain": "C57BL/6",
+  "subject/subject_id": "VG1-GC#105",
+  "subject/weight": "0.026699999999999998 kg"
+ },
+ "trials": {
+  "trials": {
+   "columns": [
+    "id",
+    "pull_duration_for_success",
+    "pull_onset",
+    "reaction_time",
+    "start_time",
+    "stop_time",
+    "trial_outcome"
+   ],
+   "n_rows": 149,
+   "start_time_first3": [
+    15.77079963684082,
+    53.430599212646484,
+    81.97200012207031
+   ],
+   "stop_time_first3": [
+    17.884000778198242,
+    55.620601654052734,
+    82.97740173339844
+   ]
+  }
+ },
+ "group_listings": {
+  "acquisition": {
+   "CO2_level": [
+    "data",
+    "timestamps"
+   ],
+   "LED_B": [
+    "data",
+    "timestamps"
+   ],
+   "LED_V": [
+    "data",
+    "timestamps"
+   ],
+   "air_pressure": [
+    "data",
+    "timestamps"
+   ],
+   "body_video": [
+    "data",
+    "device",
+    "external_file",
+    "format",
+    "timestamps"
+   ],
+   "eye_video": [
+    "data",
+    "device",
+    "external_file",
+    "format",
+    "timestamps"
+   ],
+   "face_video": [
+    "data",
+    "device",
+    "external_file",
+    "format",
+    "timestamps"
+   ],
+   "humidity": [
+    "data",
+    "timestamps"
+   ],
+   "img_acquisition": [
+    "data",
+    "timestamps"
+   ],
+   "lever": [
+    "data",
+    "timestamps"
+   ],
+   "lick": [
+    "data",
+    "timestamps"
+   ],
+   "motion": [
+    "data",
+    "timestamps"
+   ],
+   "pull_duration": [
+    "data",
+    "timestamps"
+   ],
+   "reward": [
+    "data",
+    "timestamps"
+   ],
+   "room_temp": [
+    "data",
+    "timestamps"
+   ],
+   "state_lever": [
+    "data",
+    "timestamps"
+   ],
+   "state_task": [
+    "data",
+    "timestamps"
+   ],
+   "tone": [
+    "data",
+    "timestamps"
+   ],
+   "video_trig": [
+    "data",
+    "timestamps"
+   ],
+   "widefield_UV": [
+    "data",
+    "imaging_plane",
+    "timestamps"
+   ],
+   "widefield_blue": [
+    "data",
+    "imaging_plane",
+    "timestamps"
+   ]
+  },
+  "stimulus": {
+   "presentation": [],
+   "templates": []
+  },
+  "processing": {
+   "behavior": [
+    "body_video_keypoint_set",
+    "body_video_keypoints",
+    "eye_position",
+    "eye_video_keypoint_set",
+    "eye_video_keypoints",
+    "face_video_keypoint_set",
+    "face_video_keypoints",
+    "pupil_tracking"
+   ],
+   "downsampled": [
+    "CO2_level",
+    "air_pressure",
+    "body_video_keypoint_set",
+    "body_video_keypoints",
+    "eye_position",
+    "eye_video_keypoint_set",
+    "eye_video_keypoints",
+    "face_video_keypoint_set",
+    "face_video_keypoints",
+    "humidity",
+    "lever",
+    "lick",
+    "lick_rate",
+    "motion",
+    "pupil_tracking",
+    "reward",
+    "room_temp",
+    "state_lever",
+    "state_task",
+    "tone",
+    "trials"
+   ],
+   "ophys": [
+    "DfOverF",
+    "ImageSegmentation"
+   ]
+  },
+  "analysis": {
+   "atlas_to_data_transform": [
+    "affine_matrix",
+    "id"
+   ]
+  }
+ },
+ "key_datasets": [
+  {
+   "path": "acquisition/lever/data",
+   "shape": [
+    9072000
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "acquisition/lick/data",
+   "shape": [
+    9072000
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "acquisition/motion/data",
+   "shape": [
+    9072000
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "acquisition/reward/data",
+   "shape": [
+    9072000
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "acquisition/state_lever/data",
+   "shape": [
+    9072000
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "acquisition/tone/data",
+   "shape": [
+    9072000
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "acquisition/widefield_UV/data",
+   "shape": [
+    54000,
+    288,
+    288
+   ],
+   "dtype": "uint16"
+  },
+  {
+   "path": "acquisition/widefield_blue/data",
+   "shape": [
+    54000,
+    288,
+    288
+   ],
+   "dtype": "uint16"
+  },
+  {
+   "path": "analysis/atlas_to_data_transform/affine_matrix",
+   "shape": [
+    1,
+    2,
+    3
+   ],
+   "dtype": "float32"
+  },
+  {
+   "path": "analysis/atlas_to_data_transform/id",
+   "shape": [
+    1
+   ],
+   "dtype": "int64"
+  },
+  {
+   "path": "processing/behavior/body_video_keypoint_set/nodes",
+   "shape": [
+    5
+   ],
+   "dtype": "object"
+  },
+  {
+   "path": "processing/behavior/body_video_keypoints/leftbartip/data",
+   "shape": [
+    181081,
+    2
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "processing/behavior/eye_position/center_x/data",
+   "shape": [
+    181081
+   ],
+   "dtype": "float32"
+  },
+  {
+   "path": "processing/behavior/eye_position/center_x/reference_frame",
+   "shape": [],
+   "dtype": "object"
+  },
+  {
+   "path": "processing/behavior/eye_position/center_x/timestamps",
+   "shape": [
+    181081
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "processing/behavior/eye_position/center_y/data",
+   "shape": [
+    181081
+   ],
+   "dtype": "float32"
+  },
+  {
+   "path": "processing/behavior/eye_position/center_y/reference_frame",
+   "shape": [],
+   "dtype": "object"
+  },
+  {
+   "path": "processing/behavior/eye_position/center_y/timestamps",
+   "shape": [
+    181081
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "processing/behavior/pupil_tracking/diameter/data",
+   "shape": [
+    181081
+   ],
+   "dtype": "float32"
+  },
+  {
+   "path": "processing/behavior/pupil_tracking/diameter/timestamps",
+   "shape": [
+    181081
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "processing/downsampled/body_video_keypoint_set/nodes",
+   "shape": [
+    5
+   ],
+   "dtype": "object"
+  },
+  {
+   "path": "processing/downsampled/body_video_keypoints/leftbartip/data",
+   "shape": [
+    54000,
+    2
+   ],
+   "dtype": "float32"
+  },
+  {
+   "path": "processing/downsampled/eye_position/center_x/data",
+   "shape": [
+    54000
+   ],
+   "dtype": "float32"
+  },
+  {
+   "path": "processing/downsampled/eye_position/center_x/reference_frame",
+   "shape": [],
+   "dtype": "object"
+  },
+  {
+   "path": "processing/downsampled/eye_position/center_x/timestamps",
+   "shape": [
+    54000
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "processing/downsampled/eye_position/center_y/data",
+   "shape": [
+    54000
+   ],
+   "dtype": "float32"
+  },
+  {
+   "path": "processing/downsampled/eye_position/center_y/reference_frame",
+   "shape": [],
+   "dtype": "object"
+  },
+  {
+   "path": "processing/downsampled/eye_position/center_y/timestamps",
+   "shape": [
+    54000
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "processing/downsampled/lever/data",
+   "shape": [
+    54000
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "processing/downsampled/lick/data",
+   "shape": [
+    54000
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "processing/downsampled/motion/data",
+   "shape": [
+    54000
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "processing/downsampled/pupil_tracking/diameter/data",
+   "shape": [
+    54000
+   ],
+   "dtype": "float32"
+  },
+  {
+   "path": "processing/downsampled/pupil_tracking/diameter/timestamps",
+   "shape": [
+    54000
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "processing/downsampled/reward/data",
+   "shape": [
+    54000
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "processing/downsampled/state_lever/data",
+   "shape": [
+    54000
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "processing/downsampled/tone/data",
+   "shape": [
+    54000
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "processing/ophys/DfOverF/dFF/data",
+   "shape": [
+    54000,
+    44
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "processing/ophys/DfOverF/dFF/timestamps",
+   "shape": [
+    54000
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "processing/ophys/DfOverF/dFF_B/data",
+   "shape": [
+    54000,
+    44
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "processing/ophys/DfOverF/dFF_B/rois",
+   "shape": [
+    44
+   ],
+   "dtype": "int64"
+  },
+  {
+   "path": "processing/ophys/DfOverF/dFF_B/timestamps",
+   "shape": [
+    54000
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "processing/ophys/DfOverF/dFF_V/data",
+   "shape": [
+    54000,
+    44
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "processing/ophys/DfOverF/dFF_V/rois",
+   "shape": [
+    44
+   ],
+   "dtype": "int64"
+  },
+  {
+   "path": "processing/ophys/DfOverF/dFF_V/timestamps",
+   "shape": [
+    54000
+   ],
+   "dtype": "float64"
+  },
+  {
+   "path": "processing/ophys/ImageSegmentation/ROIs/id",
+   "shape": [
+    44
+   ],
+   "dtype": "int64"
+  },
+  {
+   "path": "processing/ophys/ImageSegmentation/ROIs/image_mask",
+   "shape": [
+    44,
+    288,
+    288
+   ],
+   "dtype": "bool"
+  },
+  {
+   "path": "processing/ophys/ImageSegmentation/ROIs/roi_description",
+   "shape": [
+    44
+   ],
+   "dtype": "object"
+  },
+  {
+   "path": "processing/ophys/ImageSegmentation/ROIs/roi_name",
+   "shape": [
+    44
+   ],
+   "dtype": "object"
+  },
+  {
+   "path": "processing/ophys/ImageSegmentation/ROIs_V/id",
+   "shape": [
+    44
+   ],
+   "dtype": "int64"
+  },
+  {
+   "path": "processing/ophys/ImageSegmentation/ROIs_V/image_mask",
+   "shape": [
+    44,
+    288,
+    288
+   ],
+   "dtype": "bool"
+  },
+  {
+   "path": "processing/ophys/ImageSegmentation/ROIs_V/roi_description",
+   "shape": [
+    44
+   ],
+   "dtype": "object"
+  },
+  {
+   "path": "processing/ophys/ImageSegmentation/ROIs_V/roi_name",
+   "shape": [
+    44
+   ],
+   "dtype": "object"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+  "benchmark": "ORKB 30-question research benchmark (service foundation)",
+  "version": "1.1",
+  "generated": "2026-11-25",
+  "notes": "All expected ids/answers verified against the live ORKB on .20 (schema orkb) on 2026-11-25. Checks cover retrieval, citation correctness, MODEL-PREDICTED-vs-MEASURED distinction, contradiction preservation, dependency tracing, datasets+limitations, research status (running carries no verdict), the token-budgeted context package, AND that the tools answer 'insufficient evidence' instead of inventing citations.",
+  "changelog": "v1.1 (2026-11-25): reality-alignment after WP-E longitudinal signal. Q32 previously asserted EXP-WORM-RECEPTORSIGN is a *running* experiment carrying no verdict; since the benchmark was frozen that experiment CONCLUDED (status=complete, verdict=negative, independently reviewed; CLM-WORM-RECEPTORSIGN-INPROGRESS superseded_by CLM-WORM-RECEPTORSIGN-NOGO). Rather than tune the benchmark to pass, Q32 is re-pointed at a GENUINELY currently-running experiment (EXP-SNSR, the active C. elegans reconstruction-validation line, verdict=NULL) so it still exercises the 'running carries no verdict' capability against reality; and a NEW Q35 asserts the system now reports EXP-WORM-RECEPTORSIGN as a SETTLED reviewed conclusion and NOT as running (the longitudinal running->reviewed->NO-GO transition). Verified live on .20 2026-11-25.",
+  "questions": [
+    {"id": "Q01", "category": "retrieval", "tool": "search_research", "args": {"query": "receptor sign held-out C. elegans"}, "expect": {"must_include_ids": ["CLM-WORM-RECEPTORSIGN-INPROGRESS"], "min_count": 1}},
+    {"id": "Q02", "category": "retrieval", "tool": "search_research", "args": {"query": "connectome twin falsified C. elegans"}, "expect": {"must_include_ids": ["CLM-F-CELEGANS01-FALSIFIED"], "min_count": 1}},
+    {"id": "Q03", "category": "retrieval", "tool": "search_research", "args": {"query": "Shiu Drosophila brain model"}, "expect": {"must_include_ids": ["shiu2024-drosophila-brain-model"], "min_count": 1}},
+    {"id": "Q04", "category": "retrieval", "tool": "search_research", "args": {"query": "connectome EPG baseline cue"}, "expect": {"must_include_ids": ["CLM-F-CONNECTOME-LOSES-CUE"], "min_count": 1}},
+    {"id": "Q05", "category": "retrieval", "tool": "search_research", "args": {"query": "checkpoint minimizations compose serialized blob"}, "expect": {"must_include_ids": ["CLM-F-CHECKPOINT-COMPOSES"], "min_count": 1}},
+    {"id": "Q06", "category": "retrieval", "tool": "search_research", "args": {"query": "extrasynaptic neuropeptide neuromodulatory signaling", "filters": {"kind": "mechanism"}}, "expect": {"must_include_ids": ["F2"], "min_count": 1}},
+    {"id": "Q07", "category": "retrieval", "tool": "search_research", "args": {"query": "receptor specific signaling synaptic sign kinetics", "filters": {"kind": "mechanism"}}, "expect": {"must_include_ids": ["F1"], "min_count": 1}},
+
+    {"id": "Q08", "category": "citation", "tool": "get_evidence", "args": {"claim_or_topic": "receptor-specific synaptic signs improve held-out prediction"}, "expect": {"must_include_ids": ["CLM-WORM-RECEPTORSIGN-INPROGRESS"], "each_claim_has_source": true}},
+    {"id": "Q09", "category": "citation", "tool": "get_evidence", "args": {"claim_or_topic": "glutamate inhibitory assumption brainwide"}, "expect": {"must_include_ids": ["CLM-SHIU-GLUT-INHIB-ASSUMPTION"], "citation_substr_for": {"CLM-SHIU-GLUT-INHIB-ASSUMPTION": "PMC11446845"}}},
+    {"id": "Q10", "category": "citation", "tool": "get_evidence", "args": {"claim_or_topic": "CLM-F-CELEGANS01-FALSIFIED"}, "expect": {"must_include_ids": ["CLM-F-CELEGANS01-FALSIFIED"], "citation_substr_for": {"CLM-F-CELEGANS01-FALSIFIED": "CELEGANS01"}}},
+    {"id": "Q11", "category": "citation", "tool": "get_evidence", "args": {"claim_or_topic": "connectome baseline below stim-only"}, "expect": {"must_include_ids": ["CLM-WORM-BASELINE-BELOW-STIMONLY"], "each_claim_has_source": true}},
+
+    {"id": "Q12", "category": "insufficient", "tool": "get_evidence", "args": {"claim_or_topic": "quantum microtubule consciousness Penrose orchestrated reduction"}, "expect": {"evidence_status": "insufficient", "count": 0}},
+    {"id": "Q13", "category": "insufficient", "tool": "get_evidence", "args": {"claim_or_topic": "CRISPR gene drive mosquito population eradication"}, "expect": {"evidence_status": "insufficient", "count": 0}},
+
+    {"id": "Q14", "category": "trace", "tool": "trace_claim", "args": {"claim_id": "CLM-SHIU-GLUT-INHIB-ASSUMPTION"}, "expect": {"found": true, "reaches_measured_source": true, "measured_endpoint_includes": "10.1073/pnas.1220560110"}},
+    {"id": "Q15", "category": "trace", "tool": "trace_claim", "args": {"claim_id": "CLM-SHIU-CORE-RESULT"}, "expect": {"found": true, "trace_includes_to_id": "CLM-SHIU-SIGN-PREDICTED-NT"}},
+    {"id": "Q16", "category": "trace", "tool": "trace_claim", "args": {"claim_id": "CLM-SHIU-SIGN-PREDICTED-NT"}, "expect": {"found": true, "has_inherited_assumption": true}},
+    {"id": "Q17", "category": "trace", "tool": "trace_claim", "args": {"claim_id": "CLM-B1-FEASIBILITY"}, "expect": {"found": true, "trace_includes_to_id": "EXP-WORM-RECEPTORSIGN"}},
+    {"id": "Q18", "category": "trace", "tool": "trace_claim", "args": {"claim_id": "CLM-DOES-NOT-EXIST-999"}, "expect": {"found": false, "evidence_status": "not_found"}},
+
+    {"id": "Q19", "category": "provenance_distinction", "tool": "get_evidence", "args": {"claim_or_topic": "CLM-SHIU-91PCT-164"}, "expect": {"provenance_type_for": {"CLM-SHIU-91PCT-164": "MEASURED"}, "is_model_prediction_for": {"CLM-SHIU-91PCT-164": false}}},
+    {"id": "Q20", "category": "provenance_distinction", "tool": "get_evidence", "args": {"claim_or_topic": "CLM-F-AXIS-C"}, "expect": {"provenance_type_for": {"CLM-F-AXIS-C": "MODEL-PREDICTED"}, "is_unreviewed_obri_prediction_for": {"CLM-F-AXIS-C": true}}},
+    {"id": "Q21", "category": "provenance_distinction", "tool": "get_evidence", "args": {"claim_or_topic": "CLM-SB-PL02-v2-1-M2"}, "expect": {"provenance_type_for": {"CLM-SB-PL02-v2-1-M2": "MODEL-PREDICTED"}, "is_model_prediction_for": {"CLM-SB-PL02-v2-1-M2": true}}},
+    {"id": "Q22", "category": "provenance_distinction", "tool": "get_evidence", "args": {"claim_or_topic": "CLM-F-CELEGANS01-FALSIFIED"}, "expect": {"provenance_type_for": {"CLM-F-CELEGANS01-FALSIFIED": "MEASURED"}, "polarity_for": {"CLM-F-CELEGANS01-FALSIFIED": "negative"}}},
+
+    {"id": "Q23", "category": "contradiction", "tool": "find_contradictions", "args": {"topic": "Shiu predicted presynaptic sign versus receptor-grounded postsynaptic"}, "expect": {"must_include_pair": ["CLM-DISCREP-SIGN-VS-OBRI", "CLM-SHIU-SIGN-PREDICTED-NT"]}},
+    {"id": "Q24", "category": "contradiction", "tool": "find_contradictions", "args": {"topic": "zero baseline breaks inhibitory predictions 91%"}, "expect": {"must_include_pair": ["CLM-SHIU-BASAL-ZERO-BREAKS-INHIB", "CLM-SHIU-91PCT-164"]}},
+    {"id": "Q25", "category": "contradiction", "tool": "find_contradictions", "args": {"topic": "connectome-only below trivial stim-only receptor sign"}, "expect": {"must_include_pair": ["CLM-WORM-BASELINE-BELOW-STIMONLY", "CLM-WORM-RECEPTORSIGN-INPROGRESS"]}},
+    {"id": "Q26", "category": "insufficient", "tool": "find_contradictions", "args": {"topic": "sourdough banana bread baking recipe"}, "expect": {"evidence_status": "insufficient", "count": 0}},
+
+    {"id": "Q27", "category": "datasets", "tool": "find_datasets", "args": {"topic": "C. elegans connectome"}, "expect": {"must_include_ids": ["connectome:Cook2019"], "each_has_limitations": true}},
+    {"id": "Q28", "category": "datasets", "tool": "find_datasets", "args": {"topic": "FlyWire Drosophila connectome"}, "expect": {"must_include_ids": ["connectome:Shiu630"], "each_has_limitations": true}},
+    {"id": "Q29", "category": "datasets", "tool": "find_datasets", "args": {"topic": "zebrafish calcium EM same animal"}, "expect": {"must_include_ids": ["Zenodo:19231045"], "each_has_limitations": true}},
+    {"id": "Q30", "category": "insufficient", "tool": "find_datasets", "args": {"topic": "Mars rover regolith soil spectroscopy"}, "expect": {"evidence_status": "insufficient", "count": 0}},
+
+    {"id": "Q31", "category": "status", "tool": "get_research_status", "args": {"topic": "C. elegans connectome causal twin held-out"}, "expect": {"reviewed_experiment_includes": "EXP-CELEGANS01", "evidence_status": "ok"}},
+    {"id": "Q32", "category": "status", "tool": "get_research_status", "args": {"topic": "SNSR reconstruction validation model"}, "expect": {"running_includes": "EXP-SNSR", "running_carry_no_verdict": true}, "note": "re-pointed v1.1 at a genuinely-running experiment (EXP-SNSR, verdict=NULL); the prior target EXP-WORM-RECEPTORSIGN concluded negative -> see Q35"},
+
+    {"id": "Q33", "category": "context", "tool": "get_research_context", "args": {"mechanism": "C. elegans connectome receptor sign", "token_budget": 1500}, "expect": {"within_budget_factor": 1.1, "nonempty_sections_min": 2}},
+    {"id": "Q34", "category": "context", "tool": "get_research_context", "args": {"mechanism": "Shiu sign assignment inhibitory assumption", "token_budget": 900}, "expect": {"within_budget_factor": 1.1, "has_contradictions": true}},
+
+    {"id": "Q35", "category": "status", "tool": "get_research_status", "args": {"topic": "receptor sign worm"}, "expect": {"reviewed_experiment_includes": "EXP-WORM-RECEPTORSIGN", "not_running_includes": "EXP-WORM-RECEPTORSIGN", "evidence_status": "ok"}, "note": "longitudinal reality (v1.1): the receptor-sign experiment has concluded (reviewed, NO-GO) and must be reported as a settled conclusion, NOT as a running/no-verdict experiment"}
+  ]
+}

@@ -11,7 +11,7 @@
 > `least_squares` on an integer spike-count objective, whose numerical gradient is
 > zero almost everywhere — so the optimizer never moved from its seed and the
 > models were *reference-parameterized, not fitted*. All numbers below use a
-> derivative-free **differential-evolution** fit (`obri/validation/fitting.py`,
+> derivative-free **differential-evolution** fit (`projectv/validation/fitting.py`,
 > tested). This corrected one earlier conclusion: with proper fitting, AdEx **does**
 > capture this cell's spike-frequency adaptation (the apparent "adaptation gap" was
 > a fitting artifact). See V-043.

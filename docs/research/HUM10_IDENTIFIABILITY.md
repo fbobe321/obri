@@ -28,8 +28,8 @@ subthreshold sweeps, max spike count ≥5, measured passive with 10 ≤ Rin ≤ 
 3 ≤ τ ≤ 150 ms), fit AdEx (6 params: `vth, vreset, DeltaT, a, b, tau_w`) to the training sweeps
 against a **standardized-residual cost** (`~chi^2`): per-sweep spike-count z + within-sweep
 adaptation-index z + subthreshold-Vm RMSE z. The integrator, passive measurement, and selection
-filter are the **same shared library functions** (`obri.cellular.traces.simulate_adex_trace`,
-`obri.living.reconstruction.measure_passive`, `nwb_loader`) used by the N-series experiments —
+filter are the **same shared library functions** (`projectv.cellular.traces.simulate_adex_trace`,
+`projectv.living.reconstruction.measure_passive`, `nwb_loader`) used by the N-series experiments —
 not re-implemented here.
 
 The identifiability instruments:

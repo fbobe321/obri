@@ -158,7 +158,7 @@ differences** are:
 ```
 Runner: `experiments/EXP-PL04/run_pl04.py` · results: `experiments/EXP-PL04/results_pl04.json` ·
 tests: `tests/test_pl04.py`. Reuses (read-only) `experiments/EXP-PL01/baseline.py`,
-`obri/circuits/plastic_synapse.py`, `experiments/EXP-FLY21/torch_adex.py`. Runtime ≈ 91 s on
+`projectv/circuits/plastic_synapse.py`, `experiments/EXP-FLY21/torch_adex.py`. Runtime ≈ 91 s on
 CPU (`torch.set_num_threads(1)`), 3 seeds.
 
 *\*Numbers with ± are mean ± 95% CI across 3 seeds; see `results_pl04.json` `cross_seed_summary`

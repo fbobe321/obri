@@ -1,0 +1,121 @@
+{
+  "review": "EXP-SYNSNN03_REVIEW",
+  "reviewer": "independent adversarial (did not run the experiment)",
+  "date": "2026-11-19",
+  "target_commit": "a012421",
+  "scope": "read-only; commits only SYNSNN03_REVIEW.md + this findings.json",
+  "owner_adversarial_foci": ["model-assumption dependence", "circularity", "overconfidence"],
+  "top_line_verdict": "RESULT STANDS WITH SCOPE CORRECTIONS",
+  "summary": {
+    "circularity_genuinely_dissolved": true,
+    "calibration_overconfidence_results_correct": true,
+    "self_correction_of_synsnn02_sound": true,
+    "conclusion_appropriately_scoped_for_its_own_departure_model_dependence": false,
+    "honesty_boundary_stated_and_not_violated": true,
+    "blockers": 0,
+    "majors": 2,
+    "minors": 4
+  },
+  "tests": {
+    "command": ".venv/bin/python -m pytest tests/test_synsnn03.py -q",
+    "result": "14 passed",
+    "assessment": "substantive numeric safeguards + committed-result + honesty assertions; not vacuous"
+  },
+  "reproduction": {
+    "deterministic_byte_identical_on_rerun": true,
+    "no_network_no_db_no_allen_access": true,
+    "imports_only": ["json", "os", "time", "numpy"],
+    "ground_truth_is_synthetic_known_by_construction": true,
+    "generative_neq_inference_in_every_nonideal_regime": true,
+    "independent_coverage_my_own_loop_R120_B160_seedbase99000": {
+      "matched_binomial": {"committed": 0.93, "mine": 0.96, "med_ci_width": 11.2},
+      "non_binomial_rho0.2": {"committed": 0.74, "mine": 0.62, "med_ci_width": 4.6, "bucket": "confidently_wrong"},
+      "measurement_SNR5": {"committed": 0.82, "mine": 0.86, "med_ci_width": 5.7},
+      "quantal_cv0.9": {"committed": 0.99, "mine": 0.97, "med_ci_width": 51, "bucket": "honestly_uncertain"},
+      "heterogeneous_cv_p0.4": {"committed": 0.94, "mine": 0.92, "med_ci_width": 6.3}
+    },
+    "self_correction_family_fixed_product_nPr2": {
+      "matched_spearman_rho2": 1.0,
+      "heterogeneous_spearman_rho2": 1.0,
+      "heterogeneous_true20_nhat": "~45-50 (committed 45.4) reproduced",
+      "ordering_neq_calibrated_recovery_confirmed": true
+    }
+  },
+  "circularity_assessment": {
+    "verdict": "genuinely dissolved",
+    "evidence": "truth passed as args into RNG-based generators; inference is a separate binomial variance-mean LS fit; no Allen DB / fitted params read; matched case explicitly labelled best-case control (coverage still only 0.93, bias +26%), not a validation"
+  },
+  "overconfidence_assessment": {
+    "verdict": "calibration machinery correct and reproduces",
+    "coverage_defined_correctly": "fraction of synthetic repeats whose percentile-bootstrap CI contains TRUE n at nominal 95%",
+    "ci_method": "legitimate within-state trial percentile bootstrap",
+    "confidently_wrong_vs_honestly_uncertain_correctly_identified": true,
+    "caveat": "precise coverage values are Monte-Carlo-noisy at R=120 (SE approx 0.04); see MAJOR-2"
+  },
+  "model_assumption_dependence_assessment": {
+    "verdict": "headline correlated-release conclusion is departure-model-dependent; study overstates generality",
+    "probe": "implemented alternative correlated-release model (trial-shared lognormal multiplicative gain across sites)",
+    "probe_result": {
+      "sd0.15": {"coverage": 0.94, "med_ci_width": 20, "mean_nhat": 6.9},
+      "sd0.30": {"coverage": 0.86, "med_ci_width": 57, "mean_nhat": 15.1},
+      "sd0.50": {"coverage": 0.91, "med_ci_width": 139, "mean_nhat": 31.6}
+    },
+    "contrast_with_paper_betabinomial": "beta-binomial: narrow CI ~5, coverage 0.74, bias DOWN to 3.3 (confidently wrong); shared-gain: wide CIs, coverage maintained, bias UP (honestly uncertain) -> opposite bucket and opposite bias sign for the SAME category of departure",
+    "directional_claim_robust": true,
+    "dangerous_vs_safe_classification_robust": false
+  },
+  "findings": [
+    {
+      "id": "MAJOR-1",
+      "severity": "MAJOR",
+      "title": "Central 'correlated/non-binomial release -> confidently wrong' conclusion is departure-model-dependent (meta-honesty)",
+      "detail": "Single correlated-release parameterization (beta-binomial intra-class rho) tested. Alternative shared-gain correlation model yields honestly-uncertain wide CIs with upward bias instead of confidently-wrong narrow CIs. The dangerous-vs-safe classification -- the paper's signature contribution -- does not generalize across correlation structures, though the direction (correlation degrades recovery) does.",
+      "recommendation": "Explicitly scope the rho threshold and 'confidently wrong' label to the beta-binomial model; test >=2 correlation structures OR down-scope to 'at least one realistic correlated-release model collapses calibration'. Fix minimum_measurement_requirements.binomiality, boundary summary, honest verdict.",
+      "changes_verdict": false
+    },
+    {
+      "id": "MAJOR-2",
+      "severity": "MAJOR",
+      "title": "Predeclared break/safe threshold classification is Monte-Carlo-unstable at R=120; coverage reported without uncertainty",
+      "detail": "Same setting SNR=5/N=300/cv_q=0.3 appears twice in the one result file: regime_table coverage 0.825 breaks_coverage=False vs boundary_map coverage 0.750 breaks_coverage=True -- seed-only artifact. Coverage SE at R=120 is approx 0.04, so single-decimal coverage and a hard 0.80 cutoff over-resolve the data; stated thresholds (rho<0.1, SNR>=10, CV_p<0.4-0.6) are good to +-1 swept step at best.",
+      "recommendation": "Report coverage with a Wilson/binomial interval or raise R; present break/safe as a band not a crisp boundary.",
+      "changes_verdict": false
+    },
+    {
+      "id": "MINOR-1",
+      "severity": "MINOR",
+      "title": "Best-case control itself fails the predeclared bias threshold (+26% at N=300)",
+      "detail": "Matched binomial rel_bias +0.26 > 0.25 at central N=300 (finite-sample upward MPFA bias). Disclosed in doc (N>=1000 for <5% bias) and test file, but the regime table's bias column is read against a baseline that is itself 'broken'.",
+      "changes_verdict": false
+    },
+    {
+      "id": "MINOR-2",
+      "severity": "MINOR",
+      "title": "'rho < ~0.1' extrapolated below sweep resolution",
+      "detail": "rho sweep is {0,0.1,0.2,0.3}; rho=0.1 already shows coverage 0.88 and rho=0 shows a finite-N bias break. The <0.1 requirement is a loose interpolation.",
+      "changes_verdict": false
+    },
+    {
+      "id": "MINOR-3",
+      "severity": "MINOR",
+      "title": "Only n-coverage computed; Pr/Q calibration is bias-only",
+      "detail": "Honestly stated ('approx Pr coverage omitted -> report bias only') and n is the declared headline, but the 'calibration' claim is strictly about n_hat.",
+      "changes_verdict": false
+    },
+    {
+      "id": "MINOR-4",
+      "severity": "MINOR",
+      "title": "verified_openalex:true flags are self-asserted in-code",
+      "detail": "Confirmed by domain knowledge that all citations are genuine published synaptic-physiology papers on n/Pr/quantal-CV with valid-format DOIs and NONE is an Allen fit (honesty boundary satisfied). Live OpenAlex re-verification not performed; the boolean is trusted.",
+      "changes_verdict": false
+    }
+  ],
+  "honesty_boundary": {
+    "estimator_behavior_not_biology": "present and correct",
+    "neuralink_is_hypothesis": "present and labelled",
+    "no_memory_identity_authentic_weight_recovered_biology": "present",
+    "allen_db_not_truth_and_not_touched": "verified at import/IO level",
+    "param_ranges_are_published_biology_not_allen_fits": "confirmed"
+  },
+  "bottom_line": "Circularity genuinely dissolved; calibration/coverage correct and reproducible; SYNSNN02 self-correction sound. Study underperforms its own thesis on generality: headline correlated-release danger rests on one parameterization an alternative model contradicts, and crisp thresholds exceed R=120 Monte-Carlo precision. Both are scope corrections, not refutations. No BLOCKER; 2 MAJOR; 4 MINOR."
+}

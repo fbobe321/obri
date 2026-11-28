@@ -55,10 +55,10 @@ for p in (ROOT, os.path.join(ROOT, "experiments", "EXP-PL07"),
 import run_pl07 as P                      # noqa: E402  READ-ONLY: build_subcompartment, _annotations
 import run_bv01 as B                      # noqa: E402  READ-ONLY: the BV01 scorer (assert_frozen, AXIS, N_PAIR, _slope, _sign)
 from unified_rule import make_unified      # noqa: E402  the FROZEN unified rule
-from obri.circuits.mushroom_body import (  # noqa: E402  READ-ONLY
+from projectv.circuits.mushroom_body import (  # noqa: E402  READ-ONLY
     MBModel, MBParams, extract_circuit, make_odor,
 )
-from obri.circuits.plastic_synapse import PlasticityParams  # noqa: E402  READ-ONLY
+from projectv.circuits.plastic_synapse import PlasticityParams  # noqa: E402  READ-ONLY
 from stahl_target import load_stahl_target, target_banner        # noqa: E402  READ-ONLY (BV01 interface)
 import mappings as M                       # noqa: E402  the NEW alternative mappings (this experiment)
 

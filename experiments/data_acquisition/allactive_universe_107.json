@@ -1,0 +1,876 @@
+{
+  "template_id": 491455321,
+  "n_cells": 107,
+  "cre_breakdown": {
+    "Pvalb-IRES-Cre": 22,
+    "Sst-IRES-Cre": 18,
+    "Rorb-IRES2-Cre-D": 17,
+    "Htr3a-Cre_NO152": 17,
+    "Nr5a1-Cre": 9,
+    "Scnn1a-Tg3-Cre": 7,
+    "Rbp4-Cre_KL100": 5,
+    "Scnn1a-Tg2-Cre": 3,
+    "Gad2-IRES-Cre": 3,
+    "Cux2-CreERT2": 3,
+    "Slc17a6-IRES-Cre": 2,
+    "Ntsr1-Cre": 1
+  },
+  "cells": [
+    {
+      "specimen_id": 313862167,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "4",
+      "structure_acronym": "VISl4",
+      "neuronal_model_id_all_active": 497229152,
+      "neuron_reconstruction_id_model": 501934125
+    },
+    {
+      "specimen_id": 313862306,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "6a",
+      "structure_acronym": "VISp6a",
+      "neuronal_model_id_all_active": 497229145,
+      "neuron_reconstruction_id_model": 491119515
+    },
+    {
+      "specimen_id": 314642645,
+      "cre_line": "Rorb-IRES2-Cre-D",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 497229138,
+      "neuron_reconstruction_id_model": 491770140
+    },
+    {
+      "specimen_id": 314822529,
+      "cre_line": "Rorb-IRES2-Cre-D",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497229124,
+      "neuron_reconstruction_id_model": 495334938
+    },
+    {
+      "specimen_id": 314831019,
+      "cre_line": "Scnn1a-Tg3-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497229117,
+      "neuron_reconstruction_id_model": 491119592
+    },
+    {
+      "specimen_id": 318331342,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 497229103,
+      "neuron_reconstruction_id_model": 491119617
+    },
+    {
+      "specimen_id": 318808427,
+      "cre_line": "Nr5a1-Cre",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 497229089,
+      "neuron_reconstruction_id_model": 491119754
+    },
+    {
+      "specimen_id": 320207387,
+      "cre_line": "Scnn1a-Tg3-Cre",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 497229082,
+      "neuron_reconstruction_id_model": 491392845
+    },
+    {
+      "specimen_id": 320654829,
+      "cre_line": "Rorb-IRES2-Cre-D",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 501349563,
+      "neuron_reconstruction_id_model": 491119971
+    },
+    {
+      "specimen_id": 320668879,
+      "cre_line": "Scnn1a-Tg2-Cre",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 497229075,
+      "neuron_reconstruction_id_model": 491119500
+    },
+    {
+      "specimen_id": 321707905,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 501349572,
+      "neuron_reconstruction_id_model": 491119699
+    },
+    {
+      "specimen_id": 321906005,
+      "cre_line": "Nr5a1-Cre",
+      "cortical_layer": "4",
+      "structure_acronym": "VISpm4",
+      "neuronal_model_id_all_active": 497229061,
+      "neuron_reconstruction_id_model": 495334973
+    },
+    {
+      "specimen_id": 321923685,
+      "cre_line": "Nr5a1-Cre",
+      "cortical_layer": "4",
+      "structure_acronym": "VISal4",
+      "neuronal_model_id_all_active": 497229054,
+      "neuron_reconstruction_id_model": 491120144
+    },
+    {
+      "specimen_id": 323535089,
+      "cre_line": "Gad2-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 501349520,
+      "neuron_reconstruction_id_model": 491119949
+    },
+    {
+      "specimen_id": 323540736,
+      "cre_line": "Gad2-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497230620,
+      "neuron_reconstruction_id_model": 491119788
+    },
+    {
+      "specimen_id": 323834998,
+      "cre_line": "Scnn1a-Tg3-Cre",
+      "cortical_layer": "6a",
+      "structure_acronym": "VISpor6a",
+      "neuronal_model_id_all_active": 497230611,
+      "neuron_reconstruction_id_model": 491771137
+    },
+    {
+      "specimen_id": 324266189,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 497230567,
+      "neuron_reconstruction_id_model": 491119812
+    },
+    {
+      "specimen_id": 324493977,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 497230547,
+      "neuron_reconstruction_id_model": 491770223
+    },
+    {
+      "specimen_id": 327644217,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 501349545,
+      "neuron_reconstruction_id_model": 491120359
+    },
+    {
+      "specimen_id": 327962063,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 497230511,
+      "neuron_reconstruction_id_model": 491119419
+    },
+    {
+      "specimen_id": 330080937,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497230497,
+      "neuron_reconstruction_id_model": 491120133
+    },
+    {
+      "specimen_id": 333604946,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 497230490,
+      "neuron_reconstruction_id_model": 491119484
+    },
+    {
+      "specimen_id": 333785935,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 501349477,
+      "neuron_reconstruction_id_model": 495889701
+    },
+    {
+      "specimen_id": 341442651,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 497230463,
+      "neuron_reconstruction_id_model": 513557093
+    },
+    {
+      "specimen_id": 354190013,
+      "cre_line": "Scnn1a-Tg2-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497233307,
+      "neuron_reconstruction_id_model": 495335447
+    },
+    {
+      "specimen_id": 382982932,
+      "cre_line": "Nr5a1-Cre",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 497233292,
+      "neuron_reconstruction_id_model": 491771090
+    },
+    {
+      "specimen_id": 386049446,
+      "cre_line": "Nr5a1-Cre",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 497233285,
+      "neuron_reconstruction_id_model": 491459171
+    },
+    {
+      "specimen_id": 386970660,
+      "cre_line": "Nr5a1-Cre",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 527109578,
+      "neuron_reconstruction_id_model": 527109106
+    },
+    {
+      "specimen_id": 395830185,
+      "cre_line": "Scnn1a-Tg3-Cre",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 497233278,
+      "neuron_reconstruction_id_model": 491771068
+    },
+    {
+      "specimen_id": 396608557,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497233271,
+      "neuron_reconstruction_id_model": 491119336
+    },
+    {
+      "specimen_id": 396968721,
+      "cre_line": "Gad2-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497233264,
+      "neuron_reconstruction_id_model": 491771124
+    },
+    {
+      "specimen_id": 422738880,
+      "cre_line": "Nr5a1-Cre",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 497233244,
+      "neuron_reconstruction_id_model": 492100683
+    },
+    {
+      "specimen_id": 464188580,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 497233230,
+      "neuron_reconstruction_id_model": 491120333
+    },
+    {
+      "specimen_id": 464198958,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISpor5",
+      "neuronal_model_id_all_active": 497233223,
+      "neuron_reconstruction_id_model": 491119181
+    },
+    {
+      "specimen_id": 464212183,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497233216,
+      "neuron_reconstruction_id_model": 491119537
+    },
+    {
+      "specimen_id": 466664172,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497233162,
+      "neuron_reconstruction_id_model": 491120344
+    },
+    {
+      "specimen_id": 468120757,
+      "cre_line": "Scnn1a-Tg3-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497233139,
+      "neuron_reconstruction_id_model": 495335458
+    },
+    {
+      "specimen_id": 468193142,
+      "cre_line": "Scnn1a-Tg3-Cre",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 497233125,
+      "neuron_reconstruction_id_model": 491120155
+    },
+    {
+      "specimen_id": 469610831,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497233117,
+      "neuron_reconstruction_id_model": 491120251
+    },
+    {
+      "specimen_id": 469753383,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 497233110,
+      "neuron_reconstruction_id_model": 491120305
+    },
+    {
+      "specimen_id": 469801569,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497233089,
+      "neuron_reconstruction_id_model": 491119732
+    },
+    {
+      "specimen_id": 471077857,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497233075,
+      "neuron_reconstruction_id_model": 491119234
+    },
+    {
+      "specimen_id": 471085676,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497233068,
+      "neuron_reconstruction_id_model": 491771159
+    },
+    {
+      "specimen_id": 471087830,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "6a",
+      "structure_acronym": "VISp6a",
+      "neuronal_model_id_all_active": 497233061,
+      "neuron_reconstruction_id_model": 495335480
+    },
+    {
+      "specimen_id": 471129934,
+      "cre_line": "Rbp4-Cre_KL100",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497233049,
+      "neuron_reconstruction_id_model": 495335491
+    },
+    {
+      "specimen_id": 471819401,
+      "cre_line": "Ntsr1-Cre",
+      "cortical_layer": "6a",
+      "structure_acronym": "VISp6a",
+      "neuronal_model_id_all_active": 497232999,
+      "neuron_reconstruction_id_model": 491771181
+    },
+    {
+      "specimen_id": 473020156,
+      "cre_line": "Rorb-IRES2-Cre-D",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 497232985,
+      "neuron_reconstruction_id_model": 491771275
+    },
+    {
+      "specimen_id": 473540161,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 497232978,
+      "neuron_reconstruction_id_model": 491770708
+    },
+    {
+      "specimen_id": 473601979,
+      "cre_line": "Rorb-IRES2-Cre-D",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497232946,
+      "neuron_reconstruction_id_model": 491392833
+    },
+    {
+      "specimen_id": 473943881,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 497232939,
+      "neuron_reconstruction_id_model": 492100793
+    },
+    {
+      "specimen_id": 474267418,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 497232932,
+      "neuron_reconstruction_id_model": 491119305
+    },
+    {
+      "specimen_id": 474626527,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 497232925,
+      "neuron_reconstruction_id_model": 491120373
+    },
+    {
+      "specimen_id": 475049291,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 501349536,
+      "neuron_reconstruction_id_model": 486041253
+    },
+    {
+      "specimen_id": 475057898,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497232918,
+      "neuron_reconstruction_id_model": 491771290
+    },
+    {
+      "specimen_id": 475068599,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 497232911,
+      "neuron_reconstruction_id_model": 495889919
+    },
+    {
+      "specimen_id": 475202388,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 501349486,
+      "neuron_reconstruction_id_model": 500912127
+    },
+    {
+      "specimen_id": 475549334,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 501349504,
+      "neuron_reconstruction_id_model": 491119982
+    },
+    {
+      "specimen_id": 475585413,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "1",
+      "structure_acronym": "VISp1",
+      "neuronal_model_id_all_active": 497232880,
+      "neuron_reconstruction_id_model": 492100857
+    },
+    {
+      "specimen_id": 475622680,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 497232872,
+      "neuron_reconstruction_id_model": 491119960
+    },
+    {
+      "specimen_id": 475622793,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 497232865,
+      "neuron_reconstruction_id_model": 491119938
+    },
+    {
+      "specimen_id": 475744706,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "6a",
+      "structure_acronym": "VISp6a",
+      "neuronal_model_id_all_active": 497232858,
+      "neuron_reconstruction_id_model": 492413499
+    },
+    {
+      "specimen_id": 475888653,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 497232848,
+      "neuron_reconstruction_id_model": 491119916
+    },
+    {
+      "specimen_id": 476048909,
+      "cre_line": "Rorb-IRES2-Cre-D",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497232839,
+      "neuron_reconstruction_id_model": 491796267
+    },
+    {
+      "specimen_id": 476104386,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "6a",
+      "structure_acronym": "VISp6a",
+      "neuronal_model_id_all_active": 497232791,
+      "neuron_reconstruction_id_model": 491119894
+    },
+    {
+      "specimen_id": 476218657,
+      "cre_line": "Scnn1a-Tg3-Cre",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 497232735,
+      "neuron_reconstruction_id_model": 484775243
+    },
+    {
+      "specimen_id": 476457450,
+      "cre_line": "Nr5a1-Cre",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 497232692,
+      "neuron_reconstruction_id_model": 491253858
+    },
+    {
+      "specimen_id": 476686112,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 497232660,
+      "neuron_reconstruction_id_model": 491119369
+    },
+    {
+      "specimen_id": 477127614,
+      "cre_line": "Slc17a6-IRES-Cre",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 497232641,
+      "neuron_reconstruction_id_model": 491392956
+    },
+    {
+      "specimen_id": 477135941,
+      "cre_line": "Slc17a6-IRES-Cre",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 497232629,
+      "neuron_reconstruction_id_model": 491771398
+    },
+    {
+      "specimen_id": 478058328,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "6a",
+      "structure_acronym": "VISp6a",
+      "neuronal_model_id_all_active": 497232617,
+      "neuron_reconstruction_id_model": 491119269
+    },
+    {
+      "specimen_id": 478107198,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 496930419,
+      "neuron_reconstruction_id_model": 491119743
+    },
+    {
+      "specimen_id": 478110866,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497232593,
+      "neuron_reconstruction_id_model": 491771409
+    },
+    {
+      "specimen_id": 478396248,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497232585,
+      "neuron_reconstruction_id_model": 491119721
+    },
+    {
+      "specimen_id": 478499902,
+      "cre_line": "Rorb-IRES2-Cre-D",
+      "cortical_layer": "4",
+      "structure_acronym": "VISl4",
+      "neuronal_model_id_all_active": 497232571,
+      "neuron_reconstruction_id_model": 492413653
+    },
+    {
+      "specimen_id": 478586295,
+      "cre_line": "Rorb-IRES2-Cre-D",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497232564,
+      "neuron_reconstruction_id_model": 492413664
+    },
+    {
+      "specimen_id": 478793814,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 497232557,
+      "neuron_reconstruction_id_model": 491119688
+    },
+    {
+      "specimen_id": 478888083,
+      "cre_line": "Scnn1a-Tg2-Cre",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 497232531,
+      "neuron_reconstruction_id_model": 491770923
+    },
+    {
+      "specimen_id": 479179020,
+      "cre_line": "Rorb-IRES2-Cre-D",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 497232507,
+      "neuron_reconstruction_id_model": 491770945
+    },
+    {
+      "specimen_id": 479220013,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 497232492,
+      "neuron_reconstruction_id_model": 491119581
+    },
+    {
+      "specimen_id": 479704527,
+      "cre_line": "Rbp4-Cre_KL100",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 497232482,
+      "neuron_reconstruction_id_model": 491119548
+    },
+    {
+      "specimen_id": 480169178,
+      "cre_line": "Rorb-IRES2-Cre-D",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 496930324,
+      "neuron_reconstruction_id_model": 496079587
+    },
+    {
+      "specimen_id": 480351780,
+      "cre_line": "Rorb-IRES2-Cre-D",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497232429,
+      "neuron_reconstruction_id_model": 491770985
+    },
+    {
+      "specimen_id": 480353286,
+      "cre_line": "Rorb-IRES2-Cre-D",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497232419,
+      "neuron_reconstruction_id_model": 492413372
+    },
+    {
+      "specimen_id": 481001895,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497232406,
+      "neuron_reconstruction_id_model": 491119526
+    },
+    {
+      "specimen_id": 482516216,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 501349527,
+      "neuron_reconstruction_id_model": 492414382
+    },
+    {
+      "specimen_id": 482516713,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497232392,
+      "neuron_reconstruction_id_model": 491119245
+    },
+    {
+      "specimen_id": 482690728,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497232373,
+      "neuron_reconstruction_id_model": 492101025
+    },
+    {
+      "specimen_id": 483020137,
+      "cre_line": "Nr5a1-Cre",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 497232363,
+      "neuron_reconstruction_id_model": 496001083
+    },
+    {
+      "specimen_id": 483101699,
+      "cre_line": "Cux2-CreERT2",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 515175354,
+      "neuron_reconstruction_id_model": 514351601
+    },
+    {
+      "specimen_id": 484559000,
+      "cre_line": "Rorb-IRES2-Cre-D",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497232339,
+      "neuron_reconstruction_id_model": 492101093
+    },
+    {
+      "specimen_id": 484571248,
+      "cre_line": "Rorb-IRES2-Cre-D",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 496538923,
+      "neuron_reconstruction_id_model": 496085113
+    },
+    {
+      "specimen_id": 484635029,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 496538965,
+      "neuron_reconstruction_id_model": 496079599
+    },
+    {
+      "specimen_id": 484742372,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 496538958,
+      "neuron_reconstruction_id_model": 496079434
+    },
+    {
+      "specimen_id": 485058595,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 496538944,
+      "neuron_reconstruction_id_model": 496123885
+    },
+    {
+      "specimen_id": 485184849,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 515175347,
+      "neuron_reconstruction_id_model": 505202170
+    },
+    {
+      "specimen_id": 485466109,
+      "cre_line": "Sst-IRES-Cre",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 496538951,
+      "neuron_reconstruction_id_model": 496079506
+    },
+    {
+      "specimen_id": 485574832,
+      "cre_line": "Rbp4-Cre_KL100",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 497232312,
+      "neuron_reconstruction_id_model": 496001061
+    },
+    {
+      "specimen_id": 485836906,
+      "cre_line": "Rorb-IRES2-Cre-D",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 497232298,
+      "neuron_reconstruction_id_model": 496001039
+    },
+    {
+      "specimen_id": 485931158,
+      "cre_line": "Rorb-IRES2-Cre-D",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 515175291,
+      "neuron_reconstruction_id_model": 510988665
+    },
+    {
+      "specimen_id": 486132712,
+      "cre_line": "Rbp4-Cre_KL100",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 515175260,
+      "neuron_reconstruction_id_model": 512328534
+    },
+    {
+      "specimen_id": 486239338,
+      "cre_line": "Cux2-CreERT2",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 496538888,
+      "neuron_reconstruction_id_model": 496163976
+    },
+    {
+      "specimen_id": 486262299,
+      "cre_line": "Cux2-CreERT2",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 515175253,
+      "neuron_reconstruction_id_model": 506798042
+    },
+    {
+      "specimen_id": 486502127,
+      "cre_line": "Rorb-IRES2-Cre-D",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 496490646,
+      "neuron_reconstruction_id_model": 496253700
+    },
+    {
+      "specimen_id": 487099387,
+      "cre_line": "Htr3a-Cre_NO152",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISal2/3",
+      "neuronal_model_id_all_active": 515175225,
+      "neuron_reconstruction_id_model": 496163988
+    },
+    {
+      "specimen_id": 487667205,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "4",
+      "structure_acronym": "VISp4",
+      "neuronal_model_id_all_active": 496497595,
+      "neuron_reconstruction_id_model": 496163999
+    },
+    {
+      "specimen_id": 488501071,
+      "cre_line": "Pvalb-IRES-Cre",
+      "cortical_layer": "2/3",
+      "structure_acronym": "VISp2/3",
+      "neuronal_model_id_all_active": 501282059,
+      "neuron_reconstruction_id_model": 500961631
+    },
+    {
+      "specimen_id": 488683425,
+      "cre_line": "Rbp4-Cre_KL100",
+      "cortical_layer": "5",
+      "structure_acronym": "VISp5",
+      "neuronal_model_id_all_active": 491766131,
+      "neuron_reconstruction_id_model": 527109145
+    }
+  ]
+}

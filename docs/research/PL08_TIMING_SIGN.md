@@ -6,7 +6,7 @@
 raw-trace-validated**). **No human→fly transfer.** `torch.set_num_threads(1)`.
 
 > **The honest question (anti-circularity central).** Does the **existing** plasticity
-> machinery in `obri/circuits/plastic_synapse.py` (reused **READ-ONLY**) produce a
+> machinery in `projectv/circuits/plastic_synapse.py` (reused **READ-ONLY**) produce a
 > **timing-dependent SIGN** flip matching **Handler et al. 2019** (Cell 178:60–75; PMID
 > 31230716) — a plasticity-sign-vs-(odor→DA delay) curve that **changes sign across the
 > timing window**, with forward (odor→DA) and reverse (DA→odor) pairings giving **opposing**
@@ -139,4 +139,4 @@ structurally silent — the forward-window flip is the most it can do.
 ```
 Runner: `experiments/EXP-PL08/run_pl08.py` · results: `experiments/EXP-PL08/results_pl08.json` ·
 tests: `tests/test_pl08.py`. Candidate rules reused **read-only** from
-`obri/circuits/plastic_synapse.py`. Runtime ≈ 0.35 s on CPU (`torch.set_num_threads(1)`).
+`projectv/circuits/plastic_synapse.py`. Runtime ≈ 0.35 s on CPU (`torch.set_num_threads(1)`).

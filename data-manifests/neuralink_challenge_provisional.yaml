@@ -1,0 +1,92 @@
+# Project V — provenance manifest (projectv.provenance.Manifest)
+# EXP-NLRAW01 (NL-DATA01 Phase C). PROVISIONALLY-authenticated Neuralink Compression-Challenge
+# corpus. RAW DATA IS LOCAL + GITIGNORED (.research_data/) AND IS NEVER COMMITTED OR REDISTRIBUTED.
+# Only this provenance manifest + derived descriptive statistics are committed.
+description: >
+  Neuralink "Compression Challenge" recordings: 743 single-channel broadband voltage WAV
+  snippets, 19,531 Hz, mono, 16-bit, ~5.05 s each (62.6 min total). Recovered from two
+  byte-identical public GitHub mirrors (the authoritative content.neuralink.com source is
+  HTTP 404, so no official checksum exists to authenticate against). Authenticity is
+  PROVISIONAL: plausible, internally-consistent match to the documented artifact, NOT
+  independently verified against Neuralink's original. Single-channel only: NO electrode
+  geometry, NO channel identity, NO cross-channel timing, NO behavioral/task labels, NO
+  spike-sorting ground truth, NO 1024-channel array structure.
+authentication:
+  verdict: PROVISIONAL
+  reason: >
+    Two public mirrors agree byte-for-byte (strong INTERNAL consistency) but that is not
+    INDEPENDENT verification — both could descend from the same unofficial upload. The
+    authoritative source is offline (HTTP 404), so there is no official hash to verify against.
+  official_source_status: "content.neuralink.com/.../data.zip -> HTTP 404 (re-confirmed 2026-11-19)"
+sha256: a2288c85158f05eaf29b4d475c1128e061256511e65322090608ec90c2c2432a
+archive_bytes: 65414611
+uncompressed_mb: 146.8
+compression_ratio: 2.24   # not a decompression bomb
+safety: "valid ZIP; no path traversal / absolute paths / symlinks; 743 .wav + 1 dir; zero executables"
+mirrors:
+  - name: A_dovrine
+    url: "https://raw.githubusercontent.com/DovRine/neuralink-compression-challenge/main/data.zip"
+    http_status: 200
+    bytes: 65414611
+    sha256: a2288c85158f05eaf29b4d475c1128e061256511e65322090608ec90c2c2432a
+  - name: B_shikhar_srivastava
+    url: "https://raw.githubusercontent.com/shikhar-srivastava/n1-ml/main/data.zip"
+    http_status: 200
+    bytes: 65414611
+    sha256: a2288c85158f05eaf29b4d475c1128e061256511e65322090608ec90c2c2432a
+byte_identical_across_mirrors: true
+measured_signal:
+  n_files: 743
+  sample_rate_hz: 19531
+  nyquist_hz: 9765.5
+  channels: 1
+  bit_depth: 16
+  duration_per_file_s: "~5.05"
+  total_duration_min: 62.6
+  total_samples: 73383917
+  per_file_std_adu_range: [483, 31173]
+  full_scale_clipping_fraction_overall: 0.0038   # concentrated in a minority of saturated files
+artifacts:
+  - name: neuralink_challenge_zip
+    kind: dataset
+    source: "two byte-identical GitHub mirrors (above); authoritative Neuralink source 404"
+    version: "mirror snapshot 2026-11-19"
+    license: >
+      NO open license. Originates from content.neuralink.com under Neuralink's Terms of Use
+      (proprietary; personal, non-commercial use only; a single personal copy; no reproduction
+      / distribution).
+    pii: "none claimed (single-channel voltage snippets; no subject metadata)"
+    disposition: >
+      PRIVATE LOCAL RESEARCH ANALYSIS ONLY. Stored at .research_data/neuralink/ (gitignored).
+      NOT committed to git; NOT pushed to any public repo; NOT redistributed. Read via python
+      zipfile + wave only; no repository code executed.
+    access: "python zipfile.ZipFile(...).read(name) -> wave.open(BytesIO) -> int16 PCM"
+  - name: nlraw01_descriptive_statistics
+    kind: derived
+    source: "experiments/EXP-NLRAW01/exp_nlraw01.py over all 743 files"
+    disposition: "committed (experiments/EXP-NLRAW01/result_nlraw01.json) — aggregate signal statistics only, no raw samples"
+    contents: >
+      PSD band-power fractions (LFP/spike/high), MAD noise sigma, candidate threshold-crossing
+      rates + trough-amplitude distributions + mean candidate waveform, clipping structure,
+      per-sample + quantized entropy, AR(4) 1-step predictability, per-file quality tiers.
+  - name: nlraw02_information_retention
+    kind: derived
+    source: "experiments/EXP-NLRAW02/exp_nlraw02.py (leakage-free 120-train/80-test file split, held-out time halves)"
+    disposition: "committed (experiments/EXP-NLRAW02/result_nlraw02.json) — reconstruction-fidelity metrics only, NO raw samples"
+    contents: >
+      Information retention across BCI representations R0..R7: lossless (zlib, bit-exact) ratio,
+      reduced-bit-depth quantization RMSE/PSD, 300-3000 Hz bandpass + 4.5-sigma threshold events,
+      binned candidate-counts (1/5/10/20 ms), and a HYBRID (spike-band power envelope + per-event
+      PCA shape residual). Primary metric: reconstruction R^2 of candidate-spike waveform shape and
+      of the bandpassed waveform recoverable from each reduced rep; plus binned MI fraction. Equal-
+      bit-budget R7-vs-R4 shape-coding head-to-head with bootstrap CI across held-out files.
+    key_finding_native_resolution: >
+      The 'raw 16-bit' corpus uses EXACTLY 1023 distinct int16 levels (= 2^10 - 1): the recordings
+      are NATIVELY 10-bit stored in 16-bit WAV containers (mean per-file entropy ~6.3 bits/sample).
+      NLRAW01 did not flag this; NLRAW02 measures it. ~6 nominal bits carry no information, which is
+      why zlib lossless reaches ~7 bits/sample and 10-bit uniform quantization is near-lossless.
+honesty:
+  - "PROVISIONAL authenticity — not independently verified against Neuralink's original."
+  - "Single-channel only; no geometry/labels/cross-channel structure; not whole-individual; not memory/identity."
+  - "Candidate threshold crossings are NOT spike-sorted neurons; no neuron identification is claimed."
+  - "µV calibration UNKNOWN (int16, unknown analog gain); amplitudes reported in ADU/int16 units, not µV."

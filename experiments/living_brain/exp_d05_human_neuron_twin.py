@@ -30,8 +30,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from obri.living import nwb_loader, reconstruction as rec  # noqa: E402
-from obri.experiments import ExperimentRegistry, Scorecard  # noqa: E402
+from projectv.living import nwb_loader, reconstruction as rec  # noqa: E402
+from projectv.experiments import ExperimentRegistry, Scorecard  # noqa: E402
 
 DATA_DIR = os.path.join(ROOT, "data", "raw", "dandi_000023")
 

@@ -27,7 +27,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
-from obri.generative.spiking import (  # noqa: E402
+from projectv.generative.spiking import (  # noqa: E402
     SpikingPopulationNetwork, build_ei_network)
 
 BG, J, G, NOISE, DT = 16.0, 0.3, 5.0, 4.0, 0.1

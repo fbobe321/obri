@@ -1,0 +1,79 @@
+# Provenance manifest - Durst et al. 2022 iGluSnFR optical quantal analysis + [Ca2+] sweep.
+# EXP-DURST01 (OBRI overnight campaign). RE-ANALYSIS of figure-level Source Data (NOT raw imaging).
+# The data is downloaded to .research_data/durst/ (gitignored) and is NEVER committed; only this
+# provenance manifest is committed.
+dataset:
+  name: Durst 2022 Schaffer-collateral optical quantal analysis (1 vs 4 mM Ca2+)
+  species: mouse
+  region: hippocampus CA3->CA1 Schaffer-collateral boutons (organotypic slice)
+  technique: iGluSnFR optical quantal analysis (per-bouton glutamate-release imaging)
+  paper: >-
+    Durst, Wiegert et al., Vesicular release probability sets the strength of individual
+    Schaffer collateral synapses, Nature Communications 2022
+  paper_doi: 10.1038/s41467-022-33565-6
+  dataset_doi: 10.5281/zenodo.6997651          # concept DOI
+  zenodo_record_concept: "6997651"
+  zenodo_record_version_resolved: "6997652"    # the concept DOI resolves to this version
+license: CC-BY-4.0
+
+grade: RE-ANALYSIS                              # figure-level Source Data, NOT raw-imaging reconstruction
+reanalysis_rationale: >-
+  The open Zenodo files are figure-level Source Data (xlsx/pdf), not raw iGluSnFR movies. The per-trial
+  dF/F amplitude ARRAYS that the authors extracted ARE present (Fig 6 Data file), so a genuine
+  re-analysis of the optically-measured release distributions is possible - but every quantity carries
+  the authors' iGluSnFR spot-detection / ROI / baseline-subtraction pipeline. Re-analysis of published
+  figure-level data is NOT independent reconstruction and is NOT a biological-truth claim.
+
+sources:
+  - id: fig6_per_trial
+    file: "Fig 6 Data 1 and 4 mM Ca2+.xlsx"
+    url: "https://zenodo.org/api/records/6997652/files/Fig%206%20Data%201%20and%204%20mM%20Ca2+.xlsx/content"
+    size_bytes: 149272
+    access: OPEN
+    credential: none
+    content: >-
+      27 Schaffer-collateral boutons, 243-273 trials each, 4 columns per bouton:
+      {low Ca2+ (1 mM) response dF/F, matched noise (1 mM), high Ca2+ (4 mM) response dF/F,
+      matched noise (4 mM)}.
+    used_for: >-
+      DIRECTLY-MEASURED per-bouton release statistics (mean, noise-corrected variance, SNR, amplitude
+      histograms, failure counts), the within-synapse Ca-sweep lever, and MODEL-INFERRED quantal fits
+      (2-point MPFA, ML histogram deconvolution).
+    measured_vs_inferred: DIRECTLY MEASURED (per-trial amplitudes); n/pves/q derived from it are INFERRED
+  - id: source_data_figure6
+    file: "Source Data.xlsx"
+    sheet: "Figure 6"
+    url: "https://zenodo.org/api/records/6997652/files/Source%20Data.xlsx/content"
+    size_bytes: 1186250
+    access: OPEN
+    credential: none
+    content: >-
+      Authors' PUBLISHED per-bouton binomial fit: release-site number N, pves at 1 mM, pves at 4 mM,
+      quantal size q (27 boutons). Also contains super-resolution release-site ellipse spread per bouton
+      (Figure 2 sheet, fig2d) - pooled localizations (fig2b) are NOT bouton-labeled, so per-bouton
+      spatial re-clustering of release sites is NOT possible at figure-level (a documented limitation).
+    used_for: cross-reference ONLY (authors' model inference), NOT biological ground truth
+    measured_vs_inferred: MODEL-INFERRED by the authors
+  - id: histograms_pdf
+    file: "Histograms 1-4 mM Calcium.pdf"
+    url: "https://zenodo.org/api/records/6997652/files/Histograms%201-4%20mM%20Calcium.pdf/content"
+    size_bytes: 4021338
+    access: OPEN
+    credential: none
+    content: rendered per-bouton amplitude histograms (visual; superseded by the per-trial xlsx arrays)
+    used_for: not read programmatically (per-trial arrays supersede it)
+
+guardrails:
+  no_large_data_committed: true
+  data_dir_gitignored: .research_data/durst/
+  committed_artifacts: [exp_durst01.py, result_durst01.json]   # small text/JSON only
+  no_biological_parameter_recovery_claimed: true
+  optical_not_assumed_immune: true     # threshold/SNR/saturation/model-dependence characterized
+  reanalysis_not_reconstruction: true
+  no_pii: mouse
+
+optical_measurement_caveats:   # the independent channel is NOT immune (owner correction)
+  detection_threshold: failure fraction (hence threshold-based Pr) moves with the chosen noise threshold
+  snr: 23/27 boutons have SNR<2 at 1 mM; single-vesicle successes buried in iGluSnFR noise at low Ca
+  saturation: iGluSnFR can saturate for large multi-vesicular events at 4 mM (upper-tail ceiling)
+  model: n/pves/q extraction assumes binomial independent release + quantal CV + a detection threshold

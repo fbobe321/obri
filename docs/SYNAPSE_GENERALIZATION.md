@@ -16,7 +16,7 @@
 | M1 `single_tm` | dynamic Ca-dependent release (Tsodyks-Markram) | 3 |
 | M2 `two_pool` | + second recovery timescale | 5 |
 
-(`obri/synapses/stp_models.py`; experiment `experiments/biological_neuron/exp_vf01_electrical_vs_electrochemical.py`.)
+(`projectv/synapses/stp_models.py`; experiment `experiments/biological_neuron/exp_vf01_electrical_vs_electrochemical.py`.)
 
 ## Results
 

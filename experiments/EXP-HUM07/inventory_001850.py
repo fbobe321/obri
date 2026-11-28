@@ -1,6 +1,6 @@
 """EXP-HUM07 — bounded inventory of DANDI 001850 (human cortical organoid: MEA + GCaMP8s).
 
-Metadata-only probe. REUSES obri.living.fly_nwb.HTTPRangeFile (organism-agnostic HTTP-range
+Metadata-only probe. REUSES projectv.living.fly_nwb.HTTPRangeFile (organism-agnostic HTTP-range
 HDF5 streaming) to read NWB metadata + tiny slices over S3. Downloads NOTHING large.
 
 DANDI:001850 "3D uEFPocket for Multimodal Communications with Brain Organoids"
@@ -26,7 +26,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-from obri.living import fly_nwb  # noqa: E402  (reuse HTTPRangeFile / list_assets / open_nwb)
+from projectv.living import fly_nwb  # noqa: E402  (reuse HTTPRangeFile / list_assets / open_nwb)
 
 DANDISET = "001850"
 VERSION = "draft"

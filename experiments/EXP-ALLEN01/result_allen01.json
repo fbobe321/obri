@@ -1,0 +1,398 @@
+{
+  "experiment": "EXP-ALLEN01",
+  "title": "Incomplete neural-population reconstruction of an individual neuron (held-out stimulus)",
+  "date": "2026-11-17",
+  "prd": "v2.3 Program B M3",
+  "evidence_class": "held_out_biological_prediction",
+  "seed": 0,
+  "runtime_sec": 20.8,
+  "honesty": {
+    "scope": "same-session reconstruction of a withheld UNIT's spike count from the co-recorded population + stimulus structure",
+    "cross_session": "DATA-BLOCKED: one session/subject in 000021/000022; NOT claimed",
+    "not_claimed": [
+      "synaptic-weight inference",
+      "memory/identity preservation",
+      "latent dims == neurons",
+      "mind-upload",
+      "causal validation (no perturbation)"
+    ],
+    "reconstructed_unit_is_not": "a recovered neuron/synapse"
+  },
+  "data": {
+    "dandiset": "000021",
+    "session": "sub-699733573_ses-715093703.nwb",
+    "sha256": "8bf172c54eba23835c3780ff91463177d959badb87034a784f024bceb429406a",
+    "license": "CC-BY-4.0",
+    "access": "anonymous S3 range reads (remfile+h5py)",
+    "bulk_download": false,
+    "stimulus": "natural_scenes (118 images, ~50 repeats)",
+    "species": "Mus musculus (no PII)",
+    "publication": "Siegle et al. Nature 592:86-92 (2021) doi:10.1038/s41586-020-03171-x"
+  },
+  "population": {
+    "n_units_selected": 55,
+    "areas": {
+      "VISpm": 26,
+      "VISrl": 29
+    },
+    "selection": "quality=good, presence>0.9, isi_viol<0.5, 1-25Hz, VIS cortex",
+    "n_targets": 12,
+    "total_spikes_read": 2653335,
+    "excluded_near_zero_ceiling": 0
+  },
+  "heldout_stimulus_split": {
+    "train_images": 94,
+    "test_images": 24,
+    "disjoint": true,
+    "train_presentations": 4700,
+    "test_presentations": 1200
+  },
+  "ceiling": {
+    "method": "explainable (stimulus-locked signal) variance fraction from repeats",
+    "target_ev_median": 0.2070470464150443,
+    "target_ev_range": [
+      0.16692924038796378,
+      0.5579504349530341
+    ],
+    "cross_check_000022": {
+      "session": "sub-744912845/sub-744912845_ses-766640955.nwb",
+      "n_units": 30,
+      "stimulus": "drifting_gratings_75_repeats",
+      "n_presentations": 600,
+      "ev_median": 0.07338621313201107,
+      "ev_mean": 0.13625803420644136,
+      "ev_p10": 0.014255179291041035,
+      "ev_p90": 0.3541534293376405,
+      "spikes_read": 1275306
+    }
+  },
+  "analysis_A_heldout_stimulus": {
+    "per_target": [
+      {
+        "unit": 1771,
+        "area": "VISrl",
+        "alpha": 10.0,
+        "ceiling_ev": 0.19280794422142414,
+        "r2_pop": 0.24497202265059326,
+        "r2_fa": 0.22049642616763632,
+        "r2_mean": -0.0006151229247726153,
+        "r2_stim_only": -0.0006151229247726153,
+        "recov_pop": 1.2705494249202873,
+        "recov_fa": 1.1436065409961231
+      },
+      {
+        "unit": 1893,
+        "area": "VISrl",
+        "alpha": 1000.0,
+        "ceiling_ev": 0.16692924038796378,
+        "r2_pop": 0.1377111220824715,
+        "r2_fa": 0.10724492191463264,
+        "r2_mean": -0.01239801636326332,
+        "r2_stim_only": -0.01239801636326332,
+        "recov_pop": 0.8249670444939075,
+        "recov_fa": 0.6424573769423646
+      },
+      {
+        "unit": 1929,
+        "area": "VISrl",
+        "alpha": 100.0,
+        "ceiling_ev": 0.20398213636125678,
+        "r2_pop": 0.4449579058625789,
+        "r2_fa": 0.41682501226314417,
+        "r2_mean": -0.006327140578020973,
+        "r2_stim_only": -0.006327140578020973,
+        "recov_pop": 2.181357219803546,
+        "recov_fa": 2.0434388015474947
+      },
+      {
+        "unit": 1949,
+        "area": "VISpm",
+        "alpha": 100.0,
+        "ceiling_ev": 0.5579504349530341,
+        "r2_pop": 0.027388208760516952,
+        "r2_fa": 0.0020020035270581493,
+        "r2_mean": -0.04675841894486532,
+        "r2_stim_only": -0.04675841894486532,
+        "recov_pop": 0.049087171628107745,
+        "recov_fa": 0.0035881386618628044
+      },
+      {
+        "unit": 2031,
+        "area": "VISpm",
+        "alpha": 1000.0,
+        "ceiling_ev": 0.17597270480928093,
+        "r2_pop": 0.10557490342586129,
+        "r2_fa": 0.0841051925858034,
+        "r2_mean": -0.0016183403129410578,
+        "r2_stim_only": -0.0016183403129410578,
+        "recov_pop": 0.5999504499307622,
+        "recov_fa": 0.4779445350740988
+      },
+      {
+        "unit": 2033,
+        "area": "VISpm",
+        "alpha": 1000.0,
+        "ceiling_ev": 0.3434765756850341,
+        "r2_pop": 0.3727505334775808,
+        "r2_fa": 0.3191305945235918,
+        "r2_mean": -0.0004086964149918604,
+        "r2_stim_only": -0.0004086964149918604,
+        "recov_pop": 1.0852283965337735,
+        "recov_fa": 0.9291189475937731
+      },
+      {
+        "unit": 2058,
+        "area": "VISpm",
+        "alpha": 1000.0,
+        "ceiling_ev": 0.29744046221309645,
+        "r2_pop": 0.033520613408625555,
+        "r2_fa": 0.026572003348998452,
+        "r2_mean": -0.00895263840002225,
+        "r2_stim_only": -0.00895263840002225,
+        "recov_pop": 0.11269688447636371,
+        "recov_fa": 0.08933553677025073
+      },
+      {
+        "unit": 2096,
+        "area": "VISpm",
+        "alpha": 1000.0,
+        "ceiling_ev": 0.22383541815407793,
+        "r2_pop": 0.22393153859419335,
+        "r2_fa": 0.1261575130722975,
+        "r2_mean": -0.001416803343165185,
+        "r2_stim_only": -0.001416803343165185,
+        "recov_pop": 1.0004294246232706,
+        "recov_fa": 0.5636172957465405
+      },
+      {
+        "unit": 2143,
+        "area": "VISpm",
+        "alpha": 1.0,
+        "ceiling_ev": 0.2376711339047544,
+        "r2_pop": 0.38679074973056615,
+        "r2_fa": 0.3502679652617101,
+        "r2_mean": -0.0445191033384329,
+        "r2_stim_only": -0.0445191033384329,
+        "recov_pop": 1.627419970510894,
+        "recov_fa": 1.473750553999033
+      },
+      {
+        "unit": 2145,
+        "area": "VISpm",
+        "alpha": 1000.0,
+        "ceiling_ev": 0.2043832819398141,
+        "r2_pop": 0.01497221577067176,
+        "r2_fa": 0.0019316100847339701,
+        "r2_mean": -0.024328802070224365,
+        "r2_stim_only": -0.024328802070224365,
+        "recov_pop": 0.07325557955900089,
+        "recov_fa": 0.009450920184865132
+      },
+      {
+        "unit": 2167,
+        "area": "VISpm",
+        "alpha": 100.0,
+        "ceiling_ev": 0.2097108108902745,
+        "r2_pop": 0.29328785246117184,
+        "r2_fa": 0.24882475430397588,
+        "r2_mean": -0.004767774052667262,
+        "r2_stim_only": -0.004767774052667262,
+        "recov_pop": 1.3985347308328648,
+        "recov_fa": 1.1865137197631968
+      },
+      {
+        "unit": 2169,
+        "area": "VISpm",
+        "alpha": 1000.0,
+        "ceiling_ev": 0.1844631192803457,
+        "r2_pop": 0.1565404057397083,
+        "r2_fa": 0.16209546716618328,
+        "r2_mean": -0.004605744089128949,
+        "r2_stim_only": -0.004605744089128949,
+        "recov_pop": 0.8486271204261667,
+        "recov_fa": 0.8787418742487585
+      }
+    ],
+    "r2_pop_median": 0.19023597216695082,
+    "r2_fa_median": 0.1441264901192404,
+    "r2_mean_median": -0.005547457315344118,
+    "recovery_pop_median": 0.9245282725247186,
+    "recovery_pop_ci95": [
+      0.5789740460789834,
+      1.269512038716607
+    ],
+    "pop_beats_mean": true,
+    "note": "on held-out IMAGES the stimulus-only encoder has no per-image parameter and reduces to the grand-mean baseline; the population model's gain over it IS the recoverable population information about the withheld neuron. recovery>1 for some units = the population recovers shared TRIAL-BY-TRIAL variance beyond the (conservative) stimulus-locked ceiling (consistent with Analysis B)."
+  },
+  "analysis_B_heldout_trial": {
+    "per_target": [
+      {
+        "unit": 1771,
+        "r2_stim_only": 0.02884014419844183,
+        "r2_stim_plus_pop": 0.34897870851236945,
+        "incremental": 0.3201385643139276
+      },
+      {
+        "unit": 1893,
+        "r2_stim_only": 0.08819335404522044,
+        "r2_stim_plus_pop": 0.18477892775198368,
+        "incremental": 0.09658557370676324
+      },
+      {
+        "unit": 1929,
+        "r2_stim_only": 0.13055826563210038,
+        "r2_stim_plus_pop": 0.524064746375013,
+        "incremental": 0.3935064807429126
+      },
+      {
+        "unit": 1949,
+        "r2_stim_only": 0.3002815910468002,
+        "r2_stim_plus_pop": 0.3743424107811065,
+        "incremental": 0.07406081973430634
+      },
+      {
+        "unit": 2031,
+        "r2_stim_only": 0.13379694120639785,
+        "r2_stim_plus_pop": 0.2211460103108689,
+        "incremental": 0.08734906910447104
+      },
+      {
+        "unit": 2033,
+        "r2_stim_only": 0.2632840990873051,
+        "r2_stim_plus_pop": 0.5110986802073352,
+        "incremental": 0.24781458112003008
+      },
+      {
+        "unit": 2058,
+        "r2_stim_only": 0.20019549486842292,
+        "r2_stim_plus_pop": 0.21530973014469745,
+        "incremental": 0.015114235276274535
+      },
+      {
+        "unit": 2096,
+        "r2_stim_only": 0.17100412452443525,
+        "r2_stim_plus_pop": 0.32595384256565363,
+        "incremental": 0.15494971804121838
+      },
+      {
+        "unit": 2143,
+        "r2_stim_only": 0.2950442644485235,
+        "r2_stim_plus_pop": 0.5817731965494197,
+        "incremental": 0.2867289321008962
+      },
+      {
+        "unit": 2145,
+        "r2_stim_only": 0.21823874301710944,
+        "r2_stim_plus_pop": 0.21937668246439646,
+        "incremental": 0.0011379394472870175
+      },
+      {
+        "unit": 2167,
+        "r2_stim_only": 0.12356059857038959,
+        "r2_stim_plus_pop": 0.3439082124272722,
+        "incremental": 0.22034761385688262
+      },
+      {
+        "unit": 2169,
+        "r2_stim_only": 0.23888103723772092,
+        "r2_stim_plus_pop": 0.3755690623744946,
+        "incremental": 0.1366880251367737
+      }
+    ],
+    "r2_stim_only_median": 0.18559980969642909,
+    "r2_stim_plus_pop_median": 0.34644346046982083,
+    "incremental_median": 0.14581887158899604,
+    "incremental_ci95": [
+      0.10601194704955884,
+      0.23861065027106923
+    ],
+    "pop_adds_beyond_stimulus": true,
+    "note": "shared images, split trials; residual population coupling beyond per-image tuning (Okun 2015). Measures population info beyond stimulus-only."
+  },
+  "recovery_vs_fraction": [
+    {
+      "observed_fraction": 0.1,
+      "missing_fraction": 0.9,
+      "n_obs_units": 5,
+      "mean_recovery": 0.2212203368747451,
+      "ci95": [
+        0.13814599334916441,
+        0.310149347938973
+      ],
+      "n": 48
+    },
+    {
+      "observed_fraction": 0.2,
+      "missing_fraction": 0.8,
+      "n_obs_units": 11,
+      "mean_recovery": 0.4428949205742027,
+      "ci95": [
+        0.32397973259425605,
+        0.5700582329980949
+      ],
+      "n": 48
+    },
+    {
+      "observed_fraction": 0.3,
+      "missing_fraction": 0.7,
+      "n_obs_units": 16,
+      "mean_recovery": 0.4805697649035772,
+      "ci95": [
+        0.3655711308617664,
+        0.6096778458117145
+      ],
+      "n": 48
+    },
+    {
+      "observed_fraction": 0.5,
+      "missing_fraction": 0.5,
+      "n_obs_units": 27,
+      "mean_recovery": 0.6963905578736673,
+      "ci95": [
+        0.5499457195244043,
+        0.8481104929748658
+      ],
+      "n": 48
+    },
+    {
+      "observed_fraction": 0.75,
+      "missing_fraction": 0.25,
+      "n_obs_units": 40,
+      "mean_recovery": 0.8159771660788083,
+      "ci95": [
+        0.6486121481737654,
+        0.9929383491125625
+      ],
+      "n": 48
+    },
+    {
+      "observed_fraction": 1.0,
+      "missing_fraction": 0.0,
+      "n_obs_units": 54,
+      "mean_recovery": 0.9187921119483186,
+      "ci95": [
+        0.7414742330585535,
+        1.101554007842985
+      ],
+      "n": 48
+    }
+  ],
+  "frozen_reload": {
+    "live_r2": 0.24497202265059326,
+    "frozen_r2": 0.24497202265059326,
+    "retained_no_refit": true,
+    "note": "compact ridge checkpoint serialized, reloaded in fresh namespace, predicted held-out-stimulus test with NO refit"
+  },
+  "baselines": [
+    "per-neuron mean",
+    "stimulus-only encoder",
+    "linear population ridge decoder",
+    "shared-latent (PCA/reduced-rank)"
+  ],
+  "verdict": "Individual-neuron activity IS partially recoverable from an incomplete co-recorded population on HELD-OUT stimuli: a linear population decoder recovers a median 92% of the (conservative, stimulus-locked) explainable-variance ceiling, clearly beating per-neuron-mean and the stimulus-only baseline (which carries no info on novel images). Population info beyond stimulus on held-out TRIALS is positive (median dR2=+0.146, Okun-style coupling). Recovery rises monotonically with the observed fraction (from ~22% at 10% observed to ~92% at full population; ~half-ceiling by observed-fraction 0.30) with diminishing returns but NO clear plateau at the bounded recorded population (N=55). Ceiling<1 => private trial-to-trial variance is physically unrecoverable. SAME-SESSION only (cross-session DATA-BLOCKED); a reconstructed unit is NOT a recovered neuron/synapse, latent dims are NOT neurons, no synaptic-weight inference, no memory/upload claim.",
+  "recovery_vs_fraction_summary": {
+    "rises_monotonically_overall": true,
+    "half_ceiling_at_observed_fraction": 0.3,
+    "plateaued_at_full_population": false
+  }
+}

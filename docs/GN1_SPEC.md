@@ -105,7 +105,7 @@ vs. inferred vs. simulated parameters.
 ## 6. Scorecard integration (honesty requirement)
 
 G-N1 metrics MUST declare `validated_against` (see
-`obri.experiments.scorecard.VALIDATION_TARGETS`). Track B's reason to exist
+`projectv.experiments.scorecard.VALIDATION_TARGETS`). Track B's reason to exist
 is biological fidelity, so its headline metrics target
 `biological_recording` / `biological_behavior`. A model that only matches
 another simulation is reported as `reference_simulation` and does **not** count
@@ -146,7 +146,7 @@ prediction — otherwise the added biochemical machinery is unjustified.
    engine.
 2. Create `data-manifests/track_b_cellular.yaml` cataloging Allen human-neuron
    electrophysiology + morphology with checksums and the fit/held-out split.
-3. Add a `obri` interface stub for single-cell models paralleling the
+3. Add a `projectv` interface stub for single-cell models paralleling the
    network `NeuronModel` registry, so Track-A and Track-B units share tooling.
 4. Define the G-N1.2 held-out protocol set concretely (which Allen stimulus
    sweeps are fit vs. held out) before any parameter fitting.

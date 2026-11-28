@@ -1,0 +1,156 @@
+{
+  "experiment": "EXP-NL01",
+  "title": "Representation pipeline + information-retention characterisation on real NHP intracortical recordings",
+  "prd": "v2.3 Program A",
+  "evidence_class": "data_characterization + held_out_biological_prediction",
+  "dataset": {
+    "name": "O'Doherty-Makin NHP reach",
+    "doi": "10.5281/zenodo.583331",
+    "zenodo_record": "583331",
+    "license": "CC-BY-4.0",
+    "attribution": "O'Doherty, Cardoso, Makin, Sabes. Nonhuman Primate Reaching with Multichannel Sensorimotor Cortex Electrophysiology. Zenodo.",
+    "species": "macaque (Indy)",
+    "modality": "intracortical sorted spikes + 2D cursor kinematics (250 Hz)",
+    "electrodes": 96
+  },
+  "session": "indy_20161005_06",
+  "config": {
+    "bin_ms": 50.0,
+    "min_rate_hz": 1.0,
+    "smooth_w": 3,
+    "decode_lags": 3,
+    "ridge_lambda": 5.0,
+    "seed": 0,
+    "train_frac": 0.7,
+    "time_gap_bins": 2
+  },
+  "stage_A_binning": {
+    "n_bins": 7480,
+    "n_sorted_units": 105,
+    "duration_s": 374.0,
+    "frac_units_active": 1.0,
+    "mean_rate_hz_median": 3.4732620320855614
+  },
+  "stage_B_pca_latent": [
+    {
+      "k": 2,
+      "cum_var_explained": 0.10869044650541548,
+      "heldout_rate_reconstruction_r2": 0.07462559924092674,
+      "heldout_velocity_decode_r2_mean": 0.1587620732945837,
+      "heldout_velocity_decode_r2_xy": [
+        0.05891557916840118,
+        0.2586085674207662
+      ]
+    },
+    {
+      "k": 4,
+      "cum_var_explained": 0.15248418772294559,
+      "heldout_rate_reconstruction_r2": 0.10100356226947606,
+      "heldout_velocity_decode_r2_mean": 0.26505324944947034,
+      "heldout_velocity_decode_r2_xy": [
+        0.13673514822385024,
+        0.39337135067509044
+      ]
+    },
+    {
+      "k": 6,
+      "cum_var_explained": 0.1918079301049083,
+      "heldout_rate_reconstruction_r2": 0.12266952177649044,
+      "heldout_velocity_decode_r2_mean": 0.28010853708705014,
+      "heldout_velocity_decode_r2_xy": [
+        0.1661881258047555,
+        0.39402894836934477
+      ]
+    },
+    {
+      "k": 8,
+      "cum_var_explained": 0.22827175407249292,
+      "heldout_rate_reconstruction_r2": 0.14110682963071897,
+      "heldout_velocity_decode_r2_mean": 0.30199970968443557,
+      "heldout_velocity_decode_r2_xy": [
+        0.17238922919898725,
+        0.4316101901698839
+      ]
+    },
+    {
+      "k": 10,
+      "cum_var_explained": 0.26299838183282076,
+      "heldout_rate_reconstruction_r2": 0.16006467388694912,
+      "heldout_velocity_decode_r2_mean": 0.3130630915839403,
+      "heldout_velocity_decode_r2_xy": [
+        0.17866085930299647,
+        0.44746532386488413
+      ]
+    },
+    {
+      "k": 15,
+      "cum_var_explained": 0.3424980202529584,
+      "heldout_rate_reconstruction_r2": 0.20470659477486874,
+      "heldout_velocity_decode_r2_mean": 0.34364267546423816,
+      "heldout_velocity_decode_r2_xy": [
+        0.20525006059714712,
+        0.4820352903313292
+      ]
+    },
+    {
+      "k": 20,
+      "cum_var_explained": 0.4132536662869725,
+      "heldout_rate_reconstruction_r2": 0.24773348803346681,
+      "heldout_velocity_decode_r2_mean": 0.3602781765948557,
+      "heldout_velocity_decode_r2_xy": [
+        0.22823697605748106,
+        0.4923193771322304
+      ]
+    },
+    {
+      "k": 30,
+      "cum_var_explained": 0.5337580702156031,
+      "heldout_rate_reconstruction_r2": 0.33782333842247736,
+      "heldout_velocity_decode_r2_mean": 0.36802787456210306,
+      "heldout_velocity_decode_r2_xy": [
+        0.2447531684288078,
+        0.49130258069539834
+      ]
+    }
+  ],
+  "stage_C_factor_analysis": [
+    {
+      "k": 6,
+      "heldout_rate_reconstruction_r2": 0.1156608280742837,
+      "heldout_velocity_decode_r2_mean": 0.322490636441565
+    },
+    {
+      "k": 10,
+      "heldout_rate_reconstruction_r2": 0.14743547123003162,
+      "heldout_velocity_decode_r2_mean": 0.35625554989742425
+    }
+  ],
+  "functional_readout_velocity_decode": {
+    "note": "held-out future time; mean R2 over (vx,vy). Functional readout of info retained.",
+    "raw_rates_r2": 0.4833079776765989,
+    "raw_rates_r2_xy": [
+      0.3814480957024752,
+      0.5851678596507226
+    ],
+    "sqrt_rates_r2": 0.45953547883964746,
+    "sqrt_rates_r2_xy": [
+      0.3563188551626294,
+      0.5627521025166655
+    ],
+    "single_best_unit_r2": 0.028050901917774873
+  },
+  "information_retained_lost_summary": {
+    "note": "Variance explained rises monotonically with k; a low-dim latent (~8-10 dims) retains most behaviourally-decodable information, with a quantified residual loss vs full rates."
+  },
+  "honesty": {
+    "evidence_ceiling": "held_out motor-state estimation (cursor velocity). NOT memory, NOT personality, NOT mind upload.",
+    "latent_dims_are_not_neurons": true
+  },
+  "leakage_safeguards": {
+    "pca_fa_fit_on_train_time_only": true,
+    "reconstruction_and_decode_on_future_test_time": true,
+    "temporal_gap_between_train_and_test_bins": 2,
+    "no_overlapping_windows": true
+  },
+  "runtime_s": 0.49
+}

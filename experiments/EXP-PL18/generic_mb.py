@@ -34,14 +34,14 @@ THREE builders (one axis-C null + two controls that pin down the interpretation)
     axis-A (routing/localisation) effect the thesis already grants; a tie confirms no routing
     advantage for these functional metrics either.
 
-Read-only consumer of obri.circuits.plastic_synapse (baseline_gain_weights). Deterministic
+Read-only consumer of projectv.circuits.plastic_synapse (baseline_gain_weights). Deterministic
 in the seed. All matrices are plain numpy contact-count arrays (n_kc x n_mbon).
 """
 from __future__ import annotations
 
 import numpy as np
 
-from obri.circuits.plastic_synapse import baseline_gain_weights
+from projectv.circuits.plastic_synapse import baseline_gain_weights
 
 
 def kc_mbon_class_stats(W_real: np.ndarray) -> dict:

@@ -1,0 +1,213 @@
+diff --git a/tests/test_lif_dynamics.py b/tests/test_lif_dynamics.py
+new file mode 100644
+index 0000000..17598c6
+--- /dev/null
++++ b/tests/test_lif_dynamics.py
+@@ -0,0 +1,207 @@
++"""
++Single-neuron LIF electrophysiology validation for the PyTorch backend.
++
++The existing comparison scripts (``code/compare_ground_truth.py``,
++``code/compare_spike_outputs.py``, ``code/compare_backend_to_brian2.py``)
++validate the simulators against *each other* -- they check that Brian2CUDA,
++PyTorch, NEST GPU, GeNN and Brian2GeNN reproduce the Brian2-CPU spike trains.
++That is cross-backend *consistency*. It is necessarily blind to a bug that is
++shared by every backend: if all implementations integrate the membrane the same
++wrong way, the pairwise comparison still reports ``MATCH`` while the dynamics
++are physiologically wrong.
++
++This module adds the missing *absolute* reference. It drives a single, isolated
++neuron built from the shipped ``run_pytorch`` model classes and checks its
++response against the **closed-form behaviour of a leaky integrate-and-fire
++neuron** -- the electrophysiological signatures the model is supposed to
++reproduce (Shiu et al. 2024 parameters):
++
++  * resting potential and quiescence with no input;
++  * passive membrane time constant ``tauMem`` and steady-state depolarisation;
++  * spike threshold / rheobase at ``vThreshold - vRest``;
++  * reset to ``vReset`` after a spike;
++  * the f-I transfer curve, against the analytic LIF rate.
++
++These are checks that no cross-backend comparison can provide. They need no
++GPU, no connectome data and no conda environment -- only ``torch`` and
++``numpy``, which the project already requires -- so they are suitable for CI
++and for a quick regression guard on the core neuron model.
++
++Run with pytest::
++
++    pytest tests/test_lif_dynamics.py -v
++
++or standalone (no pytest required)::
++
++    python tests/test_lif_dynamics.py
++
++This file is licensed under GPL-2.0-or-later, consistent with the repository.
++"""
++
++import math
++import sys
++from pathlib import Path
++
++import numpy as np
++import torch
++
++# Import the *shipped* model so we validate the real implementation, not a copy.
++_REPO_ROOT = Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(_REPO_ROOT / "code"))
++
++from run_pytorch import LIFNeuron, MODEL_PARAMS, DT  # noqa: E402
++
++P = MODEL_PARAMS
++DV = P["vThreshold"] - P["vRest"]        # distance to threshold (mV), the rheobase
++TAU = P["tauMem"]                        # membrane time constant (ms)
++
++
++# ---------------------------------------------------------------------------
++# Driver: one isolated LIFNeuron, constant membrane drive, no synaptic input.
++# ---------------------------------------------------------------------------
++# The neuron update (see run_pytorch.LIFNeuron.forward) is
++#     v <- v + Vstim
++#     v <- v + (dt/tauMem) * (conductance - (v - vRest))
++# With conductance == 0 and a constant Vstim this is a discrete leaky
++# integrator whose fixed point is  v* = vRest + Vstim * tauMem/dt.
++# We therefore parameterise drives by the effective input  I_eff = Vstim*tauMem/dt
++# (in mV), so I_eff is directly comparable to the threshold distance DV.
++
++def _vstim_for(i_eff):
++    """Voltage step per timestep that yields steady-state depolarisation i_eff (mV)."""
++    return i_eff * DT / TAU
++
++
++def _run_isolated(i_eff, steps):
++    """Drive one isolated neuron with constant effective input; return (v_trace, spike_steps)."""
++    torch.manual_seed(0)  # dynamics here are deterministic, but pin anyway
++    neuron = LIFNeuron(batch=1, size=1, dt=DT, params=P)
++    _spikes, v = neuron.state_init()
++    vstim = torch.full((1, 1), float(_vstim_for(i_eff)))
++    cond = torch.zeros(1, 1)
++    v_trace = np.empty(steps, dtype=np.float64)
++    spike_steps = []
++    for t in range(steps):
++        spike, v = neuron(cond, vstim, v)
++        v_trace[t] = float(v)
++        if float(spike) > 0:
++            spike_steps.append(t)
++    return v_trace, spike_steps
++
++
++def _analytic_rate_hz(i_eff):
++    """Closed-form LIF firing rate (Hz) for constant drive i_eff above rheobase.
++
++    T_isi = tauMem * ln(I/(I - DV)) ms ; rate = 1000/T_isi.
++    (No refractory term: in this model the optogenetic/Vstim drive path is not
++    refractory-gated -- only the recurrent synaptic path is.)
++    """
++    if i_eff <= DV:
++        return float("nan")
++    t_isi_ms = TAU * math.log(i_eff / (i_eff - DV))
++    return 1000.0 / t_isi_ms
++
++
++# ---------------------------------------------------------------------------
++# Tests
++# ---------------------------------------------------------------------------
++
++def test_resting_potential_and_quiescence():
++    """With no input the neuron sits at vRest and never spikes."""
++    v_trace, spikes = _run_isolated(i_eff=0.0, steps=1000)
++    assert len(spikes) == 0, "neuron spiked with zero input"
++    assert abs(v_trace[-1] - P["vRest"]) < 1e-4, (
++        f"resting potential {v_trace[-1]:.4f} != vRest {P['vRest']}"
++    )
++
++
++def test_subthreshold_steady_state():
++    """Sub-rheobase drive settles at vRest + I_eff and produces no spikes."""
++    i_eff = 4.0  # < DV (7 mV)
++    v_trace, spikes = _run_isolated(i_eff=i_eff, steps=3000)
++    assert len(spikes) == 0, "sub-rheobase drive produced a spike"
++    expected = P["vRest"] + i_eff
++    assert abs(v_trace[-1] - expected) < 0.05, (
++        f"steady-state v {v_trace[-1]:.4f} != predicted {expected:.4f}"
++    )
++
++
++def test_membrane_time_constant():
++    """Passive charging curve recovers tauMem within 5%."""
++    i_eff = 4.0
++    v_trace, _ = _run_isolated(i_eff=i_eff, steps=3000)
++    v_inf = v_trace[-1]
++    v0 = P["v0"]
++    # Fit log(v_inf - v) = log(v_inf - v0) - t/tau over the charging phase.
++    t_ms = np.arange(len(v_trace)) * DT
++    gap = v_inf - v_trace
++    mask = gap > (v_inf - v0) * 0.02  # drop the noisy tail near steady state
++    slope = np.polyfit(t_ms[mask], np.log(gap[mask]), 1)[0]
++    tau_fit = -1.0 / slope
++    assert abs(tau_fit - TAU) / TAU < 0.05, (
++        f"fitted membrane tau {tau_fit:.3f} ms != tauMem {TAU} ms (>5%)"
++    )
++
++
++def test_rheobase_threshold():
++    """Firing onset brackets the analytic rheobase DV = vThreshold - vRest."""
++    # Just below rheobase: silent.
++    _, spikes_lo = _run_isolated(i_eff=DV * 0.95, steps=6000)
++    assert len(spikes_lo) == 0, "neuron fired below rheobase"
++    # Just above rheobase: fires.
++    _, spikes_hi = _run_isolated(i_eff=DV * 1.05, steps=6000)
++    assert len(spikes_hi) > 0, "neuron silent above rheobase"
++
++
++def test_reset_to_vreset():
++    """The membrane is set to vReset on the timestep a spike is emitted."""
++    i_eff = 20.0  # well supra-threshold -> fires within a few steps
++    neuron = LIFNeuron(batch=1, size=1, dt=DT, params=P)
++    _spikes, v = neuron.state_init()
++    vstim = torch.full((1, 1), float(_vstim_for(i_eff)))
++    cond = torch.zeros(1, 1)
++    for _ in range(500):
++        spike, v = neuron(cond, vstim, v)
++        if float(spike) > 0:
++            assert abs(float(v) - P["vReset"]) < 1e-4, (
++                f"post-spike v {float(v):.4f} != vReset {P['vReset']}"
++            )
++            return
++    raise AssertionError("neuron did not spike under strong drive")
++
++
++def test_fI_curve_matches_analytic():
++    """Steady-state firing rate tracks the closed-form LIF f-I curve (within 5%)."""
++    rates = []
++    for i_eff in (10.0, 16.0, 24.0, 40.0):
++        _, spikes = _run_isolated(i_eff=i_eff, steps=8000)
++        assert len(spikes) >= 3, f"too few spikes at I_eff={i_eff}"
++        isi_ms = np.diff(spikes).mean() * DT
++        rate_meas = 1000.0 / isi_ms
++        rate_an = _analytic_rate_hz(i_eff)
++        rel = abs(rate_meas - rate_an) / rate_an
++        assert rel < 0.05, (
++            f"I_eff={i_eff}: measured {rate_meas:.1f} Hz vs analytic "
++            f"{rate_an:.1f} Hz (rel err {rel:.3f} > 5%)"
++        )
++        rates.append(rate_meas)
++    assert all(b > a for a, b in zip(rates, rates[1:])), (
++        f"f-I curve not monotonically increasing: {rates}"
++    )
++
++
++# ---------------------------------------------------------------------------
++# Standalone runner (no pytest dependency), matching the repo's `python code/x.py` style.
++# ---------------------------------------------------------------------------
++if __name__ == "__main__":
++    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
++    failures = 0
++    for fn in tests:
++        try:
++            fn()
++            print(f"  PASS  {fn.__name__}")
++        except AssertionError as exc:
++            failures += 1
++            print(f"  FAIL  {fn.__name__}: {exc}")
++    print(f"\n{len(tests) - failures}/{len(tests)} passed")
++    sys.exit(1 if failures else 0)

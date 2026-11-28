@@ -1,0 +1,86 @@
+{
+  "seed": 20261122,
+  "n_cohort": 38,
+  "mde_bar": 0.05,
+  "n_streamed_worms": 6,
+  "shared_basis_size": 91,
+  "frozen_config": {
+    "norm": "rank",
+    "rank": 6,
+    "alpha_grid": [
+      3.0,
+      10.0,
+      30.0,
+      100.0,
+      300.0,
+      1000.0
+    ],
+    "train_frac": 0.45,
+    "gap_frac": 0.1,
+    "lag_boxcar": 3,
+    "inclusion_fraction": 0.5
+  },
+  "within_worm": {
+    "sigma_mis_per_worm": [
+      0.1395964334850025,
+      0.0658007658912661,
+      0.1131685046320252,
+      0.15752518080396963,
+      0.08317564529423371,
+      0.056029469095877305
+    ],
+    "sigma_pop_per_worm": [
+      0.07571699808952402,
+      0.0547034119526383,
+      0.05300698014476782,
+      0.17467718676648203,
+      0.008260466825511912,
+      0.02925065860189669
+    ],
+    "r2_own_level": [
+      0.01228998082099797,
+      0.2369217701175773,
+      0.1919010503981735,
+      -0.15239667759303455,
+      0.17838732932605061,
+      0.03370246351564732
+    ],
+    "block": 50,
+    "sigma_mis": 0.10916019378178415,
+    "sigma_pop": 0.08462783519671034
+  },
+  "sigma_est_lowerbound": 0.10916019378178415,
+  "between_worm_heterogeneity": 0.14662232451630472,
+  "sigma_delta_mismatch": 0.1827951146859271,
+  "sigma_delta_pop_lowerbound": 0.08462783519671034,
+  "MDE_mismatch": 0.05812884647012482,
+  "MDE_mismatch_lowerbound": 0.03471294162260736,
+  "MDE_pop_lowerbound": 0.02691165159255389,
+  "geometry_floor": {
+    "point": 0.06076088595537581,
+    "ci": [
+      0.04039526512166179,
+      0.08702328408271465
+    ]
+  },
+  "fly_pilot_sigma": {
+    "PN": {
+      "sigma_delta": 0.36408445198091954,
+      "n": 109,
+      "mde38": 0.11577885572993242
+    },
+    "ORN": {
+      "sigma_delta": 0.2978325189615601,
+      "n": 55,
+      "mde38": 0.09471074102977611
+    }
+  },
+  "verdict": "UNDERPOWERED -> NO-GO (do not freeze)",
+  "underpowered": true,
+  "reasons": [
+    "combined MDE on Delta_mismatch = 0.058 > 0.05",
+    "geometry-floor bias = 0.061 > 0.05 (estimator reports individuality with NO individual function; 0.05 bar sits below the floor)"
+  ],
+  "decision": "NO-GO: do not freeze, do not run the real eval",
+  "elapsed_s": 1.1
+}

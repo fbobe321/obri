@@ -1,0 +1,136 @@
+{
+  "seed": 20261122,
+  "n_cohort": 38,
+  "mde_bar": 0.05,
+  "block": 50,
+  "n_streamed_worms": 6,
+  "shared_basis_size": 91,
+  "frozen_config": {
+    "norm": "rank",
+    "rank": 6,
+    "alpha_grid": [
+      3.0,
+      10.0,
+      30.0,
+      100.0,
+      300.0,
+      1000.0
+    ],
+    "train_frac": 0.45,
+    "gap_frac": 0.1,
+    "lag_boxcar": 3,
+    "inclusion_fraction": 0.5
+  },
+  "per_worm": [
+    {
+      "r2_own": -0.1523966775930492,
+      "r2_mis_mean": -0.7703020736007107,
+      "r2_mis_min": -2.6677440932098144,
+      "r2_pop": 0.1699578610866489,
+      "delta_real": 0.6179053960076615,
+      "delta_pop": -0.3223545386796981,
+      "sur_r2_own": 0.09077362942863432,
+      "sur_r2_mis_mean": 0.06928664442060932,
+      "delta_sur": 0.021486985008024997,
+      "delta_corr": 0.5964184109996364
+    },
+    {
+      "r2_own": 0.03370246351563999,
+      "r2_mis_mean": -0.5548185219676727,
+      "r2_mis_min": -1.2893888954087562,
+      "r2_pop": 0.05407219752861536,
+      "delta_real": 0.5885209854833127,
+      "delta_pop": -0.02036973401297537,
+      "sur_r2_own": 0.03139023582625322,
+      "sur_r2_mis_mean": 0.011313720581523046,
+      "delta_sur": 0.020076515244730177,
+      "delta_corr": 0.5684444702385825
+    },
+    {
+      "r2_own": 0.17838732932604995,
+      "r2_mis_mean": -0.6664730822053061,
+      "r2_mis_min": -1.6212390129472625,
+      "r2_pop": 0.16628508585829027,
+      "delta_real": 0.844860411531356,
+      "delta_pop": 0.012102243467759677,
+      "sur_r2_own": 0.10161905457039067,
+      "sur_r2_mis_mean": 0.08165934875117997,
+      "delta_sur": 0.019959705819210694,
+      "delta_corr": 0.8249007057121454
+    },
+    {
+      "r2_own": 0.012289980820999968,
+      "r2_mis_mean": -1.0712777044453365,
+      "r2_mis_min": -3.5749550901943277,
+      "r2_pop": 0.17224090696211514,
+      "delta_real": 1.0835676852663365,
+      "delta_pop": -0.15995092614111517,
+      "sur_r2_own": 0.11986036787547671,
+      "sur_r2_mis_mean": 0.09642900839956889,
+      "delta_sur": 0.023431359475907826,
+      "delta_corr": 1.0601363257904286
+    },
+    {
+      "r2_own": 0.1919010503981753,
+      "r2_mis_mean": -0.6281532043098402,
+      "r2_mis_min": -2.743325174645951,
+      "r2_pop": 0.07654308398535781,
+      "delta_real": 0.8200542547080155,
+      "delta_pop": 0.11535796641281748,
+      "sur_r2_own": 0.06609904565710811,
+      "sur_r2_mis_mean": 0.01271349441785614,
+      "delta_sur": 0.05338555123925197,
+      "delta_corr": 0.7666687034687636
+    },
+    {
+      "r2_own": 0.2369217701175823,
+      "r2_mis_mean": -0.18829611606300123,
+      "r2_mis_min": -0.702531421854337,
+      "r2_pop": 0.037455531100559214,
+      "delta_real": 0.42521788618058354,
+      "delta_pop": 0.1994662390170231,
+      "sur_r2_own": 0.031164094321619484,
+      "sur_r2_mis_mean": -0.006656075686295737,
+      "delta_sur": 0.037820170007915224,
+      "delta_corr": 0.3873977161726683
+    }
+  ],
+  "estimand": "delta_corr = Delta_mismatch(real) - Delta_mismatch(geometry-matched shared-map surrogate)",
+  "corrected_bootstrap": {
+    "point": 0.7006610553970375,
+    "ci": [
+      0.5429323346877725,
+      0.8839019116571124
+    ],
+    "sigma": 0.23473246232368927,
+    "n_worm": 6,
+    "n_boot": 10000
+  },
+  "sigma_est_lowerbound": 0.1154315051886261,
+  "sigma_delta_corr_direct": 0.23473246232368927,
+  "sigma_delta_corr_combined": 0.2615793593895627,
+  "MDE_delta_corr": 0.07464492301893319,
+  "MDE_delta_corr_lowerbound": 0.0367072186499831,
+  "raw_delta_real_sd": 0.23314649344038543,
+  "raw_delta_real_mde": 0.07414058491404257,
+  "confound": {
+    "floor_real": 0.7300211031962109,
+    "floor_surrogate": 0.029360047799173478,
+    "floor_reproduced_fraction": 0.04021808091660365,
+    "delta_corr_mean": 0.7006610553970375,
+    "delta_pop_mean": -0.029291458322698066,
+    "surrogate_reproduces_floor": false,
+    "function_signal_exists": false,
+    "geometry_confounded": true
+  },
+  "powered": false,
+  "confound_resolved": false,
+  "verdict": "UNDERPOWERED/CONFOUNDED -> NO-GO (do not freeze, do not run)",
+  "reasons": [
+    "realized MDE on delta_corr = 0.075 > 0.05 (UNDERPOWERED)",
+    "geometry-matched surrogate reproduces only 4% of the real floor (Delta_sur 0.029 vs Delta_real 0.730); delta_corr 0.701 stays geometry-dominated (CONFOUNDED)",
+    "Delta_pop = -0.029 <= 0: own individual decoders do NOT beat the pooled population code -> no individual-FUNCTION signal to detect (the own-vs-mismatch advantage is geometry/transfer-failure)"
+  ],
+  "decision": "NO-GO: do not freeze, do not run the real eval",
+  "elapsed_s": 1.0
+}

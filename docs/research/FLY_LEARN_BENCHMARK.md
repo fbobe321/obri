@@ -14,7 +14,7 @@
 Code: `obri_rc/tasks_fly_learn.py` · runner: `experiments/EXP-BM-FLY-LEARN/run_fly_learn_benchmark.py`
 · scorecard: `experiments/EXP-BM-FLY-LEARN/fly_learn_scorecard.json` · tests:
 `tests/test_obri_rc_fly_learn.py`. Reuses the EXP-FLY16 circuit + model
-(`obri/circuits/mushroom_body.py`) unchanged.
+(`projectv/circuits/mushroom_body.py`) unchanged.
 
 ## Honesty / scope (PRD §3, §16) — three levels never collapsed
 - **Connectome STRUCTURE is real / measured**: which neurons are KC / MBON / DAN / PN and how
@@ -88,7 +88,7 @@ new one.
 ## Reproduce
 ```bash
 # needs the gitignored cached MB circuit (results/fly/mb_circuit_630.npz) or the
-# FlyWire annotation TSV + Shiu 630 parquet to re-extract it (obri.circuits.mushroom_body)
+# FlyWire annotation TSV + Shiu 630 parquet to re-extract it (projectv.circuits.mushroom_body)
 .venv/bin/python experiments/EXP-BM-FLY-LEARN/run_fly_learn_benchmark.py
 .venv/bin/python -m pytest tests/test_obri_rc_fly_learn.py -q   # synthetic-circuit tests are CI-safe
 ```

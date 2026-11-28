@@ -1,0 +1,315 @@
+{
+  "experiment": "EXP-CELEGANS01",
+  "title": "C. elegans held-out-intervention causal twin (DANDI 001075, Randi/Leifer 2023)",
+  "date": "2026-11-18",
+  "prd": "docs/PRD_CAUSAL_TWIN.md (Flagship A)",
+  "qualification": "experiments/EXP-CELEGANS00/celegans_qual.json",
+  "evidence_class": "held_out_causal_biological_prediction",
+  "seed": 0,
+  "runtime_sec": 16.5,
+  "honesty": {
+    "evidence_ceiling": "held-out CAUSAL biological prediction of calcium responses to stims of WITHHELD neuron identities",
+    "not": [
+      "mind-upload",
+      "memory/identity recovery",
+      "single-synapse-weight recovery",
+      "recovered biological wiring (a fitted model != biological wiring)"
+    ],
+    "caveats": [
+      "calcium != spikes (GCaMP observation model; fine timing blurred)",
+      "across-animal pooling by identity != same individual",
+      "Cook 2019 = generic cross-individual reference connectome (LABELED substitution)",
+      "stim may co-activate neighbors",
+      "no behavioral/neuromodulatory state recorded"
+    ]
+  },
+  "data": {
+    "dandiset": "001075",
+    "version": "0.240930.1859",
+    "license": "CC-BY-4.0",
+    "pii": "none (worm)",
+    "access": "bounded remfile/h5py partial reads; NO bulk download; raw ~4TB imaging never fetched",
+    "n_segmentation_files_used": 104
+  },
+  "observation_model": {
+    "metric": "DF/F = (post-stim-offset mean F - pre-stim baseline F0)/F0",
+    "baseline_s": 10.0,
+    "response_s": 20.0,
+    "confidence_threshold": 0.75,
+    "sign_thr_dff": 0.1,
+    "onset": "time to half-peak |DF/F| within response window (calcium-limited, secondary)"
+  },
+  "dataset_stats": {
+    "n_pooled_identity_pairs": 26419,
+    "n_distinct_stim_identities": 222,
+    "n_stim_identities_in_cook": 174,
+    "n_eligible_stim_identities": 174,
+    "n_eligible_ge2_animals": 144
+  },
+  "gate4_atlas_reproduction": {
+    "n_pooled_pairs": 26419,
+    "n_cook_pairs": 20542,
+    "anatomy_function_spearman": 0.0387233025251117,
+    "frac_responding_when_anat_connected": 0.2565974171813588,
+    "frac_responding_when_not_anat_connected": 0.2047332231757369,
+    "median_abs_dff": 0.04334745238510615,
+    "dff_p90_abs": 0.16035685226176083,
+    "reproduces_randi_weak_anatomy": true
+  },
+  "holdout": {
+    "unit": "whole stimulated-neuron IDENTITY",
+    "frac": 0.2,
+    "n_train_identities": 145,
+    "n_held_identities": 29,
+    "held_identities": [
+      "ADLL",
+      "AIYL",
+      "ALA",
+      "AVDR",
+      "AVER",
+      "AVHR",
+      "AWAR",
+      "AWBR",
+      "BAGR",
+      "CEPDL",
+      "I3",
+      "IL1DR",
+      "MCL",
+      "PHCR",
+      "PLMR",
+      "PQR",
+      "RIGR",
+      "RIMR",
+      "RIVL",
+      "RMDDR",
+      "RMDR",
+      "RMDVL",
+      "SAADL",
+      "SABD",
+      "SMDVL",
+      "URADL",
+      "URBL",
+      "URXL",
+      "VB1"
+    ],
+    "n_scored": 29,
+    "scored_identities": [
+      "ADLL",
+      "AIYL",
+      "ALA",
+      "AVDR",
+      "AVER",
+      "AVHR",
+      "AWAR",
+      "AWBR",
+      "BAGR",
+      "CEPDL",
+      "I3",
+      "IL1DR",
+      "MCL",
+      "PHCR",
+      "PLMR",
+      "PQR",
+      "RIGR",
+      "RIMR",
+      "RIVL",
+      "RMDDR",
+      "RMDR",
+      "RMDVL",
+      "SAADL",
+      "SABD",
+      "SMDVL",
+      "URADL",
+      "URBL",
+      "URXL",
+      "VB1"
+    ],
+    "min_resp_per_stim": 5
+  },
+  "frozen_model": {
+    "alpha": 0.95,
+    "w_gj": 2.0,
+    "sign_threshold": 0.002009170688240387,
+    "serialized": "cache/frozen_twin.pkl",
+    "reloaded_no_refit": true,
+    "frozen_bytes": 1461622
+  },
+  "scores": {
+    "twin": {
+      "sign_acc_mean": 0.7853355885916646,
+      "sign_acc_ci": [
+        0.7665905836257338,
+        0.8021798575086873
+      ],
+      "amp_spearman_mean": 0.07373175616361942,
+      "amp_spearman_ci": [
+        0.03156437178465621,
+        0.11341360451497166
+      ],
+      "n_scored": 29
+    },
+    "randomized_null": {
+      "sign_acc_mean": 0.7867828108887088,
+      "sign_acc_ci": [
+        0.7562800386201806,
+        0.8139941849185468
+      ],
+      "amp_spearman_mean": 0.020631666430410433,
+      "amp_spearman_ci": [
+        -0.01344696134097436,
+        0.05817123304856379
+      ],
+      "n_scored": 28
+    },
+    "empirical_library": {
+      "sign_acc_mean": 0.7906831676323843,
+      "sign_acc_ci": [
+        0.769785559955766,
+        0.8092871243998347
+      ],
+      "amp_spearman_mean": -0.021893673533223763,
+      "amp_spearman_ci": [
+        -0.07043936257065439,
+        0.026313732807850595
+      ],
+      "n_scored": 29
+    },
+    "stimulus_only": {
+      "sign_acc_mean": 0.8003901773220482,
+      "sign_acc_ci": [
+        0.783839379662523,
+        0.8157706100988527
+      ],
+      "amp_spearman_mean": 0.12908822415497884,
+      "amp_spearman_ci": [
+        0.09750856244496278,
+        0.15961810732172424
+      ],
+      "n_scored": 29
+    },
+    "cell_class": {
+      "sign_acc_mean": 0.7433832744310542,
+      "sign_acc_ci": [
+        0.723857499779287,
+        0.7630334623730548
+      ],
+      "amp_spearman_mean": 0.10187196045340649,
+      "amp_spearman_ci": [
+        0.06946473446163783,
+        0.13458007447804554
+      ],
+      "n_scored": 29
+    },
+    "fitted_statistical": {
+      "sign_acc_mean": 0.7781030953252488,
+      "sign_acc_ci": [
+        0.7626007081886036,
+        0.7936163616219868
+      ],
+      "amp_spearman_mean": -0.010384672341537197,
+      "amp_spearman_ci": [
+        -0.05251768719303964,
+        0.030340104530882112
+      ],
+      "n_scored": 29
+    }
+  },
+  "decisive_comparisons": {
+    "twin_vs_empirical_library_sign": {
+      "delta_mean": -0.0053475790407196315,
+      "ci": [
+        -0.022747564551117636,
+        0.011305044499636372
+      ],
+      "beats": false
+    },
+    "twin_vs_empirical_library_amp": {
+      "delta_mean": 0.09562542969684318,
+      "ci": [
+        0.041295063739151476,
+        0.15044827958224252
+      ],
+      "beats": true
+    },
+    "twin_vs_stimulus_only_sign": {
+      "delta_mean": -0.015054588730383633,
+      "ci": [
+        -0.030017281766641774,
+        -0.002108326996594361
+      ],
+      "beats": false
+    },
+    "twin_vs_stimulus_only_amp": {
+      "delta_mean": -0.05535646799135939,
+      "ci": [
+        -0.1158597026427898,
+        0.006298338159749507
+      ],
+      "beats": false
+    },
+    "twin_vs_randomized_null_sign": {
+      "delta_mean": -0.0014472222970443153,
+      "ci": [
+        -0.02041438450749433,
+        0.021275464171323772
+      ],
+      "beats": false
+    },
+    "twin_vs_randomized_null_amp": {
+      "delta_mean": 0.04821975026831398,
+      "ci": [
+        0.014540737820485388,
+        0.08459452401753362
+      ],
+      "beats": true
+    }
+  },
+  "verdicts": {
+    "twin_beats_empirical_library": true,
+    "twin_beats_stimulus_only": false,
+    "connectome_adds_predictive_info_over_randomized_null": true,
+    "falsified_as_causal_twin": true,
+    "interpretation": "Linear-propagation twin amp-Spearman=0.074 CI[0.032,0.113] (n=29), sign-acc=0.785. Loses to stimulus-only (amp 0.129); beats 60-draw degree-null ensemble (0/60>=twin, p~0.016). FALSIFIED as a causal twin for THIS linear model class; connectome adds a little over degree alone. 'beats_library' near-vacuous (library failed).",
+    "model_class_scope": "Falsifies the LINEAR propagation operator (I-alpha*A)^-1 - I as a causal twin; does NOT falsify the connectome's predictive value in general. A nonlinear / extrasynaptic instantiation is the open follow-up.",
+    "power_note": "Decisive test on n=29 withheld identities; twin vs stimulus-only Delta=-0.055 CI[-0.116,+0.006] (near-significantly worse, CI grazes 0) => 'fails to beat', bounded by small-sample power, not 'proven strictly worse'.",
+    "empirical_library_caveat": "twin_beats_empirical_library is near-vacuous: the library baseline itself failed (amp-Spearman -0.022). Verdict rests on losing to stimulus-only + beating the 60-draw null ensemble, NOT on the library."
+  },
+  "leakage_guards": {
+    "held_identities_excluded_from_training": true,
+    "held_identities_excluded_from_model_selection": true,
+    "held_identities_excluded_from_normalization_and_thresholds": true,
+    "frozen_serialized_and_reloaded_no_refit": true,
+    "no_bulk_data_committed": true
+  },
+  "null_ensemble": {
+    "n_shuffles": 60,
+    "seeds": "1000-1059",
+    "pipeline": "degree-preserving shuffle, params refit on TRAIN (same as committed null)",
+    "twin_amp_spearman": 0.0737,
+    "null_amp_max": 0.0605,
+    "null_amp_mean": 0.0216,
+    "nulls_ge_twin": 0,
+    "p_approx": 0.0164,
+    "note": "Replaces the single-draw randomized_null for the 'connectome adds info' claim; the committed +0.048 CI was over held identities, not shuffle draws. Independently reproduced by the director from the offline cache (trials.npz + Cook2019); split identical (eligible=174, train=145, held=29, disjoint)."
+  },
+  "selection_robustness": {
+    "committed_selection": {
+      "alpha": 0.95,
+      "w_gj": 2.0,
+      "at_grid_boundary": true,
+      "objective": "(sign_acc+amp_spearman)/2, sign term non-discriminative"
+    },
+    "wide_grid": "alpha 0.1-0.99, w_gj 0-8; amplitude-rank-only objective",
+    "wide_grid_best_amp_spearman": 0.083,
+    "stimulus_only_amp_spearman": 0.129,
+    "conclusion": "Widening the grid or dropping the sign term does NOT rescue the twin (0.074 -> 0.083, still << stim-only 0.129). The negative is real, not a grid-boundary / objective artifact."
+  },
+  "review": {
+    "independent_review": {
+      "doc": "docs/research/CELEGANS01_REVIEW.md",
+      "findings": "experiments/EXP-CELEGANS01_REVIEW/findings.json",
+      "commit": "d388674",
+      "verdict": "NEGATIVE STANDS; connectome-adds-info robust; no BLOCKER/MAJOR; 5 MINOR scope corrections integrated"
+    }
+  }
+}

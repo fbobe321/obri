@@ -1,0 +1,211 @@
+{
+  "meta": {
+    "seed": 20261121,
+    "n_boot": 4000,
+    "target_gloms": [
+      "DC2",
+      "DL5",
+      "DM1",
+      "DM2",
+      "DM3"
+    ],
+    "proxies": [
+      "ROI_Area_voxel_count",
+      "baselineF_dFF_prestim"
+    ],
+    "note": "grnResponse is dF/F (raw brightness F0 divided out; clusterVolU binary) -> ROI-size is the strong recoverable expression proxy, baseline-F weak.",
+    "runtime_sec": 73.8
+  },
+  "PN": {
+    "n_entries_total": 6825,
+    "n_entries_with_proxy": 6825,
+    "n_fly_glom_pairs_with_proxy": 525,
+    "amplitude_vs_proxies": {
+      "n_pairs": 525,
+      "r2_amp_glomFE_only": 0.34961621894173134,
+      "r2_amp_glomFE_plus_proxies": 0.8989485713912333,
+      "delta_r2_from_proxies_over_glomFE": 0.549332352449502,
+      "within_glom_individual_amp": {
+        "r2_on_area": 0.7675367739320754,
+        "r2_on_baseF": 0.7831053085645135,
+        "r2_on_both": 0.844628000341058,
+        "partial_corr_area": 0.8760917611369687,
+        "partial_corr_baseF": -0.8849323751363796,
+        "note": "within-glom individual amplitude deviation explained by ROI-size + baseline-F proxies"
+      }
+    },
+    "expression_scale_null_family": {
+      "note": "scale x shared leave-fly-out odor profile; pooled held-out-odor R^2. 'own'=fly's own amplitude scale (reviewer's expression-scale null); 'within_date'=same-date other fly; 'proxy'=glom-mean+ROI/baseF-predicted amplitude; 'residual'=glom-mean+proxy-REMOVED residual amplitude.",
+      "r2_own_scale": 0.7917018230652085,
+      "r2_within_date_scale": 0.4636400150833472,
+      "r2_proxy_scale": 0.7777173572438398,
+      "r2_residual_only_scale": 0.5556206119885595,
+      "n_entries_own": 6825,
+      "n_entries_within_date": 6331,
+      "n_entries_common": 6331,
+      "margins_on_common": {
+        "own_minus_within_date": {
+          "point": 0.32984961011875247,
+          "ci95": [
+            0.23403473138522568,
+            0.4402402246476041
+          ]
+        },
+        "proxy_minus_within_date": {
+          "point": 0.31577742606063575,
+          "ci95": [
+            0.2230949686652212,
+            0.42278095058023507
+          ]
+        },
+        "own_minus_proxy": {
+          "point": 0.014072184058116721,
+          "ci95": [
+            0.006443351506493983,
+            0.021549022568704255
+          ]
+        },
+        "residual_minus_within_date": {
+          "point": 0.09249209273393155,
+          "ci95": [
+            0.032476511752296426,
+            0.15602031558667817
+          ]
+        }
+      }
+    },
+    "residual_amplitude_survival": {
+      "note": "does individual amplitude residual (proxy-removed) predict the expression-removed target better than a within-date other fly? margin>0 w/ CI excluding 0 => surviving individual (non-expression) amplitude; margin~0 => fingerprint consistent with expression.",
+      "n_entries": 6331,
+      "r2_own_residual": 0.1604231514163077,
+      "r2_within_date_residual": -0.02557647669939067,
+      "margin_own_minus_within_date": {
+        "point": 0.18599962811569837,
+        "ci95": [
+          0.14861448963499793,
+          0.23205509726763557
+        ]
+      }
+    },
+    "odor_pattern_r2": {
+      "note": "amplitude-removed within-(fly,glom) odor-pattern R^2 = the honest response-manifold / neural-individuality readout (MAJOR-2).",
+      "matched_circuit": -0.025199751320408748,
+      "n_matched": 6825,
+      "structure_free": 0.11872252634275304,
+      "n_structfree": 6825,
+      "shared": -0.05401631045867061,
+      "within_date_mismatch": -0.03627588038475538,
+      "n_within_date": 6448,
+      "expression_scale_null": 0.6674827911407861,
+      "individual_margin_on_within_date_entries": {
+        "matched_minus_within_date": 0.018844637585708313,
+        "structfree_minus_within_date": 0.15849795569314484,
+        "matched_on_md_entries": -0.017431242799047064,
+        "structfree_on_md_entries": 0.12222207530838947
+      }
+    },
+    "pooled_r2_reproduced": {
+      "matched": 0.26776632068660544,
+      "structfree": 0.25378393372576136,
+      "shared": 0.033316813309834714,
+      "within_date_mismatch": 0.03889297079032805
+    },
+    "between_fly_glom_amplitude_fraction": 0.3921996291427065
+  },
+  "ORN": {
+    "n_entries_total": 3094,
+    "n_entries_with_proxy": 3094,
+    "n_fly_glom_pairs_with_proxy": 238,
+    "amplitude_vs_proxies": {
+      "n_pairs": 238,
+      "r2_amp_glomFE_only": 0.4274435246717768,
+      "r2_amp_glomFE_plus_proxies": 0.9546758656760372,
+      "delta_r2_from_proxies_over_glomFE": 0.5272323410042604,
+      "within_glom_individual_amp": {
+        "r2_on_area": 0.8050904669330485,
+        "r2_on_baseF": 0.8896242564268612,
+        "r2_on_both": 0.9208390154037115,
+        "partial_corr_area": 0.8972683360807118,
+        "partial_corr_baseF": -0.9431989484869353,
+        "note": "within-glom individual amplitude deviation explained by ROI-size + baseline-F proxies"
+      }
+    },
+    "expression_scale_null_family": {
+      "note": "scale x shared leave-fly-out odor profile; pooled held-out-odor R^2. 'own'=fly's own amplitude scale (reviewer's expression-scale null); 'within_date'=same-date other fly; 'proxy'=glom-mean+ROI/baseF-predicted amplitude; 'residual'=glom-mean+proxy-REMOVED residual amplitude.",
+      "r2_own_scale": 0.9072037645889355,
+      "r2_within_date_scale": 0.4911762674635378,
+      "r2_proxy_scale": 0.8832808230742402,
+      "r2_residual_only_scale": 0.5412130877083623,
+      "n_entries_own": 3094,
+      "n_entries_within_date": 2951,
+      "n_entries_common": 2951,
+      "margins_on_common": {
+        "own_minus_within_date": {
+          "point": 0.414736693947482,
+          "ci95": [
+            0.2731802395912748,
+            0.6129690700842397
+          ]
+        },
+        "proxy_minus_within_date": {
+          "point": 0.3915720848748281,
+          "ci95": [
+            0.24444658155102364,
+            0.594490612878086
+          ]
+        },
+        "own_minus_proxy": {
+          "point": 0.02316460907265394,
+          "ci95": [
+            0.014001146992324687,
+            0.033506354659416177
+          ]
+        },
+        "residual_minus_within_date": {
+          "point": 0.0426460456361506,
+          "ci95": [
+            -0.07610342901044834,
+            0.22265252529541962
+          ]
+        }
+      }
+    },
+    "residual_amplitude_survival": {
+      "note": "does individual amplitude residual (proxy-removed) predict the expression-removed target better than a within-date other fly? margin>0 w/ CI excluding 0 => surviving individual (non-expression) amplitude; margin~0 => fingerprint consistent with expression.",
+      "n_entries": 2951,
+      "r2_own_residual": 0.2763673438699732,
+      "r2_within_date_residual": -0.10352462599494272,
+      "margin_own_minus_within_date": {
+        "point": 0.3798919698649159,
+        "ci95": [
+          0.268330086817957,
+          0.512258248160934
+        ]
+      }
+    },
+    "odor_pattern_r2": {
+      "note": "amplitude-removed within-(fly,glom) odor-pattern R^2 = the honest response-manifold / neural-individuality readout (MAJOR-2).",
+      "matched_circuit": 0.08804683797399537,
+      "n_matched": 3094,
+      "structure_free": 0.17735716697660675,
+      "n_structfree": 3094,
+      "shared": -0.1078525660881311,
+      "within_date_mismatch": 0.054053223658921956,
+      "n_within_date": 2990,
+      "expression_scale_null": 0.7740150350754033,
+      "individual_margin_on_within_date_entries": {
+        "matched_minus_within_date": 0.03137067869062338,
+        "structfree_minus_within_date": 0.11587491112822523,
+        "matched_on_md_entries": 0.08542390234954533,
+        "structfree_on_md_entries": 0.1699281347871472
+      }
+    },
+    "pooled_r2_reproduced": {
+      "matched": 0.4468328643646772,
+      "structfree": 0.4441092749255672,
+      "shared": 0.16460786419755402,
+      "within_date_mismatch": 0.2288127386387263
+    },
+    "between_fly_glom_amplitude_fraction": 0.6026774439035388
+  }
+}

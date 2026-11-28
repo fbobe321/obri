@@ -1,0 +1,290 @@
+{
+  "experiment": "EXP-NL04",
+  "title": "Functional checkpoint recovery: cross-day decoder stabilization via latent-subspace alignment (Degenhart/NoMAD-style) vs frozen and full-retrain",
+  "prd": "v2.3 Program A, NL04 (\u00a73.3, \u00a710, \u00a711)",
+  "evidence_class": "cross_session_biological_generalization",
+  "dataset": {
+    "name": "O'Doherty-Makin NHP reach",
+    "doi": "10.5281/zenodo.583331",
+    "zenodo_record": "583331",
+    "license": "CC-BY-4.0",
+    "attribution": "O'Doherty, Cardoso, Makin, Sabes. Nonhuman Primate Reaching with Multichannel Sensorimotor Cortex Electrophysiology. Zenodo.",
+    "species": "macaque (Indy)",
+    "modality": "intracortical sorted spikes + 2D cursor kinematics (250 Hz)",
+    "electrodes": 96
+  },
+  "sessions_used": [
+    "indy_20161005_06",
+    "indy_20161006_02",
+    "indy_20161007_02",
+    "indy_20161013_03"
+  ],
+  "session_dates": [
+    "20161005",
+    "20161006",
+    "20161007",
+    "20161013"
+  ],
+  "day0_checkpoint_session": "indy_20161005_06",
+  "later_day_sessions": [
+    "indy_20161006_02",
+    "indy_20161007_02",
+    "indy_20161013_03"
+  ],
+  "genuine_multiday_same_subject": true,
+  "config": {
+    "bin_ms": 50.0,
+    "feature": "per-electrode multiunit (96 matched channels)",
+    "smooth_w": 5,
+    "decode_lags": 3,
+    "ridge_lambda": 5.0,
+    "pca_k": 10,
+    "new_day_calib_frac": 0.5,
+    "calib_eval_gap_bins": 3,
+    "n_supervised_bins_small_calib": 600,
+    "seed": 0,
+    "n_boot": 2000
+  },
+  "checkpoint": {
+    "session_independent_latent_params": "decoder {W0 (lagged ridge), zmu0, zsd0} mapping standardized day-0 latent -> cursor velocity; NOT refit in frozen/aligned.",
+    "session_dependent_observation_params": "{mu0 (feature mean), V0 (day-0 PCA subspace, 96xk)} mapping neural observations -> latent; drift across days; RE-ESTIMATED from new-day NEURAL data in the aligned regime.",
+    "uncertainty": {
+      "within_day_heldout_r2": 0.32577059839829675,
+      "within_day_heldout_r2_ci95": [
+        0.30024788157559523,
+        0.35058958322750067
+      ]
+    }
+  },
+  "regimes": {
+    "1_frozen": "checkpoint as-is (day-0 observation params + day-0 decoder); no new-day data (NL03 floor).",
+    "2_aligned_unsupervised": "day-0 DECODER unchanged; observation mapping re-estimated from UNLABELED new-day neural (calib window) via orthogonal-Procrustes subspace alignment + mean/variance distribution match. ZERO velocity labels.",
+    "2b_aligned_small_calib_affine": "alignment + 2x2+bias affine output correction (600 labeled bins); decoder W0 FROZEN.",
+    "2c_aligned_small_calib_relearn_output": "alignment + relearn ONLY the k-latent->velocity map (600 labeled bins) in the checkpoint-anchored latent.",
+    "3_full_retrain": "fresh decoder retrained on the new-day calibration window (ceiling).",
+    "4_subject_independent": "DATA-BLOCKED: single subject (monkey Indy). NOT faked."
+  },
+  "per_day_pair": {
+    "indy_20161005_06->indy_20161006_02": {
+      "days_apart": 1,
+      "regime": "adjacent",
+      "n_eval_bins": 5017,
+      "n_calib_bins": 5020,
+      "frozen": {
+        "r2": 0.26704099677490095,
+        "ci95": [
+          0.25059058635006926,
+          0.2823410355246015
+        ]
+      },
+      "naive_perchannel_z_control": {
+        "r2": 0.2950984020046348,
+        "ci95": [
+          0.27822984986710714,
+          0.3098773306069416
+        ]
+      },
+      "aligned_unsupervised": {
+        "r2": 0.2752323351401515,
+        "ci95": [
+          0.2579338928305722,
+          0.2917102276791951
+        ]
+      },
+      "aligned_small_calib_affine_frozen_decoder": {
+        "r2": 0.16962231463251154,
+        "ci95": [
+          0.16245098964206625,
+          0.17657407135565864
+        ],
+        "n_labeled_bins": 600
+      },
+      "aligned_small_calib_relearn_output": {
+        "r2": 0.17150820358994173,
+        "ci95": [
+          0.15779061748906323,
+          0.18374486304360174
+        ],
+        "n_labeled_bins": 600
+      },
+      "full_retrain": {
+        "r2": 0.3299376409905829,
+        "ci95": [
+          0.314752324697808,
+          0.34526531549834744
+        ]
+      },
+      "chance_mean_velocity_control": {
+        "r2": -5.7565652730962036e-05,
+        "ci95": [
+          -0.000893935590573755,
+          -7.677734140068586e-06
+        ]
+      },
+      "frozen_to_full_gap": 0.06289664421568197,
+      "gap_recovered_by_alignment_frac": 0.13023490310804536,
+      "aligned_over_full_ceiling_frac": 0.8341950142875852,
+      "ordering_frozen_le_aligned_le_full": true
+    },
+    "indy_20161005_06->indy_20161007_02": {
+      "days_apart": 2,
+      "regime": "adjacent",
+      "n_eval_bins": 4911,
+      "n_calib_bins": 4914,
+      "frozen": {
+        "r2": 0.13001398073535475,
+        "ci95": [
+          0.10749284650386201,
+          0.15023999831029008
+        ]
+      },
+      "naive_perchannel_z_control": {
+        "r2": 0.2507479935928384,
+        "ci95": [
+          0.236465346593855,
+          0.26325172513667133
+        ]
+      },
+      "aligned_unsupervised": {
+        "r2": 0.28369356726542916,
+        "ci95": [
+          0.2688707904577282,
+          0.2977955954924879
+        ]
+      },
+      "aligned_small_calib_affine_frozen_decoder": {
+        "r2": 0.2575858555655495,
+        "ci95": [
+          0.24382192640027844,
+          0.26976078443501394
+        ],
+        "n_labeled_bins": 600
+      },
+      "aligned_small_calib_relearn_output": {
+        "r2": 0.23137046196380312,
+        "ci95": [
+          0.20893375909987352,
+          0.2518164055459178
+        ],
+        "n_labeled_bins": 600
+      },
+      "full_retrain": {
+        "r2": 0.3608803153048055,
+        "ci95": [
+          0.3465822968162264,
+          0.37422985728585223
+        ]
+      },
+      "chance_mean_velocity_control": {
+        "r2": -3.494064652742601e-05,
+        "ci95": [
+          -0.0008917803012851722,
+          -6.706512928611468e-06
+        ]
+      },
+      "frozen_to_full_gap": 0.23086633456945077,
+      "gap_recovered_by_alignment_frac": 0.665664774453477,
+      "aligned_over_full_ceiling_frac": 0.7861153829513169,
+      "ordering_frozen_le_aligned_le_full": true
+    },
+    "indy_20161005_06->indy_20161013_03": {
+      "days_apart": 8,
+      "regime": "week_apart",
+      "n_eval_bins": 5172,
+      "n_calib_bins": 5174,
+      "frozen": {
+        "r2": -0.14810289806661425,
+        "ci95": [
+          -0.16660839870311484,
+          -0.1307755904344083
+        ]
+      },
+      "naive_perchannel_z_control": {
+        "r2": -0.21733122678371308,
+        "ci95": [
+          -0.24241156973122338,
+          -0.1943587665266508
+        ]
+      },
+      "aligned_unsupervised": {
+        "r2": -0.3714933165013333,
+        "ci95": [
+          -0.40940559298354845,
+          -0.33521052398966944
+        ]
+      },
+      "aligned_small_calib_affine_frozen_decoder": {
+        "r2": 0.07411548894925823,
+        "ci95": [
+          0.0644088419742925,
+          0.08260653905005143
+        ],
+        "n_labeled_bins": 600
+      },
+      "aligned_small_calib_relearn_output": {
+        "r2": 0.28765874852420276,
+        "ci95": [
+          0.26458828865989903,
+          0.30886207873589777
+        ],
+        "n_labeled_bins": 600
+      },
+      "full_retrain": {
+        "r2": 0.37808325486665756,
+        "ci95": [
+          0.36262285004305833,
+          0.3934438219667665
+        ]
+      },
+      "chance_mean_velocity_control": {
+        "r2": -8.637676354061874e-06,
+        "ci95": [
+          -0.0007150375140634269,
+          -5.92483220122621e-06
+        ]
+      },
+      "frozen_to_full_gap": 0.5261861529332719,
+      "gap_recovered_by_alignment_frac": -0.42454636479772256,
+      "aligned_over_full_ceiling_frac": -0.9825701395645031,
+      "ordering_frozen_le_aligned_le_full": false
+    }
+  },
+  "key_verdict": {
+    "question": "Does unsupervised latent alignment recover the frozen->full-retrain gap that naive cross-day transfer loses?",
+    "week_apart_mean_gap_recovered_frac": -0.42454636479772256,
+    "adjacent_mean_gap_recovered_frac": 0.3979498387807612,
+    "week_apart_frozen_mean_r2": -0.14810289806661425,
+    "week_apart_aligned_mean_r2": -0.3714933165013333,
+    "week_apart_full_mean_r2": 0.37808325486665756,
+    "week_apart_small_calib_affine_mean_r2": 0.07411548894925823,
+    "week_apart_small_calib_relearn_mean_r2": 0.28765874852420276,
+    "verdict_text": "UNSUPERVISED latent alignment recovers the frozen->full gap for ADJACENT days but does NOT rescue week-apart transfer (drift too large; subspace overlap ~0.3 per NL03) -- a preserved NEGATIVE. A SMALL supervised calibration (~600 labeled bins = ~30 s) that reuses the checkpoint's day-0-anchored latent and relearns only the output map recovers most of the full-retrain ceiling even week-apart; a frozen-decoder affine-only correction is NOT sufficient week-apart."
+  },
+  "subject_independent_transfer": {
+    "status": "DATA_BLOCKED",
+    "reason": "single subject (monkey Indy) in the authorized O'Doherty-Makin set; a second subject is required and NOT available here. Not faked, not inflated."
+  },
+  "honesty": {
+    "evidence_ceiling": "cross_session DECODING / motor-state stabilization ONLY. A stabilized decoder is NOT a reconstructed mind; latent dims != neurons; decoding cursor velocity != memory, identity, or upload.",
+    "alignment_is_not_memory": "restoring a fixed MOTOR decoder across days is motor-state stabilization, not recovery of memory or individual identity."
+  },
+  "leakage_safeguards": {
+    "alignment_uses_new_day_neural_stats_only_no_labels": true,
+    "alignment_fit_on_calibration_window_only": true,
+    "eval_on_held_out_new_day_time_no_overlap_with_calib": true,
+    "calib_eval_gap_bins": 3,
+    "small_calibration_variant_labels_stated_n_bins": 600,
+    "genuine_different_calendar_day_sessions": true,
+    "never_split_one_recording_into_fake_sessions": true,
+    "single_subject_monkey_indy_N_not_inflated": true,
+    "full_retrain_decoder_never_sees_eval_window": true,
+    "frozen_decoder_uses_no_new_day_data": true
+  },
+  "baselines": {
+    "floor_frozen": "day-0 decoder as-is (NL03 failure).",
+    "ceiling_full_retrain": "decoder retrained on the new day.",
+    "chance_control": "predict calibration-window mean velocity (R2 ~ 0).",
+    "naive_perchannel_z_control": "NL03-style per-channel standardization transfer (distribution match WITHOUT subspace rotation)."
+  },
+  "runtime_s": 17.99
+}

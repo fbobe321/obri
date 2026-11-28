@@ -14,7 +14,7 @@ WHAT IS REUSED READ-ONLY (never edited here):
     compartment (build_compartment, FixedWeightMBCompartment, make_odor_pn) + its PL01
     operating point (pn_kc_scale=2.0, k_apl=0.02, LIF). The KC sparse code for each odor comes
     from this spiking circuit through the REAL PN->KC wiring.
-  * obri/circuits/plastic_synapse.py -- the PL02 LOCAL plasticity rules. We use the
+  * projectv/circuits/plastic_synapse.py -- the PL02 LOCAL plasticity rules. We use the
     magnitude-dependent BIDIRECTIONAL three-factor rule (e) as the learning mechanism, and the
     unidirectional ThreeFactor rule (d, FLY16-style) + the Fixed rule (a) as contrasts.
   * experiments/EXP-FLY21/torch_adex.py -- make_pn_drive (Poisson PN raster).
@@ -57,7 +57,7 @@ import torch_adex as ta  # noqa: E402  (read-only reuse: Poisson PN raster)
 from baseline import (  # noqa: E402  (read-only reuse: PL01 fixed-weight compartment)
     build_compartment, CompartmentCircuit, FixedWeightMBCompartment, SimConfig, make_odor_pn,
 )
-from obri.circuits.plastic_synapse import (  # noqa: E402  (read-only reuse: PL02 rules)
+from projectv.circuits.plastic_synapse import (  # noqa: E402  (read-only reuse: PL02 rules)
     PlasticityParams, baseline_gain_weights, make_rule,
 )
 

@@ -32,7 +32,7 @@ PPR direction is the genuine, non-circular prediction.
 
 ## 2. Model (observation kept separate from plasticity, §4.4)
 
-- **Plasticity rule — reused READ-ONLY** from `obri/circuits/plastic_synapse.py` (PL02),
+- **Plasticity rule — reused READ-ONLY** from `projectv/circuits/plastic_synapse.py` (PL02),
   not edited. A single KC→MBON synapse is driven through the rule to produce a per-synapse
   **gain `g`** (g = 1 naive). The candidate is the **magnitude-dependent / receptor-aware
   three-factor** rule; the receptor sign hook (`set_receptor_mod`, the module's documented
@@ -145,4 +145,4 @@ fidelity**; **not** a raw-trace validation.
 Release model: `experiments/EXP-PL03/synapse_ppr.py` · runner:
 `experiments/EXP-PL03/run_pl03.py` · results: `experiments/EXP-PL03/results_pl03.json` ·
 tests: `tests/test_pl03.py`. Plasticity rules reused **read-only** from
-`obri/circuits/plastic_synapse.py`.
+`projectv/circuits/plastic_synapse.py`.

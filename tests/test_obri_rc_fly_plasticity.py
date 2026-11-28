@@ -23,7 +23,7 @@ from obri_rc.tasks_fly_plasticity import (
     UnidirectionalRuleCandidate, make_synthetic_compartment, make_synthetic_plastic_inputs,
     packaged_tasks, pending_tasks,
 )
-from obri.circuits.mushroom_body import CACHE
+from projectv.circuits.mushroom_body import CACHE
 
 HAS_CONNECTOME = os.path.exists(CACHE)
 

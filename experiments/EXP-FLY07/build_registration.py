@@ -2,7 +2,7 @@
 
 Establishes a REGIONAL correspondence (grade R2) between:
   * the FlyWire connectome (Shiu model, 127,400 neurons) -- each neuron placed by its soma
-    coordinate (via the public FlyWire 783 annotation table; obri.living.fly_atlas), and
+    coordinate (via the public FlyWire 783 annotation table; projectv.living.fly_atlas), and
   * the DANDI 000727 whole-brain GCaMP6f functional volume -- each voxel placed by its physical
     coordinate (field_of_view / grid_spacing),
 both normalized to the SAME canonical anatomical axes (ML, DV, AP) and binned into one shared
@@ -34,7 +34,7 @@ sys.path.insert(0, ROOT)
 RES = os.path.join(ROOT, "results", "fly")
 os.makedirs(RES, exist_ok=True)
 
-from obri.living import fly_atlas as fa   # noqa: E402
+from projectv.living import fly_atlas as fa   # noqa: E402
 
 SUGAR_SPIKES = os.path.join(RES, "sugarR_bounded_n2.parquet")
 # DANDI 000727 functional-volume geometry (from EXP-FLY05/06 metadata; no streaming needed here)

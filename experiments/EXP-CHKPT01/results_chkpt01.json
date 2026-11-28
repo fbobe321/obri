@@ -1,0 +1,1589 @@
+{
+  "experiment": "EXP-CHKPT01",
+  "title": "Checkpoint->reconstruct loop + minimality frontier on a trained MB compartment",
+  "project": "OBRI Biological Checkpoint Project (C1 round-trip + C2 minimality)",
+  "evidence_class": "synthetic_validation / in-silico checkpoint-sufficiency",
+  "e3_biological": "not_evaluable (synthetic engineering-feasibility; biological validity data-blocked)",
+  "biological_validity_gap": "This measures whether a SERIALIZED checkpoint can round-trip a MODELLED circuit's learned behaviour and the MINIMUM checkpoint that still does. It does NOT establish that the NPU/SPU variables capture a REAL neuron/circuit (that requires independent biological identifiability measurements, which are data-blocked). NO mind-uploading / captured-a-mind / biological-reconstruction claim is made.",
+  "no_external_data": true,
+  "no_human_to_fly_transfer": true,
+  "frozen_reused_readonly": [
+    "experiments/EXP-PL01/baseline.py",
+    "experiments/EXP-PL04/run_pl04.py",
+    "experiments/EXP-PL18/generic_mb.py",
+    "projectv/circuits/plastic_synapse.py"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_trials": 12,
+  "rules": [
+    "three_factor",
+    "magnitude_dependent"
+  ],
+  "circuit_counts": {
+    "PN": 263,
+    "KC": 4032,
+    "MBON": 2,
+    "DAN": 2,
+    "edges_PN_KC": 16083,
+    "edges_KC_MBON": 4214,
+    "edges_DAN_MBON": 4
+  },
+  "c1_roundtrip": {
+    "all_rules_all_seeds_bit_exact": true,
+    "per_rule": {
+      "three_factor": [
+        {
+          "rule": "three_factor",
+          "seed": 0,
+          "checkpoint_bytes_on_disk": 9085829,
+          "learned_behaviour": {
+            "csplus_pct": -70.349318,
+            "csminus_pct": -6.106514,
+            "novel_pct": -43.400323,
+            "discrimination": 0.03647,
+            "specificity": 11.520373,
+            "generalization_frac": 0.616926
+          },
+          "csplus_novel_kc_jaccard": 0.437,
+          "bit_exact": {
+            "rate_readout_csplus_csminus_novel": true,
+            "retention_curve": true,
+            "spiking_readout_through_circuit": true,
+            "novel_odor_kc_code": true,
+            "learned_gain_and_w0": true,
+            "connectivity": true,
+            "max_abs_rate_diff": 0.0,
+            "all_exact": true
+          },
+          "sizes": {
+            "connectivity_bits": {
+              "KC_MBON_identity": 54782,
+              "KC_MBON_values": 269696,
+              "PN_KC_identity": 337743,
+              "PN_KC_values": 1029312,
+              "n_edges_KC_MBON": 4214,
+              "n_edges_PN_KC": 16083,
+              "total": 1691533
+            },
+            "npu_state_bits": 1032768,
+            "spu_bits": {
+              "gain_dense": 516096,
+              "rule_params": 896,
+              "traces": 1548416,
+              "n_gain": 8064
+            },
+            "total_bits": 4789709
+          }
+        },
+        {
+          "rule": "three_factor",
+          "seed": 1,
+          "checkpoint_bytes_on_disk": 9086597,
+          "learned_behaviour": {
+            "csplus_pct": -70.539961,
+            "csminus_pct": -15.89585,
+            "novel_pct": -28.136836,
+            "discrimination": 0.061624,
+            "specificity": 4.437634,
+            "generalization_frac": 0.398878
+          },
+          "csplus_novel_kc_jaccard": 0.278,
+          "bit_exact": {
+            "rate_readout_csplus_csminus_novel": true,
+            "retention_curve": true,
+            "spiking_readout_through_circuit": true,
+            "novel_odor_kc_code": true,
+            "learned_gain_and_w0": true,
+            "connectivity": true,
+            "max_abs_rate_diff": 0.0,
+            "all_exact": true
+          },
+          "sizes": {
+            "connectivity_bits": {
+              "KC_MBON_identity": 54782,
+              "KC_MBON_values": 269696,
+              "PN_KC_identity": 337743,
+              "PN_KC_values": 1029312,
+              "n_edges_KC_MBON": 4214,
+              "n_edges_PN_KC": 16083,
+              "total": 1691533
+            },
+            "npu_state_bits": 1032768,
+            "spu_bits": {
+              "gain_dense": 516096,
+              "rule_params": 896,
+              "traces": 1548416,
+              "n_gain": 8064
+            },
+            "total_bits": 4789709
+          }
+        },
+        {
+          "rule": "three_factor",
+          "seed": 2,
+          "checkpoint_bytes_on_disk": 9086085,
+          "learned_behaviour": {
+            "csplus_pct": -70.480413,
+            "csminus_pct": -5.386762,
+            "novel_pct": -38.086476,
+            "discrimination": 0.046122,
+            "specificity": 13.084003,
+            "generalization_frac": 0.540384
+          },
+          "csplus_novel_kc_jaccard": 0.382,
+          "bit_exact": {
+            "rate_readout_csplus_csminus_novel": true,
+            "retention_curve": true,
+            "spiking_readout_through_circuit": true,
+            "novel_odor_kc_code": true,
+            "learned_gain_and_w0": true,
+            "connectivity": true,
+            "max_abs_rate_diff": 0.0,
+            "all_exact": true
+          },
+          "sizes": {
+            "connectivity_bits": {
+              "KC_MBON_identity": 54782,
+              "KC_MBON_values": 269696,
+              "PN_KC_identity": 337743,
+              "PN_KC_values": 1029312,
+              "n_edges_KC_MBON": 4214,
+              "n_edges_PN_KC": 16083,
+              "total": 1691533
+            },
+            "npu_state_bits": 1032768,
+            "spu_bits": {
+              "gain_dense": 516096,
+              "rule_params": 896,
+              "traces": 1548416,
+              "n_gain": 8064
+            },
+            "total_bits": 4789709
+          }
+        },
+        {
+          "rule": "three_factor",
+          "seed": 3,
+          "checkpoint_bytes_on_disk": 9086405,
+          "learned_behaviour": {
+            "csplus_pct": -70.436966,
+            "csminus_pct": -11.527536,
+            "novel_pct": -36.500047,
+            "discrimination": 0.043528,
+            "specificity": 6.110323,
+            "generalization_frac": 0.518194
+          },
+          "csplus_novel_kc_jaccard": 0.323,
+          "bit_exact": {
+            "rate_readout_csplus_csminus_novel": true,
+            "retention_curve": true,
+            "spiking_readout_through_circuit": true,
+            "novel_odor_kc_code": true,
+            "learned_gain_and_w0": true,
+            "connectivity": true,
+            "max_abs_rate_diff": 0.0,
+            "all_exact": true
+          },
+          "sizes": {
+            "connectivity_bits": {
+              "KC_MBON_identity": 54782,
+              "KC_MBON_values": 269696,
+              "PN_KC_identity": 337743,
+              "PN_KC_values": 1029312,
+              "n_edges_KC_MBON": 4214,
+              "n_edges_PN_KC": 16083,
+              "total": 1691533
+            },
+            "npu_state_bits": 1032768,
+            "spu_bits": {
+              "gain_dense": 516096,
+              "rule_params": 896,
+              "traces": 1548416,
+              "n_gain": 8064
+            },
+            "total_bits": 4789709
+          }
+        },
+        {
+          "rule": "three_factor",
+          "seed": 4,
+          "checkpoint_bytes_on_disk": 9086149,
+          "learned_behaviour": {
+            "csplus_pct": -70.438785,
+            "csminus_pct": -13.822332,
+            "novel_pct": -28.838204,
+            "discrimination": 0.051824,
+            "specificity": 5.096013,
+            "generalization_frac": 0.409408
+          },
+          "csplus_novel_kc_jaccard": 0.233,
+          "bit_exact": {
+            "rate_readout_csplus_csminus_novel": true,
+            "retention_curve": true,
+            "spiking_readout_through_circuit": true,
+            "novel_odor_kc_code": true,
+            "learned_gain_and_w0": true,
+            "connectivity": true,
+            "max_abs_rate_diff": 0.0,
+            "all_exact": true
+          },
+          "sizes": {
+            "connectivity_bits": {
+              "KC_MBON_identity": 54782,
+              "KC_MBON_values": 269696,
+              "PN_KC_identity": 337743,
+              "PN_KC_values": 1029312,
+              "n_edges_KC_MBON": 4214,
+              "n_edges_PN_KC": 16083,
+              "total": 1691533
+            },
+            "npu_state_bits": 1032768,
+            "spu_bits": {
+              "gain_dense": 516096,
+              "rule_params": 896,
+              "traces": 1548416,
+              "n_gain": 8064
+            },
+            "total_bits": 4789709
+          }
+        }
+      ],
+      "magnitude_dependent": [
+        {
+          "rule": "magnitude_dependent",
+          "seed": 0,
+          "checkpoint_bytes_on_disk": 9086277,
+          "learned_behaviour": {
+            "csplus_pct": -8.158166,
+            "csminus_pct": -0.624537,
+            "novel_pct": -6.088852,
+            "discrimination": -0.006569,
+            "specificity": 13.062742,
+            "generalization_frac": 0.746351
+          },
+          "csplus_novel_kc_jaccard": 0.437,
+          "bit_exact": {
+            "rate_readout_csplus_csminus_novel": true,
+            "retention_curve": true,
+            "spiking_readout_through_circuit": true,
+            "novel_odor_kc_code": true,
+            "learned_gain_and_w0": true,
+            "connectivity": true,
+            "max_abs_rate_diff": 0.0,
+            "all_exact": true
+          },
+          "sizes": {
+            "connectivity_bits": {
+              "KC_MBON_identity": 54782,
+              "KC_MBON_values": 269696,
+              "PN_KC_identity": 337743,
+              "PN_KC_values": 1029312,
+              "n_edges_KC_MBON": 4214,
+              "n_edges_PN_KC": 16083,
+              "total": 1691533
+            },
+            "npu_state_bits": 1032768,
+            "spu_bits": {
+              "gain_dense": 516096,
+              "rule_params": 896,
+              "traces": 1548416,
+              "n_gain": 8064
+            },
+            "total_bits": 4789709
+          }
+        },
+        {
+          "rule": "magnitude_dependent",
+          "seed": 1,
+          "checkpoint_bytes_on_disk": 9087173,
+          "learned_behaviour": {
+            "csplus_pct": -2.798922,
+            "csminus_pct": -2.081807,
+            "novel_pct": 1.469885,
+            "discrimination": 0.022642,
+            "specificity": 1.344467,
+            "generalization_frac": -0.525161
+          },
+          "csplus_novel_kc_jaccard": 0.278,
+          "bit_exact": {
+            "rate_readout_csplus_csminus_novel": true,
+            "retention_curve": true,
+            "spiking_readout_through_circuit": true,
+            "novel_odor_kc_code": true,
+            "learned_gain_and_w0": true,
+            "connectivity": true,
+            "max_abs_rate_diff": 0.0,
+            "all_exact": true
+          },
+          "sizes": {
+            "connectivity_bits": {
+              "KC_MBON_identity": 54782,
+              "KC_MBON_values": 269696,
+              "PN_KC_identity": 337743,
+              "PN_KC_values": 1029312,
+              "n_edges_KC_MBON": 4214,
+              "n_edges_PN_KC": 16083,
+              "total": 1691533
+            },
+            "npu_state_bits": 1032768,
+            "spu_bits": {
+              "gain_dense": 516096,
+              "rule_params": 896,
+              "traces": 1548416,
+              "n_gain": 8064
+            },
+            "total_bits": 4789709
+          }
+        },
+        {
+          "rule": "magnitude_dependent",
+          "seed": 2,
+          "checkpoint_bytes_on_disk": 9086533,
+          "learned_behaviour": {
+            "csplus_pct": -10.931001,
+            "csminus_pct": -2.383098,
+            "novel_pct": -6.689968,
+            "discrimination": 0.00177,
+            "specificity": 4.586887,
+            "generalization_frac": 0.612018
+          },
+          "csplus_novel_kc_jaccard": 0.382,
+          "bit_exact": {
+            "rate_readout_csplus_csminus_novel": true,
+            "retention_curve": true,
+            "spiking_readout_through_circuit": true,
+            "novel_odor_kc_code": true,
+            "learned_gain_and_w0": true,
+            "connectivity": true,
+            "max_abs_rate_diff": 0.0,
+            "all_exact": true
+          },
+          "sizes": {
+            "connectivity_bits": {
+              "KC_MBON_identity": 54782,
+              "KC_MBON_values": 269696,
+              "PN_KC_identity": 337743,
+              "PN_KC_values": 1029312,
+              "n_edges_KC_MBON": 4214,
+              "n_edges_PN_KC": 16083,
+              "total": 1691533
+            },
+            "npu_state_bits": 1032768,
+            "spu_bits": {
+              "gain_dense": 516096,
+              "rule_params": 896,
+              "traces": 1548416,
+              "n_gain": 8064
+            },
+            "total_bits": 4789709
+          }
+        },
+        {
+          "rule": "magnitude_dependent",
+          "seed": 3,
+          "checkpoint_bytes_on_disk": 9086917,
+          "learned_behaviour": {
+            "csplus_pct": -4.298939,
+            "csminus_pct": -1.87735,
+            "novel_pct": -4.698901,
+            "discrimination": -0.00708,
+            "specificity": 2.289898,
+            "generalization_frac": 1.093037
+          },
+          "csplus_novel_kc_jaccard": 0.323,
+          "bit_exact": {
+            "rate_readout_csplus_csminus_novel": true,
+            "retention_curve": true,
+            "spiking_readout_through_circuit": true,
+            "novel_odor_kc_code": true,
+            "learned_gain_and_w0": true,
+            "connectivity": true,
+            "max_abs_rate_diff": 0.0,
+            "all_exact": true
+          },
+          "sizes": {
+            "connectivity_bits": {
+              "KC_MBON_identity": 54782,
+              "KC_MBON_values": 269696,
+              "PN_KC_identity": 337743,
+              "PN_KC_values": 1029312,
+              "n_edges_KC_MBON": 4214,
+              "n_edges_PN_KC": 16083,
+              "total": 1691533
+            },
+            "npu_state_bits": 1032768,
+            "spu_bits": {
+              "gain_dense": 516096,
+              "rule_params": 896,
+              "traces": 1548416,
+              "n_gain": 8064
+            },
+            "total_bits": 4789709
+          }
+        },
+        {
+          "rule": "magnitude_dependent",
+          "seed": 4,
+          "checkpoint_bytes_on_disk": 9086533,
+          "learned_behaviour": {
+            "csplus_pct": -9.543341,
+            "csminus_pct": -2.137878,
+            "novel_pct": -4.917808,
+            "discrimination": 0.017445,
+            "specificity": 4.46393,
+            "generalization_frac": 0.515313
+          },
+          "csplus_novel_kc_jaccard": 0.233,
+          "bit_exact": {
+            "rate_readout_csplus_csminus_novel": true,
+            "retention_curve": true,
+            "spiking_readout_through_circuit": true,
+            "novel_odor_kc_code": true,
+            "learned_gain_and_w0": true,
+            "connectivity": true,
+            "max_abs_rate_diff": 0.0,
+            "all_exact": true
+          },
+          "sizes": {
+            "connectivity_bits": {
+              "KC_MBON_identity": 54782,
+              "KC_MBON_values": 269696,
+              "PN_KC_identity": 337743,
+              "PN_KC_values": 1029312,
+              "n_edges_KC_MBON": 4214,
+              "n_edges_PN_KC": 16083,
+              "total": 1691533
+            },
+            "npu_state_bits": 1032768,
+            "spu_bits": {
+              "gain_dense": 516096,
+              "rule_params": 896,
+              "traces": 1548416,
+              "n_gain": 8064
+            },
+            "total_bits": 4789709
+          }
+        }
+      ]
+    }
+  },
+  "c2_minimality_frontier": {
+    "three_factor": {
+      "state_ablation": {
+        "per_seed": [
+          {
+            "behaviour_unchanged_by_dropping_state": true,
+            "spiking_kc_code_invariant_to_random_init_state": true,
+            "discrimination_ref": 0.03647,
+            "verdict": "DISCARDABLE (behaviour invariant to NPU dynamic state under the read protocol)"
+          },
+          {
+            "behaviour_unchanged_by_dropping_state": true,
+            "spiking_kc_code_invariant_to_random_init_state": true,
+            "discrimination_ref": 0.061624,
+            "verdict": "DISCARDABLE (behaviour invariant to NPU dynamic state under the read protocol)"
+          },
+          {
+            "behaviour_unchanged_by_dropping_state": true,
+            "spiking_kc_code_invariant_to_random_init_state": true,
+            "discrimination_ref": 0.046122,
+            "verdict": "DISCARDABLE (behaviour invariant to NPU dynamic state under the read protocol)"
+          },
+          {
+            "behaviour_unchanged_by_dropping_state": true,
+            "spiking_kc_code_invariant_to_random_init_state": true,
+            "discrimination_ref": 0.043528,
+            "verdict": "DISCARDABLE (behaviour invariant to NPU dynamic state under the read protocol)"
+          },
+          {
+            "behaviour_unchanged_by_dropping_state": true,
+            "spiking_kc_code_invariant_to_random_init_state": true,
+            "discrimination_ref": 0.051824,
+            "verdict": "DISCARDABLE (behaviour invariant to NPU dynamic state under the read protocol)"
+          }
+        ],
+        "verdict": "DISCARDABLE",
+        "all_spiking_kc_invariant": true
+      },
+      "quantization": {
+        "per_bit": {
+          "8bit": {
+            "disc_mean": 0.048299,
+            "gen_mean": 0.493978,
+            "disc_vs_fullprec": {
+              "A_mean": 0.048299,
+              "B_mean": 0.047914,
+              "mean_diff_A_minus_B": 0.000386,
+              "ci95": [
+                0.000343,
+                0.000428
+              ],
+              "direction": "A>B (CI excludes 0)"
+            },
+            "disc_vs_shuffle_baseline": {
+              "A_mean": 0.048299,
+              "B_mean": 0.001049,
+              "mean_diff_A_minus_B": 0.04725,
+              "ci95": [
+                0.042549,
+                0.051951
+              ],
+              "direction": "A>B (CI excludes 0)"
+            },
+            "beats_random_baseline": true
+          },
+          "4bit": {
+            "disc_mean": 0.0543,
+            "gen_mean": 0.450981,
+            "disc_vs_fullprec": {
+              "A_mean": 0.0543,
+              "B_mean": 0.047914,
+              "mean_diff_A_minus_B": 0.006386,
+              "ci95": [
+                0.006081,
+                0.006692
+              ],
+              "direction": "A>B (CI excludes 0)"
+            },
+            "disc_vs_shuffle_baseline": {
+              "A_mean": 0.0543,
+              "B_mean": 0.001049,
+              "mean_diff_A_minus_B": 0.053251,
+              "ci95": [
+                0.048511,
+                0.057991
+              ],
+              "direction": "A>B (CI excludes 0)"
+            },
+            "beats_random_baseline": true
+          },
+          "3bit": {
+            "disc_mean": 0.058179,
+            "gen_mean": 0.396079,
+            "disc_vs_fullprec": {
+              "A_mean": 0.058179,
+              "B_mean": 0.047914,
+              "mean_diff_A_minus_B": 0.010265,
+              "ci95": [
+                0.009418,
+                0.011112
+              ],
+              "direction": "A>B (CI excludes 0)"
+            },
+            "disc_vs_shuffle_baseline": {
+              "A_mean": 0.058179,
+              "B_mean": 0.001049,
+              "mean_diff_A_minus_B": 0.057129,
+              "ci95": [
+                0.052728,
+                0.061531
+              ],
+              "direction": "A>B (CI excludes 0)"
+            },
+            "beats_random_baseline": true
+          },
+          "2bit": {
+            "disc_mean": 0.089773,
+            "gen_mean": 0.328976,
+            "disc_vs_fullprec": {
+              "A_mean": 0.089773,
+              "B_mean": 0.047914,
+              "mean_diff_A_minus_B": 0.04186,
+              "ci95": [
+                0.039853,
+                0.043866
+              ],
+              "direction": "A>B (CI excludes 0)"
+            },
+            "disc_vs_shuffle_baseline": {
+              "A_mean": 0.089773,
+              "B_mean": 0.001049,
+              "mean_diff_A_minus_B": 0.088724,
+              "ci95": [
+                0.082516,
+                0.094932
+              ],
+              "direction": "A>B (CI excludes 0)"
+            },
+            "beats_random_baseline": true
+          },
+          "1bit": {
+            "disc_mean": 0.0,
+            "gen_mean": 1.0,
+            "disc_vs_fullprec": {
+              "A_mean": 0.0,
+              "B_mean": 0.047914,
+              "mean_diff_A_minus_B": -0.047914,
+              "ci95": [
+                -0.056191,
+                -0.039637
+              ],
+              "direction": "B>A (CI excludes 0)"
+            },
+            "disc_vs_shuffle_baseline": {
+              "A_mean": 0.0,
+              "B_mean": 0.001049,
+              "mean_diff_A_minus_B": -0.001049,
+              "ci95": [
+                -0.013005,
+                0.010906
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "beats_random_baseline": false
+          },
+          "sign_only": {
+            "disc_mean": 0.047896,
+            "gen_mean": 0.496732,
+            "disc_vs_fullprec": {
+              "A_mean": 0.047896,
+              "B_mean": 0.047914,
+              "mean_diff_A_minus_B": -1.8e-05,
+              "ci95": [
+                -5.9e-05,
+                2.4e-05
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "disc_vs_shuffle_baseline": {
+              "A_mean": 0.047896,
+              "B_mean": 0.001049,
+              "mean_diff_A_minus_B": 0.046847,
+              "ci95": [
+                0.042138,
+                0.051556
+              ],
+              "direction": "A>B (CI excludes 0)"
+            },
+            "beats_random_baseline": true
+          }
+        },
+        "min_bits_beating_baseline": 2,
+        "ref_disc_mean": 0.047914,
+        "ref_gen_mean": 0.496758,
+        "shuffle_baseline_disc_mean": 0.001049
+      },
+      "weight_deltas": {
+        "all_bit_exact": true,
+        "all_numerically_lossless": true,
+        "max_reconstruction_error": 0.0,
+        "example": {
+          "bit_exact": true,
+          "numerically_lossless": true,
+          "max_abs_reconstruction_error": 0.0,
+          "n_total_synapses": 8064,
+          "n_changed_synapses": 560,
+          "sparsity_frac_changed": 0.06944,
+          "dense_gain_bits": 516096,
+          "sparse_delta_bits": 43120
+        },
+        "mean_n_changed": 571.6,
+        "mean_sparsity_frac": 0.07088
+      },
+      "axis_c": {
+        "metrics": {
+          "csplus_pct": {
+            "real_mean": -70.4491,
+            "competent_mean": -70.4181,
+            "global_mean": -70.4099,
+            "scramble_mean": -70.4122,
+            "competent_naive_mean": 0.0,
+            "real_vs_competent": {
+              "A_mean": -70.449089,
+              "B_mean": -70.418127,
+              "mean_diff_A_minus_B": -0.030962,
+              "ci95": [
+                -0.090526,
+                0.028602
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "competent_vs_competent_naive": {
+              "A_mean": -70.418127,
+              "B_mean": 0.0,
+              "mean_diff_A_minus_B": -70.418127,
+              "ci95": [
+                -70.424884,
+                -70.41137
+              ],
+              "direction": "B>A (CI excludes 0)"
+            }
+          },
+          "specificity": {
+            "real_mean": 8.0497,
+            "competent_mean": 7.9544,
+            "global_mean": 9.5221,
+            "scramble_mean": 9.4233,
+            "competent_naive_mean": 0.0,
+            "real_vs_competent": {
+              "A_mean": 8.049669,
+              "B_mean": 7.954393,
+              "mean_diff_A_minus_B": 0.095276,
+              "ci95": [
+                -0.377538,
+                0.56809
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "competent_vs_competent_naive": {
+              "A_mean": 7.954393,
+              "B_mean": 0.0,
+              "mean_diff_A_minus_B": 7.954393,
+              "ci95": [
+                4.492406,
+                11.41638
+              ],
+              "direction": "A>B (CI excludes 0)"
+            }
+          },
+          "generalization_frac": {
+            "real_mean": 0.4968,
+            "competent_mean": 0.5081,
+            "global_mean": 0.4886,
+            "scramble_mean": 0.4905,
+            "competent_naive_mean": 0.0,
+            "real_vs_competent": {
+              "A_mean": 0.496758,
+              "B_mean": 0.508119,
+              "mean_diff_A_minus_B": -0.011361,
+              "ci95": [
+                -0.033108,
+                0.010387
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "competent_vs_competent_naive": {
+              "A_mean": 0.508119,
+              "B_mean": 0.0,
+              "mean_diff_A_minus_B": 0.508119,
+              "ci95": [
+                0.414333,
+                0.601905
+              ],
+              "direction": "A>B (CI excludes 0)"
+            }
+          },
+          "discrimination": {
+            "real_mean": 0.0479,
+            "competent_mean": 0.0423,
+            "global_mean": 0.0448,
+            "scramble_mean": 0.0428,
+            "competent_naive_mean": -0.0003,
+            "real_vs_competent": {
+              "A_mean": 0.047914,
+              "B_mean": 0.042278,
+              "mean_diff_A_minus_B": 0.005636,
+              "ci95": [
+                0.000963,
+                0.010309
+              ],
+              "direction": "A>B (CI excludes 0)"
+            },
+            "competent_vs_competent_naive": {
+              "A_mean": 0.042278,
+              "B_mean": -0.000305,
+              "mean_diff_A_minus_B": 0.042583,
+              "ci95": [
+                0.038108,
+                0.047057
+              ],
+              "direction": "A>B (CI excludes 0)"
+            }
+          }
+        },
+        "wrong_sign_acq_of_n": {
+          "real": 0,
+          "competent": 0,
+          "global": 0,
+          "scramble": 0,
+          "n_seeds": 5
+        },
+        "per_seed": [
+          {
+            "real": {
+              "csplus_pct": -70.34931825226322,
+              "csminus_pct": -6.1065141694619856,
+              "novel_pct": -43.40032336824839,
+              "discrimination": 0.036469522617303345,
+              "specificity": 11.52037255437024,
+              "generalization_frac": 0.6169259979552417
+            },
+            "competent": {
+              "csplus_pct": -70.42075055008013,
+              "csminus_pct": -6.562808564907565,
+              "novel_pct": -45.60277957262252,
+              "discrimination": 0.029258499945226918,
+              "specificity": 10.73027650324914,
+              "generalization_frac": 0.6475758809215166
+            },
+            "global": {
+              "csplus_pct": -70.4226809938707,
+              "csminus_pct": -4.002439690126539,
+              "novel_pct": -41.97066668216234,
+              "discrimination": 0.03321849485852207,
+              "specificity": 17.594938694516422,
+              "generalization_frac": 0.5959822331361582
+            },
+            "scramble": {
+              "csplus_pct": -70.38246410662003,
+              "csminus_pct": -6.1857907461921915,
+              "novel_pct": -42.01023934115552,
+              "discrimination": 0.03140367771861665,
+              "specificity": 11.378086809445909,
+              "generalization_frac": 0.5968850320090473
+            },
+            "competent_naive": {
+              "csplus_pct": 0.0,
+              "csminus_pct": 0.0,
+              "novel_pct": 0.0,
+              "discrimination": -0.01947042160114791,
+              "specificity": 0.0,
+              "generalization_frac": 0.0
+            }
+          },
+          {
+            "real": {
+              "csplus_pct": -70.53996091941715,
+              "csminus_pct": -15.89584985008568,
+              "novel_pct": -28.136835824237526,
+              "discrimination": 0.06162432847208543,
+              "specificity": 4.437633821421589,
+              "generalization_frac": 0.3988779616192338
+            },
+            "competent": {
+              "csplus_pct": -70.42737161506727,
+              "csminus_pct": -17.446580370705544,
+              "novel_pct": -30.04205860666371,
+              "discrimination": 0.049715273689452597,
+              "specificity": 4.036743597575416,
+              "generalization_frac": 0.4265679368365991
+            },
+            "global": {
+              "csplus_pct": -70.39443887866956,
+              "csminus_pct": -12.029581246710936,
+              "novel_pct": -27.85887145780359,
+              "discrimination": 0.05813987075974754,
+              "specificity": 5.851777998678437,
+              "generalization_frac": 0.3957538677994235
+            },
+            "scramble": {
+              "csplus_pct": -70.41417142815244,
+              "csminus_pct": -14.791257258239378,
+              "novel_pct": -28.390401783047842,
+              "discrimination": 0.05336251136012512,
+              "specificity": 4.760526451135054,
+              "generalization_frac": 0.4031915906589368
+            },
+            "competent_naive": {
+              "csplus_pct": 0.0,
+              "csminus_pct": 0.0,
+              "novel_pct": 0.0,
+              "discrimination": 0.011037141476501186,
+              "specificity": 0.0,
+              "generalization_frac": 0.0
+            }
+          },
+          {
+            "real": {
+              "csplus_pct": -70.48041343660954,
+              "csminus_pct": -5.386762047394959,
+              "novel_pct": -38.0864764974503,
+              "discrimination": 0.04612234344570841,
+              "specificity": 13.084003489185102,
+              "generalization_frac": 0.5403838405645205
+            },
+            "competent": {
+              "csplus_pct": -70.41536793085214,
+              "csminus_pct": -5.282656942261099,
+              "novel_pct": -39.591625590667014,
+              "discrimination": 0.04665529388584821,
+              "specificity": 13.329536384276963,
+              "generalization_frac": 0.5622583074414377
+            },
+            "global": {
+              "csplus_pct": -70.41801203130922,
+              "csminus_pct": -5.231958008192197,
+              "novel_pct": -38.763326599383966,
+              "discrimination": 0.046518433267034864,
+              "specificity": 13.459208179345003,
+              "generalization_frac": 0.5504745942295138
+            },
+            "scramble": {
+              "csplus_pct": -70.42605032539078,
+              "csminus_pct": -3.455174581933203,
+              "novel_pct": -38.47967794569119,
+              "discrimination": 0.04452564306596212,
+              "specificity": 20.382776220124875,
+              "generalization_frac": 0.5463841542710806
+            },
+            "competent_naive": {
+              "csplus_pct": 0.0,
+              "csminus_pct": 0.0,
+              "novel_pct": 0.0,
+              "discrimination": 0.003849294743330414,
+              "specificity": 0.0,
+              "generalization_frac": 0.0
+            }
+          },
+          {
+            "real": {
+              "csplus_pct": -70.43696550388711,
+              "csminus_pct": -11.527535844350991,
+              "novel_pct": -36.50004698673712,
+              "discrimination": 0.043528365138362855,
+              "specificity": 6.110322834718753,
+              "generalization_frac": 0.518194483899549
+            },
+            "competent": {
+              "csplus_pct": -70.40663499583191,
+              "csminus_pct": -10.506550918916,
+              "novel_pct": -36.9284214533474,
+              "discrimination": 0.042757168928064616,
+              "specificity": 6.701212941572534,
+              "generalization_frac": 0.524502008305518
+            },
+            "global": {
+              "csplus_pct": -70.39378070244616,
+              "csminus_pct": -13.50117484907915,
+              "novel_pct": -37.96000539747948,
+              "discrimination": 0.03569189646878422,
+              "specificity": 5.213900381568163,
+              "generalization_frac": 0.5392522609054918
+            },
+            "scramble": {
+              "csplus_pct": -70.42558204143027,
+              "csminus_pct": -12.353823626740608,
+              "novel_pct": -37.50134655931639,
+              "discrimination": 0.04008457628922669,
+              "specificity": 5.700711307168825,
+              "generalization_frac": 0.5324960827054994
+            },
+            "competent_naive": {
+              "csplus_pct": 0.0,
+              "csminus_pct": 0.0,
+              "novel_pct": 0.0,
+              "discrimination": -0.0034975048799700675,
+              "specificity": 0.0,
+              "generalization_frac": 0.0
+            }
+          },
+          {
+            "real": {
+              "csplus_pct": -70.43878462223955,
+              "csminus_pct": -13.822331705971369,
+              "novel_pct": -28.838204328281478,
+              "discrimination": 0.051823822149326196,
+              "specificity": 5.09601318471567,
+              "generalization_frac": 0.4094080339821256
+            },
+            "competent": {
+              "csplus_pct": -70.42050843881754,
+              "csminus_pct": -14.157168196887751,
+              "novel_pct": -26.737895178897784,
+              "discrimination": 0.04300374195394624,
+              "specificity": 4.974194517892658,
+              "generalization_frac": 0.37968903905498064
+            },
+            "global": {
+              "csplus_pct": -70.42041828670446,
+              "csminus_pct": -12.825022686157897,
+              "novel_pct": -25.460639251737213,
+              "discrimination": 0.05039469815999512,
+              "specificity": 5.4908611083564525,
+              "generalization_frac": 0.3615519457450346
+            },
+            "scramble": {
+              "csplus_pct": -70.41257448805571,
+              "csminus_pct": -14.387054810449776,
+              "novel_pct": -26.299449755192345,
+              "discrimination": 0.04441769877983935,
+              "specificity": 4.894161828869843,
+              "generalization_frac": 0.37350501592089347
+            },
+            "competent_naive": {
+              "csplus_pct": 0.0,
+              "csminus_pct": 0.0,
+              "novel_pct": 0.0,
+              "discrimination": 0.006558641518130737,
+              "specificity": 0.0,
+              "generalization_frac": 0.0
+            }
+          }
+        ]
+      }
+    },
+    "magnitude_dependent": {
+      "state_ablation": {
+        "per_seed": [
+          {
+            "behaviour_unchanged_by_dropping_state": true,
+            "spiking_kc_code_invariant_to_random_init_state": true,
+            "discrimination_ref": -0.006569,
+            "verdict": "DISCARDABLE (behaviour invariant to NPU dynamic state under the read protocol)"
+          },
+          {
+            "behaviour_unchanged_by_dropping_state": true,
+            "spiking_kc_code_invariant_to_random_init_state": true,
+            "discrimination_ref": 0.022642,
+            "verdict": "DISCARDABLE (behaviour invariant to NPU dynamic state under the read protocol)"
+          },
+          {
+            "behaviour_unchanged_by_dropping_state": true,
+            "spiking_kc_code_invariant_to_random_init_state": true,
+            "discrimination_ref": 0.00177,
+            "verdict": "DISCARDABLE (behaviour invariant to NPU dynamic state under the read protocol)"
+          },
+          {
+            "behaviour_unchanged_by_dropping_state": true,
+            "spiking_kc_code_invariant_to_random_init_state": true,
+            "discrimination_ref": -0.00708,
+            "verdict": "DISCARDABLE (behaviour invariant to NPU dynamic state under the read protocol)"
+          },
+          {
+            "behaviour_unchanged_by_dropping_state": true,
+            "spiking_kc_code_invariant_to_random_init_state": true,
+            "discrimination_ref": 0.017445,
+            "verdict": "DISCARDABLE (behaviour invariant to NPU dynamic state under the read protocol)"
+          }
+        ],
+        "verdict": "DISCARDABLE",
+        "all_spiking_kc_invariant": true
+      },
+      "quantization": {
+        "per_bit": {
+          "8bit": {
+            "disc_mean": 0.005924,
+            "gen_mean": 0.452938,
+            "disc_vs_fullprec": {
+              "A_mean": 0.005924,
+              "B_mean": 0.005641,
+              "mean_diff_A_minus_B": 0.000282,
+              "ci95": [
+                0.000255,
+                0.00031
+              ],
+              "direction": "A>B (CI excludes 0)"
+            },
+            "disc_vs_shuffle_baseline": {
+              "A_mean": 0.005924,
+              "B_mean": 0.001701,
+              "mean_diff_A_minus_B": 0.004222,
+              "ci95": [
+                0.001484,
+                0.00696
+              ],
+              "direction": "A>B (CI excludes 0)"
+            },
+            "beats_random_baseline": true
+          },
+          "4bit": {
+            "disc_mean": 0.009889,
+            "gen_mean": -0.344716,
+            "disc_vs_fullprec": {
+              "A_mean": 0.009889,
+              "B_mean": 0.005641,
+              "mean_diff_A_minus_B": 0.004248,
+              "ci95": [
+                0.003921,
+                0.004575
+              ],
+              "direction": "A>B (CI excludes 0)"
+            },
+            "disc_vs_shuffle_baseline": {
+              "A_mean": 0.009889,
+              "B_mean": 0.001701,
+              "mean_diff_A_minus_B": 0.008188,
+              "ci95": [
+                0.005575,
+                0.010801
+              ],
+              "direction": "A>B (CI excludes 0)"
+            },
+            "beats_random_baseline": true
+          },
+          "3bit": {
+            "disc_mean": 0.015807,
+            "gen_mean": -0.636278,
+            "disc_vs_fullprec": {
+              "A_mean": 0.015807,
+              "B_mean": 0.005641,
+              "mean_diff_A_minus_B": 0.010165,
+              "ci95": [
+                0.009342,
+                0.010988
+              ],
+              "direction": "A>B (CI excludes 0)"
+            },
+            "disc_vs_shuffle_baseline": {
+              "A_mean": 0.015807,
+              "B_mean": 0.001701,
+              "mean_diff_A_minus_B": 0.014106,
+              "ci95": [
+                0.011713,
+                0.016498
+              ],
+              "direction": "A>B (CI excludes 0)"
+            },
+            "beats_random_baseline": true
+          },
+          "2bit": {
+            "disc_mean": 0.027196,
+            "gen_mean": -2.715387,
+            "disc_vs_fullprec": {
+              "A_mean": 0.027196,
+              "B_mean": 0.005641,
+              "mean_diff_A_minus_B": 0.021555,
+              "ci95": [
+                0.018313,
+                0.024797
+              ],
+              "direction": "A>B (CI excludes 0)"
+            },
+            "disc_vs_shuffle_baseline": {
+              "A_mean": 0.027196,
+              "B_mean": 0.001701,
+              "mean_diff_A_minus_B": 0.025495,
+              "ci95": [
+                0.023407,
+                0.027582
+              ],
+              "direction": "A>B (CI excludes 0)"
+            },
+            "beats_random_baseline": true
+          },
+          "1bit": {
+            "disc_mean": -0.060446,
+            "gen_mean": 9.792007,
+            "disc_vs_fullprec": {
+              "A_mean": -0.060446,
+              "B_mean": 0.005641,
+              "mean_diff_A_minus_B": -0.066088,
+              "ci95": [
+                -0.074814,
+                -0.057361
+              ],
+              "direction": "B>A (CI excludes 0)"
+            },
+            "disc_vs_shuffle_baseline": {
+              "A_mean": -0.060446,
+              "B_mean": 0.001701,
+              "mean_diff_A_minus_B": -0.062147,
+              "ci95": [
+                -0.073397,
+                -0.050898
+              ],
+              "direction": "B>A (CI excludes 0)"
+            },
+            "beats_random_baseline": false
+          },
+          "sign_only": {
+            "disc_mean": -0.002394,
+            "gen_mean": 0.156089,
+            "disc_vs_fullprec": {
+              "A_mean": -0.002394,
+              "B_mean": 0.005641,
+              "mean_diff_A_minus_B": -0.008036,
+              "ci95": [
+                -0.009028,
+                -0.007044
+              ],
+              "direction": "B>A (CI excludes 0)"
+            },
+            "disc_vs_shuffle_baseline": {
+              "A_mean": -0.002394,
+              "B_mean": 0.001701,
+              "mean_diff_A_minus_B": -0.004096,
+              "ci95": [
+                -0.007019,
+                -0.001172
+              ],
+              "direction": "B>A (CI excludes 0)"
+            },
+            "beats_random_baseline": false
+          }
+        },
+        "min_bits_beating_baseline": 2,
+        "ref_disc_mean": 0.005641,
+        "ref_gen_mean": 0.488312,
+        "shuffle_baseline_disc_mean": 0.001701
+      },
+      "weight_deltas": {
+        "all_bit_exact": false,
+        "all_numerically_lossless": true,
+        "max_reconstruction_error": 5.551115123125783e-17,
+        "example": {
+          "bit_exact": false,
+          "numerically_lossless": true,
+          "max_abs_reconstruction_error": 5.551115123125783e-17,
+          "n_total_synapses": 8064,
+          "n_changed_synapses": 560,
+          "sparsity_frac_changed": 0.06944,
+          "dense_gain_bits": 516096,
+          "sparse_delta_bits": 43120
+        },
+        "mean_n_changed": 571.6,
+        "mean_sparsity_frac": 0.07088
+      },
+      "axis_c": {
+        "metrics": {
+          "csplus_pct": {
+            "real_mean": -7.1461,
+            "competent_mean": 0.3707,
+            "global_mean": 1.1534,
+            "scramble_mean": -2.4575,
+            "competent_naive_mean": 0.0,
+            "real_vs_competent": {
+              "A_mean": -7.146074,
+              "B_mean": 0.370651,
+              "mean_diff_A_minus_B": -7.516724,
+              "ci95": [
+                -11.88958,
+                -3.143868
+              ],
+              "direction": "B>A (CI excludes 0)"
+            },
+            "competent_vs_competent_naive": {
+              "A_mean": 0.370651,
+              "B_mean": 0.0,
+              "mean_diff_A_minus_B": 0.370651,
+              "ci95": [
+                -1.709367,
+                2.450668
+              ],
+              "direction": "TIE (CI includes 0)"
+            }
+          },
+          "specificity": {
+            "real_mean": 5.1496,
+            "competent_mean": 5.8184,
+            "global_mean": 4.9202,
+            "scramble_mean": 693.7485,
+            "competent_naive_mean": 0.0,
+            "real_vs_competent": {
+              "A_mean": 5.149585,
+              "B_mean": 5.818449,
+              "mean_diff_A_minus_B": -0.668864,
+              "ci95": [
+                -7.017532,
+                5.679803
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "competent_vs_competent_naive": {
+              "A_mean": 5.818449,
+              "B_mean": 0.0,
+              "mean_diff_A_minus_B": 5.818449,
+              "ci95": [
+                1.526965,
+                10.109933
+              ],
+              "direction": "A>B (CI excludes 0)"
+            }
+          },
+          "generalization_frac": {
+            "real_mean": 0.4883,
+            "competent_mean": 0.436,
+            "global_mean": 0.2547,
+            "scramble_mean": -0.1978,
+            "competent_naive_mean": 0.0,
+            "real_vs_competent": {
+              "A_mean": 0.488312,
+              "B_mean": 0.436,
+              "mean_diff_A_minus_B": 0.052311,
+              "ci95": [
+                -0.915919,
+                1.020541
+              ],
+              "direction": "TIE (CI includes 0)"
+            },
+            "competent_vs_competent_naive": {
+              "A_mean": 0.436,
+              "B_mean": 0.0,
+              "mean_diff_A_minus_B": 0.436,
+              "ci95": [
+                -0.307725,
+                1.179726
+              ],
+              "direction": "TIE (CI includes 0)"
+            }
+          },
+          "discrimination": {
+            "real_mean": 0.0056,
+            "competent_mean": -0.0008,
+            "global_mean": 0.0031,
+            "scramble_mean": 0.002,
+            "competent_naive_mean": -0.0003,
+            "real_vs_competent": {
+              "A_mean": 0.005641,
+              "B_mean": -0.00085,
+              "mean_diff_A_minus_B": 0.006491,
+              "ci95": [
+                0.000459,
+                0.012523
+              ],
+              "direction": "A>B (CI excludes 0)"
+            },
+            "competent_vs_competent_naive": {
+              "A_mean": -0.00085,
+              "B_mean": -0.000305,
+              "mean_diff_A_minus_B": -0.000545,
+              "ci95": [
+                -0.002034,
+                0.000943
+              ],
+              "direction": "TIE (CI includes 0)"
+            }
+          }
+        },
+        "wrong_sign_acq_of_n": {
+          "real": 0,
+          "competent": 3,
+          "global": 3,
+          "scramble": 1,
+          "n_seeds": 5
+        },
+        "per_seed": [
+          {
+            "real": {
+              "csplus_pct": -8.158165936175667,
+              "csminus_pct": -0.6245370321123669,
+              "novel_pct": -6.088852194443219,
+              "discrimination": -0.006569173845350773,
+              "specificity": 13.06274168485994,
+              "generalization_frac": 0.7463506187638924
+            },
+            "competent": {
+              "csplus_pct": -2.1413779633290644,
+              "csminus_pct": 0.5039714617749285,
+              "novel_pct": -2.0949026750232806,
+              "discrimination": -0.01760285913153843,
+              "specificity": 4.249006385278991,
+              "generalization_frac": 0.9782965505848713
+            },
+            "global": {
+              "csplus_pct": -1.4110817492814156,
+              "csminus_pct": 0.7423921637028088,
+              "novel_pct": -0.6880256319502924,
+              "discrimination": -0.01066305760639201,
+              "specificity": 1.9007228475347577,
+              "generalization_frac": 0.48758736501316463
+            },
+            "scramble": {
+              "csplus_pct": -7.667309274899173,
+              "csminus_pct": 0.0022205556697933726,
+              "novel_pct": -2.536280438766981,
+              "discrimination": -0.010257635934652204,
+              "specificity": 3452.8771002329936,
+              "generalization_frac": 0.33079146123270653
+            },
+            "competent_naive": {
+              "csplus_pct": 0.0,
+              "csminus_pct": 0.0,
+              "novel_pct": 0.0,
+              "discrimination": -0.01947042160114791,
+              "specificity": 0.0,
+              "generalization_frac": 0.0
+            }
+          },
+          {
+            "real": {
+              "csplus_pct": -2.7989218186802285,
+              "csminus_pct": -2.081807186548226,
+              "novel_pct": 1.4698851631209662,
+              "discrimination": 0.022641737137072113,
+              "specificity": 1.3444673625017878,
+              "generalization_frac": -0.5251612079018552
+            },
+            "competent": {
+              "csplus_pct": -2.294390571286931,
+              "csminus_pct": -1.384005092217865,
+              "novel_pct": -0.808848173951661,
+              "discrimination": 0.01158209355003878,
+              "specificity": 1.6577905547676741,
+              "generalization_frac": 0.352532905283853
+            },
+            "global": {
+              "csplus_pct": -6.183272733054433,
+              "csminus_pct": -0.8435252791476845,
+              "novel_pct": -1.6616817426628938,
+              "discrimination": 0.019809190678656302,
+              "specificity": 7.330275545472526,
+              "generalization_frac": 0.26873822559692445
+            },
+            "scramble": {
+              "csplus_pct": -0.5888146003409573,
+              "csminus_pct": 0.279563556571771,
+              "novel_pct": 2.0784871504399507,
+              "discrimination": 0.015532385479420707,
+              "specificity": 2.1061922571571,
+              "generalization_frac": -3.5299517865833963
+            },
+            "competent_naive": {
+              "csplus_pct": 0.0,
+              "csminus_pct": 0.0,
+              "novel_pct": 0.0,
+              "discrimination": 0.011037141476501186,
+              "specificity": 0.0,
+              "generalization_frac": 0.0
+            }
+          },
+          {
+            "real": {
+              "csplus_pct": -10.931001164140676,
+              "csminus_pct": -2.3830979892785,
+              "novel_pct": -6.689967886559647,
+              "discrimination": 0.0017697860500097695,
+              "specificity": 4.586886988588844,
+              "generalization_frac": 0.6120178550987803
+            },
+            "competent": {
+              "csplus_pct": 1.8051751302368477,
+              "csminus_pct": -1.5133030527607998,
+              "novel_pct": -0.8793588784598995,
+              "discrimination": 0.0015997392453798304,
+              "specificity": 1.1928708699494786,
+              "generalization_frac": -0.48713217002082415
+            },
+            "global": {
+              "csplus_pct": 2.6473514828320233,
+              "csminus_pct": -0.3259339278326688,
+              "novel_pct": 0.537363723308521,
+              "discrimination": 0.0021340359570454215,
+              "specificity": 8.122356246597288,
+              "generalization_frac": 0.20298163156396304
+            },
+            "scramble": {
+              "csplus_pct": -0.03967729329626498,
+              "csminus_pct": 0.2690758925996794,
+              "novel_pct": -0.22552313701045437,
+              "discrimination": -0.000600578678616584,
+              "specificity": 0.14745762901858203,
+              "generalization_frac": 5.683934519587907
+            },
+            "competent_naive": {
+              "csplus_pct": 0.0,
+              "csminus_pct": 0.0,
+              "novel_pct": 0.0,
+              "discrimination": 0.003849294743330414,
+              "specificity": 0.0,
+              "generalization_frac": 0.0
+            }
+          },
+          {
+            "real": {
+              "csplus_pct": -4.29893888368972,
+              "csminus_pct": -1.8773495484174867,
+              "novel_pct": -4.698901300697859,
+              "discrimination": -0.007080444738543745,
+              "specificity": 2.289897949491407,
+              "generalization_frac": 1.0930374745557807
+            },
+            "competent": {
+              "csplus_pct": 2.0831719676089375,
+              "csminus_pct": 0.17752080218836344,
+              "novel_pct": -0.4822036004150423,
+              "discrimination": -0.004963561527475541,
+              "specificity": 11.734804767633511,
+              "generalization_frac": -0.2314756572730359
+            },
+            "global": {
+              "csplus_pct": 2.302304023501541,
+              "csminus_pct": -1.539448570024137,
+              "novel_pct": 0.09955915534794245,
+              "discrimination": -0.010851236882639101,
+              "specificity": 1.4955381211402894,
+              "generalization_frac": 0.04324327036380033
+            },
+            "scramble": {
+              "csplus_pct": -4.1206580271414115,
+              "csminus_pct": -0.30558035639468734,
+              "novel_pct": -1.5608790912032886,
+              "discrimination": -0.0046118722678572255,
+              "specificity": 13.4846953589336,
+              "generalization_frac": 0.37879364919930125
+            },
+            "competent_naive": {
+              "csplus_pct": 0.0,
+              "csminus_pct": 0.0,
+              "novel_pct": 0.0,
+              "discrimination": -0.0034975048799700675,
+              "specificity": 0.0,
+              "generalization_frac": 0.0
+            }
+          },
+          {
+            "real": {
+              "csplus_pct": -9.543340613077259,
+              "csminus_pct": -2.1378784199308667,
+              "novel_pct": -4.9178082841991175,
+              "discrimination": 0.017445398275592106,
+              "specificity": 4.4639304647277065,
+              "generalization_frac": 0.5153130841269812
+            },
+            "competent": {
+              "csplus_pct": 2.400674012587722,
+              "csminus_pct": 0.23403459834565665,
+              "novel_pct": 3.7637302704509628,
+              "discrimination": 0.005134774029607839,
+              "specificity": 10.257773932998916,
+              "generalization_frac": 1.5677806527317644
+            },
+            "global": {
+              "csplus_pct": 8.411612812938404,
+              "csminus_pct": 1.4623065157699129,
+              "novel_pct": 2.2789382326250722,
+              "discrimination": 0.014936890555122068,
+              "specificity": 5.752291134911172,
+              "generalization_frac": 0.2709276191504798
+            },
+            "scramble": {
+              "csplus_pct": 0.12902986675038727,
+              "csminus_pct": -1.0143420846486775,
+              "novel_pct": -0.49708788819580507,
+              "discrimination": 0.00980067326143308,
+              "specificity": 0.1272054749339045,
+              "generalization_frac": -3.8525025307314213
+            },
+            "competent_naive": {
+              "csplus_pct": 0.0,
+              "csminus_pct": 0.0,
+              "novel_pct": 0.0,
+              "discrimination": 0.006558641518130737,
+              "specificity": 0.0,
+              "generalization_frac": 0.0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "minimal_checkpoint_size_bits": {
+    "note": "behaviour-reproduction minimal checkpoint (three_factor): NPU dynamic state dropped, SPU traces + rule params dropped (needed only for FURTHER learning), learned gain stored as SPARSE deltas quantized to min_bits, and (axis-C) KC->MBON edge-IDENTITY dropped (regenerated from a competent-generic seed + per-column stats). PN->KC kept (needed to map UNSEEN odors) + KC->MBON contact VALUES kept.",
+    "learned_gain_sparse_quant_bits": 8565,
+    "kc_mbon_identity_bits_saved_by_axis_c": 54782,
+    "full_checkpoint_bits": 4789709
+  },
+  "indispensable_vs_discardable": {
+    "connectivity_PN_KC": "INDISPENSABLE (maps UNSEEN odors to KC codes; generalization fails without it)",
+    "connectivity_KC_MBON_exact_identity": "DISCARDABLE (axis-C: a COMPETENT generic of the matched class + learned weights reproduces learned behaviour, ties real, beats the naive baseline)",
+    "connectivity_KC_MBON_contact_values": "INDISPENSABLE (set the baseline efficacy w0 the readout uses)",
+    "connectivity_DAN_MBON_valence": "INDISPENSABLE for continued learning (sets compartmental DA); discardable for pure readout of an already-trained circuit",
+    "NPU_params_SimConfig": "INDISPENSABLE (operating point for KC-code computation)",
+    "NPU_dynamic_state": "DISCARDABLE (read protocol re-inits; behaviour invariant)",
+    "SPU_learned_gain": "INDISPENSABLE (carries the memory; randomizing it destroys CS+/CS- discrimination)",
+    "SPU_rule_params_and_traces": "DISCARDABLE for behaviour readout; INDISPENSABLE for FURTHER learning",
+    "SPU_weight_precision": "min 2-bit (three_factor) still beats the random-reinit baseline"
+  },
+  "axis_c_key_result": {
+    "connectome_exact_identity_discardable": true,
+    "statement": "AXIS-C (three_factor): the exact KC->MBON connectome identity is DISCARDABLE for reconstructing LEARNED BEHAVIOUR -- a COMPETENT GENERIC of the matched class (PL18) + the learned weights ties the real wiring on CS+/CS- specificity and overlap-graded generalization (paired CI includes 0), BEATS the competent-generic-NAIVE baseline (learned state needed), while the INCOMPETENT global-marginal generic fails (wrong-sign acquisition). => a minimal checkpoint can store {matched class spec + learned state}, NOT every KC->MBON synapse identity."
+  },
+  "runtime_s": 293.94,
+  "status": "completed"
+}

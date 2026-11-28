@@ -1,0 +1,16 @@
+# Intermediate / probe artifacts (not deliverables). Raw NWB already gitignored globally.
+results.json
+# Full benchmark regenerable outputs (raw per-cell fits + scored results)
+results_full.json
+ckpt_full/
+# Operating-point-matched control raw scored output (regenerable from ckpt_full)
+control_results.json
+err.log
+enum_probe.py
+detail_probe.py
+glif_probe.py
+*.npz
+__pycache__/
+run2.out
+err2.log
+nohup.out

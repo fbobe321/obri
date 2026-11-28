@@ -4,7 +4,7 @@
   "evidence_class": "synthetic_validation",
   "fix": {
     "files": [
-      "obri/circuits/plastic_synapse.py (MagnitudeDependentSynapse.step)",
+      "projectv/circuits/plastic_synapse.py (MagnitudeDependentSynapse.step)",
       "experiments/EXP-PL09/unified_rule.py (UnifiedPlasticityRule.step)"
     ],
     "bracket_before": "dg = eta * M * [ s_pos*(g_max-g) - s_neg*(g-g_min) ],  M=a_pre(x)(da*rec)",

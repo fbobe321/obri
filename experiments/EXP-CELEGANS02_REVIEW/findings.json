@@ -1,0 +1,131 @@
+{
+  "review": "EXP-CELEGANS02_REVIEW",
+  "experiment_under_review": "EXP-CELEGANS02",
+  "reviewer": "OBRI Independent Reviewer (CAUSAL-TWIN Scientific-Gates + PRD v2.3 §9)",
+  "date": "2026-11-18",
+  "role": "adversarial independent review; did NOT implement; did NOT edit the experiment, result JSON, tests, scoreboard, PRDs, or any other experiment",
+  "bottom_line": {
+    "negative_stands": true,
+    "zero_weight_is_real_optimum": true,
+    "layers_are_wired_in": true,
+    "vacuous_null_explanation_correct": true,
+    "scope_and_honesty_framing_correct": true,
+    "blockers": 0,
+    "majors": 1,
+    "minors": 4,
+    "summary": "The honest NEGATIVE STANDS. The fitted extrasynaptic weights w_ma=w_np=0 is a REAL training optimum, independently reproduced: the Bentley monoamine/neuropeptide layers are genuinely loaded, binary, name-indexed to Cook, and DO enter A_total with nonzero effect on predictions when w>0 (max|P-P0| up to 0.025) -- yet turning them on monotonically WORSENS the training objective, so w=0 is the strict global argmax (not a silent all-zeros/unwired failure). The extrasynaptic-null ensemble is correctly described as a degenerate tie of identical models (each shuffle also refits to w=0), and the writeup explicitly warns NOT to read it as 'tested against chance and tied.' One MAJOR correction: the committed result JSON's verdict field closes_gap_to_stimulus_only=true (and the same token inside its interpretation string) CONTRADICTS the experiment's own honest headline ('does it close the gap? NO'), the paired decisive test (augmented_vs_stimulus_only_amp delta=-0.055, beats=false), and the parent CELEGANS01 result (twin_beats_stimulus_only=false) for the byte-identical twin. The prose RESULTS doc is honest; the machine-readable verdict must be reconciled."
+  },
+  "pytest": {
+    "command": ".venv/bin/python -m pytest tests/test_celegans02.py -q",
+    "result": "12 passed (incl. the strong computational leakage/no-refit check, which ran because the gitignored CELEGANS01 cache is present locally)",
+    "claimed_in_doc": "12/12",
+    "matches": true
+  },
+  "checks": {
+    "1_zero_weight_real_not_wiring_bug": {
+      "severity": "OK",
+      "verdict": "The w_ma=w_np=0 result is REAL, independently reproduced from the CELEGANS01 cache. The MA/NP layers are genuinely loaded, binary, name-indexed to Cook, non-empty, and enter A_total with real effect; w=0 is the strict global optimum of the training objective, not a silent failure.",
+      "independent_verification": {
+        "MA_matrix": {"shape": "302x302", "nnz_unique_directed_pairs": 1952, "binary": true, "name_indexed_example_edge": "ADEL->ADEL"},
+        "NP_matrix": {"shape": "302x302", "nnz_unique_directed_pairs": 7078, "binary": true},
+        "layers_change_predictions_when_on": {"alpha": 0.95, "w_gj": 2.0, "max_abs_P_minus_P0": {"w_ma0.5": 0.0062, "w_ma2.0": 0.0251, "w_np0.5": 0.0033, "w_np2.0": 0.0133, "w_ma2_w_np2": 0.0252}, "conclusion": "layers are genuinely wired into A_total and propagate; NOT a term silently multiplied by an all-zeros matrix"},
+        "training_objective_global_argmax": {"alpha": 0.95, "w_gj": 2.0, "w_ma": 0.0, "w_np": 0.0, "objective": 0.40676, "acc": 0.75711, "amp_rho_train": 0.05640},
+        "best_objective_with_any_extrasynaptic_weight_on": {"alpha": 0.95, "w_gj": 0.5, "w_ma": 0.5, "w_np": 0.0, "objective": 0.40120, "delta_below_zero_weight": -0.00555},
+        "objective_monotonic_in_extrasyn_weight": "At the winning alpha=0.95,w_gj=2.0, the training objective strictly DECREASES as w_ma or w_np rise (0.40676 at (0,0) down to 0.38279 at (2,2)); every nonzero extrasynaptic weight hurts the training objective",
+        "frozen_pickle_reproduces_held_amp": 0.073732,
+        "frozen_weights_committed": {"alpha": 0.95, "w_gj": 2.0, "w_ma": 0.0, "w_np": 0.0, "thr": 0.00200917}
+      },
+      "note": "This is a STRONGER negative than a mere tie: the expression-predicted extrasynaptic structure is not just unhelpful, it actively degrades the (training) fit under this linear, unsigned, single-global-scalar instantiation, so the optimizer prices it out to exactly zero."
+    },
+    "2_extrasynaptic_null_ensemble_explanation_correct": {
+      "severity": "OK",
+      "verdict": "The stated reason for the degenerate null (null_max=null_mean=augmented=0.0737, 50/50, p=1.0) is CORRECT and honestly framed. At w=0 the augmented twin IS the synaptic-only twin, so shuffling a zero-weighted layer cannot change any prediction; AND the per-draw full refit independently drives each shuffled model to w_ma=w_np=0 too, so every null collapses to the exact same synaptic-only twin.",
+      "independent_verification": {
+        "shuffled_null_refit_first_5_of_50_draws": "every draw refits to alpha=0.95, w_gj=2.0, w_ma=0.0, w_np=0.0 -> collapses to the identical synaptic-only twin",
+        "mechanism_confirmed": "degenerate tie of IDENTICAL models; the p=1.0 is vacuous, carries no information about extrasynaptic structure"
+      },
+      "writeup_does_not_misread": "The RESULTS doc has a dedicated section 'Why the extrasynaptic-null comparison is UNINFORMATIVE here' and states explicitly: 'The null ensemble must NOT be read as extrasynaptic structure was tested against chance and tied.' Correct."
+    },
+    "3_scope_and_honesty_framing_correct": {
+      "severity": "OK",
+      "verdict": "The claim is correctly scoped as a NEGATIVE for the tested MODEL + DATASET, NOT 'extrasynaptic signaling is biologically unimportant.' All required qualifiers are present in the RESULTS doc and result JSON honesty block.",
+      "qualifiers_present": {
+        "bentley_is_expression_predicted_not_measured": true,
+        "signs_forced_unsigned_positive": true,
+        "single_global_scalar_per_layer_is_coarse": true,
+        "linear_non_state_dependent": true,
+        "n29_power_limit": true,
+        "grid_non_negative_bounded_0_0p5_1_2": true,
+        "localizes_not_dismisses_extrasynaptic_hypothesis": true
+      },
+      "no_overclaim_either_direction": true
+    },
+    "4_leakage_and_comparability": {
+      "severity": "OK",
+      "verdict": "No leakage path. Held identities excluded from training pairs, layer-weight SELECTION, normalization, and sign-threshold calibration; frozen serialized + reloaded with NO refit; reuses CELEGANS01's EXACT committed 29 held identities (verified byte-identical), so the comparison is apples-to-apples.",
+      "independent_verification": {
+        "split_rebuilt_from_cache": {"eligible": 174, "train": 145, "held": 29},
+        "held_disjoint_from_train": true,
+        "held_byte_identical_to_celegans01_committed": true,
+        "frozen_reload_no_refit_deterministic": true,
+        "normalization_is_property_of_fixed_connectome_not_held_data": true
+      }
+    }
+  },
+  "findings": {
+    "MAJOR": [
+      {
+        "id": "C02-MAJOR-1",
+        "title": "Committed verdict closes_gap_to_stimulus_only=true contradicts the experiment's own honest NO",
+        "where": "experiments/EXP-CELEGANS02/result_celegans02.json -> verdicts.closes_gap_to_stimulus_only (and the same 'closes_gap_to_stimulus_only=True' token embedded in verdicts.interpretation)",
+        "detail": "The machine-readable verdict asserts the augmented twin closes the gap to stimulus-only. It does NOT. (a) RESULTS.md headline: 'Does it CLOSE the gap to stimulus-only? NO.' (b) Paired decisive comparison augmented_vs_stimulus_only_amp: delta=-0.055, CI[-0.116,+0.006], beats=false. (c) The augmented twin is BYTE-IDENTICAL to the synaptic-only twin, which the parent CELEGANS01 declared falsified with twin_beats_stimulus_only=false. The 'true' arises only from an over-lenient reaches_stim definition in exp_celegans02.py (closes_gap := not augmented_loses_to_stim AND reaches_stim, where reaches_stim fires on mere CI OVERLAP: aug upper CI 0.111 >= stim lower CI 0.097) despite the point estimate 0.074 being far below stim 0.129. CI-overlap is the wrong test for 'closes the gap.'",
+        "impact": "The prose doc is honest, so the headline NEGATIVE is not endangered. BUT any scoreboard/aggregator consuming the JSON verdict would read the OPPOSITE of the finding on the PRIMARY registered question. CELEGANS01's analogous JSON verdict was clean (twin_beats_stimulus_only=false); CELEGANS02 regressed by adding this contradictory field.",
+        "recommended_fix": "Director: reconcile the committed artifact. Set closes_gap_to_stimulus_only=false (and fix the interpretation string) to match the paired decisive test, the RESULTS doc, and the parent result; OR, if the lenient CI-overlap semantics are intended, rename the field to something like augmented_stim_only_ci_overlap and add an explicit closes_gap=false. Recommended: false, because the augmented twin is identical to a synaptic-only twin already found to lose to stimulus-only.",
+        "blocks_verdict": false
+      }
+    ],
+    "MINOR": [
+      {
+        "id": "C02-MINOR-1",
+        "title": "edges_name_indexed_to_cook reports RAW edgelist rows, not unique directed pairs",
+        "detail": "result JSON reports monoamine edges_name_indexed_to_cook=2626 and neuropeptide=8931, but the actual binary adjacency matrices have 1952 and 7078 unique nonzero directed (pre,post) pairs respectively. The CSVs carry multiple rows per pair (ligand/receptor/amine variants) that binarize to a single 1.0. Immaterial to the result (w=0), but the figure could lead a reader to overstate the layers' density. Recommend labeling as 'raw edgelist rows (ligand/receptor variants)' and/or also reporting unique-pair counts.",
+        "blocks_verdict": false
+      },
+      {
+        "id": "C02-MINOR-2",
+        "title": "Extrasynaptic layers contain self-loops that enter the propagation operator",
+        "detail": "MA has 12 and NP has 43 diagonal self-edges (e.g. ADEL->ADEL). When w>0 these add to A_total's diagonal and shift the (I-alpha*A)^-1 operator; the degree-preserving shuffle forbids CREATING new self-loops but leaves existing ones in place (mild asymmetry). Entirely immaterial here (w=0 zeros them out), but relevant to flag for the registered signed/weighted/per-edge follow-up where w>0.",
+        "blocks_verdict": false
+      },
+      {
+        "id": "C02-MINOR-3",
+        "title": "n=29 power limit (carried from CELEGANS01)",
+        "detail": "augmented_vs_stimulus_only_amp CI[-0.116,+0.006] grazes 0 -> 'fails to beat', not 'proven strictly worse.' The RESULTS doc already states this correctly; keep it crisp. No change needed beyond consistency with MAJOR-1.",
+        "blocks_verdict": false
+      },
+      {
+        "id": "C02-MINOR-4",
+        "title": "Strong computational leakage/no-refit test skips without the local cache",
+        "detail": "test_reuses_celegans01_cache_readonly_and_reproduces_split skips when experiments/EXP-CELEGANS01/cache/trials.npz is absent (bounded CI). On a clean checkout only the structural flag assertions run. Acceptable; the director should note CI alone does not exercise the strongest guard. I ran it with the cache present (passed).",
+        "blocks_verdict": false
+      }
+    ]
+  },
+  "what_i_verified_myself": [
+    "Ran pytest tests/test_celegans02.py -q -> 12 passed (incl. the strong computational leakage + frozen-no-refit check; local gitignored cache present).",
+    "Rebuilt the reused split from the CELEGANS01 cache: eligible=174, train=145, held=29; held DISJOINT from train; held set byte-identical to CELEGANS01's committed JSON.",
+    "Loaded the Bentley MA/NP layers: binary, name-indexed to Cook, nonzero (1952 / 7078 unique directed pairs); confirmed turning w_ma/w_np on genuinely changes P (max|P-P0| up to 0.025) -> layers are wired in, not silently zeroed.",
+    "Swept the full training grid: global argmax is alpha=0.95,w_gj=2.0,w_ma=0,w_np=0 (obj 0.40676); best with any extrasyn weight on is 0.40120 (-0.0056); objective strictly decreases as extrasyn weight rises -> w=0 is a REAL optimum, extrasyn structure actively hurts the training fit.",
+    "Reloaded the committed frozen pickle (no refit) -> held amp-Spearman 0.073732, exactly matching the committed JSON.",
+    "Refit 5 shuffled-extrasynaptic nulls (seed+1000) -> all collapse to w_ma=w_np=0 (identical synaptic-only twin) -> confirms the p=1.0 null is a degenerate tie of identical models, exactly as the writeup states.",
+    "Confirmed cache/ is gitignored, no bulk data committed, and NO git drift to any experiment/test/results/doc/manifest (I modified none of them).",
+    "Found the one substantive defect: verdicts.closes_gap_to_stimulus_only=true contradicts the honest doc headline + the paired decisive test + the parent result (MAJOR-1)."
+  ],
+  "corrections_for_director": [
+    "MAJOR-1: Set verdicts.closes_gap_to_stimulus_only=false (and fix the interpretation string) OR rename the field to reflect its lenient CI-overlap semantics and add explicit closes_gap=false. Current 'true' contradicts the experiment's own honest NO on the primary registered question.",
+    "MINOR-1: Clarify edges_name_indexed_to_cook are RAW edgelist rows; also report unique directed-pair counts (1952 MA / 7078 NP).",
+    "MINOR-2: Note the self-loops in the extrasynaptic layers for the w>0 follow-up.",
+    "MINOR-3/4: keep n=29 power note crisp; note the strong leakage test skips without the local cache."
+  ],
+  "final_verdict": "NEGATIVE STANDS. Zero-weight is a REAL training optimum (independently reproduced; layers are genuinely wired in and actively worsen the training objective when on). Vacuous-null explanation is CORRECT and honestly labeled. Scope/honesty framing is CORRECT. 0 BLOCKER. 1 MAJOR: reconcile the contradictory closes_gap_to_stimulus_only=true verdict in the committed JSON with the honest NO (does not overturn the negative; the prose doc is honest). 4 MINOR."
+}

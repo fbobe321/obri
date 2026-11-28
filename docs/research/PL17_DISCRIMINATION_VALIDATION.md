@@ -212,4 +212,4 @@ false-positive problem.
 
 Runner: `experiments/EXP-PL17/run_pl17.py` · results: `experiments/EXP-PL17/results_pl17.json` ·
 tests: `tests/test_pl17.py`. Reused **READ-ONLY**: `experiments/EXP-PL10/run_pl10.py`,
-`experiments/EXP-PL16/run_pl16.py`, `obri/circuits/plastic_synapse.py` (`PlasticityParams`).
+`experiments/EXP-PL16/run_pl16.py`, `projectv/circuits/plastic_synapse.py` (`PlasticityParams`).

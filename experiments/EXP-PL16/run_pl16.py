@@ -72,7 +72,7 @@ READ-ONLY and never edited; the prediction is FALSIFIABLE and the statistic is s
 hypotheses in simulation; the power analysis is HONEST (if N~263 is inadequate it is reported as
 such). FILE OWNERSHIP: experiments/EXP-PL16/ + tests/test_pl16.py + docs/research/
 PL16_DAVIDSON_PREREGISTRATION.md only. Reused READ-ONLY: experiments/EXP-PL07 (real bouton
-extraction), experiments/EXP-PL14/mappings.py (the frozen conflated map), obri/circuits/
+extraction), experiments/EXP-PL14/mappings.py (the frozen conflated map), projectv/circuits/
 {mushroom_body,plastic_synapse}.py. None is edited.
 
 Run: .venv/bin/python experiments/EXP-PL16/run_pl16.py
@@ -98,8 +98,8 @@ for p in (ROOT, os.path.join(ROOT, "experiments", "EXP-PL07"),
 
 import run_pl07 as P                 # noqa: E402  READ-ONLY: build_subcompartment, _annotations, COMPARTMENTS
 import mappings as M                 # noqa: E402  READ-ONLY: PL14 frozen conflated map (map_contact_count)
-from obri.circuits.mushroom_body import extract_circuit  # noqa: E402  READ-ONLY
-from obri.circuits.plastic_synapse import (  # noqa: E402  READ-ONLY
+from projectv.circuits.mushroom_body import extract_circuit  # noqa: E402  READ-ONLY
+from projectv.circuits.plastic_synapse import (  # noqa: E402  READ-ONLY
     PlasticityParams, baseline_gain_weights,
 )
 

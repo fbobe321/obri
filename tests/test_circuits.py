@@ -3,10 +3,10 @@
 import numpy as np
 import pytest
 
-from obri.living.reconstruction import Passive
-from obri.synapses import chemical
-from obri.synapses.plasticity import STDP, GraupnerBrunel
-from obri.circuits import Network, IntegratedNeuron
+from projectv.living.reconstruction import Passive
+from projectv.synapses import chemical
+from projectv.synapses.plasticity import STDP, GraupnerBrunel
+from projectv.circuits import Network, IntegratedNeuron
 
 P = Passive(rin_Mohm=200.0, tau_ms=12.0, vrest_mV=-65.0)
 

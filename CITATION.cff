@@ -14,7 +14,7 @@ abstract: >
   visible. OBRI makes no claim of mind uploading, consciousness, or biological reconstruction
   of any individual brain.
 license: Apache-2.0
-repository-code: "https://github.com/fbobe321/obri"
+repository-code: "https://github.com/OWNER/obri"
 keywords:
   - computational neuroscience
   - connectomics

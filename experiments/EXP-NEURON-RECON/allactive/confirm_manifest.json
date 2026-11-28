@@ -1,0 +1,2449 @@
+{
+  "generated": "2026-11-27",
+  "purpose": "pre-registered cre-line CONFIRMATION of RECON-B1b (non-Htr3a all-active model-class advantage), NEW cells disjoint from held 30",
+  "disjoint_check": {
+    "held_n": 30
+  },
+  "frozen_constants": {
+    "primary_endpoint": "held-out Noise-2 gamma coincidence factor; PRIMARY comparison = all-active (shipped, not re-fit) vs refit-matched AdEx fit on LONG-SQUARE (Option A, exactly RECON-B1b refit_control.py).",
+    "gamma_delta_ms": 3.0,
+    "noise_epoch_s": [
+      10.0,
+      21.0
+    ],
+    "fit_target_dt_ms": 0.2,
+    "score_target_dt_ms": 0.1,
+    "sim_dt_ms_allactive": 0.025,
+    "preroll_s": 1.0,
+    "spike_detection_threshold_mV": -20.0,
+    "spike_refractory_ms": 2.0,
+    "de_popsize": 6,
+    "de_maxiter": 8,
+    "seed": 20261127,
+    "inclusion": "n_noise2>=3 AND splitA present AND Noise-2 reliability-ceiling bootstrap 95% CI lower bound > 0 (model-free). Cre line (Htr3a vs non) assigned from Allen metadata, frozen before scoring.",
+    "all_active_morphology": "non-superseded reconstruction SWC + shipped all-active fit.json, AllActiveUtils axon_type=truncated, NEURON 9.0.2."
+  },
+  "cells": {
+    "327644217": {
+      "cre": "Htr3a-Cre_NO152",
+      "layer": "4",
+      "htr3a": true,
+      "n_noise1": 4,
+      "n_noise2": 2,
+      "passive_fit_LS_neg": [
+        18,
+        19,
+        21
+      ],
+      "splitA": {
+        "rheobase_pa": 90.0,
+        "fit_LS": [
+          28,
+          38,
+          39,
+          29,
+          30
+        ],
+        "fit_amps": [
+          90.0,
+          90.0,
+          90.0,
+          110.0,
+          130.0
+        ],
+        "gap_excluded": [
+          31
+        ],
+        "predict_LS": [
+          32,
+          33,
+          34,
+          35
+        ],
+        "predict_amps": [
+          170.0,
+          190.0,
+          210.0,
+          230.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          40,
+          42
+        ],
+        "predict_Noise2": [
+          43,
+          47
+        ],
+        "mde_repeats_Noise2": [
+          43,
+          47
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.7164564604857105,
+        "ci": [
+          0.7164564604857105,
+          0.7164564604857105
+        ],
+        "sd": 0.0,
+        "n_pairs": 1,
+        "mde": null
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [
+        "327962063",
+        "473943881",
+        "474626527",
+        "475585413",
+        "478110866"
+      ],
+      "confirm_eligible": false,
+      "exclusion_reason": "n_noise2=2<3"
+    },
+    "464188580": {
+      "cre": "Htr3a-Cre_NO152",
+      "layer": "2/3",
+      "htr3a": true,
+      "n_noise1": 4,
+      "n_noise2": 4,
+      "passive_fit_LS_neg": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "splitA": {
+        "rheobase_pa": 170.0,
+        "fit_LS": [
+          39,
+          48,
+          49,
+          50,
+          51,
+          52
+        ],
+        "fit_amps": [
+          170.0,
+          170.0,
+          170.0,
+          170.0,
+          180.0,
+          180.0
+        ],
+        "gap_excluded": [
+          53
+        ],
+        "predict_LS": [
+          54,
+          40,
+          41,
+          42,
+          44
+        ],
+        "predict_amps": [
+          180.0,
+          190.0,
+          210.0,
+          230.0,
+          270.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          55,
+          57
+        ],
+        "predict_Noise2": [
+          56,
+          58,
+          60,
+          62
+        ],
+        "mde_repeats_Noise2": [
+          56,
+          58,
+          60,
+          62
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.5942416332633046,
+        "ci": [
+          0.5212204827393828,
+          0.6740751585636694
+        ],
+        "sd": 0.10092770647901271,
+        "n_pairs": 6,
+        "mde": 0.08075898471577117
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [
+        "327962063",
+        "473943881",
+        "474626527",
+        "475585413",
+        "478110866"
+      ],
+      "confirm_eligible": true,
+      "exclusion_reason": null
+    },
+    "469753383": {
+      "cre": "Htr3a-Cre_NO152",
+      "layer": "2/3",
+      "htr3a": true,
+      "n_noise1": 2,
+      "n_noise2": 2,
+      "passive_fit_LS_neg": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "splitA": {
+        "rheobase_pa": 250.0,
+        "fit_LS": [
+          48,
+          57,
+          58,
+          59,
+          60
+        ],
+        "fit_amps": [
+          250.0,
+          250.0,
+          250.0,
+          250.0,
+          250.0
+        ],
+        "gap_excluded": [
+          51
+        ],
+        "predict_LS": [
+          52,
+          53,
+          54,
+          55
+        ],
+        "predict_amps": [
+          330.0,
+          350.0,
+          370.0,
+          390.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          61,
+          63
+        ],
+        "predict_Noise2": [
+          64,
+          66
+        ],
+        "mde_repeats_Noise2": [
+          64,
+          66
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.5370829540817929,
+        "ci": [
+          0.5370829540817929,
+          0.5370829540817929
+        ],
+        "sd": 0.0,
+        "n_pairs": 1,
+        "mde": null
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [
+        "327962063",
+        "473943881",
+        "474626527",
+        "475585413",
+        "478110866"
+      ],
+      "confirm_eligible": false,
+      "exclusion_reason": "n_noise2=2<3"
+    },
+    "474267418": {
+      "cre": "Htr3a-Cre_NO152",
+      "layer": "2/3",
+      "htr3a": true,
+      "n_noise1": 4,
+      "n_noise2": 4,
+      "passive_fit_LS_neg": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "splitA": {
+        "rheobase_pa": 30.0,
+        "fit_LS": [
+          28,
+          37,
+          38,
+          39
+        ],
+        "fit_amps": [
+          30.0,
+          30.0,
+          30.0,
+          30.0
+        ],
+        "gap_excluded": [
+          40
+        ],
+        "predict_LS": [
+          29,
+          31,
+          34,
+          35
+        ],
+        "predict_amps": [
+          50.0,
+          90.0,
+          150.0,
+          170.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          41,
+          43
+        ],
+        "predict_Noise2": [
+          42,
+          44,
+          46,
+          48
+        ],
+        "mde_repeats_Noise2": [
+          42,
+          44,
+          46,
+          48
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.23856154796303128,
+        "ci": [
+          0.17964840964824252,
+          0.2913711180214195
+        ],
+        "sd": 0.08029632862959021,
+        "n_pairs": 6,
+        "mde": 0.0642504442313673
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [
+        "327962063",
+        "473943881",
+        "474626527",
+        "475585413",
+        "478110866"
+      ],
+      "confirm_eligible": true,
+      "exclusion_reason": null
+    },
+    "475622680": {
+      "cre": "Htr3a-Cre_NO152",
+      "layer": "2/3",
+      "htr3a": true,
+      "n_noise1": 4,
+      "n_noise2": 4,
+      "passive_fit_LS_neg": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "splitA": {
+        "rheobase_pa": 50.0,
+        "fit_LS": [
+          28,
+          37,
+          38,
+          39,
+          40,
+          29
+        ],
+        "fit_amps": [
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          70.0
+        ],
+        "gap_excluded": [
+          30
+        ],
+        "predict_LS": [
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "predict_amps": [
+          110.0,
+          130.0,
+          150.0,
+          170.0,
+          190.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          41,
+          43
+        ],
+        "predict_Noise2": [
+          42,
+          44,
+          46,
+          48
+        ],
+        "mde_repeats_Noise2": [
+          42,
+          44,
+          46,
+          48
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.5329003109003215,
+        "ci": [
+          0.39174257945712615,
+          0.670846063897876
+        ],
+        "sd": 0.21080754065002238,
+        "n_pairs": 6,
+        "mde": 0.1686811634510354
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [
+        "327962063",
+        "473943881",
+        "474626527",
+        "475585413",
+        "478110866"
+      ],
+      "confirm_eligible": true,
+      "exclusion_reason": null
+    },
+    "475622793": {
+      "cre": "Htr3a-Cre_NO152",
+      "layer": "2/3",
+      "htr3a": true,
+      "n_noise1": 4,
+      "n_noise2": 3,
+      "passive_fit_LS_neg": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "splitA": {
+        "rheobase_pa": 170.0,
+        "fit_LS": [
+          32,
+          40,
+          41,
+          42,
+          43,
+          33
+        ],
+        "fit_amps": [
+          170.0,
+          170.0,
+          170.0,
+          170.0,
+          170.0,
+          190.0
+        ],
+        "gap_excluded": [
+          34
+        ],
+        "predict_LS": [
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "predict_amps": [
+          230.0,
+          250.0,
+          270.0,
+          290.0,
+          310.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          44,
+          46
+        ],
+        "predict_Noise2": [
+          45,
+          47,
+          49
+        ],
+        "mde_repeats_Noise2": [
+          45,
+          47,
+          49
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.7099587196387045,
+        "ci": [
+          0.6840378667166558,
+          0.7237336796521221
+        ],
+        "sd": 0.02256842932549717,
+        "n_pairs": 3,
+        "mde": 0.025538581942675154
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [
+        "327962063",
+        "473943881",
+        "474626527",
+        "475585413",
+        "478110866"
+      ],
+      "confirm_eligible": true,
+      "exclusion_reason": null
+    },
+    "475744706": {
+      "cre": "Htr3a-Cre_NO152",
+      "layer": "6a",
+      "htr3a": true,
+      "n_noise1": 1,
+      "n_noise2": 0,
+      "passive_fit_LS_neg": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "splitA": {
+        "rheobase_pa": 50.0,
+        "fit_LS": [
+          25,
+          33,
+          34
+        ],
+        "fit_amps": [
+          50.0,
+          50.0,
+          50.0
+        ],
+        "gap_excluded": [
+          36
+        ],
+        "predict_LS": [
+          26,
+          27
+        ],
+        "predict_amps": [
+          70.0,
+          90.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          37
+        ],
+        "predict_Noise2": [],
+        "mde_repeats_Noise2": []
+      },
+      "reliability": {
+        "ceiling": null,
+        "ci": null,
+        "sd": null,
+        "n_pairs": 0,
+        "mde": null
+      },
+      "reliability_valid": false,
+      "within_type_donors_held": [
+        "327962063",
+        "473943881",
+        "474626527",
+        "475585413",
+        "478110866"
+      ],
+      "confirm_eligible": false,
+      "exclusion_reason": "n_noise2=0<3; no_reliability_CI"
+    },
+    "478107198": {
+      "cre": "Htr3a-Cre_NO152",
+      "layer": "2/3",
+      "htr3a": true,
+      "n_noise1": 3,
+      "n_noise2": 3,
+      "passive_fit_LS_neg": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "splitA": {
+        "rheobase_pa": 60.0,
+        "fit_LS": [
+          41,
+          43,
+          44,
+          45,
+          57,
+          30,
+          40
+        ],
+        "fit_amps": [
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          70.0,
+          70.0
+        ],
+        "gap_excluded": [
+          39
+        ],
+        "predict_LS": [
+          31,
+          32,
+          35,
+          36,
+          37,
+          38
+        ],
+        "predict_amps": [
+          90.0,
+          110.0,
+          170.0,
+          190.0,
+          210.0,
+          230.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          46,
+          50
+        ],
+        "predict_Noise2": [
+          47,
+          49,
+          51
+        ],
+        "mde_repeats_Noise2": [
+          47,
+          49,
+          51
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.16025257679582924,
+        "ci": [
+          0.07115861000265544,
+          0.32132635905099943
+        ],
+        "sd": 0.13975620215731427,
+        "n_pairs": 3,
+        "mde": 0.1581490306354325
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [
+        "327962063",
+        "473943881",
+        "474626527",
+        "475585413",
+        "478110866"
+      ],
+      "confirm_eligible": true,
+      "exclusion_reason": null
+    },
+    "479220013": {
+      "cre": "Htr3a-Cre_NO152",
+      "layer": "2/3",
+      "htr3a": true,
+      "n_noise1": 4,
+      "n_noise2": 4,
+      "passive_fit_LS_neg": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "splitA": {
+        "rheobase_pa": 170.0,
+        "fit_LS": [
+          32,
+          40,
+          41,
+          42,
+          43,
+          33
+        ],
+        "fit_amps": [
+          170.0,
+          170.0,
+          170.0,
+          170.0,
+          170.0,
+          190.0
+        ],
+        "gap_excluded": [
+          34
+        ],
+        "predict_LS": [
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "predict_amps": [
+          230.0,
+          250.0,
+          270.0,
+          290.0,
+          310.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          44,
+          46
+        ],
+        "predict_Noise2": [
+          45,
+          47,
+          49,
+          51
+        ],
+        "mde_repeats_Noise2": [
+          45,
+          47,
+          49,
+          51
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.6283720021262834,
+        "ci": [
+          0.5888786296843667,
+          0.6661787182696881
+        ],
+        "sd": 0.053980979100692834,
+        "n_pairs": 6,
+        "mde": 0.0431937791734298
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [
+        "327962063",
+        "473943881",
+        "474626527",
+        "475585413",
+        "478110866"
+      ],
+      "confirm_eligible": true,
+      "exclusion_reason": null
+    },
+    "481001895": {
+      "cre": "Htr3a-Cre_NO152",
+      "layer": "5",
+      "htr3a": true,
+      "n_noise1": 4,
+      "n_noise2": 3,
+      "passive_fit_LS_neg": [
+        23,
+        26,
+        27,
+        28
+      ],
+      "splitA": {
+        "rheobase_pa": 50.0,
+        "fit_LS": [
+          31,
+          40,
+          41,
+          42
+        ],
+        "fit_amps": [
+          50.0,
+          50.0,
+          50.0,
+          50.0
+        ],
+        "gap_excluded": [
+          32
+        ],
+        "predict_LS": [
+          33,
+          34,
+          37,
+          38
+        ],
+        "predict_amps": [
+          90.0,
+          110.0,
+          170.0,
+          190.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          44,
+          46
+        ],
+        "predict_Noise2": [
+          47,
+          49,
+          51
+        ],
+        "mde_repeats_Noise2": [
+          47,
+          49,
+          51
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.13792374893235174,
+        "ci": [
+          0.055582579368939906,
+          0.2022314005964477
+        ],
+        "sd": 0.07496916044429934,
+        "n_pairs": 3,
+        "mde": 0.08483559132833549
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [
+        "327962063",
+        "473943881",
+        "474626527",
+        "475585413",
+        "478110866"
+      ],
+      "confirm_eligible": true,
+      "exclusion_reason": null
+    },
+    "482516216": {
+      "cre": "Htr3a-Cre_NO152",
+      "layer": "2/3",
+      "htr3a": true,
+      "n_noise1": 3,
+      "n_noise2": 3,
+      "passive_fit_LS_neg": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "splitA": {
+        "rheobase_pa": 150.0,
+        "fit_LS": [
+          46,
+          47,
+          48,
+          37,
+          38
+        ],
+        "fit_amps": [
+          150.0,
+          150.0,
+          150.0,
+          170.0,
+          190.0
+        ],
+        "gap_excluded": [
+          39
+        ],
+        "predict_LS": [
+          40,
+          41,
+          42,
+          43
+        ],
+        "predict_amps": [
+          230.0,
+          250.0,
+          270.0,
+          290.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          49,
+          51
+        ],
+        "predict_Noise2": [
+          50,
+          52,
+          56
+        ],
+        "mde_repeats_Noise2": [
+          50,
+          52,
+          56
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.7428571097604194,
+        "ci": [
+          0.663623750083472,
+          0.8284181748970482
+        ],
+        "sd": 0.08257923773381368,
+        "n_pairs": 3,
+        "mde": 0.0934472044647792
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [
+        "327962063",
+        "473943881",
+        "474626527",
+        "475585413",
+        "478110866"
+      ],
+      "confirm_eligible": true,
+      "exclusion_reason": null
+    },
+    "487099387": {
+      "cre": "Htr3a-Cre_NO152",
+      "layer": "2/3",
+      "htr3a": true,
+      "n_noise1": 3,
+      "n_noise2": 0,
+      "passive_fit_LS_neg": [
+        19,
+        20,
+        21,
+        22,
+        24
+      ],
+      "splitA": {
+        "rheobase_pa": 50.0,
+        "fit_LS": [
+          36,
+          37,
+          38
+        ],
+        "fit_amps": [
+          50.0,
+          50.0,
+          50.0
+        ],
+        "gap_excluded": [
+          28
+        ],
+        "predict_LS": [
+          29,
+          30,
+          32
+        ],
+        "predict_amps": [
+          90.0,
+          110.0,
+          150.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          39,
+          43
+        ],
+        "predict_Noise2": [],
+        "mde_repeats_Noise2": []
+      },
+      "reliability": {
+        "ceiling": null,
+        "ci": null,
+        "sd": null,
+        "n_pairs": 0,
+        "mde": null
+      },
+      "reliability_valid": false,
+      "within_type_donors_held": [
+        "327962063",
+        "473943881",
+        "474626527",
+        "475585413",
+        "478110866"
+      ],
+      "confirm_eligible": false,
+      "exclusion_reason": "n_noise2=0<3; no_reliability_CI"
+    },
+    "318331342": {
+      "cre": "Pvalb-IRES-Cre",
+      "layer": "4",
+      "htr3a": false,
+      "n_noise1": 0,
+      "n_noise2": 0,
+      "passive_fit_LS_neg": [
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "splitA": {
+        "rheobase_pa": 210.0,
+        "fit_LS": [
+          38,
+          47,
+          39
+        ],
+        "fit_amps": [
+          210.0,
+          210.0,
+          230.0
+        ],
+        "gap_excluded": [
+          40
+        ],
+        "predict_LS": [
+          41,
+          42,
+          43
+        ],
+        "predict_amps": [
+          270.0,
+          290.0,
+          310.0
+        ]
+      },
+      "splitC": null,
+      "reliability": {
+        "ceiling": null,
+        "ci": null,
+        "sd": null,
+        "n_pairs": 0,
+        "mde": null
+      },
+      "reliability_valid": false,
+      "within_type_donors_held": [
+        "333604946",
+        "341442651",
+        "396608557",
+        "471077857"
+      ],
+      "confirm_eligible": false,
+      "exclusion_reason": "n_noise2=0<3; no_reliability_CI"
+    },
+    "321707905": {
+      "cre": "Pvalb-IRES-Cre",
+      "layer": "5",
+      "htr3a": false,
+      "n_noise1": 2,
+      "n_noise2": 3,
+      "passive_fit_LS_neg": [
+        24,
+        26,
+        28
+      ],
+      "splitA": {
+        "rheobase_pa": 290.0,
+        "fit_LS": [
+          43,
+          52,
+          45,
+          46
+        ],
+        "fit_amps": [
+          290.0,
+          290.0,
+          330.0,
+          350.0
+        ],
+        "gap_excluded": [
+          47
+        ],
+        "predict_LS": [
+          48,
+          49,
+          50
+        ],
+        "predict_amps": [
+          390.0,
+          410.0,
+          430.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          53,
+          57
+        ],
+        "predict_Noise2": [
+          54,
+          56,
+          58
+        ],
+        "mde_repeats_Noise2": [
+          54,
+          56,
+          58
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.3995135917526369,
+        "ci": [
+          0.2372881355932203,
+          0.50588419195641
+        ],
+        "sd": 0.14274377070062885,
+        "n_pairs": 3,
+        "mde": 0.16152978270073456
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [
+        "333604946",
+        "341442651",
+        "396608557",
+        "471077857"
+      ],
+      "confirm_eligible": true,
+      "exclusion_reason": null
+    },
+    "330080937": {
+      "cre": "Pvalb-IRES-Cre",
+      "layer": "5",
+      "htr3a": false,
+      "n_noise1": 4,
+      "n_noise2": 4,
+      "passive_fit_LS_neg": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "splitA": {
+        "rheobase_pa": 250.0,
+        "fit_LS": [
+          50,
+          52,
+          53
+        ],
+        "fit_amps": [
+          250.0,
+          290.0,
+          310.0
+        ],
+        "gap_excluded": [
+          54
+        ],
+        "predict_LS": [
+          55,
+          56,
+          57
+        ],
+        "predict_amps": [
+          350.0,
+          370.0,
+          390.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          66,
+          68
+        ],
+        "predict_Noise2": [
+          67,
+          69,
+          71,
+          73
+        ],
+        "mde_repeats_Noise2": [
+          67,
+          69,
+          71,
+          73
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.8861608623611944,
+        "ci": [
+          0.878208092476258,
+          0.892995371282292
+        ],
+        "sd": 0.01026593177582567,
+        "n_pairs": 6,
+        "mde": 0.00821445623109898
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [
+        "333604946",
+        "341442651",
+        "396608557",
+        "471077857"
+      ],
+      "confirm_eligible": true,
+      "exclusion_reason": null
+    },
+    "333785935": {
+      "cre": "Pvalb-IRES-Cre",
+      "layer": "5",
+      "htr3a": false,
+      "n_noise1": 4,
+      "n_noise2": 4,
+      "passive_fit_LS_neg": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "splitA": {
+        "rheobase_pa": 300.0,
+        "fit_LS": [
+          60,
+          62,
+          63,
+          64,
+          51,
+          59
+        ],
+        "fit_amps": [
+          300.0,
+          300.0,
+          300.0,
+          300.0,
+          310.0,
+          310.0
+        ],
+        "gap_excluded": [
+          52
+        ],
+        "predict_LS": [
+          53,
+          54,
+          55,
+          56,
+          57,
+          58
+        ],
+        "predict_amps": [
+          350.0,
+          370.0,
+          390.0,
+          410.0,
+          430.0,
+          450.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          65,
+          67
+        ],
+        "predict_Noise2": [
+          66,
+          68,
+          70,
+          72
+        ],
+        "mde_repeats_Noise2": [
+          66,
+          68,
+          70,
+          72
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.49411163207767395,
+        "ci": [
+          0.4280437593354501,
+          0.6030676896460289
+        ],
+        "sd": 0.13076138257518846,
+        "n_pairs": 6,
+        "mde": 0.10463089735422325
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [
+        "333604946",
+        "341442651",
+        "396608557",
+        "471077857"
+      ],
+      "confirm_eligible": true,
+      "exclusion_reason": null
+    },
+    "469610831": {
+      "cre": "Pvalb-IRES-Cre",
+      "layer": "5",
+      "htr3a": false,
+      "n_noise1": 0,
+      "n_noise2": 0,
+      "passive_fit_LS_neg": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "splitA": {
+        "rheobase_pa": 230.0,
+        "fit_LS": [
+          46,
+          57,
+          58,
+          59,
+          60,
+          61,
+          47
+        ],
+        "fit_amps": [
+          230.0,
+          230.0,
+          240.0,
+          240.0,
+          240.0,
+          240.0,
+          250.0
+        ],
+        "gap_excluded": [
+          48
+        ],
+        "predict_LS": [
+          49,
+          50,
+          51,
+          52,
+          53,
+          54
+        ],
+        "predict_amps": [
+          290.0,
+          310.0,
+          330.0,
+          350.0,
+          370.0,
+          390.0
+        ]
+      },
+      "splitC": null,
+      "reliability": {
+        "ceiling": null,
+        "ci": null,
+        "sd": null,
+        "n_pairs": 0,
+        "mde": null
+      },
+      "reliability_valid": false,
+      "within_type_donors_held": [
+        "333604946",
+        "341442651",
+        "396608557",
+        "471077857"
+      ],
+      "confirm_eligible": false,
+      "exclusion_reason": "n_noise2=0<3; no_reliability_CI"
+    },
+    "469801569": {
+      "cre": "Pvalb-IRES-Cre",
+      "layer": "5",
+      "htr3a": false,
+      "n_noise1": 3,
+      "n_noise2": 2,
+      "passive_fit_LS_neg": [
+        25,
+        28,
+        29
+      ],
+      "splitA": {
+        "rheobase_pa": 300.0,
+        "fit_LS": [
+          54,
+          46,
+          47,
+          48
+        ],
+        "fit_amps": [
+          300.0,
+          310.0,
+          330.0,
+          350.0
+        ],
+        "gap_excluded": [
+          49
+        ],
+        "predict_LS": [
+          50,
+          51,
+          52,
+          53
+        ],
+        "predict_amps": [
+          390.0,
+          410.0,
+          430.0,
+          450.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          55,
+          57
+        ],
+        "predict_Noise2": [
+          56,
+          60
+        ],
+        "mde_repeats_Noise2": [
+          56,
+          60
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.7748425228726419,
+        "ci": [
+          0.7748425228726419,
+          0.7748425228726419
+        ],
+        "sd": 0.0,
+        "n_pairs": 1,
+        "mde": null
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [
+        "333604946",
+        "341442651",
+        "396608557",
+        "471077857"
+      ],
+      "confirm_eligible": false,
+      "exclusion_reason": "n_noise2=2<3"
+    },
+    "321923685": {
+      "cre": "Nr5a1-Cre",
+      "layer": "4",
+      "htr3a": false,
+      "n_noise1": 2,
+      "n_noise2": 0,
+      "passive_fit_LS_neg": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "splitA": null,
+      "splitC": {
+        "fit_Noise1": [
+          49,
+          51
+        ],
+        "predict_Noise2": [],
+        "mde_repeats_Noise2": []
+      },
+      "reliability": {
+        "ceiling": null,
+        "ci": null,
+        "sd": null,
+        "n_pairs": 0,
+        "mde": null
+      },
+      "reliability_valid": false,
+      "within_type_donors_held": [
+        "318808427",
+        "321906005",
+        "382982932"
+      ],
+      "confirm_eligible": false,
+      "exclusion_reason": "n_noise2=0<3; no_splitA(<4 supra-rheobase LS); no_reliability_CI"
+    },
+    "386049446": {
+      "cre": "Nr5a1-Cre",
+      "layer": "4",
+      "htr3a": false,
+      "n_noise1": 3,
+      "n_noise2": 3,
+      "passive_fit_LS_neg": [
+        22,
+        23,
+        24,
+        26,
+        27
+      ],
+      "splitA": {
+        "rheobase_pa": 110.0,
+        "fit_LS": [
+          33,
+          41,
+          42,
+          43,
+          44,
+          34
+        ],
+        "fit_amps": [
+          110.0,
+          110.0,
+          110.0,
+          110.0,
+          110.0,
+          130.0
+        ],
+        "gap_excluded": [
+          35
+        ],
+        "predict_LS": [
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "predict_amps": [
+          170.0,
+          190.0,
+          210.0,
+          230.0,
+          250.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          47,
+          49
+        ],
+        "predict_Noise2": [
+          46,
+          48,
+          50
+        ],
+        "mde_repeats_Noise2": [
+          46,
+          48,
+          50
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.4327312855824084,
+        "ci": [
+          0.31925628150288743,
+          0.5028492677739469
+        ],
+        "sd": 0.09917897792489902,
+        "n_pairs": 3,
+        "mde": 0.1122315788216691
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [
+        "318808427",
+        "321906005",
+        "382982932"
+      ],
+      "confirm_eligible": true,
+      "exclusion_reason": null
+    },
+    "386970660": {
+      "cre": "Nr5a1-Cre",
+      "layer": "4",
+      "htr3a": false,
+      "n_noise1": 3,
+      "n_noise2": 4,
+      "passive_fit_LS_neg": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "splitA": {
+        "rheobase_pa": 50.0,
+        "fit_LS": [
+          33,
+          42,
+          43,
+          45,
+          46
+        ],
+        "fit_amps": [
+          50.0,
+          50.0,
+          60.0,
+          60.0,
+          60.0
+        ],
+        "gap_excluded": [
+          34
+        ],
+        "predict_LS": [
+          35,
+          36,
+          37,
+          40
+        ],
+        "predict_amps": [
+          90.0,
+          110.0,
+          130.0,
+          190.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          47,
+          49
+        ],
+        "predict_Noise2": [
+          48,
+          50,
+          52,
+          54
+        ],
+        "mde_repeats_Noise2": [
+          48,
+          50,
+          52,
+          54
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.15789365072409203,
+        "ci": [
+          0.06271879480157393,
+          0.25446201636313226
+        ],
+        "sd": 0.13203351657221324,
+        "n_pairs": 6,
+        "mde": 0.10564881655209483
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [
+        "318808427",
+        "321906005",
+        "382982932"
+      ],
+      "confirm_eligible": true,
+      "exclusion_reason": null
+    },
+    "422738880": {
+      "cre": "Nr5a1-Cre",
+      "layer": "4",
+      "htr3a": false,
+      "n_noise1": 3,
+      "n_noise2": 4,
+      "passive_fit_LS_neg": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "splitA": {
+        "rheobase_pa": 90.0,
+        "fit_LS": [
+          38,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55
+        ],
+        "fit_amps": [
+          90.0,
+          90.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          110.0,
+          110.0,
+          120.0
+        ],
+        "gap_excluded": [
+          56
+        ],
+        "predict_LS": [
+          57,
+          58,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        "predict_amps": [
+          120.0,
+          120.0,
+          130.0,
+          150.0,
+          170.0,
+          190.0,
+          210.0,
+          230.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          61,
+          63
+        ],
+        "predict_Noise2": [
+          60,
+          62,
+          64,
+          66
+        ],
+        "mde_repeats_Noise2": [
+          60,
+          62,
+          64,
+          66
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.47508068319288094,
+        "ci": [
+          0.4109772884159302,
+          0.5484076967414606
+        ],
+        "sd": 0.09324935184323974,
+        "n_pairs": 6,
+        "mde": 0.07461502141465716
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [
+        "318808427",
+        "321906005",
+        "382982932"
+      ],
+      "confirm_eligible": true,
+      "exclusion_reason": null
+    },
+    "476457450": {
+      "cre": "Nr5a1-Cre",
+      "layer": "4",
+      "htr3a": false,
+      "n_noise1": 4,
+      "n_noise2": 3,
+      "passive_fit_LS_neg": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "splitA": {
+        "rheobase_pa": 70.0,
+        "fit_LS": [
+          32,
+          40,
+          41,
+          42,
+          43,
+          33
+        ],
+        "fit_amps": [
+          70.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0,
+          90.0
+        ],
+        "gap_excluded": [
+          34
+        ],
+        "predict_LS": [
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "predict_amps": [
+          130.0,
+          150.0,
+          170.0,
+          190.0,
+          210.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          44,
+          46
+        ],
+        "predict_Noise2": [
+          45,
+          47,
+          49
+        ],
+        "mde_repeats_Noise2": [
+          45,
+          47,
+          49
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.1898267974438006,
+        "ci": [
+          0.1780561379298143,
+          0.19990982641585053
+        ],
+        "sd": 0.011024155194196757,
+        "n_pairs": 3,
+        "mde": 0.01247500597915711
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [
+        "318808427",
+        "321906005",
+        "382982932"
+      ],
+      "confirm_eligible": true,
+      "exclusion_reason": null
+    },
+    "483020137": {
+      "cre": "Nr5a1-Cre",
+      "layer": "4",
+      "htr3a": false,
+      "n_noise1": 4,
+      "n_noise2": 3,
+      "passive_fit_LS_neg": [
+        22,
+        23,
+        24,
+        25
+      ],
+      "splitA": {
+        "rheobase_pa": 110.0,
+        "fit_LS": [
+          33,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "fit_amps": [
+          110.0,
+          110.0,
+          110.0,
+          120.0,
+          120.0,
+          120.0
+        ],
+        "gap_excluded": [
+          34
+        ],
+        "predict_LS": [
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "predict_amps": [
+          150.0,
+          170.0,
+          190.0,
+          210.0,
+          230.0,
+          250.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          47,
+          49
+        ],
+        "predict_Noise2": [
+          48,
+          52,
+          54
+        ],
+        "mde_repeats_Noise2": [
+          48,
+          52,
+          54
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.539272932002094,
+        "ci": [
+          0.5000720139153043,
+          0.6121593147280534
+        ],
+        "sd": 0.06318167176356994,
+        "n_pairs": 3,
+        "mde": 0.07149679219307345
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [
+        "318808427",
+        "321906005",
+        "382982932"
+      ],
+      "confirm_eligible": true,
+      "exclusion_reason": null
+    },
+    "476048909": {
+      "cre": "Rorb-IRES2-Cre-D",
+      "layer": "5",
+      "htr3a": false,
+      "n_noise1": 2,
+      "n_noise2": 2,
+      "passive_fit_LS_neg": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "splitA": {
+        "rheobase_pa": 190.0,
+        "fit_LS": [
+          43,
+          54,
+          55,
+          56,
+          57,
+          69,
+          44
+        ],
+        "fit_amps": [
+          190.0,
+          190.0,
+          200.0,
+          200.0,
+          200.0,
+          200.0,
+          210.0
+        ],
+        "gap_excluded": [
+          70
+        ],
+        "predict_LS": [
+          71,
+          45,
+          72,
+          46,
+          47,
+          48,
+          50
+        ],
+        "predict_amps": [
+          220.0,
+          230.0,
+          230.0,
+          250.0,
+          270.0,
+          290.0,
+          330.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          60,
+          64
+        ],
+        "predict_Noise2": [
+          59,
+          63
+        ],
+        "mde_repeats_Noise2": [
+          59,
+          63
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.34739708854329904,
+        "ci": [
+          0.34739708854329904,
+          0.34739708854329904
+        ],
+        "sd": 0.0,
+        "n_pairs": 1,
+        "mde": null
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [],
+      "confirm_eligible": false,
+      "exclusion_reason": "n_noise2=2<3"
+    },
+    "478499902": {
+      "cre": "Rorb-IRES2-Cre-D",
+      "layer": "4",
+      "htr3a": false,
+      "n_noise1": 4,
+      "n_noise2": 2,
+      "passive_fit_LS_neg": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "splitA": {
+        "rheobase_pa": 90.0,
+        "fit_LS": [
+          36,
+          44,
+          45,
+          46,
+          47
+        ],
+        "fit_amps": [
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0
+        ],
+        "gap_excluded": [
+          37
+        ],
+        "predict_LS": [
+          38,
+          39,
+          41,
+          42,
+          43
+        ],
+        "predict_amps": [
+          130.0,
+          150.0,
+          190.0,
+          210.0,
+          230.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          48,
+          50
+        ],
+        "predict_Noise2": [
+          51,
+          53
+        ],
+        "mde_repeats_Noise2": [
+          51,
+          53
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.10065218149478604,
+        "ci": [
+          0.10065218149478604,
+          0.10065218149478604
+        ],
+        "sd": 0.0,
+        "n_pairs": 1,
+        "mde": null
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [],
+      "confirm_eligible": false,
+      "exclusion_reason": "n_noise2=2<3"
+    },
+    "478586295": {
+      "cre": "Rorb-IRES2-Cre-D",
+      "layer": "5",
+      "htr3a": false,
+      "n_noise1": 3,
+      "n_noise2": 2,
+      "passive_fit_LS_neg": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "splitA": {
+        "rheobase_pa": 140.0,
+        "fit_LS": [
+          43,
+          35,
+          46,
+          47,
+          49,
+          36
+        ],
+        "fit_amps": [
+          140.0,
+          150.0,
+          150.0,
+          150.0,
+          150.0,
+          170.0
+        ],
+        "gap_excluded": [
+          37
+        ],
+        "predict_LS": [
+          38,
+          39,
+          40,
+          41,
+          42
+        ],
+        "predict_amps": [
+          210.0,
+          230.0,
+          250.0,
+          270.0,
+          290.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          52,
+          54
+        ],
+        "predict_Noise2": [
+          51,
+          53
+        ],
+        "mde_repeats_Noise2": [
+          51,
+          53
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.6766869404056488,
+        "ci": [
+          0.6766869404056488,
+          0.6766869404056488
+        ],
+        "sd": 0.0,
+        "n_pairs": 1,
+        "mde": null
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [],
+      "confirm_eligible": false,
+      "exclusion_reason": "n_noise2=2<3"
+    },
+    "479179020": {
+      "cre": "Rorb-IRES2-Cre-D",
+      "layer": "4",
+      "htr3a": false,
+      "n_noise1": 3,
+      "n_noise2": 3,
+      "passive_fit_LS_neg": [
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "splitA": {
+        "rheobase_pa": 50.0,
+        "fit_LS": [
+          35,
+          36,
+          37,
+          48,
+          49,
+          52
+        ],
+        "fit_amps": [
+          50.0,
+          70.0,
+          90.0,
+          90.0,
+          90.0,
+          100.0
+        ],
+        "gap_excluded": [
+          53
+        ],
+        "predict_LS": [
+          54,
+          55,
+          38,
+          39,
+          40,
+          41
+        ],
+        "predict_amps": [
+          100.0,
+          100.0,
+          110.0,
+          130.0,
+          150.0,
+          170.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          56,
+          58
+        ],
+        "predict_Noise2": [
+          57,
+          59,
+          61
+        ],
+        "mde_repeats_Noise2": [
+          57,
+          59,
+          61
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.35917043666228804,
+        "ci": [
+          0.24116990301889266,
+          0.4944486893080972
+        ],
+        "sd": 0.12752029476313922,
+        "n_pairs": 3,
+        "mde": 0.14430279795693216
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [],
+      "confirm_eligible": true,
+      "exclusion_reason": null
+    },
+    "323834998": {
+      "cre": "Scnn1a-Tg3-Cre",
+      "layer": "6a",
+      "htr3a": false,
+      "n_noise1": 3,
+      "n_noise2": 3,
+      "passive_fit_LS_neg": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "splitA": {
+        "rheobase_pa": 90.0,
+        "fit_LS": [
+          31,
+          111,
+          32,
+          33,
+          34
+        ],
+        "fit_amps": [
+          90.0,
+          90.0,
+          110.0,
+          130.0,
+          150.0
+        ],
+        "gap_excluded": [
+          35
+        ],
+        "predict_LS": [
+          36,
+          37,
+          38,
+          39
+        ],
+        "predict_amps": [
+          190.0,
+          210.0,
+          230.0,
+          250.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          40,
+          42
+        ],
+        "predict_Noise2": [
+          41,
+          43,
+          45
+        ],
+        "mde_repeats_Noise2": [
+          41,
+          43,
+          45
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.38036477923092377,
+        "ci": [
+          0.3484246186589155,
+          0.44347487732293783
+        ],
+        "sd": 0.05466602292109645,
+        "n_pairs": 3,
+        "mde": 0.06186042837608173
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [],
+      "confirm_eligible": true,
+      "exclusion_reason": null
+    },
+    "354190013": {
+      "cre": "Scnn1a-Tg2-Cre",
+      "layer": "5",
+      "htr3a": false,
+      "n_noise1": 2,
+      "n_noise2": 3,
+      "passive_fit_LS_neg": [
+        34,
+        35,
+        37,
+        39
+      ],
+      "splitA": {
+        "rheobase_pa": 130.0,
+        "fit_LS": [
+          46,
+          54,
+          55,
+          56,
+          57,
+          47
+        ],
+        "fit_amps": [
+          130.0,
+          140.0,
+          140.0,
+          140.0,
+          140.0,
+          150.0
+        ],
+        "gap_excluded": [
+          48
+        ],
+        "predict_LS": [
+          49,
+          50,
+          51,
+          52,
+          53
+        ],
+        "predict_amps": [
+          190.0,
+          210.0,
+          230.0,
+          250.0,
+          270.0
+        ]
+      },
+      "splitC": {
+        "fit_Noise1": [
+          60,
+          64
+        ],
+        "predict_Noise2": [
+          59,
+          63,
+          65
+        ],
+        "mde_repeats_Noise2": [
+          59,
+          63,
+          65
+        ]
+      },
+      "reliability": {
+        "ceiling": 0.21592772483725506,
+        "ci": [
+          0.018241352921251053,
+          0.4737309740077779
+        ],
+        "sd": 0.23361983633140634,
+        "n_pairs": 3,
+        "mde": 0.2643657317721886
+      },
+      "reliability_valid": true,
+      "within_type_donors_held": [],
+      "confirm_eligible": true,
+      "exclusion_reason": null
+    }
+  },
+  "confirm_eligible_cells": [
+    "321707905",
+    "323834998",
+    "330080937",
+    "333785935",
+    "354190013",
+    "386049446",
+    "386970660",
+    "422738880",
+    "464188580",
+    "474267418",
+    "475622680",
+    "475622793",
+    "476457450",
+    "478107198",
+    "479179020",
+    "479220013",
+    "481001895",
+    "482516216",
+    "483020137"
+  ],
+  "n_confirm_eligible": 19,
+  "eligible_htr3a": [
+    "464188580",
+    "474267418",
+    "475622680",
+    "475622793",
+    "478107198",
+    "479220013",
+    "481001895",
+    "482516216"
+  ],
+  "eligible_non_htr3a": [
+    "321707905",
+    "323834998",
+    "330080937",
+    "333785935",
+    "354190013",
+    "386049446",
+    "386970660",
+    "422738880",
+    "476457450",
+    "479179020",
+    "483020137"
+  ]
+}

@@ -1,0 +1,45 @@
+# Project V — provenance manifest (projectv.provenance.Manifest)
+# EXP-CELEGANS01 CAUSAL-TWIN Flagship A. Bounded streaming only: NO bulk download.
+# Raw ~4 TB imaging NEVER fetched; the ~1.7 GB processed segmentation NWBs are read
+# PARTIALLY (remfile + h5py) and the extracted per-trial response table is cached
+# locally under experiments/EXP-CELEGANS01/cache/ (gitignored). No large data committed.
+description: >
+  DANDI 001075 "Neural signal propagation atlas of Caenorhabditis elegans"
+  (Randi, Sharma, Dvali, Leifer, Nature 2023, 10.1038/s41586-023-06683-4):
+  optogenetic single-neuron stimulation + whole-brain GCaMP calcium imaging with
+  NeuroPAL cell-identity labels. Used for the held-out-INTERVENTION causal twin:
+  predict calcium responses to stims of WITHHELD neuron identities. Plus the Cook et
+  al. 2019 hermaphrodite connectome (generic cross-individual reference) via the cect
+  ConnectomeToolbox, used as a LABELED structural substitution.
+artifacts:
+  - name: dandi_001075_segmentation_nwbs
+    kind: dataset
+    source: "https://dandiarchive.org/dandiset/001075/0.240930.1859"
+    version: "0.240930.1859"
+    license: "CC-BY-4.0"
+    pii: "none (C. elegans)"
+    disposition: "bounded stream only (remfile + h5py partial reads); NO bulk download"
+    access: "DANDI REST API -> S3 contentUrl -> remfile.File -> h5py; read only the small stim table, NeuroPAL labels/confidences, ROI->NeuroPAL map, and GreenSignals trace table (~10 MB/file)"
+    n_segmentation_files: 110
+    n_imaging_files_NOT_fetched: 113
+    imaging_total_tb_NOT_fetched: 4.07
+    segmentation_total_gb: 1.7
+    paths:
+      stim_table: "/intervals/OptogeneticStimulusTable (start_time, stop_time, power, target_pumpprobe_id)"
+      traces: "/processing/ophys/GreenSignals/BaseGreenSignal (data, timestamps)"
+      identity_labels: "/processing/ophys/NeuroPALSegmentations/NeuroPALPlaneSegmentation (labels, labels_confidences)"
+      roi_to_identity: "/processing/ophys/PumpProbeGreenSegmentations/PumpProbeGreenPlaneSegmentation/neuropal_ids"
+    notes: "Identity confidence threshold >=0.75 (stim + response); unlabeled/low-confidence ROIs discarded, never imputed. Calcium != spikes (explicit DF/F observation model). Across-animal pooling by identity != same individual."
+  - name: cook2019_hermaphrodite_connectome
+    kind: dataset
+    source: "cect (OpenWorm ConnectomeToolbox) PyPI v0.3.5, Cook2019HermReader; ships 'SI 5 Connectome adjacency matrices, corrected July 2020.xlsx' (Emmons Lab, wormwiring.org)"
+    version: "cect 0.3.5 / Cook 2019 corrected July 2020"
+    license: "free for research (Emmons Lab)"
+    disposition: "installed via pip; name-indexed chemical + gap-junction adjacency (302 cells, 3709 chemical + 2196 gap-junction directed entries)"
+    honesty: "GENERIC cross-individual reference connectome (different animals than DANDI 001075) -> LABELED substitution, tested against degree-preserving randomized null"
+    notes: "Presynaptic neurotransmitter signs from cect celegans db dump (26 canonical GABAergic = inhibitory; all other chemical presynapses excitatory; gap junctions +)."
+  - name: celegans01_response_cache
+    kind: derived
+    source: "extracted locally by experiments/EXP-CELEGANS01/celegans_extract.py"
+    disposition: "LOCAL ONLY (experiments/EXP-CELEGANS01/cache/, gitignored); NOT committed"
+    contents: "per-trial (animal, stim_id, resp_id, DF/F, onset) rows + pooled-by-identity table + frozen twin pickle + provenance.json"

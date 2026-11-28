@@ -1,0 +1,119 @@
+{
+  "dataset": "Spiking Heidelberg Digits (SHD)",
+  "citation": "Cramer, Stoeckel, Baumbach, Billaudelle, Schmitt, Schemmel, Zenke (2020), 'The Heidelberg Spiking Data Sets', IEEE TNNLS, 10.1109/TNNLS.2020.3044364.",
+  "license": "CC BY 4.0",
+  "source": "https://zenkelab.org/datasets/shd/",
+  "n_input_channels": 700,
+  "n_classes": 20,
+  "local_dir_gitignored": ".research_data/shd/",
+  "committed_to_git": false,
+  "provenance": {
+    "base_url": "https://zenkelab.org/datasets/shd/",
+    "files": {
+      "train": {
+        "url": "https://zenkelab.org/datasets/shd/shd_train.h5.gz",
+        "gz_name": "shd_train.h5.gz",
+        "gz_md5": "d47c9825dee33347913e8ce0f2be08b0",
+        "gz_md5_verified": true,
+        "gz_bytes": 130839480,
+        "h5_name": "shd_train.h5",
+        "h5_bytes": 268826085,
+        "n_samples": 8156
+      },
+      "test": {
+        "url": "https://zenkelab.org/datasets/shd/shd_test.h5.gz",
+        "gz_name": "shd_test.h5.gz",
+        "gz_md5": "3062a80ec0c5719404d5b02e166543b1",
+        "gz_md5_verified": true,
+        "gz_bytes": 38137408,
+        "h5_name": "shd_test.h5",
+        "h5_bytes": 78719235,
+        "n_samples": 2264
+      }
+    },
+    "downloaded_at_utc": "2026-11-22T14:35:11Z"
+  },
+  "default_binning": {
+    "T": 100,
+    "max_time_s": 1.0,
+    "binarize": true
+  },
+  "summary": {
+    "train": {
+      "split": "train",
+      "n_samples": 8156,
+      "n_classes": 20,
+      "label_min": 0,
+      "label_max": 19,
+      "label_counts": [
+        406,
+        401,
+        404,
+        407,
+        393,
+        399,
+        400,
+        400,
+        395,
+        406,
+        411,
+        412,
+        412,
+        413,
+        418,
+        421,
+        415,
+        412,
+        410,
+        421
+      ],
+      "mean_spikes_per_sample": 7846.197645904856,
+      "median_spikes_per_sample": 7605.0,
+      "min_spikes_per_sample": 2410,
+      "max_spikes_per_sample": 14917,
+      "mean_duration_s": 0.7155967214751793,
+      "p99_duration_s": 1.0927734375,
+      "max_duration_s": 1.369140625,
+      "unit_index_min": 0,
+      "unit_index_max": 699
+    },
+    "test": {
+      "split": "test",
+      "n_samples": 2264,
+      "n_classes": 20,
+      "label_min": 0,
+      "label_max": 19,
+      "label_counts": [
+        103,
+        108,
+        105,
+        102,
+        116,
+        110,
+        109,
+        109,
+        114,
+        103,
+        122,
+        121,
+        121,
+        120,
+        115,
+        112,
+        118,
+        121,
+        123,
+        112
+      ],
+      "mean_spikes_per_sample": 8229.444346289753,
+      "median_spikes_per_sample": 8008.0,
+      "min_spikes_per_sample": 2472,
+      "max_spikes_per_sample": 16257,
+      "mean_duration_s": 0.7119330416298587,
+      "p99_duration_s": 0.9985888671874998,
+      "max_duration_s": 1.169921875,
+      "unit_index_min": 0,
+      "unit_index_max": 699
+    }
+  }
+}

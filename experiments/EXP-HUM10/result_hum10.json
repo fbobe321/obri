@@ -9,7 +9,7 @@
     "profile_likelihood": "per-parameter grid refit (derivative-free); reference = GLOBAL min over the fit + all refits; 95% threshold Delta chi^2 = 3.84 (one param); per-parameter 95% CI = profile crossing.",
     "degeneracy": "deterministic valley-correlation matrix (pool all profile-refit parameter vectors within Delta chi^2 of the global min; Pearson correlation; |r|>=0.7 => traded-off pair) PLUS 2-D cost surfaces for fixed scientific pairs (valley size + anisotropy + ridge correlation).",
     "note_on_bootstrap": "A warm-start sweep-bootstrap was prototyped but its spread was dominated by optimiser jitter at this compute budget (CV~0.01 with |r|~0.98 simultaneously -- inconsistent); the deterministic profile/surface instruments are used instead and are reproducible.",
-    "sim": "downsampled to 2500 Hz, truncated to the active window, pure-python AdEx integrator (obri.cellular.traces)"
+    "sim": "downsampled to 2500 Hz, truncated to the active window, pure-python AdEx integrator (projectv.cellular.traces)"
   },
   "n_cells": 4,
   "cells_used": [

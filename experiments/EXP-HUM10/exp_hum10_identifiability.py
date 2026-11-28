@@ -60,8 +60,8 @@ if ROOT not in sys.path:
 
 from scipy.optimize import minimize  # noqa: E402
 
-from obri.living import nwb_loader, reconstruction as rec  # noqa: E402
-from obri.cellular import traces  # noqa: E402
+from projectv.living import nwb_loader, reconstruction as rec  # noqa: E402
+from projectv.cellular import traces  # noqa: E402
 
 DATA_DIR = os.path.join(ROOT, "data", "raw", "dandi_000023")
 TARGET_RATE = 2500.0          # Hz -- downsample for a bounded pure-python integrator
@@ -711,7 +711,7 @@ def main() -> int:
                                  "-- inconsistent); the deterministic profile/surface "
                                  "instruments are used instead and are reproducible.",
             "sim": f"downsampled to {TARGET_RATE:.0f} Hz, truncated to the active "
-                   "window, pure-python AdEx integrator (obri.cellular.traces)",
+                   "window, pure-python AdEx integrator (projectv.cellular.traces)",
         },
         "n_cells": len(cells),
         "cells_used": [c["cell"] for c in cells],

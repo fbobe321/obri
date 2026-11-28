@@ -1,0 +1,4 @@
+*.log
+__pycache__/
+# derived bulk data (reproducible from NWB via process_worm_nwb.py) — not committed
+worm_derived/

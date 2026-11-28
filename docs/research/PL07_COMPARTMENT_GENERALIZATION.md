@@ -22,8 +22,8 @@ human→fly transfer.** `torch.set_num_threads(1)`.
 | **ENCODED (biological INPUT)** | the receptor/compartment **SIGN** per valence (appetitive→+1, aversive→−1) via `set_receptor_mod`, exactly as PL03 supplied the Yamada cAMP/cGMP sign (Handler DopR1/DopR2). It multiplies straight into Δw, so the **net sign is largely encoded** | **NOT credited** |
 | **PREDICTED (testable)** | **(a)** does ONE global param set (η, τ, g-bounds, θ/width) + the sign hook suffice across ALL compartments, or must each be re-tuned? **(b)** does the compartment-graded GEOMETRY match Stahl qualitatively **without** refit, emerging from each compartment's REAL bouton heterogeneity? | the actual result |
 
-Reused **READ-ONLY**: `obri/circuits/mushroom_body.py` (`extract_circuit`),
-`obri/circuits/plastic_synapse.py` (`MagnitudeDependentSynapse` + `set_receptor_mod`),
+Reused **READ-ONLY**: `projectv/circuits/mushroom_body.py` (`extract_circuit`),
+`projectv/circuits/plastic_synapse.py` (`MagnitudeDependentSynapse` + `set_receptor_mod`),
 `experiments/EXP-PL01/baseline.py` (selection logic). `baseline.build_compartment` only knows
 γ1pedc, so the other compartments are built by replicating its selection logic in the runner
 (nothing in those modules is edited).
@@ -150,4 +150,4 @@ PL02/PL05) is reproduced, but it does **not** organise into Stahl's cross-compar
 ```
 Runner: `experiments/EXP-PL07/run_pl07.py` · results: `experiments/EXP-PL07/results_pl07.json`
 · tests: `tests/test_pl07.py`. Candidate rule + connectome reused **read-only** from
-`obri/circuits/`.
+`projectv/circuits/`.

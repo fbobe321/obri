@@ -6,7 +6,7 @@ E2 functional, E3 mechanistic) — never collapsed into one deceptive number. Lo
 only in v0.1 (no hosted leaderboard); see docs/OBRI_RC_SPEC.md.
 
 Participants implement obri_rc.interface.Reconstructor and are evaluated by obri_rc.runner.
-Reference generators currently reuse obri.generative (to be vendored for public release).
+Reference generators currently reuse projectv.generative (to be vendored for public release).
 """
 
 VERSION = {

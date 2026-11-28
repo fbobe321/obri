@@ -58,10 +58,10 @@ for p in (ROOT, HERE, os.path.join(ROOT, "experiments", "EXP-PL02"),
     if p not in sys.path:
         sys.path.insert(0, p)
 
-from obri.circuits.mushroom_body import (  # noqa: E402  (READ-ONLY)
+from projectv.circuits.mushroom_body import (  # noqa: E402  (READ-ONLY)
     MBModel, MBParams, extract_circuit, make_odor, similar_odor,
 )
-from obri.circuits.plastic_synapse import (  # noqa: E402  (READ-ONLY)
+from projectv.circuits.plastic_synapse import (  # noqa: E402  (READ-ONLY)
     PlasticityParams, make_rule,
 )
 from run_pl02 import build_inputs, run_protocol, classify  # noqa: E402  (READ-ONLY)
@@ -363,7 +363,7 @@ def phenomenon_pl11_interference(circ):
 
 
 def _real_gain_weights(circ):
-    from obri.circuits.plastic_synapse import baseline_gain_weights
+    from projectv.circuits.plastic_synapse import baseline_gain_weights
     return baseline_gain_weights(circ.W_KC_MBON)
 
 
@@ -503,8 +503,8 @@ def main():
         "no_external_data": True,
         "no_human_to_fly_transfer": True,
         "frozen_reused_readonly": ["EXP-PL02/run_pl02.py", "EXP-PL08/run_pl08.py",
-                                   "obri/circuits/mushroom_body.py",
-                                   "obri/circuits/plastic_synapse.py"],
+                                   "projectv/circuits/mushroom_body.py",
+                                   "projectv/circuits/plastic_synapse.py"],
         "n_seeds": N_SEEDS,
         "real_kc_mbon_class_stats": stats,
         "generic_matched_class_check": match,

@@ -7,7 +7,7 @@
 > whole-brain two-photon GCaMP6f imaging during walking. We **inspected before downloading**
 > (PRD §15.1): the archive is **609.6 GB** (9 flies, ~67 GB NWB each), so we read HDF5
 > metadata and bounded slices directly over S3 via HTTP range requests — **nothing large is
-> downloaded**. Loader: `obri/living/fly_nwb.py`.
+> downloaded**. Loader: `projectv/living/fly_nwb.py`.
 
 ## 1. Archive (metadata only)
 9 flies, each a `sub-fly-NNN_..._behavior+image+ophys.nwb` (66.6–69.0 GB) + a small (~0.15–0.23
@@ -38,7 +38,7 @@ than the FlyWire connectome. Therefore:
 Consequently the valid comparisons are **population/regional**, with explicit inter-individual
 uncertainty. Any claim of single-neuron or same-individual correspondence would be false.
 
-## 4. Streaming loader (EXP-FLY06) — `obri/living/fly_nwb.py`
+## 4. Streaming loader (EXP-FLY06) — `projectv/living/fly_nwb.py`
 - `list_assets` / `s3_url` — DANDI API metadata.
 - `HTTPRangeFile` — seekable, block-cached HTTP range-request file (no aiohttp/s3fs). Reads
   HDF5 metadata in ~15 requests.
@@ -54,5 +54,5 @@ intrinsic to the data and is carried forward explicitly.
 
 ## Reproduce
 ```bash
-.venv/bin/python -m obri.living.fly_nwb   # streams + inventories the smallest NWB
+.venv/bin/python -m projectv.living.fly_nwb   # streams + inventories the smallest NWB
 ```

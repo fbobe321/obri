@@ -10,8 +10,8 @@ import os
 import numpy as np
 import pytest
 
-from obri.provenance import Manifest
-from obri.living import reconstruction as rec
+from projectv.provenance import Manifest
+from projectv.living import reconstruction as rec
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DANDI_DIR = os.path.join(ROOT, "data", "raw", "dandi_000023")
@@ -96,7 +96,7 @@ _files = sorted(glob.glob(os.path.join(DANDI_DIR, "*.nwb")))
 
 @pytest.mark.skipif(not _files, reason="no DANDI 000023 data downloaded")
 def test_nwb_loader_reads_human_cell():
-    from obri.living import nwb_loader
+    from projectv.living import nwb_loader
     cell = nwb_loader.load_cell(_files[0])
     assert "Homo" in cell.species or cell.species == ""      # human dataset
     assert len(cell.sweeps) > 0
@@ -106,7 +106,7 @@ def test_nwb_loader_reads_human_cell():
 
 @pytest.mark.skipif(not _files, reason="no DANDI 000023 data downloaded")
 def test_some_cell_fires_and_features_extract():
-    from obri.living import nwb_loader
+    from projectv.living import nwb_loader
     total_spikes = 0
     for path in _files:
         cell = nwb_loader.load_cell(path)

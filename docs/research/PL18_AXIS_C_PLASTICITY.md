@@ -124,7 +124,7 @@ predicted, and it **closes** the meta-analysis's biggest untested gap.
 
 Generic/controls: `experiments/EXP-PL18/generic_mb.py` · runner:
 `experiments/EXP-PL18/run_pl18.py` · results: `experiments/EXP-PL18/results_pl18.json` · tests:
-`tests/test_pl18.py`. Reuses **READ-ONLY**: `obri/circuits/mushroom_body.py`,
-`obri/circuits/plastic_synapse.py`, `experiments/EXP-PL02/run_pl02.py`,
+`tests/test_pl18.py`. Reuses **READ-ONLY**: `projectv/circuits/mushroom_body.py`,
+`projectv/circuits/plastic_synapse.py`, `experiments/EXP-PL02/run_pl02.py`,
 `experiments/EXP-PL08/run_pl08.py`. No frozen baseline (PL02/03/04/05/11, `plastic_synapse.py`,
 `unified_rule.py`), scoreboard, or META doc was edited.

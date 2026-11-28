@@ -1,7 +1,7 @@
 """Tests for the graded-plasticity model (EXP-TC06)."""
 import numpy as np
 
-from obri.generative.plastic import make_plastic_reference, simulate_plastic
+from projectv.generative.plastic import make_plastic_reference, simulate_plastic
 
 
 def _block(amp, ms, dt=10.0):

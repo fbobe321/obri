@@ -2,7 +2,7 @@
 
 THE OBSERVATION / RELEASE model for the held-out Yamada-2024 prediction test. It is kept
 STRICTLY SEPARATE from the plasticity rule (PRD v2.1 §4.4): the plasticity rule
-(``obri/circuits/plastic_synapse.py``, reused READ-ONLY) changes a per-synapse GAIN
+(``projectv/circuits/plastic_synapse.py``, reused READ-ONLY) changes a per-synapse GAIN
 ``g``; this module turns that gain into the two things Yamada actually MEASURED at the
 KC -> MBON-gamma1pedc output synapse under whole-cell voltage clamp:
 

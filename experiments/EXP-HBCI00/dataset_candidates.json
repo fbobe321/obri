@@ -1,0 +1,196 @@
+{
+  "experiment": "EXP-HBCI00",
+  "title": "Program B dataset-selection recon (M1): verified-access human/BCI neural recordings for NL02/NL03",
+  "date": "2026-11-17",
+  "agent": "OBRI Agent B (recon)",
+  "prd": "v2.3 Program B",
+  "evidence_class": "data_characterization (access verification + licensing + suitability; NOT modeling)",
+  "scope_note": "Bounded metadata/manifest queries + ONE proven bounded sample fetch per pipeline. No bulk download. No PII copied. No DUA bypassed.",
+
+  "candidates": [
+    {
+      "id": "braingate_dryad",
+      "rank_for_program_B": 1,
+      "role": "RECOMMENDED FLAGSHIP (human, multi-day, task-labeled)",
+      "source": "Dryad",
+      "title": "Data from: Performance of intracortical microelectrode arrays in people with implanted brain-computer interfaces over a 20-year period",
+      "doi": "10.5061/dryad.x0k6djj1h",
+      "version": "v6 (published 2026-09-09, status shown 'submitted' in API but landing page = published & publicly downloadable)",
+      "associated_publication": "Hahn, Stein, BrainGate Consortium, Donoghue, Simeral, Hochberg, Willett. 'Long-term performance of intracortical microelectrode arrays in 14 BrainGate clinical trial participants.' medRxiv 2025.07.02.25330310; accepted Nature Medicine 2026.",
+      "license": "CC0-1.0 (public domain; redistribution permitted; NO DUA / NO account)",
+      "species": "human",
+      "n_participants": {"yield": 14, "decoding": 9, "total_unique": 14},
+      "arrays": "20 total 96-channel 'Utah' arrays (19 in hand area of motor cortex, 1 in middle frontal gyrus); 1-2 arrays per participant (dual-array files up to 192 ch)",
+      "modality": "intracortical extracellular (processed features)",
+      "channels": "up to 96 per array; up to 192 for dual-array sessions",
+      "sampling_binning": "10 ms bins for neural features; spike waveforms at 15 kHz",
+      "n_sessions": {"yield": 2289, "decoding": 729},
+      "genuinely_multiday_same_subject": true,
+      "time_span": "per-session 'post_implant_day' (e.g. day 294 .. day 2218); up to ~7.6 years per participant; 20 years across the cohort. NOTE: only post-implant day index, no calendar dates (de-identified).",
+      "raw_vs_processed": "PROCESSED FEATURES (binned), NOT raw broadband, and NOT merely summary statistics. Per-session neural recordings ARE present.",
+      "yield_mat_contents": "participant_id, post_implant_day, bin_size(0.01s), electrodes(struct), firing_rates(struct), spike_waveforms(mean snippets), neural(struct) = threshold-crossing counts per 10ms bin at 6 multipliers tx_3/tx_3_5/tx_4/tx_4_5/tx_5/tx_5_5. No behavioral data.",
+      "decoding_mat_contents": "participant_id, post_implant_day, bin_size, electrodes, cursor_position(n_bins x 2), target_position(n_bins x 2), blocks(struct), trials(struct: 'go'/movement-attempt periods), neural(struct) = spike-band power 'sbp'(uV^2) + threshold crossings tx_3..tx_5_5, shape n_time_bins x n_electrodes.",
+      "behavioral_labels": "decoding set only: continuous cursor_position + target_position per 10ms bin, block IDs, trial start/end indices (closed-loop cursor-to-target task).",
+      "file_format": "session-level MATLAB .mat, grouped by dataset type + participant, in participant-level .tar.gz; README gives scipy.io.loadmat(simplify_cells=True) Python example.",
+      "file_manifest": [
+        {"name": "README.md", "size_MB": 0.02, "file_id": 4952136},
+        {"name": "decoding_T2.tar.gz", "size_MB": 4373.9, "file_id": 4952113},
+        {"name": "decoding_T3.tar.gz", "size_MB": 616.0, "file_id": 4952114},
+        {"name": "decoding_T5.tar.gz", "size_MB": 11335.4, "file_id": 4952115},
+        {"name": "decoding_T6.tar.gz", "size_MB": 6918.4, "file_id": 4952116},
+        {"name": "decoding_T7.tar.gz", "size_MB": 4419.1, "file_id": 4952117},
+        {"name": "decoding_T8.tar.gz", "size_MB": 14175.9, "file_id": 4952118},
+        {"name": "decoding_T9.tar.gz", "size_MB": 11725.4, "file_id": 4952119},
+        {"name": "decoding_T10.tar.gz", "size_MB": 4621.8, "file_id": 4952120},
+        {"name": "decoding_T11.tar.gz", "size_MB": 21242.8, "file_id": 4952121},
+        {"name": "yield_A1.tar.gz", "size_MB": 28.8, "file_id": 4952122},
+        {"name": "yield_S1.tar.gz", "size_MB": 9.7, "file_id": 4952123},
+        {"name": "yield_S2.tar.gz", "size_MB": 9.5, "file_id": 4952124},
+        {"name": "yield_S3.tar.gz", "size_MB": 204.1, "file_id": 4952125},
+        {"name": "yield_T1.tar.gz", "size_MB": 139.9, "file_id": 4952126},
+        {"name": "yield_T2.tar.gz", "size_MB": 212.3, "file_id": 4952127},
+        {"name": "yield_T3.tar.gz", "size_MB": 61.3, "file_id": 4952128},
+        {"name": "yield_T5.tar.gz", "size_MB": 1441.5, "file_id": 4952134},
+        {"name": "yield_T10.tar.gz", "size_MB": 439.9, "file_id": 4952132},
+        {"name": "yield_T11.tar.gz", "size_MB": 966.6, "file_id": 4952133}
+      ],
+      "total_size_GB": 82.9,
+      "checksums": "not fetched (available via Dryad per-file metadata; record at acquisition time)",
+      "access_verification": {
+        "metadata_api": "VERIFIED - public Dryad API v2 (no auth) returned full dataset metadata + 20-file manifest with exact sizes.",
+        "landing_page": "VERIFIED published + publicly downloadable (CC0) as of 2026-09-09; website offers per-file download + 'Select up to 11 GB for zip download'.",
+        "scripted_file_download": "BLOCKED on REST: GET /api/v2/files/{id}/download -> HTTP 401 'Unauthorized, must have current bearer token'; /downloads/file_stream/{id} -> HTTP 403 (ELB). This is a download-mechanism gate (website session/zip flow), NOT a DUA or licensing gate - data is CC0 and open to all. Scripted pull needs the Dryad website download flow / download client to mint a session token.",
+        "verdict": "ACCESSIBLE (CC0, open) via website; bounded programmatic pull requires Dryad session flow."
+      },
+      "bounded_acquisition_recommendation": "Start with ONE small archive via the website flow: yield_T3.tar.gz (61 MB) or yield_S2.tar.gz (9.5 MB) to validate the .mat schema; then decoding_T3.tar.gz (616 MB, smallest decoding set) for the first NL02/NL03 run. Do NOT pull the 83 GB whole.",
+      "nl02_suitability": "STRONG. Within a decoding session, hold out a subset of the 96/192 electrodes and reconstruct their binned tx/sbp features from the remaining channels. Real channel loss/low-yield across days (yield set documents per-electrode viability) gives an authentic missing-channel regime. Reconstructing a missing ELECTRODE CHANNEL != reconstructing a missing neuron/synapse (honesty boundary).",
+      "nl03_suitability": "STRONG. 729 decoding sessions across the SAME identified participants spanning up to 7.6 years = genuine multi-day sessions for session-to-session stability / decoder transfer. SAFEGUARD: never fabricate sessions by splitting one recording; use the provided session files as-is.",
+      "evidence_ceiling": "decoding / state-estimation of motor intention (cursor kinematics). NOT memory, NOT personality, NOT individual-memory preservation.",
+      "known_limitations": "Processed binned features only (no broadband, no raw waveforms beyond mean snippets); de-identified post-implant-day index only (no calendar spacing); yield sessions have no behavior; closed-loop cursor control means neural features are partly shaped by the online decoder (confound for pure representation claims); clinical-trial participants (small N, non-stationary electrode yield)."
+    },
+
+    {
+      "id": "odoherty_makin_nhp_zenodo",
+      "rank_for_program_B": 2,
+      "role": "Immediately-scriptable multi-day substrate + monkey cross-validation (fully open REST)",
+      "source": "Zenodo",
+      "title": "Nonhuman Primate Reaching with Multichannel Sensorimotor Cortex Electrophysiology",
+      "doi": "10.5281/zenodo.583331",
+      "authors": "O'Doherty, Cardoso, Makin, Sabes",
+      "license": "CC-BY-4.0 (open; redistribution w/ attribution)",
+      "species": "macaque (Indy, Loco)",
+      "modality": "intracortical broadband + sorted spikes, sensorimotor cortex (M1 +/- S1) Utah arrays",
+      "channels": "96 (single-array) to 192 (dual M1+S1) per session",
+      "n_sessions": "47 files; genuinely MULTI-DAY same-monkey with CALENDAR dates in filenames (e.g. indy_20161006_02, indy_20161007_02, indy_20161011_03, indy_20170123_02)",
+      "genuinely_multiday_same_subject": true,
+      "behavioral_labels": "continuous 2D self-paced reaching: cursor + target positions, finger kinematics, timestamps",
+      "raw_vs_processed": "RAW broadband + sorted spike times (richer than BrainGate; supports spike + LFP features)",
+      "file_format": ".mat, ~100-160 MB per session",
+      "total_size_GB": 24.0,
+      "access_verification": {
+        "metadata_api": "VERIFIED - Zenodo API record 583331: access_right=open, 47 files, per-file sizes returned (no auth).",
+        "verdict": "ACCESSIBLE + fully scriptable; per-file ~140 MB is an ideal bounded sample (fetch ONE session, not all 24 GB)."
+      },
+      "nl02_suitability": "STRONG - canonical missing-channel reconstruction substrate (hold out electrodes from 96/192).",
+      "nl03_suitability": "STRONG - real multi-day same-monkey sessions with calendar spacing; standard benchmark for cross-day stability.",
+      "evidence_ceiling": "motor decoding / state estimation in NHP (not human, not memory).",
+      "known_limitations": "animal not human (Program B is human-first); closed/open-loop mix varies; some sessions lack S1."
+    },
+
+    {
+      "id": "dandi_000055_ajile12",
+      "rank_for_program_B": 3,
+      "role": "Strongest HUMAN multi-day alternative (naturalistic ECoG)",
+      "source": "DANDI",
+      "accession": "DANDI:000055",
+      "version": "0.220127.0436",
+      "title": "AJILE12: Long-term naturalistic human intracranial neural recordings and pose",
+      "license": "CC-BY-4.0",
+      "species": "human",
+      "n_participants": 12,
+      "modality": "human intracranial ECoG + synchronized pose/behavior (naturalistic, clinical epilepsy monitoring)",
+      "n_sessions": "55 assets; MULTIPLE sessions per identified subject (verified: sub-01 ses-5/ses-7; sub-02 ses-3/4/5/6; sub-03 ses-3/4) over days-to-weeks",
+      "genuinely_multiday_same_subject": true,
+      "file_format": "NWB (HDF5), ~10-16 GB per session file",
+      "total_size_GB": 845.9,
+      "access_verification": {
+        "metadata_api": "VERIFIED - DANDI API: status Valid, 55 assets, multi-session-per-subject paths listed (no auth).",
+        "download_pipeline": "VERIFIED via the same DANDI S3 pipeline proven on DANDI:000129 (HTTP 206 + HDF5 magic). Per-asset presigned S3 URL, no auth.",
+        "verdict": "ACCESSIBLE but LARGE - one session file alone is 10-16 GB; bounded subset only (streaming/partial NWB read recommended)."
+      },
+      "nl02_suitability": "MODERATE-STRONG for channel reconstruction on ECoG grids (different spatial scale than intracortical; ECoG channel != neuron).",
+      "nl03_suitability": "STRONG for human cross-session stability (multi-day same subject), BUT naturalistic/unstructured behavior complicates train/test labels.",
+      "evidence_ceiling": "human movement-state decoding from ECoG; NOT memory.",
+      "known_limitations": "very large; naturalistic (weak task structure / labels); ECoG surface not intracortical single-unit."
+    },
+
+    {
+      "id": "dandi_000129_mc_rtt",
+      "rank_for_program_B": 4,
+      "role": "Pipeline-validation / NL01-NL02 method dev (ACCESS PROVEN end-to-end, tiny)",
+      "source": "DANDI",
+      "accession": "DANDI:000129",
+      "version": "0.241017.1444",
+      "title": "MC_RTT: macaque motor cortex spiking activity during self-paced reaching (Neural Latents Benchmark)",
+      "license": "CC-BY-4.0",
+      "species": "macaque (Indy)",
+      "modality": "sorted spiking + continuous reaching behavior",
+      "n_sessions": "single curated session; provided as train/test split (NLB)",
+      "genuinely_multiday_same_subject": false,
+      "file_format": "NWB (HDF5): sub-Indy_desc-train_behavior+ecephys.nwb (49.8 MB), sub-Indy_desc-test_ecephys.nwb (1.2 MB)",
+      "total_size_GB": 0.05,
+      "access_verification": {
+        "download_pipeline": "PROVEN - range GET of test asset returned HTTP 206 Partial Content from dandiarchive S3 presigned URL with valid HDF5 magic bytes (\\x89HDF\\r\\n\\x1a\\n). No auth. OBRI can retrieve DANDI data programmatically.",
+        "verdict": "FULLY ACCESSIBLE + tiny."
+      },
+      "nl02_suitability": "Good for method development (hold out units/channels) but single-session.",
+      "nl03_suitability": "NOT suitable alone (single session) - do NOT fake sessions by splitting it.",
+      "evidence_ceiling": "NHP motor decoding; method validation only.",
+      "known_limitations": "single session; benchmark-curated (not a longitudinal set)."
+    },
+
+    {
+      "id": "dandi_000070_mc_maze",
+      "rank_for_program_B": 5,
+      "role": "Secondary monkey population-dynamics reference",
+      "source": "DANDI",
+      "accession": "DANDI:000070",
+      "version": "0.260528.0919",
+      "title": "Neural population dynamics during reaching (MC_Maze; Churchland et al.)",
+      "license": "CC-BY-4.0",
+      "species": "macaque",
+      "modality": "sorted spiking + maze reaching behavior",
+      "total_size_GB": 53.3,
+      "genuinely_multiday_same_subject": false,
+      "access_verification": {"metadata_api": "VERIFIED - DANDI API status Valid, 10 assets.", "verdict": "ACCESSIBLE via DANDI S3 pipeline (proven)."},
+      "nl03_suitability": "WEAK - population-dynamics benchmark, not a multi-day stability set.",
+      "known_limitations": "not longitudinal; secondary."
+    },
+
+    {
+      "id": "crcns",
+      "rank_for_program_B": null,
+      "role": "Gated archive (recorded, NOT accessed)",
+      "source": "CRCNS.org",
+      "license": "per-dataset; most require free CRCNS account + signed Data Use Terms",
+      "access_verification": {"verdict": "GATE: requires free registration + DUA acceptance. NOT bypassed, NOT accessed in this recon. Revisit only if a specific CRCNS set (e.g. motor/BCI) is justified by an approved design; obtain account + accept DUA via owner."},
+      "known_limitations": "mostly animal; registration/DUA gate; no single standout human multi-day intracortical BCI set vs BrainGate."
+    }
+  ],
+
+  "recommended_flagship": {
+    "primary": "braingate_dryad",
+    "primary_rationale": "Human-first (Program B mandate), CC0 (no DUA), genuinely multi-day same-subject with 729 closed-loop decoding sessions + 2289 yield sessions, 96/192 intracortical channels, binned threshold crossings + spike-band power, and cursor/target/trial behavioral labels - a direct, verified substrate for NL02 (missing-channel reconstruction) and NL03 (session-to-session stability). File manifest verified; license is maximally permissive.",
+    "scriptable_companion": "odoherty_makin_nhp_zenodo",
+    "companion_rationale": "BrainGate's per-file scripted download is website-session-gated and its decoding archives are large (0.6-21 GB). The O'Doherty/Makin NHP set is fully open via Zenodo REST, ~140 MB/session, raw broadband + sorted spikes, with CALENDAR-dated genuine multi-day same-monkey sessions - the ideal immediately-scriptable substrate to build and validate the NL02/NL03 pipeline while one small BrainGate archive is pulled via the website flow.",
+    "braingate_raw_vs_summary_verdict": "RESOLVED: NOT merely electrode-performance statistics. The release contains per-session PROCESSED neural recordings (binned threshold crossings at 6 thresholds + mean spike waveforms for yield; + spike-band power + cursor/target/trial task data for decoding) for every included session - i.e. real longitudinal per-session neural ACTIVITY, but as processed/binned features, NOT raw broadband. Do not overstate as 'raw'; do not understate as 'summary stats'.",
+    "evidence_ceiling": "held_out_biological_prediction -> cross_session_biological_generalization (decoding / motor-state estimation). Explicitly NOT individual_specific_memory_state_preservation; NOT memory; NOT mind upload.",
+    "safeguards_applied": "genuine multi-session only (never split one recording into fake sessions); channel reconstruction != neuron/synapse reconstruction; decoding != memory; no PII copied; no DUA bypassed; CC0/CC-BY redistribution terms respected; bounded sample only."
+  },
+
+  "access_blockers": [
+    "BrainGate Dryad: scripted REST file download returns 401 (bearer token) / 403 (ELB); use the Dryad website per-file or zip download flow. CC0, open - NOT a DUA. Director: fetch ONE small archive via website session or Dryad download client.",
+    "DANDI 000055 AJILE12: open but ~10-16 GB per session file; stream/partial-read a bounded subset.",
+    "CRCNS: free account + DUA required; not accessed here."
+  ]
+}

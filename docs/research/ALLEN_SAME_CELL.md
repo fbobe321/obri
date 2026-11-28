@@ -99,7 +99,7 @@ adaptation currents that shape the real graded f-I. Those true channels are **un
   capacitance measurement (area→C ≈ measured C). This is the step EXP-HUM02 could not take.
 - **E3 (recovering the cell's true channel identities/kinetics) remains `not_evaluable`** — we do
   not know this neuron's real channels (squid HH is an inferred stand-in, noted as a known limit in
-  `obri/cellular/hh_neuron.py`). Morphology being measured does **not** make channels measured.
+  `projectv/cellular/hh_neuron.py`). Morphology being measured does **not** make channels measured.
 - **Single cell, not circuit.** No synapses, no connectivity. The honest circuit-scale gap (no
   human EM + co-registered function) is unchanged (EXP-HUM05 rank 5).
 - **Reconstruction caveat:** Allen axon reconstructions are partial; cell 488386504's SWC imports

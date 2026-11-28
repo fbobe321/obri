@@ -74,7 +74,7 @@ def test_da_amplitude_crossing_invariant_for_stdp_only():
 
 def test_read_only_reuse_of_base_modules():
     """plastic_synapse.py must NOT contain a 'pl10'/'discrim' rule; PL10 only subclasses/reuses."""
-    import obri.circuits.plastic_synapse as ps
+    import projectv.circuits.plastic_synapse as ps
     assert "pl10" not in {k.lower() for k in ps.RULES}
     # PL09 unified rule still imports and runs (anchor), proving read-only reuse works
     import unified_rule as U  # noqa

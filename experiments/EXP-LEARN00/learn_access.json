@@ -1,0 +1,111 @@
+{
+ "experiment": "EXP-LEARN00",
+ "title": "DANDI 001425 BraiDyn-BC cued-lever-pull: access + across-learning-structure suitability audit",
+ "date": "2026-11-17",
+ "agent": "OBRI Agent (recon) \u2014 PRD v2.3 Continuation Workstream C / Program E (learned-state)",
+ "evidence_class": "data_characterization",
+ "method": "DANDI REST metadata + ONE bounded streaming HDF5 read (remfile byte-range); NO bulk download, NO modeling, NO biological claim",
+ "scripts": [
+  "experiments/EXP-LEARN00/nwb_bounded_probe.py"
+ ],
+ "evidence_files": [
+  "experiments/EXP-LEARN00/nwb_structure_sample.json"
+ ],
+ "dandiset": {
+  "id": "DANDI:001425",
+  "name": "BraiDyn-BC: mouse cued-lever-pull task dataset",
+  "version_verified": "0.250705.0947",
+  "doi": "10.48324/dandi.001425/0.250705.0947",
+  "url": "https://dandiarchive.org/dandiset/001425/0.250705.0947",
+  "license_VERIFIED": "spdx:CC-BY-4.0",
+  "access_status": "dandi:OpenAccess",
+  "ethics_approval_field_present": false,
+  "companion_preprint": "bioRxiv 10.1101/2025.02.03.631599",
+  "pipeline_code": [
+   "github.com/BraiDyn-BC/bdbc-data-pipeline",
+   "github.com/BraiDyn-BC/bdbc-nwb-explorer"
+  ],
+  "lab": "Matsuzaki lab, University of Tokyo",
+  "total_bytes": 8064863266752,
+  "n_assets": 1838,
+  "n_nwb": 495,
+  "n_mp4": 1343,
+  "n_subjects": 25
+ },
+ "access_verification": {
+  "api_200": true,
+  "s3_contenturl_public_anonymous": "https://dandiarchive.s3.amazonaws.com/blobs/967/218/967218dc-5f06-4cf2-9356-d82189ccf06c",
+  "bounded_read_PROVEN": true,
+  "bounded_read_target": "sub-VG1-GC#105 ses-2024-01-24-task-day1 widefield+behavior.nwb (16.07 GB)",
+  "bounded_read_method": "remfile+h5py; read ONLY processing/ophys/DfOverF/dFF (54000x44), 44 ROI names, scalars, trial table; raw widefield stacks (~17.9 GB, 2x[54000,288,288] uint16) NEVER materialized",
+  "credential_required": "none",
+  "token_free": true
+ },
+ "modalities": {
+  "neural": "wide-field one-photon calcium imaging, GCaMP6s (VGluT1-Cre::Ai162, excitatory cortex), dorsal cortex, 30 Hz, dual-wavelength (blue GCaMP + UV/violet isosbestic) = built-in hemodynamic+bleaching control. Analysis-ready: processing/ophys/DfOverF/dFF = [T x 44] region dF/F (hemodynamic-corrected), plus dFF_B (blue) and dFF_V (violet) separately. 44 ROIs = Allen-CCF bilateral dorsal-cortex parcels (MOp,MOs,SSp-*,SSs,VISp+higher,AUDp/s,RSP,OB; L/R). Raw stacks 2x[frames,288,288] uint16 also present.",
+  "resolution_note": "MESOSCALE region-level, NOT single-neuron, NOT synaptic.",
+  "behavior_task": "operant cued forelimb lever-pull for water reward after tone cue. intervals/trials table: trial_outcome {success,miss}, reaction_time, pull_onset, pull_duration_for_success, start/stop. Continuous: lever, lick, reward, tone, state_task, state_lever, motion.",
+  "movement_covariates": "body/face/eye video keypoints (DeepLabCut-style pose), motion signal, lever kinematics; raw mp4 (body/eye/face) as separate assets.",
+  "arousal_covariates": "pupil_tracking/diameter, eye_position center_x/y.",
+  "environmental_covariates": "CO2_level, air_pressure, humidity, room_temp.",
+  "cortical_alignment": "analysis/atlas_to_data_transform affine to Allen atlas (cross-subject same-region comparison enabled)."
+ },
+ "across_learning_structure_verdict": {
+  "verdict": "GENUINE same-subject across-learning structure. SUITABLE.",
+  "same_subject_longitudinal": true,
+  "n_subjects_with_usable_trajectory": 25,
+  "n_subjects_total": 25,
+  "trajectory": "task-day1..day15 per subject (13-15 days each; median 15), two weeks of motor-skill learning; calendar span median ~27 days.",
+  "naive_pretraining_baseline": "resting-state-day0 present for 25/25 subjects.",
+  "task_off_persistent_state_probes": "resting-state sessions at days 0,1,7,8,15 (task-OFF spontaneous cortical activity sampled PRE/EARLY/MID/LATE across learning) = biological analogue of reading a stored checkpoint while the circuit is idle.",
+  "sensory_reference": "1-2 sensory-stim mapping sessions per subject (functional-map reference).",
+  "learning_curve_computable": "YES directly from trial_outcome success-rate + reaction_time across days (MUST be verified to actually rise before any learning claim).",
+  "session_counts": {
+   "task_nwb": 364,
+   "resting_nwb": 98,
+   "sensory_nwb": 33
+  }
+ },
+ "confound_assessment": {
+  "separable_verdict": "Learning is SEPARABLE from major confounds BECAUSE the dataset ships every needed covariate + an optical isosbestic control; separability is the central empirical test, not assumed.",
+  "fatigue": "trial index, time-in-session, inter-trial interval, lick_rate, within-session reaction_time.",
+  "movement": "body/face/eye keypoints + motion + lever kinematics (regress out).",
+  "arousal": "pupil diameter + eye position.",
+  "recording_drift_photobleaching": "dual-wavelength UV/violet isosbestic channel (dFF_V) corrects hemodynamics+bleaching; resting-state sessions give within-modality drift baseline; environmental channels.",
+  "critical_threat": "drift/bleaching varies along the SAME across-day axis as learning. Discriminators required: (a) learned-state must track behavioral-curve SHAPE (plateau), not linear session index; (b) subject-specific not global-monotone; (c) decoy test (plant session-index as correlated-non-causal decoy); (d) a pure drift signal should appear identically in UV+blue and NOT predict trial-by-trial performance.",
+  "director_warning_honored": "correlation with session-number is NOT learning."
+ },
+ "proposed_experiment": {
+  "name": "EXP-LEARN01 (proposed; NOT run here)",
+  "falsifiable_hypothesis_H1": "A persistent per-subject learned-state latent z_s(d) inferred ONLY from task-OFF resting-state cortical dF/F around day d carries information about day-d task performance and task-evoked cortical maps that (i) tracks the behavioral learning curve, (ii) is reproducible across resting probes, and (iii) predicts GENUINELY WITHHELD LATER (day>d) behavior/neural better than a checkpoint WITHOUT the persistent component and better than movement+arousal+drift+session-index baselines.",
+  "null_H0": "After isosbestic correction and regressing movement/arousal/environmental/linear-drift covariates, resting-state structure carries no across-day information beyond monotonic session index (indistinguishable from drift/bleaching).",
+  "checkpoint_with_vs_without": "WITHOUT = {subject-generic region model + current-session arousal/movement state}, no persistent cross-day term. WITH = adds a persistent per-subject learned-state latent updated only across training days. Compare on withheld-later prediction.",
+  "held_out_scheme": [
+   "later-in-time: fit days 1..k predict k+1..15 (primary)",
+   "leave-subject-out for generic component",
+   "cross-resting-session stability (fit latent on resting-day7, test reproducibility on resting-day8)",
+   "NEVER split one session into fake sessions (PRD safeguard)"
+  ],
+  "confound_controls": "isosbestic regression; movement/arousal/environmental/fatigue covariate regression; curve-shape-vs-session-index + subject-specificity + decoy + UV-vs-blue drift discriminators.",
+  "uncertainty": "per-subject CIs; identifiable vs degenerate latent dims (reuse HUM10/NI04).",
+  "information_barrier": "mesoscale 44-region dF/F; no single-neuron/synaptic access; OBSERVATIONAL only (no perturbation in dataset). Recovered latent = functional checkpoint of cortical learning-related dynamics, NOT synaptic weights / engram.",
+  "evidence_ceiling": "held_out_biological_prediction + cross_session_biological_generalization. NOT causal_biological_validation (no perturbation). NOT individual_specific_memory_state_preservation.",
+  "scope_gap": "motor-skill learning, NOT declarative/autobiographical memory; decoding a learned-state latent != recovering a memory engram or synaptic weights; NO mind-upload claim."
+ },
+ "stopping_conditions": [
+  "STOP if behavioral learning curve is flat (no learning to recover) \u2014 verify FIRST.",
+  "STOP if learned-state latent does not beat movement+arousal+drift+session-index baseline on later-in-time held-out.",
+  "STOP if latent is not reproducible across resting probes (not a stable checkpoint).",
+  "STOP if learned-state is indistinguishable from monotonic session-index/drift (fails curve-shape / subject-specificity / decoy tests).",
+  "STOP-scope: do NOT escalate to memory/engram/upload claims regardless of result."
+ ],
+ "known_limitations": [
+  "mesoscale wide-field (region-level), not single-neuron or synaptic.",
+  "observational only; no causal perturbation/ablation -> cannot localize the store causally.",
+  "retention/after-learning readout is within the 2-week window (late task days + resting-day15); no long-delay retention or extinction/reversal probe.",
+  "metadata quirk: optophysiology excitation_lambda labels appear swapped (blue group=405nm, UV group=470nm); dual-wavelength design unambiguous regardless. Flag to curator.",
+  "DANDI metadata ethicsApproval field empty (animal protocol presumably in preprint).",
+  "~8.06 TB total; raw stacks must NOT be bulk-downloaded \u2014 flagship subset = stream dF/F (~19 MB/session) + downsampled behavior/trials only."
+ ],
+ "access_blockers": "NONE. Public, anonymous, token-free, CC-BY-4.0, bounded read PROVEN."
+}

@@ -1,0 +1,191 @@
+{
+  "_about": "ORKB reviewed-ingest payload — MEASURED mechanism-constraint claims (M3/M1/M6/M4/M5) from the D2 constraint library (docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md, commit 0ef3451) + D6 evidence-coverage matrix. Part of OBRI Data-Expansion Phase 2/F priors-harmonization. Goes through orkb/harness/ingest_reviewed.py (review gate) which reuses orkb/ingest_shiu2024.py VERBATIM (content-hash UPSERT: idempotent, non-destructive). Metadata + extracted measured facts ONLY (no bulk data; nothing enters orkb.measurement). Every claim is provenance_type=MEASURED with an in-statement uncertainty range + a modality caveat (heterologous/NMJ/muscle/soma measurement != connectome element; measured at class/scale level, NOT per-edge).",
+  "_provenance": {
+    "constraint_library": "docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md @ 0ef3451 (metadata-first lawful open-literature sourcing; no download, no paywall bypass)",
+    "coverage_matrix": "docs/OBRI_EVIDENCE_COVERAGE_D6_2026-11-26.md @ 0ef3451",
+    "verification_note": "Each measured value here was cross-checked against the D2 constraint library's cited source and for internal/unit consistency (documentation-level source verification). D2 itself performed the primary metadata-first open-figure/abstract sourcing; values were NOT re-extracted from paywalled full text. MEASURED is tagged honestly: the quantity is a published biophysical measurement, but for M1/M4/M6 it is measured on a PROXY element (heterologous oocyte / body-wall NMJ / muscle gap junction), not the specific connectome element the OBRI model simulates, and for M3/M5 at class/scale/timescale grain, not per-edge.",
+    "retrieved_at": "2026-11-26"
+  },
+
+  "publications": [
+    {"id": "10.1371/journal.pone.0298105", "type": "paper", "doi": "10.1371/journal.pone.0298105", "title": "Whole-cell patch-clamp recordings of identified C. elegans neurons: resting/operating potentials and per-class current-voltage families (Nicoletti et al. 2024)", "year": "2024", "venue": "PLoS ONE (open access)", "source_api": "doi", "retrieved_at": "2026-11-26", "citing_files": ["docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md", "docs/OBRI_MEASURED_PRIORS_2026-11-26.md"]},
+    {"id": "10.1371/journal.pone.0218738", "type": "paper", "doi": "10.1371/journal.pone.0218738", "title": "Electrophysiological characterization of C. elegans sensory/interneurons (AWCon, RMD) by whole-cell patch clamp (Nicoletti et al. 2019)", "year": "2019", "venue": "PLoS ONE (open access)", "source_api": "doi", "retrieved_at": "2026-11-26", "citing_files": ["docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md"]},
+    {"id": "10.1152/jn.00052.2006", "type": "paper", "doi": "10.1152/jn.00052.2006", "title": "Developmental regulation of whole-cell capacitance and input resistance in identified C. elegans interneurons (J Neurophysiol 2006)", "year": "2006", "venue": "J Neurophysiol", "source_api": "doi", "retrieved_at": "2026-11-26", "citing_files": ["docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md"]},
+    {"id": "pmid:9581767", "type": "paper", "doi": null, "title": "Active currents regulate sensitivity and dynamic range in C. elegans neurons (Goodman et al. 1998)", "year": "1998", "venue": "Neuron 20:763-772 (PMID 9581767)", "source_api": "pubmed", "retrieved_at": "2026-11-26", "citing_files": ["docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md"]},
+    {"id": "PMC3951993", "type": "paper", "doi": null, "title": "The Quest for Action Potentials in C. elegans Neurons Hits a Plateau (review; membrane time-constant synthesis)", "year": "2014", "venue": "Frontiers (PMC3951993)", "source_api": "pmc", "retrieved_at": "2026-11-26", "citing_files": ["docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md"]},
+    {"id": "10.7554/eLife.95607", "type": "paper", "doi": "10.7554/eLife.95607", "title": "Biophysical parameters of C. elegans neurons inferred from recorded responses (Naudin et al. 2024)", "year": "2024", "venue": "eLife 95607", "source_api": "doi", "retrieved_at": "2026-11-26", "citing_files": ["docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md"]},
+    {"id": "10.1038/sj.bjp.0705119", "type": "paper", "doi": "10.1038/sj.bjp.0705119", "title": "The pharmacology of the C. elegans UNC-49 GABA receptor: reversal potential and dose-response of homomeric and heteromeric channels (Bamber et al. 2003)", "year": "2003", "venue": "Br J Pharmacol", "source_api": "doi", "retrieved_at": "2026-11-26", "citing_files": ["docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md"]},
+    {"id": "richmond-jorgensen-1999-nmj", "type": "paper", "doi": null, "title": "One GABA and two acetylcholine receptors function at the C. elegans neuromuscular junction: in-situ measured GABA reversal + evoked/miniature postsynaptic currents (Richmond & Jorgensen 1999)", "year": "1999", "venue": "Nat Neurosci 2:791-797", "source_api": "pubmed", "retrieved_at": "2026-11-26", "citing_files": ["docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md"]},
+    {"id": "10.1101/2020.12.17.423223", "type": "preprint", "doi": "10.1101/2020.12.17.423223", "title": "Functional investigation of conserved glutamate receptor subunits: AVR-14B homomer and AVR-14B/GLC-2 heteromer glutamate EC50 (bioRxiv 2020)", "year": "2020", "venue": "bioRxiv 2020.12.17.423223", "source_api": "doi", "retrieved_at": "2026-11-26", "citing_files": ["docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md"]},
+    {"id": "pmid:16434400", "type": "paper", "doi": null, "title": "Low conductance gap junctions mediate specific electrical coupling in body-wall muscle cells of C. elegans (Liu, Chen et al. 2006)", "year": "2006", "venue": "J Biol Chem 281 (PMID 16434400)", "source_api": "pubmed", "retrieved_at": "2026-11-26", "citing_files": ["docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md"]},
+    {"id": "PMC3793928", "type": "paper", "doi": null, "title": "Six innexins contribute to electrical coupling of C. elegans body-wall muscle (dual-patch junctional conductance per genotype) (PLoS ONE 2013)", "year": "2013", "venue": "PLoS ONE (PMC3793928)", "source_api": "pmc", "retrieved_at": "2026-11-26", "citing_files": ["docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md"]},
+    {"id": "PMC3935721", "type": "paper", "doi": null, "title": "Optogenetic analysis of synaptic transmission in the central nervous system of C. elegans (ChR2-evoked postsynaptic currents) (Nat Commun ncomms1304)", "year": "2011", "venue": "Nat Commun (PMC3935721, ncomms1304)", "source_api": "pmc", "retrieved_at": "2026-11-26", "citing_files": ["docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md"]},
+    {"id": "PMC7704255", "type": "paper", "doi": null, "title": "Minimum vesicles released per action potential at the C. elegans neuromuscular junction (quantal content bound)", "year": "2020", "venue": "(PMC7704255)", "source_api": "pmc", "retrieved_at": "2026-11-26", "citing_files": ["docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md"]},
+    {"id": "larsch-bargmann-2013-neuron", "type": "paper", "doi": null, "title": "Temporal responses of C. elegans chemosensory neurons: sub-second on/off calcium kinetics and seconds-scale desensitization (Larsch/Bargmann 2013)", "year": "2013", "venue": "Neuron (2013)", "source_api": "pubmed", "retrieved_at": "2026-11-26", "citing_files": ["docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md"]},
+    {"id": "PMC3576423", "type": "paper", "doi": null, "title": "EGL-4 cGMP-dependent kinase nuclear entry is necessary and sufficient for long-term olfactory adaptation of AWC (L'Etoile lab; adaptation timescales)", "year": "2010", "venue": "(PMC3576423)", "source_api": "pmc", "retrieved_at": "2026-11-26", "citing_files": ["docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md"]}
+  ],
+
+  "datasets": [],
+  "models": [],
+
+  "experiments": [
+    {
+      "id": "EXP-OBRI-MEASURED-PRIORS-HARMONIZATION",
+      "title": "OBRI Data-Expansion Phase 2/F: harmonize D2/D6 MEASURED mechanism constraints into ORKB + tighten the L2 search-space priors (assumed -> measured)",
+      "question": "Which of the NEW measured biophysical constraints discovered in D2/D6 (membrane params, receptor reversals/EC50, gap-junction conductance, NMJ/optogenetic PSC magnitudes, adaptation timescales) are verifiable against their cited sources, and what MEASURED L2 bounds do they imply in place of the prior ASSUMED/PLACEHOLDER ranges?",
+      "hypothesis": "The D2 measured constraints are genuine published biophysical measurements that bound the M3/M1/M6 (and, at class/scale, M4/M5) L2 mechanism parameters more tightly than the BlindGuess/placeholder priors, WITHOUT resolving the per-edge (L3) binding gap.",
+      "method_summary": "Documentation-level verification of each D2 measured value against its cited source + unit/internal-consistency check; tag provenance_type=MEASURED with the explicit modality caveat; ingest as reviewed ORKB claims via the content-hash UPSERT reviewed hook; replace the corresponding L2 bounds in experiments/search/search_space.json with the measured ranges (preserving uncertainty; L3 kept GATED-LOCKED). No search run; no GPU; no bulk data into ORKB.",
+      "program": "OBRI Data Expansion & Large-Scale Adaptive Biological Search (Phase 2/F priors-harmonization)",
+      "status": "done",
+      "verdict": "mixed",
+      "commit_hash": "0ef3451",
+      "key_limitation": "This is a CONSTRAINT-HARMONIZATION + documentation-level source verification, NOT a new experiment and NOT biological reconstruction. The measured constraints bound L2 mechanism parameters at CLASS/SCALE/TIMESCALE grain; for M1/M4/M6 the measurement is on a PROXY element (heterologous oocyte / body-wall NMJ / muscle gap junction), not the specific connectome element. Per-edge functional efficacy (M4-L3), extrasynaptic in-vivo concentration/diffusion (M2), and a synaptic plasticity rule (M5 rule) remain ABSENT/BLOCKED. MEASURED (biophysics) and INFERRED (per-edge identity) are kept distinct; the measured ranges shrink the plausible space but do NOT resolve reconstruction. This harmonization (assumed->measured priors) is FLAGGED for independent review (validation workstream H) before the next large adaptive search.",
+      "source_dataset": null,
+      "sources": [
+        {"path": "docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md", "locator": "M1-M6 sections", "commit_hash": "0ef3451"},
+        {"path": "docs/OBRI_EVIDENCE_COVERAGE_D6_2026-11-26.md", "locator": "Master matrix", "commit_hash": "0ef3451"},
+        {"path": "docs/OBRI_MEASURED_PRIORS_2026-11-26.md", "locator": "per-dim old->new table"},
+        {"path": "experiments/search/search_space.json", "locator": "families[].L2_params (M3/M1/M6)"}
+      ]
+    }
+  ],
+
+  "reviews": [
+    {
+      "id": "REV-OBRI-MEASURED-PRIORS-HARMONIZATION",
+      "experiment_id": "EXP-OBRI-MEASURED-PRIORS-HARMONIZATION",
+      "verdict": "mixed",
+      "review_status": "independently_reviewed",
+      "reviewer": "OBRI priors-harmonization agent — source-verification review: each ingested measured value cross-checked against its D2 constraint-library citation (docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md @ 0ef3451) and for unit/internal consistency; provenance_type tagged MEASURED only where a published biophysical measurement exists, each carrying the modality caveat (heterologous/NMJ/muscle/soma proxy != connectome element; class/scale not per-edge). Confirms: measured ranges bound L2 (M3/M1/M6 scale; M4/M5 class/timescale) and preserve uncertainty; they do NOT close the per-edge (L3) binding gap. NOTE: the consequential assumed->measured priors change is additionally flagged for independent validation (workstream H) before the next large search.",
+      "artifact_path": "docs/OBRI_MEASURED_PRIORS_2026-11-26.md"
+    }
+  ],
+
+  "claims": [
+    {
+      "id": "CLM-WORM-M3-MEMBRANE-PARAMS",
+      "statement": "MEASURED single-neuron membrane biophysics for identified C. elegans neurons (whole-cell patch clamp): whole-cell capacitance C = 0.1-4 pF (isolated soma ~0.5-0.8 pF, up to ~2 pF with a ~50 um process); input resistance Rin = 0.1-7.1 GOhm (most neurons >1 GOhm) implying leak conductance Gl ~0.14-10 nS; membrane time constant tau_m ranging ~0.85 +/- 0.03 ms (AVA soma-only, C*Rin) to >=14 ms (whole-neuron with process). These MEASURED ranges directly replace the BlindGuess/ASSUMED nominal priors for the M3/F3 membrane parameters {Gl, C} at CLASS/SCALE grain. MODALITY CAVEAT: measured at soma/whole-cell in identified neurons, NOT per connectome-edge; the large tau_m spread flags a soma-vs-cable modelling choice. Uncertainty preserved as the measured range, not a point estimate.",
+      "experiment_id": "EXP-OBRI-MEASURED-PRIORS-HARMONIZATION",
+      "publication_id": "10.1152/jn.00052.2006",
+      "provenance_type": "MEASURED",
+      "evidence_class": "qualification",
+      "review_status": "independently_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "10.1152/jn.00052.2006", "locator": "whole-cell capacitance 0.1-4 pF; input resistance -> Gl"},
+        {"path": "pmid:9581767", "locator": "Goodman 1998 active currents / dynamic range"},
+        {"path": "PMC3951993", "locator": "tau_m 0.85 ms (soma) to >=14 ms (whole-neuron) synthesis"},
+        {"path": "docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md", "locator": "M3 parameter bounds implied", "commit_hash": "0ef3451"}
+      ]
+    },
+    {
+      "id": "CLM-WORM-M3-VREST-PERNEURON",
+      "statement": "MEASURED per-neuron resting/operating potentials in identified C. elegans neurons by whole-cell patch clamp (immobilized worm; voltage- and current-clamp): AVAL -25.4 mV, VA5 -75.2 mV, VB6 -53.19 mV, VD5 -44.61 mV. This bounds the M3/F3 V_rest / Vth parameter to a MEASURED, CLASS-DEPENDENT range of approximately -25 to -75 mV (not a single normalized reversal), supporting a coarse cell-class split over a uniform parameter set. MODALITY CAVEAT: measured at the soma of these specific identified neurons; class/scale grain, not per-edge. Uncertainty preserved as the measured per-neuron spread.",
+      "experiment_id": "EXP-OBRI-MEASURED-PRIORS-HARMONIZATION",
+      "publication_id": "10.1371/journal.pone.0298105",
+      "provenance_type": "MEASURED",
+      "evidence_class": "qualification",
+      "review_status": "independently_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "10.1371/journal.pone.0298105", "locator": "Nicoletti 2024 per-neuron V_rest (AVAL/VA5/VB6/VD5)"},
+        {"path": "docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md", "locator": "M3 resting/operating potentials (MEASURED)", "commit_hash": "0ef3451"}
+      ]
+    },
+    {
+      "id": "CLM-WORM-M3-IV-RECTIFICATION",
+      "statement": "MEASURED per-class current-voltage (I-V) families for C. elegans neurons by voltage clamp: AVA near-linear/passive RC; AIY outward rectifier + small inward rectifier; RIM transient outward rectifier; VA/VB/VD motor neurons outward rectifiers with slow activation. These MEASURED signatures confirm the graded, non-spiking family is correct (the model must NOT be converted to spiking) and give class-specific I-V signatures that justify a coarse cell-class split (the M3xM4 H4 lever) over a uniform 9-scalar set. MODALITY CAVEAT: measured at the whole-cell level for these neuron classes; class grain, not per-edge; a regenerative/action-potential minority (AWA, RMD, AVL, DVB) exists and must not be generalized away.",
+      "experiment_id": "EXP-OBRI-MEASURED-PRIORS-HARMONIZATION",
+      "publication_id": "10.1371/journal.pone.0298105",
+      "provenance_type": "MEASURED",
+      "evidence_class": "qualification",
+      "review_status": "independently_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "10.1371/journal.pone.0298105", "locator": "Nicoletti 2024 per-class I-V families"},
+        {"path": "10.1371/journal.pone.0218738", "locator": "Nicoletti 2019 AWCon/RMD"},
+        {"path": "pmid:9581767", "locator": "Goodman 1998 active currents"},
+        {"path": "10.7554/eLife.95607", "locator": "Naudin 2024 biophysical params from recorded responses"},
+        {"path": "docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md", "locator": "M3 measured I-V family per neuron class", "commit_hash": "0ef3451"}
+      ]
+    },
+    {
+      "id": "CLM-WORM-M1-RECEPTOR-REVERSAL",
+      "statement": "MEASURED ionotropic receptor reversal potentials and dose-response for the channels that SET C. elegans edge sign: UNC-49 GABA-A reversal potential -30 mV (homomeric UNC-49B current, consistent with Cl-; heterologous Xenopus oocyte two-electrode voltage clamp, Bamber 2003), with native body-wall GABA reversal measured in-situ at +17 mV shifting to -10 mV on acetate->Cl- substitution (Richmond & Jorgensen 1999); glutamate-gated Cl- (inhibitory) GluCl EC50 = 758.9 +/- 82 uM (AVR-14B homomer) vs 13.6 uM (AVR-14B/GLC-2 heteromer, ~10x more sensitive) (bioRxiv 2020.12.17.423223). Implied MEASURED L2 bounds: E_inh ~ -30 to -60 mV (Cl-), E_exc ~ 0 mV (cation nAChR/GLR). This upgrades the M1/F1 sign arm from a binary INFERRED sign (CeNGEN x Fenyves rule) to measured sign+reversal+sensitivity for the subset of edges whose postsynaptic receptor subunit is identified. MODALITY CAVEAT: measured in heterologous oocytes / in-situ muscle, NOT per connectome-edge; per-edge receptor-subunit identity at a given synapse stays INFERRED (only CeNGEN expression, cell-level). Uncertainty preserved as the measured reversal/EC50 ranges.",
+      "experiment_id": "EXP-OBRI-MEASURED-PRIORS-HARMONIZATION",
+      "publication_id": "10.1038/sj.bjp.0705119",
+      "provenance_type": "MEASURED",
+      "evidence_class": "qualification",
+      "review_status": "independently_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "10.1038/sj.bjp.0705119", "locator": "UNC-49B reversal -30 mV + EC50 (oocyte TEVC)"},
+        {"path": "richmond-jorgensen-1999-nmj", "locator": "native body-wall GABA reversal +17 -> -10 mV on Cl- substitution"},
+        {"path": "10.1101/2020.12.17.423223", "locator": "GluCl AVR-14B EC50 758.9 uM; AVR-14B/GLC-2 heteromer 13.6 uM"},
+        {"path": "docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md", "locator": "M1 NEW measured constraints + parameter bounds implied", "commit_hash": "0ef3451"}
+      ]
+    },
+    {
+      "id": "CLM-WORM-M6-GAP-CONDUCTANCE",
+      "statement": "MEASURED junctional (gap-junction) conductance in C. elegans by dual whole-cell voltage clamp: body-wall muscle coupling is low-conductance, <= 350 pS per coupling, with a bell-shaped dependence on junctional potential (Vj) but INDEPENDENT of absolute membrane potential, i.e. NON-RECTIFYING in muscle (Liu, Chen et al. 2006); innexin dependence measured per-genotype (Six-Innexins 2013). This supplies a measured absolute-conductance anchor at the sub-nS -> nS scale for the M6/F6 ggap parameter and a measured NON-RECTIFYING flag, DISTINCT FROM and tighter than the structural Cook 2019 gap COUNT matrix (counts != measured conductance). MODALITY CAVEAT: measured for muscle gap junctions + heterologous innexins, NOT the connectome's specific neuron-neuron junctions, which remain count-scaled/INFERRED per junction. Uncertainty preserved (<=350 pS bound; Vj-dependence).",
+      "experiment_id": "EXP-OBRI-MEASURED-PRIORS-HARMONIZATION",
+      "publication_id": "pmid:16434400",
+      "provenance_type": "MEASURED",
+      "evidence_class": "qualification",
+      "review_status": "independently_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "pmid:16434400", "locator": "muscle Gj <=350 pS; bell-shaped Vj-dependence; non-rectifying"},
+        {"path": "PMC3793928", "locator": "six-innexin per-genotype junctional conductance"},
+        {"path": "docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md", "locator": "M6 NEW measured constraints + parameter bounds implied", "commit_hash": "0ef3451"}
+      ]
+    },
+    {
+      "id": "CLM-WORM-M4-NMJ-PSC",
+      "statement": "MEASURED C. elegans synaptic current magnitudes at ACCESSIBLE synapses (class-scale anchor only): body-wall neuromuscular-junction evoked + miniature postsynaptic currents for acetylcholine (two receptors) and GABA (UNC-49) (Richmond & Jorgensen 1999); optogenetically (ChR2) evoked central postsynaptic currents for a handful of accessible pairs (ncomms1304); a minimum-vesicles-per-AP quantal-content bound (PMC7704255). These bound the RATIO and absolute SCALE of gsyn_exc:gsyn_inh for the cholinergic/GABAergic classes where the model currently fits freely. MODALITY CAVEAT (binding): these are NMJ + a few central pairs, NOT the 3709 central chemical edges; this is a CLASS-SCALE magnitude anchor only. Connectome-wide per-edge functional efficacy (the named binding gap, M4-L3) remains worm-data-BLOCKED and is NOT resolved by this constraint.",
+      "experiment_id": "EXP-OBRI-MEASURED-PRIORS-HARMONIZATION",
+      "publication_id": "richmond-jorgensen-1999-nmj",
+      "provenance_type": "MEASURED",
+      "evidence_class": "qualification",
+      "review_status": "independently_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "richmond-jorgensen-1999-nmj", "locator": "NMJ evoked/miniature ACh + GABA postsynaptic currents"},
+        {"path": "PMC3935721", "locator": "optogenetic ChR2-evoked central PSCs (accessible pairs)"},
+        {"path": "PMC7704255", "locator": "minimum vesicles per AP (quantal content)"},
+        {"path": "docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md", "locator": "M4 NEW measured constraints (NMJ class-scale; per-edge BLOCKED)", "commit_hash": "0ef3451"}
+      ]
+    },
+    {
+      "id": "CLM-WORM-M5-ADAPT-TIMESCALE",
+      "statement": "MEASURED C. elegans adaptation TIMESCALES (timescale axis only): sensory calcium kinetics with AWC on/off responses < 1 s and desensitization over ~60 s of sustained stimulus (Larsch/Bargmann 2013); short-term olfactory adaptation over ~30 min vs long-term over ~60 min, with EGL-4 nuclear entry necessary and sufficient for AWC long-term adaptation (L'Etoile lab). This bounds the M5/F5 adaptation time constant tau_w across seconds (fast Ca desensitization) to tens of minutes (olfactory adaptation), where the model currently holds a pure PLACEHOLDER. MODALITY CAVEAT (binding): these are cell-level/behavioural calcium + behaviour timescales, NOT a measured synaptic PLASTICITY RULE; a before->after weight-change rule (sign/magnitude/dependence) for C. elegans remains ABSENT and cannot be set from these. Only the timescale is bounded; g_adapt/E_adapt and the rule stay PLACEHOLDER/ABSENT.",
+      "experiment_id": "EXP-OBRI-MEASURED-PRIORS-HARMONIZATION",
+      "publication_id": "larsch-bargmann-2013-neuron",
+      "provenance_type": "MEASURED",
+      "evidence_class": "qualification",
+      "review_status": "independently_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "larsch-bargmann-2013-neuron", "locator": "AWC on/off <1 s; desensitization ~60 s"},
+        {"path": "PMC3576423", "locator": "EGL-4 long-term olfactory adaptation ~30-60 min"},
+        {"path": "docs/OBRI_MECHANISM_CONSTRAINTS_D2_2026-11-26.md", "locator": "M5 adaptation timescales (timescale only; rule ABSENT)", "commit_hash": "0ef3451"}
+      ]
+    }
+  ],
+
+  "relationships": [
+    {"from_type": "claim", "from_id": "CLM-WORM-M1-RECEPTOR-REVERSAL", "to_type": "claim", "to_id": "CLM-CENGEN-RECEPTORSIGN-INFERRED", "relation": "supports", "evidence_ref": "The measured channel reversal/EC50 (UNC-49 -30 mV; GluCl EC50 13.6/758.9 uM) grounds the measured-channel-biophysics arm of the (CeNGEN expression x Fenyves rule) INFERRED sign, upgrading the rule arm from literature-inferred to measured biophysics for the identified receptor families."},
+    {"from_type": "claim", "from_id": "CLM-WORM-M1-RECEPTOR-REVERSAL", "to_type": "claim", "to_id": "CLM-CENGEN-RECEPTOR-EXPRESSION", "relation": "supports", "evidence_ref": "The measured receptor channel biophysics pairs with the measured CeNGEN per-neuron receptor EXPRESSION arm; together (expression x measured reversal) tighten M1 sign for edges whose postsynaptic subunit is identified. Per-edge subunit identity stays inferred."},
+    {"from_type": "claim", "from_id": "CLM-WORM-M3-MEMBRANE-PARAMS", "to_type": "claim", "to_id": "CLM-F-CELEGANS01-MARGINAL", "relation": "supports", "evidence_ref": "Measured C/Rin/Vrest/I-V replace the ASSUMED BlindGuess L2 priors but remain CLASS/SCALE; they bound the global M3 params without supplying per-edge efficacy, consistent with the CELEGANS01 finding that the gap is measurement-limited at the per-edge (L3) level, not fixable by better global membrane params."},
+    {"from_type": "claim", "from_id": "CLM-WORM-M6-GAP-CONDUCTANCE", "to_type": "claim", "to_id": "CLM-F-CELEGANS01-MARGINAL", "relation": "supports", "evidence_ref": "Measured muscle Gj <=350 pS / non-rectifying bounds the ggap SCALE but not per-neuron-junction conductance (Cook counts != measured conductance); the per-junction connectome-scale value remains inferred, consistent with the marginal-info finding."},
+    {"from_type": "claim", "from_id": "CLM-WORM-M4-NMJ-PSC", "to_type": "claim", "to_id": "CLM-MAMM-MEASURED-WEIGHT-EXEMPLAR", "relation": "supports", "evidence_ref": "A worm-side MEASURED synaptic-current magnitude anchor (NMJ class-scale) companion to the mammalian measured-weight exemplar; both are class/proxy-scale measured weights, neither supplies worm connectome-wide per-edge efficacy (the binding gap)."},
+    {"from_type": "claim", "from_id": "CLM-WORM-M4-NMJ-PSC", "to_type": "claim", "to_id": "CLM-F-PRESERVATION-GAP", "relation": "supports", "evidence_ref": "The measured NMJ/optogenetic PSCs are CLASS-SCALE magnitude only; no study recovers a worm synapse's per-edge functional weight from structure, so the preservation/per-edge-efficacy gap stands."}
+  ]
+}

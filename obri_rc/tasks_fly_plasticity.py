@@ -33,7 +33,7 @@ HONEST SCOPE (carried into every scorecard; PRD v2.1 §3, §6, §13)
 
 All the landed experiment code is reused READ-ONLY: `experiments/EXP-PL01/baseline.py`,
 `experiments/EXP-PL02/run_pl02.py`, `experiments/EXP-PL03/{synapse_ppr.py,run_pl03.py}`,
-`experiments/EXP-PL05/run_pl05.py`, and `obri/circuits/plastic_synapse.py`. None is edited.
+`experiments/EXP-PL05/run_pl05.py`, and `projectv/circuits/plastic_synapse.py`. None is edited.
 
 Keep fly and human parameterizations separate (PRD v2.0/v2.1): this module is fly-only.
 """
@@ -60,7 +60,7 @@ FAMILY_VERSION = {
     "scoring": "score-0.1.0",
     "dataset": {
         "connectome_structure": "FlyWire/Shiu 630 release (2023_03_23 connectivity+completeness)",
-        "plasticity_dynamics": "modeled (obri/circuits/plastic_synapse.py); NOT fit to biology",
+        "plasticity_dynamics": "modeled (projectv/circuits/plastic_synapse.py); NOT fit to biology",
         "pl03_biological_targets": "Yamada 2024 J Physiol JP285745 published SUMMARY scalars "
                                    "(mean +/- SEM, N=5-7); raw traces NOT public (audit 12b151c)",
     },
@@ -184,7 +184,7 @@ def make_synthetic_plastic_inputs(seed: int = 0, n_kc: int = 400, n_mbon: int = 
     tests. Heavy-tailed contact counts so the magnitude-dependent rule shows BOTH signs. NOT
     the real circuit — the runner uses EXP-PL02 `build_inputs()` (real FlyWire/Shiu 630)."""
     _ensure_exp_paths()
-    from obri.circuits.plastic_synapse import baseline_gain_weights     # noqa: E402
+    from projectv.circuits.plastic_synapse import baseline_gain_weights     # noqa: E402
     rng = np.random.default_rng(seed)
     # heavy-tailed (log-normal-ish) contact counts -> heterogeneous bouton strengths
     W = (rng.random((n_kc, n_mbon)) < 0.3) * np.ceil(rng.lognormal(1.0, 1.0, (n_kc, n_mbon)))
@@ -203,7 +203,7 @@ def _paired_dg(rule_name, inputs, n_steps=6, eta=0.20, drive=1.0, theta_mult=1.0
 
     Mirrors EXP-PL02's run_protocol (reused read-only when the real inputs are used)."""
     _ensure_exp_paths()
-    from obri.circuits.plastic_synapse import make_rule, PlasticityParams  # noqa: E402
+    from projectv.circuits.plastic_synapse import make_rule, PlasticityParams  # noqa: E402
     w0, bouton = inputs["w0"], inputs["bouton"]
     kc, d, targeted = inputs["kc"], inputs["d"], inputs["targeted"]
     p = PlasticityParams(seed=0, eta=eta, theta_mult=theta_mult)

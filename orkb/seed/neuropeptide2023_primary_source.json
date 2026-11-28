@@ -1,0 +1,286 @@
+{
+  "_about": "ORKB PRIMARY-SOURCE extraction for the #4 P0 paper (Wave 4): Ripoll-Sanchez, Watteyne, Sun, Fernandez, Taylor, Weinreb, ... Hobert, Beets, Vertes, Schafer 2023, 'The neuropeptidergic connectome of C. elegans' (Neuron 111(22):3570-3589.e5). The primary source for OBRI's F2 biofidelity row (extrasynaptic / neuropeptide / neuromodulatory signaling, currently ABSENT in the matrix). Produced by the reusable 10-step primary-source pipeline (orkb/ingest_neuropeptide2023.py -> orkb/ingest_shiu2024.py, proven on Shiu 2024 + Randi 2023 + Creamer 2024; see docs/ORKB_PRIMARY_SOURCE_NEUROPEPTIDE2023.md). EXTRACTED FACTS ONLY (receptor-ligand mappings, experimental evidence, molecular datasets, network-construction method + exact source locations). No bulk data. CRITICAL DEPENDENCY-TRACE / HONESTY: the biochemical neuropeptide-GPCR activation pairs (Beets 2023 reverse pharmacology, in vitro) are MEASURED; the ~31k network EDGES are EXPRESSION-INFERRED potential pathways (CeNGEN expression product x spatial-diffusion assumption), NOT measured in-vivo neuropeptide signaling -- this is exactly the measured-vs-inferred line OBRI's F2 needs.",
+  "_provenance": {
+    "fulltext_source": "PMC7615469 open-access full text (Europe PMC fullTextXML; isOpenAccess=Y, inPMC=Y, license 'cc by'). Independently fetched + parsed 2026-11-25 (Europe PMC REST). bioRxiv preprint also open (10.1101/2022.10.30.514396). NO access-control bypassed.",
+    "fulltext_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7615469/",
+    "fulltext_europepmc_xml": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7615469/fullTextXML",
+    "fulltext_content_hash": null,
+    "fulltext_content_hash_note": "Not snapshot-hashed this wave (fetched via Europe PMC fullTextXML render + Crossref/Europe-PMC REST metadata, not a pinned BioC-JSON snapshot). The open-access full text is re-fetchable from PMC7615469; recorded honestly as null, not faked (same stance as the Randi/Creamer waves).",
+    "pmid": "37935195",
+    "pmcid": "PMC7615469",
+    "canonical_doi": "10.1016/j.neuron.2023.09.043",
+    "crossref_venue": "Neuron 111(22):3570-3589.e5 (2023), Cell Press/Elsevier; Crossref license includes http://creativecommons.org/licenses/by/4.0/ (CC-BY-4.0); Europe PMC license 'cc by'",
+    "deorphanization_companion": "Beets et al. 2023, 'System-wide mapping of peptide-GPCR interactions in C. elegans', Cell Reports 42(9):113058, doi 10.1016/j.celrep.2023.113058 (CC-BY-NC-ND-4.0). The MEASURED in-vitro reverse-pharmacology dataset the connectome's biochemical layer rests on. Preprint 10.1101/2022.10.30.514428.",
+    "expression_source": "CeNGEN single-cell transcriptome (Taylor et al. 2021, 'Molecular topography of an entire nervous system', Cell 184:4329-4347, doi 10.1016/j.cell.2021.06.023); expression binarized at CeNGEN threshold 4. Already in ORKB as dataset RESOURCE:cengen.",
+    "code_data": "Code: https://github.com/LidiaRipollSanchez/Neuropeptide-Connectome (metadata only, NOT cloned/committed). Data: Figshare collection https://doi.org/10.6084/m9.figshare.c.6895870.v1 (metadata only, NOT bulk-ingested).",
+    "cect_access": "The short-range network is exposed programmatically in OBRI via cect's RipollSanchezShortRangeReader (302 cells, 31,417 neuropeptide edges; A1_FOUNDATION_EVAL.md 2.2, A1 line 78) and RipollSanchezLongRangeReader. OBRI's A3 closed loop loads NONE of these edges (F2 ABSENT).",
+    "retrieved_at": "2026-11-25",
+    "paywall_bypass": "NONE. The paper is open access (CC-BY-4.0, PMC7615469); no access-control was bypassed. The Beets companion (CC-BY-NC-ND-4.0) + CeNGEN metadata from Crossref / Europe-PMC public REST APIs. Figshare data + GitHub code recorded as METADATA ONLY (0 bytes bulk-fetched).",
+    "extraction_locator_convention": "'PMC7615469 <SECTION>' anchors a fact into the open-access full text by section (Results / STAR Methods subsections verified by title in the fetched fullTextXML); repo locators pin an OBRI doc path + section/line @ its committed state; DOI/Figshare/GitHub ids pin external artifacts (metadata only). Consequential interpretations (the 55,384 tested / 461 activated pairs / 92 couples at EC50<=500nM, the A_N(i,j)=NPP x GPCR construction at CeNGEN threshold 4, the three short/mid/long-range diffusion models, the 31,417 short-range edges, the 0.3427 overall density + 156-neuron 0.6834 rich club) were independently verified against the PMC primary source in addition to OBRI's committed derived docs."
+  },
+
+  "publications": [
+    {
+      "id": "10.1016/j.neuron.2023.09.043",
+      "type": "paper",
+      "doi": "10.1016/j.neuron.2023.09.043",
+      "title": "The neuropeptidergic connectome of C. elegans (Ripoll-Sanchez, Watteyne, ... Beets, Vertes, Schafer)",
+      "year": "2023",
+      "venue": "Neuron 111(22):3570-3589.e5 (open access PMC7615469; PMID 37935195; CC-BY-4.0)",
+      "license": "CC-BY-4.0",
+      "source_api": "crossref+europepmc+pmc",
+      "retrieved_at": "2026-11-25",
+      "authors": ["Ripoll-Sanchez, Lidia", "Watteyne, Jan", "Sun, HaoSheng", "Fernandez, Robert", "Taylor, Seth R.", "Weinreb, Alexis", "Bentley, Barry L.", "Hammarlund, Marc", "Miller, David M.", "Hobert, Oliver", "Beets, Isabel", "Vertes, Petra E.", "Schafer, William R."],
+      "citing_files": [
+        "docs/ri/biofidelity_registry.json",
+        "docs/ri/CELEGANS_ATLAS.md",
+        "experiments/EXP-WORM/A1_FOUNDATION_EVAL.md",
+        "experiments/EXP-WORM/D2_MISSING_MECHANISMS.md"
+      ],
+      "_dedup_note": "UPSERT-by-canonical-DOI. NEW canonical publication for Wave-4 (did not previously exist as a publication row; the DB carried only the stub dataset RESOURCE:neuropeptide_connectome). All neuropeptide-connectome claims attach to this id."
+    },
+    {
+      "id": "10.1016/j.celrep.2023.113058",
+      "type": "paper",
+      "doi": "10.1016/j.celrep.2023.113058",
+      "title": "System-wide mapping of peptide-GPCR interactions in C. elegans (Beets, Zels, Vandewyer, ... Schoofs) - the in-vitro reverse-pharmacology deorphanization screen",
+      "year": "2023",
+      "venue": "Cell Reports 42(9):113058 (CC-BY-NC-ND-4.0; preprint 10.1101/2022.10.30.514428)",
+      "license": "CC-BY-NC-ND-4.0",
+      "source_api": "crossref",
+      "retrieved_at": "2026-11-25",
+      "authors": ["Beets, Isabel", "Zels, Sven", "Vandewyer, Elke", "Demeulemeester, Jan", "Caers, Jan", "Schoofs, Liliane"],
+      "citing_files": ["orkb/seed/neuropeptide2023_primary_source.json"],
+      "_dedup_note": "NEW. The MEASURED biochemical layer (neuropeptide-GPCR in-vitro activation pairs) the Ripoll-Sanchez connectome integrates. Distinct peer-reviewed paper; the 461 activated pairs / 55,384 tested are its results, cited by Ripoll as ref 66."
+    },
+    {
+      "id": "10.1016/j.cell.2021.06.023",
+      "type": "paper",
+      "doi": "10.1016/j.cell.2021.06.023",
+      "title": "Molecular topography of an entire nervous system (Taylor et al.) - the CeNGEN single-cell expression atlas",
+      "year": "2021",
+      "venue": "Cell 184(16):4329-4347",
+      "source_api": "crossref",
+      "retrieved_at": "2026-11-25",
+      "authors": ["Taylor, Seth R.", "Santpere, Gabriel", "Hammarlund, Marc", "Miller, David M.", "Hobert, Oliver"],
+      "citing_files": ["orkb/seed/neuropeptide2023_primary_source.json"],
+      "_dedup_note": "NEW provenance publication. The single-neuron expression source for BOTH the neuropeptide connectome (NPP/GPCR expression at CeNGEN threshold 4) AND OBRI's receptor-grounded postsynaptic sign table. The existing RESOURCE:cengen dataset is enriched here with this primary_pub_doi."
+    }
+  ],
+
+  "datasets": [
+    {
+      "id": "RESOURCE:neuropeptide_connectome",
+      "name": "Neuropeptidergic connectome of C. elegans (draft network; Ripoll-Sanchez 2023) - expression-inferred neuropeptide-GPCR signaling networks at short/mid/long diffusion range",
+      "repo_url": "https://github.com/LidiaRipollSanchez/Neuropeptide-Connectome",
+      "species_strain": "Caenorhabditis elegans (hermaphrodite; 302 neurons; whole nervous system)",
+      "modality": "INFERRED neuropeptide signaling networks: per-(neuropeptide,GPCR)-pair binary adjacency A_N(i,j)=NPP_N(i,j) x GPCR_N(i,j) over CeNGEN-threshold-4 single-neuron expression, summed to a weighted aggregate, then spatially thresholded into three diffusion models (short-range within-process-bundle, mid-range within-body-region, long-range unthresholded) + a contact model. The short-range network exposed by OBRI via cect's RipollSanchezShortRangeReader has 31,417 directed edges; the paper's aggregate (mid-range) network has density 0.3427 with a 156-neuron rich club (density 0.6834). EDGES ARE EXPRESSION-INFERRED potential pathways, NOT measured in-vivo signaling.",
+      "availability": "described",
+      "access_conditions": "Open. Networks + code on GitHub (LidiaRipollSanchez/Neuropeptide-Connectome); data on Figshare collection https://doi.org/10.6084/m9.figshare.c.6895870.v1. METADATA ONLY in ORKB (0 bytes bulk-ingested); programmatically reachable in OBRI via cect RipollSanchezShortRangeReader / RipollSanchezLongRangeReader.",
+      "license": "CC-BY-4.0 (per the primary publication)",
+      "primary_pub_doi": "10.1016/j.neuron.2023.09.043"
+    },
+    {
+      "id": "RESOURCE:cengen",
+      "name": "CeNGEN - single-cell gene expression atlas of the C. elegans nervous system (Taylor et al. 2021)",
+      "repo_url": "https://www.cengen.org/",
+      "species_strain": "Caenorhabditis elegans (hermaphrodite; 302 neurons; single-cell RNA-seq, L4/adult)",
+      "modality": "Single-neuron transcriptome (scRNA-seq) with per-gene detection thresholds 1-4; the expression source for neuropeptide/GPCR presence used to build the neuropeptide connectome (threshold 4) AND OBRI's receptor-sign table.",
+      "availability": "downloadable",
+      "access_conditions": "explorable online via CengenApp web apps; open",
+      "license": "CC-BY-4.0 (per the primary publication)",
+      "primary_pub_doi": "10.1016/j.cell.2021.06.023"
+    }
+  ],
+
+  "models": [
+    {
+      "id": "model:ripoll2023-neuropeptide-connectome",
+      "description": "The Ripoll-Sanchez 2023 neuropeptidergic connectome = a DRAFT, EXPRESSION-INFERRED model of wireless neuropeptide signaling among the 302 C. elegans neurons, assembled by integrating three input layers: (i) MEASURED biochemical neuropeptide-GPCR activation pairs (Beets 2023 in-vitro reverse pharmacology), (ii) MEASURED single-neuron NPP + GPCR expression (CeNGEN, Taylor 2021, binarized at threshold 4), and (iii) anatomical process-bundle locations (27 bundles) used to impose diffusion-range constraints. Two neurons are connected if the first expresses a neuropeptide ligand and the second expresses a cognate (deorphanized) receptor, subject to a spatial-range assumption. The result is a dense, decentralized network; the edges are PREDICTED potential signaling pathways, not measured in-vivo signaling events.",
+      "core_equations": "Per neuropeptide-receptor pair N: binary adjacency A_N(i,j) = NPP_N(i,j) x GPCR_N(i,j) over the 302 neurons (1 iff presynaptic neuron i expresses the peptide precursor AND postsynaptic neuron j expresses the paired receptor, at CeNGEN threshold 4). Aggregate weighted network W(i,j) = sum_N A_N(i,j) (weight = number of distinct neuropeptide-receptor pairs connecting i->j); reciprocal connections counted as two separate unidirectional edges. Spatial thresholding filters edges by a diffusion model: short-range (same process bundle; pharynx isolated), mid-range (same body region: head/midbody/tail), long-range (unthresholded, any pair), plus a contact model (same nerve-ring stratum / thin bundle). Biochemical pairing from the Beets reverse-pharmacology screen; biological-relevance EC50 threshold 500 nM (sensitivity also tested at 100 nM).",
+      "param_provenance": "MEASURED inputs: (1) Beets 2023 in-vitro reverse pharmacology - over 55,384 potential neuropeptide-receptor interactions tested; 461 pairs showed concentration-dependent activation (EC50 0.1 pM - 22 mM); 55 neuropeptide + 56 GPCR genes; 148 unique gene-gene interactions; at EC50<=500 nM -> 92 neuropeptide-receptor gene couples, 51 GPCRs deorphanized. (2) CeNGEN single-neuron expression (Taylor 2021), binarized at threshold 4. (3) Anatomy: 27 process bundles (Mind of the Worm / wormatlas EM). INFERRED/ASSUMED: every network EDGE (the expression co-occurrence product), the diffusion-range model chosen, edge direction and weight. The connectome is a DRAFT; no edge is a measured in-vivo neuropeptide-signaling event. Published code github.com/LidiaRipollSanchez/Neuropeptide-Connectome; data Figshare doi:10.6084/m9.figshare.c.6895870.v1 (metadata only)."
+    }
+  ],
+
+  "experiments": [],
+
+  "reviews": [],
+
+  "claims": [
+    {
+      "id": "CLM-NPCONN-CORE",
+      "statement": "Ripoll-Sanchez et al. generated a DRAFT connectome of neuropeptide ('wireless', extrasynaptic) signaling across the whole C. elegans nervous system by integrating single-cell anatomy + gene-expression datasets with biochemical receptor-ligand interaction data. Two neurons are connected if the first expresses a neuropeptide ligand and the second a paired (deorphanized) receptor, subject to a spatial-diffusion constraint. The resulting network connects ALL neurons into a single dense, decentralized network with extended signaling cascades and autocrine foci - a wireless layer parallel to, and structurally divergent from, the ~2,300-synapse wired connectome.",
+      "publication_id": "10.1016/j.neuron.2023.09.043",
+      "provenance_type": "INFERRED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC7615469", "locator": "Summary/Abstract ('By integrating single-cell anatomical and gene-expression datasets with biochemical analysis of receptor-ligand interactions, we have generated a draft connectome of neuropeptide signaling'); Results 'Mapping the neuropeptidergic connectome' (two neurons connected if one expresses a ligand and the other a paired receptor, subject to spatial constraints)"},
+        {"path": "experiments/EXP-WORM/A1_FOUNDATION_EVAL.md", "locator": "2.2 line 78 (cect RipollSanchezShortRangeReader -> 302 cells, 31417 neuropeptide edges - the L3 'wireless' layer)"}
+      ]
+    },
+    {
+      "id": "CLM-NPCONN-DEORPHAN-MEASURED",
+      "statement": "MEASURED biochemical layer (the receptor-ligand mapping at the bottom of the connectome): a large-scale in-vitro reverse-pharmacology screen (Beets et al. 2023) tested over 55,384 potential neuropeptide-receptor interactions and identified 461 neuropeptide-receptor pairs showing concentration-dependent activation with EC50 between 0.1 pM and 22 mM, encoded by 55 neuropeptide and 56 GPCR genes (148 unique gene-gene interactions). Several peptides activated multiple receptors (versatile peptides) and several receptors were activated by peptides from multiple precursors (promiscuous receptors). Applying a biologically-validated EC50 <= 500 nM threshold yields 92 neuropeptide-receptor gene couples, deorphanizing 51 of the predicted neuropeptide GPCRs. These are MEASURED heterologous in-vitro activation events (cell-based receptor activation assay), not in-vivo signaling.",
+      "publication_id": "10.1016/j.celrep.2023.113058",
+      "provenance_type": "MEASURED",
+      "evidence_class": "causal",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC7615469", "locator": "Results 'Construction of the neuropeptidergic connectome' ('a large-scale reverse pharmacology screen that tested over 55,384 potential neuropeptide-receptor interactions in vitro, identifying 461 neuropeptide-receptor pairs showing concentration-dependent activation (EC50) between 0.1 pM and 22 mM ... 55 neuropeptide and 56 GPCR genes, with 148 unique gene-gene interactions ... EC50 threshold of 500 nM ... 92 individual neuropeptide-receptor gene couples ... 51 ... having at least one identified ligand'); ref 66 = Beets 2023"},
+        {"path": "PMC7615469", "locator": "STAR Methods 'Neuropeptide network construction' ('a large-scale in vitro reverse pharmacology pipeline in which over 87% of the predicted peptide GPCRs were challenged with FLP and NLP peptides')"}
+      ]
+    },
+    {
+      "id": "CLM-NPCONN-EDGES-INFERRED",
+      "statement": "DEPENDENCY-TRACE (the F2 line): the connectome EDGES are EXPRESSION-INFERRED potential pathways, NOT measured in-vivo neuropeptide signaling. For each deorphanized neuropeptide-receptor pair N, the binary network is A_N(i,j)=NPP_N(i,j) x GPCR_N(i,j) over CeNGEN-threshold-4 single-neuron expression; the aggregate weighted network sums these across pairs; edges are then spatially thresholded by a diffusion model. The short-range network (cect RipollSanchezShortRangeReader) has 31,417 directed edges; the aggregate network has density 0.3427. Each edge asserts only that a ligand-expressing neuron and a cognate-receptor-expressing neuron are close enough to plausibly signal - it is a PREDICTED capability from co-expression + biochemistry + an anatomical range assumption, never an observed signaling event. Direction, weight (pair count), and the diffusion-range choice are all inferred/assumed.",
+      "publication_id": "10.1016/j.neuron.2023.09.043",
+      "provenance_type": "INFERRED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC7615469", "locator": "STAR Methods 'Neuropeptide network construction' ('A_N(i,j) = NPP_N(i,j) x GPCR_N(i,j) ... We used the expression data at CeNGEN threshold 4 ... weighted network where the weight indicates the number of neuropeptide receptor pairs ... Reciprocal connections ... two separate unidirectional connections')"},
+        {"path": "experiments/EXP-WORM/A1_FOUNDATION_EVAL.md", "locator": "line 78 (RipollSanchezShortRangeReader -> 302 cells, 31417 neuropeptide edges)"}
+      ]
+    },
+    {
+      "id": "CLM-NPCONN-SPATIAL-MODELS",
+      "statement": "ASSUMPTION / limitation on the edges: because neuropeptides diffuse, the network required a spatial-diffusion model, and three were built (a parameter, not a measurement): long-range (unthresholded, any neuron pair may signal), mid-range (only within the same body region: head/midbody/tail), and short-range (only within the same process bundle, e.g. nerve ring / ventral cord; pharynx isolated), plus a contact model (same nerve-ring stratum or thin bundle). Bundles come from a table of 27 process-bundle locations (EM anatomy). The choice of diffusion range strongly changes which edges exist; the paper evaluated expression consistency across models and tested sensitivity to the EC50 threshold (500 nM vs a stricter 100 nM). The featured aggregate connectome is the mid-range model.",
+      "publication_id": "10.1016/j.neuron.2023.09.043",
+      "provenance_type": "INFERRED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "PMC7615469", "locator": "Results 'Assessment of the spatial scale of neuropeptide signaling' (contact / short-range / mid-range / long-range models); STAR Methods 'Neuropeptide network spatial constraining' (27 process bundles; short-range = same process bundle, pharynx separated; mid-range = same anatomical area head/midbody/tail; long-range = unthresholded)"}
+      ]
+    },
+    {
+      "id": "CLM-NPCONN-DECENTRALIZED",
+      "statement": "TOPOLOGY result (graph analysis of the inferred network): the aggregate neuropeptide connectome is a dense, DECENTRALIZED network that connects all neurons, with high connection density (overall 0.3427) and a large, highly interconnected rich club of 156 neurons (166 in the mid-range network) - more than half the nervous system - whose internal density (0.6834) is more than double the overall network's. It contains three constituent communities sharing input-connectivity patterns, extended signaling cascades, autocrine foci, and peptidergic hubs that are several little-studied neurons apparently specialized for neuromodulation. This topology is qualitatively unlike the wired connectome's sparser, more hierarchical organization.",
+      "publication_id": "10.1016/j.neuron.2023.09.043",
+      "provenance_type": "INFERRED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "positive",
+      "sources": [
+        {"path": "PMC7615469", "locator": "Results 'The aggregate neuropeptide connectome connects all neurons in a dense network' + 'The neuropeptide connectome contains a rich club and unique peptidergic hubs' (rich club 156 neurons, density 0.6834 vs overall 0.3427, p<0.00001); Summary (decentralized topology, three communities, autocrine foci, hubs specialized for neuromodulation)"}
+      ]
+    },
+    {
+      "id": "CLM-NPCONN-MEASURED-VS-PREDICTED",
+      "statement": "DEPENDENCY-TRACE SUMMARY (measured vs predicted receptor-ligand, the exact line OBRI's F2 needs): MEASURED = (i) the Beets in-vitro biochemical neuropeptide-GPCR activation pairs (461 activating pairs / 92 couples at EC50<=500 nM - a deorphanization assay), and (ii) CeNGEN single-neuron NPP/GPCR expression presence/absence (threshold 4). PREDICTED/INFERRED = every network EDGE (the expression co-occurrence product of a measured ligand-receptor couple under a spatial-range assumption), its direction, its weight, and all downstream topology (density, rich club, communities, hubs). Worked example: 'that FLP-x can activate GPCR-y is MEASURED in vitro (Beets); that neuron A expresses FLP-x and neuron B expresses GPCR-y is MEASURED (CeNGEN); that A -> B is a real in-vivo neuropeptide connection is INFERRED (co-expression + a diffusion-range assumption), not measured.' A deorphanized (measured) receptor-ligand pair is the biochemical substrate; a connectome edge is a computational prediction built on top of it.",
+      "publication_id": "10.1016/j.neuron.2023.09.043",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "in_review",
+      "maturity": "awaiting_review",
+      "polarity": "unknown",
+      "sources": [
+        {"path": "PMC7615469", "locator": "Results 'Mapping the neuropeptidergic connectome' (infer POTENTIAL pathways by integrating biochemical + expression + anatomy) + 'Construction of the neuropeptidergic connectome' (461 in-vitro activated pairs -> expression-thresholded network)"},
+        {"path": "docs/ri/biofidelity_registry.json", "locator": "F2 dependencies ('Ripoll-Sanchez 2023 gives inferred structure only') + literature (Ripoll-Sanchez 2023, 31417 inferred edges, not integrated)"}
+      ]
+    },
+    {
+      "id": "CLM-NPCONN-LIMITATIONS",
+      "statement": "SCOPE / limitations OBRI inherits if it adopts this network: (1) it is a DRAFT connectome of PREDICTED pathways, not measured signaling; (2) biochemical activation is heterologous in-vitro (cell-based) and an EC50 threshold (500 nM; sensitivity at 100 nM) sets which couples count as biologically relevant; (3) edges depend on a CeNGEN expression threshold (4) and on the chosen diffusion-range model, both of which materially change the edge set; (4) the network is binary/undirected-per-pair with weights = pair counts, carrying no sign, no measured concentration, no release/clearance kinetics, no temporal dynamics; (5) it does not model unc-31/dense-core-vesicle-dependent release gating per edge. It is explicitly a prototype wireless connectome, not a validated per-edge signaling map.",
+      "publication_id": "10.1016/j.neuron.2023.09.043",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "sources": [
+        {"path": "PMC7615469", "locator": "Results 'Construction of the neuropeptidergic connectome' (EC50 500 nM vs 100 nM sensitivity; CeNGEN threshold); STAR Methods 'Neuropeptide network construction' (CeNGEN threshold 4; binary expression; weight = number of pairs) + 'Assessment of gene expression thresholds' (threshold stringency minimizes spurious edges)"},
+        {"path": "experiments/EXP-WORM/D2_MISSING_MECHANISMS.md", "locator": "2.1 (neuropeptide edges/weights INFERRED-BLOCKED; 31,417 unconstrained edges add unidentifiability; structure MEASURED / edges-weights INFERRED)"}
+      ]
+    },
+    {
+      "id": "CLM-NPCONN-F2-FILLS",
+      "statement": "OBRI LINK: this paper is the primary source for OBRI biofidelity-matrix row F2 (extrasynaptic / neuropeptide / neuromodulatory signaling), which is currently ABSENT - OBRI's running sim has only wired chemical + electrical coupling and loads NONE of the ~31k wireless edges (grep-confirmed; A3 closed loop exports only Cook chem/gap). cect exposes the Ripoll short-range network (31,417 edges) and long-range network programmatically, but the A3 loop ingests neither. Ingesting this source moves F2's literature anchor from a bare citation to a provenance-carrying record that distinguishes the MEASURED deorphanization substrate from the INFERRED network, which is the precondition for any future (evidence-gated) F2 implementation.",
+      "publication_id": "10.1016/j.neuron.2023.09.043",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "sources": [
+        {"path": "docs/ri/biofidelity_registry.json", "locator": "F2 ('Extrasynaptic / neuropeptide / neuromodulatory signaling', status_representation=absent; 'cect exposes 31,417 neuropeptide wireless edges (Ripoll-Sanchez 2023); the A3 loop loads NONE'; result ABSENT, honest gap)"},
+        {"path": "experiments/EXP-WORM/D2_MISSING_MECHANISMS.md", "locator": "2.1 'Extrasynaptic neuropeptide signaling - M, NOT justified now' (31,417 neuropeptide edges, A3 loads none; modulatory, premature for the buckling/locomotion fix; edges/weights INFERRED-BLOCKED)"}
+      ]
+    },
+    {
+      "id": "CLM-DISCREP-NPCONN-CELEGANS02",
+      "statement": "DISCREPANCY vs OBRI (convergent honest negative): OBRI's EXP-CELEGANS02 directly tested whether adding an EXPRESSION-PREDICTED extrasynaptic connectome (Bentley 2016 monoamine + neuropeptide edges, the same expression-inferred kind as Ripoll's) as a second structural prior lets the linear twin beat stimulus-only on held-out stimulated identities. The result was a REVIEWED NEGATIVE (retired): the extrasynaptic weights fit to exactly w=0; independently reproduced, the layers are genuinely wired in and turning them on MONOTONICALLY WORSENS the training objective, so w=0 is the strict global optimum. Held-identity amp-Spearman 0.074 < stimulus-only 0.129 (does NOT close the gap). This is scoped to that linear, unsigned, single-global-scalar model + DANDI:001075 held set - NOT evidence that extrasynaptic signaling is biologically unimportant; it localizes the hypothesis. It converges with CLM-NPCONN-EDGES-INFERRED: expression-predicted edges are a prediction layer, and that specific instantiation added no held-out predictive value.",
+      "publication_id": "10.1016/j.neuron.2023.09.043",
+      "provenance_type": "MEASURED",
+      "evidence_class": "held_out_biological_prediction",
+      "review_status": "in_review",
+      "maturity": "awaiting_review",
+      "polarity": "negative",
+      "sources": [
+        {"path": "experiments/EXP-CELEGANS02_REVIEW/findings.json", "locator": "final_verdict 'NEGATIVE STANDS. Zero-weight is a REAL training optimum (layers genuinely wired in and actively worsen the training objective when on)'; check 1 (global argmax w_ma=w_np=0; objective strictly decreases as extrasyn weight rises); augmented_vs_stimulus_only_amp delta=-0.055, beats=false"},
+        {"path": "docs/ri/biofidelity_registry.json", "locator": "F2 validation_evidence ('EXP-CELEGANS02 (expression-predicted extrasynaptic edges added to the linear twin) was a REVIEWED NEGATIVE and RETIRED - fit to w=0, scoped to that model, NOT evidence extrasynaptic is unimportant')"}
+      ]
+    },
+    {
+      "id": "CLM-DISCREP-NPCONN-D4-MEASUREMENT-GAP",
+      "statement": "DISCREPANCY / forward-pointer vs OBRI: Ripoll-Sanchez provides INFERRED structure only - it has no per-edge MEASURED neuropeptide-signaling strength co-registered to a stimulus/response assay. OBRI's D4 analysis ranks exactly that - measured extrasynaptic connection strengths co-registered to the functional atlas - as its #1 missing measurement for closing the structure->function gap. So this source fills F2's STRUCTURAL anchor but NOT its measurement gap: the thing OBRI's convergent C. elegans negatives identify as needed (measured functional weights, here for the wireless layer) is precisely what an expression-inferred connectome cannot supply. Adopting the 31,417 unconstrained edges would add large unidentifiability (parameters no current OBRI objective can constrain).",
+      "publication_id": "10.1016/j.neuron.2023.09.043",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "not_reviewed",
+      "maturity": "reviewed",
+      "polarity": "negative",
+      "sources": [
+        {"path": "docs/ri/biofidelity_registry.json", "locator": "F2 ('D4 ranks MEASURED extrasynaptic connection strengths co-registered to the functional atlas as the #1 missing measurement'; dependencies: 'Would need measured per-edge peptide signaling strengths co-registered to a stim/response assay - not integrated. Ripoll-Sanchez 2023 gives inferred structure only.')"},
+        {"path": "experiments/EXP-WORM/D2_MISSING_MECHANISMS.md", "locator": "2.1 (31,417 unconstrained edges -> enormous unidentifiability; add later evidence-gated; edges/weights INFERRED/BLOCKED -> largely D-class)"}
+      ]
+    },
+    {
+      "id": "CLM-NPCONN-RECEPTOR-SIGN-LINK",
+      "statement": "LINK to OBRI's receptor-grounded sign work (shared substrate, different layer): OBRI's postsynaptic receptor-sign table for the WIRED chemical connectome assigns per-edge excitatory/inhibitory sign via presynaptic NT (Hobert/Fenyves atlas) x postsynaptic ionotropic-receptor expression (CeNGEN, Taylor 2021) under the Fenyves 2020 NT+R rule. Ripoll-Sanchez's WIRELESS network rests on the same two measured substrates - deorphanized receptor-ligand pharmacology + CeNGEN expression - applied instead to neuropeptide-GPCR (metabotropic) signaling. Both are INFERRED (expression + pharmacology rule), not measured in-vivo activity; both are leakage-safe w.r.t. the DANDI:001075 functional atlas. The distinction OBRI must preserve: receptor-sign is fast ionotropic sign on the wired graph; the neuropeptide connectome is slow metabotropic wireless structure - complementary, not interchangeable, and the neuropeptide network carries NO sign at all.",
+      "publication_id": "10.1016/j.neuron.2023.09.043",
+      "provenance_type": "LITERATURE-INTERPRETED",
+      "evidence_class": "qualification",
+      "review_status": "in_review",
+      "maturity": "awaiting_review",
+      "polarity": "mixed",
+      "sources": [
+        {"path": "experiments/EXP-WORM/gpu/build_receptor_sign_table.py", "locator": "module docstring (presyn NT x postsyn receptor expression (CeNGEN Taylor 2021) -> Fenyves 2020 NT+R rule; wormneuroatlas get_chemical_synapse_sign; leakage guard raises on funatlas.h5, only cengen.h5 read)"},
+        {"path": "docs/ri/CELEGANS_ATLAS.md", "locator": "2.1 (neuropeptide wireless layer, Ripoll-Sanchez 2023; structure MEASURED / edges-weights INFERRED-BLOCKED)"}
+      ]
+    }
+  ],
+
+  "relationships": [
+    {"from_type": "claim", "from_id": "CLM-NPCONN-CORE", "to_type": "publication", "to_id": "10.1016/j.neuron.2023.09.043", "relation": "depends_on", "evidence_ref": "Source of the connectome: Ripoll-Sanchez et al. 2023 (peer-reviewed, open access PMC7615469), verified against the PMC primary source."},
+    {"from_type": "claim", "from_id": "CLM-NPCONN-CORE", "to_type": "claim", "to_id": "CLM-NPCONN-DEORPHAN-MEASURED", "relation": "depends_on", "evidence_ref": "The network's biochemical layer is the MEASURED Beets deorphanization (461 activated pairs / 92 couples); the connectome is assembled on top of it."},
+    {"from_type": "claim", "from_id": "CLM-NPCONN-CORE", "to_type": "claim", "to_id": "CLM-NPCONN-EDGES-INFERRED", "relation": "depends_on", "evidence_ref": "The connectome IS the expression-inferred edge set (A_N = NPP x GPCR under a diffusion model); its edges are predictions, not measurements."},
+    {"from_type": "claim", "from_id": "CLM-NPCONN-DEORPHAN-MEASURED", "to_type": "publication", "to_id": "10.1016/j.celrep.2023.113058", "relation": "depends_on", "evidence_ref": "The 55,384-tested / 461-activated / 92-couple deorphanization is the result of the Beets 2023 Cell Reports in-vitro reverse-pharmacology screen (Ripoll ref 66)."},
+    {"from_type": "claim", "from_id": "CLM-NPCONN-EDGES-INFERRED", "to_type": "claim", "to_id": "CLM-NPCONN-DEORPHAN-MEASURED", "relation": "depends_on", "evidence_ref": "Each inferred edge requires a MEASURED deorphanized neuropeptide-receptor couple; the measured biochemistry is a necessary substrate of the predicted edge."},
+    {"from_type": "claim", "from_id": "CLM-NPCONN-EDGES-INFERRED", "to_type": "publication", "to_id": "10.1016/j.cell.2021.06.023", "relation": "depends_on", "evidence_ref": "The expression presence/absence in A_N(i,j)=NPP x GPCR is MEASURED single-neuron expression from CeNGEN (Taylor 2021), binarized at threshold 4."},
+    {"from_type": "claim", "from_id": "CLM-NPCONN-SPATIAL-MODELS", "to_type": "claim", "to_id": "CLM-NPCONN-EDGES-INFERRED", "relation": "depends_on", "evidence_ref": "The diffusion-range model is the spatial assumption applied to the inferred edge set; it is a parameter that changes which edges exist."},
+    {"from_type": "claim", "from_id": "CLM-NPCONN-DECENTRALIZED", "to_type": "claim", "to_id": "CLM-NPCONN-EDGES-INFERRED", "relation": "depends_on", "evidence_ref": "The decentralized/dense/rich-club topology is a graph-analysis result computed ON the inferred network; its status inherits the edges' inferred status."},
+    {"from_type": "claim", "from_id": "CLM-NPCONN-MEASURED-VS-PREDICTED", "to_type": "claim", "to_id": "CLM-NPCONN-DEORPHAN-MEASURED", "relation": "depends_on", "evidence_ref": "The measured arm of the trace is the Beets deorphanization + CeNGEN expression (both MEASURED substrates)."},
+    {"from_type": "claim", "from_id": "CLM-NPCONN-MEASURED-VS-PREDICTED", "to_type": "claim", "to_id": "CLM-NPCONN-EDGES-INFERRED", "relation": "depends_on", "evidence_ref": "The predicted arm of the trace is the network edges + topology (expression product + diffusion assumption); the trace separates the two."},
+    {"from_type": "claim", "from_id": "CLM-NPCONN-LIMITATIONS", "to_type": "claim", "to_id": "CLM-NPCONN-CORE", "relation": "depends_on", "evidence_ref": "The limitations (draft; thresholds; no sign/kinetics) are scope bounds on the core connectome claim."},
+    {"from_type": "claim", "from_id": "CLM-NPCONN-F2-FILLS", "to_type": "claim", "to_id": "CLM-NPCONN-CORE", "relation": "depends_on", "evidence_ref": "F2's literature anchor is this connectome; the OBRI-link claim depends on the core source existing."},
+    {"from_type": "claim", "from_id": "CLM-NPCONN-F2-FILLS", "to_type": "experiment", "to_id": "EXP-WORM", "relation": "supports", "evidence_ref": "Documents the F2 (wireless/neuropeptide) gap in the EXP-WORM biofidelity program: cect exposes 31,417 edges, the A3 loop loads none."},
+    {"from_type": "claim", "from_id": "CLM-DISCREP-NPCONN-CELEGANS02", "to_type": "experiment", "to_id": "EXP-CELEGANS02", "relation": "depends_on", "evidence_ref": "The convergent negative IS OBRI's EXP-CELEGANS02 result (expression-predicted extrasynaptic edges -> w=0, reviewed negative, retired)."},
+    {"from_type": "claim", "from_id": "CLM-DISCREP-NPCONN-CELEGANS02", "to_type": "claim", "to_id": "CLM-NPCONN-EDGES-INFERRED", "relation": "supports", "evidence_ref": "EXP-CELEGANS02 empirically grounds the measured-vs-inferred framing: the inferred (expression-predicted) extrasynaptic edges added no held-out predictive value in that model."},
+    {"from_type": "claim", "from_id": "CLM-DISCREP-NPCONN-CELEGANS02", "to_type": "claim", "to_id": "CLM-SB-CELEGANS02-Flagship-A-follow-up-does-an-EXTRASYNAPTIC-connectome-close-the-gap", "relation": "depends_on", "evidence_ref": "Links to the pre-existing ORKB claim recording the EXP-CELEGANS02 negative (Bentley expression-predicted extrasynaptic connectome does not close the gap)."},
+    {"from_type": "claim", "from_id": "CLM-DISCREP-NPCONN-D4-MEASUREMENT-GAP", "to_type": "claim", "to_id": "CLM-NPCONN-EDGES-INFERRED", "relation": "depends_on", "evidence_ref": "The measurement gap (no per-edge measured signaling strength) is a direct consequence of the edges being expression-inferred only."},
+    {"from_type": "claim", "from_id": "CLM-NPCONN-RECEPTOR-SIGN-LINK", "to_type": "experiment", "to_id": "EXP-WORM-RECEPTORSIGN", "relation": "supports", "evidence_ref": "The neuropeptide connectome and OBRI's receptor-sign table share the CeNGEN-expression + receptor-pharmacology substrate; both inferred, both DANDI-leakage-safe. Contextualizes the running (gated) receptor-sign experiment."},
+    {"from_type": "claim", "from_id": "CLM-NPCONN-RECEPTOR-SIGN-LINK", "to_type": "publication", "to_id": "10.1371/journal.pcbi.1007974", "relation": "depends_on", "evidence_ref": "OBRI's postsynaptic sign rule is Fenyves 2020 (NT+R); the receptor-sign link rests on it, distinct from Ripoll's metabotropic neuropeptide-GPCR layer."},
+    {"from_type": "claim", "from_id": "CLM-NPCONN-RECEPTOR-SIGN-LINK", "to_type": "publication", "to_id": "10.1016/j.cell.2021.06.023", "relation": "depends_on", "evidence_ref": "Both the receptor-sign table and the neuropeptide connectome read CeNGEN single-neuron expression (Taylor 2021) as their shared measured substrate."}
+  ]
+}

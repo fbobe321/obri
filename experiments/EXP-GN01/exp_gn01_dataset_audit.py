@@ -22,7 +22,7 @@ from datetime import date
 import numpy as np
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
-from obri.living import nsd  # noqa: E402
+from projectv.living import nsd  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 NSD = os.path.join(ROOT, "data", "raw", "nsd")

@@ -29,10 +29,10 @@ from scipy.optimize import minimize
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
-from obri.generative.hemodynamics import canonical_hrf  # noqa: E402
-from obri.generative.neural_mass import (  # noqa: E402
+from projectv.generative.hemodynamics import canonical_hrf  # noqa: E402
+from projectv.generative.neural_mass import (  # noqa: E402
     WilsonCowanParams, WilsonCowanNetwork)
-from obri.living import narratives as nar  # noqa: E402
+from projectv.living import narratives as nar  # noqa: E402
 
 NARR = os.path.join(ROOT, "data", "raw", "narratives")
 CACHE = os.path.join(ROOT, "data", "cache")

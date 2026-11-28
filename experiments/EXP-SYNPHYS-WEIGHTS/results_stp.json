@@ -1,0 +1,55 @@
+{
+  "target": "stp_initial_50hz (short-term plasticity index; neg=depression, pos=facilitation)",
+  "pooled_all_synapses": {
+    "n": 2045,
+    "models": {
+      "M0_null": {
+        "heldout_R2": -0.0007,
+        "incremental": -0.0007,
+        "ci95": [
+          -0.0035,
+          -0.0
+        ]
+      },
+      "M1_distance": {
+        "heldout_R2": -0.0008,
+        "incremental": -0.0001,
+        "ci95": [
+          -0.0044,
+          0.0017
+        ]
+      },
+      "M2_+cellclass": {
+        "heldout_R2": -0.0035,
+        "incremental": -0.0027,
+        "ci95": [
+          -0.01,
+          0.0008
+        ]
+      },
+      "M3_+intrinsic": {
+        "heldout_R2": -0.0015,
+        "incremental": 0.0021,
+        "ci95": [
+          -0.0058,
+          0.0017
+        ]
+      },
+      "M4_+cre": {
+        "heldout_R2": 0.0079,
+        "incremental": 0.0094,
+        "ci95": [
+          -0.0065,
+          0.0211
+        ]
+      }
+    },
+    "best_heldout_R2": 0.0079,
+    "residual_fraction_unexplained": 0.9921
+  },
+  "notes": [
+    "same reviewed framework as EXP-SYNPHYS-WEIGHTS; leave-experiments-out K=5",
+    "STP is a normalized index (no log); detectable synapses with qc_pass dynamics only",
+    "contrast target: tests whether STP is MORE type-predictable than amplitude"
+  ]
+}

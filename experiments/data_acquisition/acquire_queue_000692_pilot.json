@@ -1,0 +1,12 @@
+{
+ "assets": [
+  {
+   "dandiset": "000692",
+   "path": "sub-231013-01/sub-231013-01_ses-20231013T093000_ophys.nwb",
+   "approx_mb": 8575.5,
+   "sex": "unknown",
+   "why": "000692 pilot (owner GO): verify processed traces + compare value vs ORKB before expanding"
+  }
+ ],
+ "pending": []
+}
